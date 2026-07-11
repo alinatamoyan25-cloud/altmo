@@ -1,60 +1,61 @@
-# ALTAMO — Luxury Tableware E-Commerce
+# Altamo — Ceramics & Tableware E-Commerce Store
 
-## Project Overview
+A full-stack pnpm monorepo for an e-commerce storefront specialising in ceramics, tableware, and decorative objects.
 
-ALTAMO is a luxury vintage tableware e-commerce store for the Moscow market. It features antique porcelain, crystal, silverware, and rare collectible pieces with a distinctive "lover's eye" art motif (Georgian-era miniature eye portraits on objects).
+## Stack
 
-**Stack:** React 19 + Vite + Tailwind CSS v4 (frontend), Express v5 (API server), pnpm monorepo
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, Vite, Tailwind CSS v4, Wouter, TanStack Query, Framer Motion |
+| Backend | Express 5, Drizzle ORM, Pino logging |
+| Database | PostgreSQL (Replit built-in) |
+| Build | pnpm workspaces, esbuild |
 
-## Architecture
+## Project structure
 
 ```
 artifacts/
-  altamo/          — React + Vite frontend (served at /)
-  api-server/      — Express API server (served at /api)
-  mockup-sandbox/  — Design mockup tool
+  altamo/          # React/Vite frontend (port 23126 in dev, proxied by artifact router)
+  api-server/      # Express API server (port 8080)
+  mockup-sandbox/  # Design/prototyping sandbox
 lib/
-  api-spec/        — OpenAPI spec + codegen config
-  api-client-react/— Generated React Query hooks
-  api-zod/         — Generated Zod schemas
-  db/              — Drizzle ORM + PostgreSQL
+  api-client-react/   # Generated API client (Orval)
+  api-spec/           # OpenAPI spec + Orval config
+  api-zod/            # Generated Zod schemas
+  db/                 # Drizzle ORM schema + client
 ```
 
-## Running the App
+## How to run
 
-Only the frontend workflow is started by default (the API server requires `DATABASE_URL`).
+The project uses Replit's artifact workflow system. Two workflows are managed automatically:
 
-- **Frontend:** workflow `artifacts/altamo: web` — React + Vite dev server
-- **API Server:** workflow `artifacts/api-server: API Server` — requires `DATABASE_URL` secret
+- **`artifacts/altamo: web`** — starts the Vite dev server. Replit's artifact router proxies the preview.
+- **`artifacts/api-server: api`** — builds then starts the Express server on port 8080.
 
-## Key Files
+Run both from the workflow panel or use the **Project** run button.
 
-- `artifacts/altamo/src/pages/home.tsx` — Home page with all imagery and animations
-- `artifacts/altamo/src/data/products.json` — Mock product data (24 items)
-- `artifacts/altamo/src/data/product-images.ts` — Maps product IDs → attached_assets images
-- `artifacts/altamo/src/components/product-card.tsx` — Product card with image + wishlist
-- `artifacts/altamo/src/index.css` — Global styles, liquid glass utilities, theme tokens
-- `artifacts/altamo/src/components/layout.tsx` — Sticky header + footer
+### Manual start (shell)
 
-## Visual Design
+```bash
+# Install dependencies
+pnpm install
 
-- **Fonts:** Cormorant Garamond (serif headings), Forum/Montserrat (body)
-- **Palette:** #F3EEE5 cream background, pure black foreground, #6B1C39 burgundy accent
-- **Liquid glass effect:** `.glass`, `.glass-dark`, `.glass-card` utility classes
-- **Animations:** Framer Motion — parallax hero, fade-up, slide-in, stagger reveals on scroll
-- **Product images:** All 20 uploaded editorial images are integrated throughout the site
+# Frontend
+PORT=5000 BASE_PATH=/ pnpm --dir artifacts/altamo run dev
 
-## Product Images
+# API server
+PORT=8080 pnpm --dir artifacts/api-server run dev
+```
 
-20 editorial images are in `attached_assets/` and aliased as `@assets/` in the Vite config. They feature luxury tableware with "lover's eye" miniatures.
+## Database
 
-## Current State
+Replit's built-in PostgreSQL is pre-configured — `DATABASE_URL` is injected automatically. The schema lives in `lib/db/src/schema/index.ts` (currently empty; add tables there and run `drizzle-kit push` to apply).
 
-The frontend is a fully-styled prototype with mock JSON data. The API server exists but is not wired to the frontend (no `DATABASE_URL` configured yet). Cart and wishlist use `localStorage`.
+## API
 
-## User Preferences
+The Express server exposes a health check at `GET /api/healthz`. Additional routes go in `artifacts/api-server/src/routes/`. The API client in `lib/api-client-react` is generated from the OpenAPI spec via Orval — run `pnpm --dir lib/api-spec run generate` after updating the spec.
 
-- Russian language UI
-- Luxury/editorial aesthetic — dark backgrounds, serif fonts, generous whitespace
-- Liquid glass (glassmorphism) effects on overlays and cards
-- Framer Motion scroll animations throughout
+## User preferences
+
+- Keep the existing pnpm monorepo structure.
+- Do not migrate to a different package manager or restructure artifacts.
