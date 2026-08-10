@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation, Link } from 'wouter';
 import { Layout } from '@/components/layout';
 import { ProductCard } from '@/components/product-card';
@@ -8,10 +8,25 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Grid2X2, Rows3 } from 'lucide-react';
+
+type CatalogView = 'large' | 'compact';
+
+const catalogViewStorageKey = 'altamo-catalog-view';
+
+function getInitialCatalogView(): CatalogView {
+  if (typeof window === 'undefined') return 'large';
+
+  const savedView = window.localStorage.getItem(catalogViewStorageKey);
+  if (savedView === 'large' || savedView === 'compact') return savedView;
+
+  return window.matchMedia('(min-width: 768px)').matches ? 'compact' : 'large';
+}
 
 export default function Catalog({ params }: { params?: { category?: string } }) {
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('newest');
+  const [catalogView, setCatalogView] = useState<CatalogView>(getInitialCatalogView);
   
   const categoryFilter = params?.category ? decodeURIComponent(params.category) : null;
   
@@ -19,13 +34,17 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   const [selectedMaterials, setSelectedMaterials] = useState<string[]>([]);
 
   // Get URL search params for brand (from brands page)
-  React.useEffect(() => {
+  useEffect(() => {
     const queryParams = new URLSearchParams(window.location.search);
     const brandParam = queryParams.get('brand');
     if (brandParam) {
       setSelectedBrands([brandParam]);
     }
   }, []);
+
+  useEffect(() => {
+    window.localStorage.setItem(catalogViewStorageKey, catalogView);
+  }, [catalogView]);
 
   const allBrands = Array.from(new Set(products.map(p => p.brand))).sort();
   const allMaterials = Array.from(new Set(products.map(p => p.material.split(',')[0].trim()))).sort();
@@ -50,6 +69,10 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     return 0; // default newest (mocked)
   });
 
+  const setView = (view: CatalogView) => {
+    setCatalogView(view);
+  };
+
   return (
     <Layout>
       <div className="container mx-auto px-4 py-12">
@@ -59,8 +82,41 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
             <h1 className="font-serif text-5xl">{categoryFilter ? categoryFilter.charAt(0).toUpperCase() + categoryFilter.slice(1) : 'Все предметы'}</h1>
           </div>
           
-          <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto items-end">
-            <p className="text-xs uppercase tracking-widest text-muted-foreground hidden md:block mr-4 mb-2">{filteredProducts.length} предметов</p>
+          <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto items-stretch sm:items-end">
+            <div className="flex items-center justify-between sm:justify-start gap-4">
+              <p className="text-xs uppercase tracking-widest text-muted-foreground md:mr-2">{filteredProducts.length} предметов</p>
+              <div className="flex items-center gap-2" role="group" aria-label="Вид каталога">
+                <span className="text-[10px] uppercase tracking-widest text-muted-foreground hidden xl:inline">Вид</span>
+                <button
+                  type="button"
+                  aria-label="Показывать крупные карточки"
+                  aria-pressed={catalogView === 'large'}
+                  title="Крупные карточки"
+                  onClick={() => setView('large')}
+                  className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
+                    catalogView === 'large'
+                      ? 'border-primary bg-primary text-primary-foreground'
+                      : 'border-border text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <Rows3 className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Показывать компактную сетку"
+                  aria-pressed={catalogView === 'compact'}
+                  title="Компактная сетка"
+                  onClick={() => setView('compact')}
+                  className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
+                    catalogView === 'compact'
+                      ? 'border-primary bg-primary text-primary-foreground'
+                      : 'border-border text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  <Grid2X2 className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
             <Input 
               placeholder="Поиск..." 
               value={search}
@@ -141,9 +197,12 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
           {/* Grid */}
           <div className="flex-1">
             {filteredProducts.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+              <div className={catalogView === 'large'
+                ? 'grid grid-cols-1 gap-y-14'
+                : 'grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3'}
+              >
                 {filteredProducts.map(product => (
-                  <ProductCard key={product.id} product={product} />
+                  <ProductCard key={product.id} product={product} view={catalogView} />
                 ))}
               </div>
             ) : (

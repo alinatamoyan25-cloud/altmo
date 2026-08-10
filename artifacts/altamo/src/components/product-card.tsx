@@ -14,9 +14,10 @@ type ProductCardProps = {
     price: number;
     category: string;
   };
+  view?: 'large' | 'compact';
 };
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
   const { wishlist, toggleWishlist, addToCart } = useShop();
   const isWishlisted = wishlist.includes(product.id);
   const imageUrl = productImages[product.id];
@@ -38,7 +39,9 @@ export function ProductCard({ product }: ProductCardProps) {
       transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
     >
       <div
-        className={`relative aspect-square overflow-hidden rounded-2xl ${
+        className={`relative overflow-hidden rounded-2xl ${
+          view === 'large' ? 'aspect-[5/4] md:aspect-[4/3]' : 'aspect-square'
+        } ${
           isDark ? 'bg-[#0a0a0a]' : 'bg-secondary/20'
         }`}
       >
