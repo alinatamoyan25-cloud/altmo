@@ -75,7 +75,31 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
 
   return (
     <Layout>
-      <div className="container mx-auto px-4 py-12">
+      <div
+        className="catalog-surface flex-1 bg-background text-foreground"
+        style={{
+          '--background': '338 58% 26%',
+          '--foreground': '38 37% 93%',
+          '--border': '38 25% 68%',
+          '--input': '38 25% 68%',
+          '--ring': '38 37% 93%',
+          '--card': '338 48% 23%',
+          '--card-foreground': '38 37% 93%',
+          '--card-border': '38 25% 68%',
+          '--popover': '338 48% 23%',
+          '--popover-foreground': '38 37% 93%',
+          '--popover-border': '38 25% 68%',
+          '--primary': '38 37% 93%',
+          '--primary-foreground': '338 58% 26%',
+          '--secondary': '338 48% 21%',
+          '--secondary-foreground': '38 37% 93%',
+          '--muted': '338 42% 30%',
+          '--muted-foreground': '38 25% 78%',
+          '--accent': '38 37% 93%',
+          '--accent-foreground': '338 58% 26%',
+        } as React.CSSProperties}
+      >
+        <div className="container mx-auto px-4 py-12">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6 pb-6 border-b border-border">
           <div>
             <span className="uppercase tracking-[0.2em] text-xs text-muted-foreground mb-2 block">Коллекция</span>
@@ -218,6 +242,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
               </div>
             )}
           </div>
+        </div>
         </div>
       </div>
     </Layout>
