@@ -16,6 +16,8 @@ import img_4256 from '@assets/4256877d5937407d04d2a0b4a1c1c68dcdfc488e_178367979
 import img_52a24 from '@assets/52a243dcc7a329769fe523baaf7b2dd0da7ca86f_1783679793164.webp';
 import img_1970 from '@assets/197098aeb793ac905cce6d28a96494917d54816f_1783679793165.webp';
 import img_bb246 from '@assets/bb246febba3eef9cb8964a9d2fc8f6bb110fbd15_1783679793165.webp';
+import img_vase_gold_ribbed from '@assets/IMG_6820_1786392758673.jpg';
+import img_vase_birds_flowers from '@assets/49c5e7ccf7fb49e9a1bd49ae8f67a71b_img_1K_1786392758673.jpg';
 
 export const productImages: Record<string, string> = {
   '1':  img_4b981, // Сервиз Императорский — teacup black bg
@@ -42,6 +44,8 @@ export const productImages: Record<string, string> = {
   '22': img_2aaf7, // Кувшин — teacup (second use)
   '23': img_893f0, // Бульонница — blue vase transparent (second use)
   '24': img_8c27f, // Подставка — plates (second use)
+  '25': img_vase_gold_ribbed,
+  '26': img_vase_birds_flowers,
 };
 
 // Images that were photographed on black backgrounds
