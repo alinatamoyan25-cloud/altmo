@@ -76,9 +76,17 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   return (
     <Layout>
       <div
-        className="catalog-surface flex-1 bg-background text-foreground"
+        className="catalog-surface flex-1 text-foreground relative"
+        style={{
+          backgroundImage: "url('/images/catalog-bg.jpg')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center top',
+          backgroundAttachment: 'fixed',
+        }}
       >
-        <div className="container mx-auto px-4 py-12">
+        {/* Subtle overlay so text stays readable */}
+        <div className="absolute inset-0 bg-[#F3EEE5]/70 pointer-events-none" />
+        <div className="relative z-10 container mx-auto px-4 py-12">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6 pb-6 border-b border-border">
           <div>
             <span className="uppercase tracking-[0.2em] text-xs text-muted-foreground mb-2 block">Коллекция</span>
