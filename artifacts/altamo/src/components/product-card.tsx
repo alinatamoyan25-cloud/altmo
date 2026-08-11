@@ -41,20 +41,18 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
         className={`relative overflow-hidden rounded-2xl ${
           view === 'large' ? 'aspect-[5/4] md:aspect-[4/3]' : 'aspect-square'
         }`}
-        style={{ backgroundColor: '#D9CEBE' }}
       >
         <Link href={`/product/${product.id}`}>
           {imageUrl ? (
             <motion.img
               src={imageUrl}
               alt={product.name}
-              className="absolute inset-0 w-full h-full object-contain cursor-pointer"
-              style={{ padding: '8%', mixBlendMode: 'multiply' }}
-              whileHover={{ scale: 1.05 }}
+              className="absolute inset-0 w-full h-full object-cover cursor-pointer"
+              whileHover={{ scale: 1.06 }}
               transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
             />
           ) : (
-            <div className="absolute inset-0" />
+            <div className="absolute inset-0 bg-white/10" />
           )}
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500 cursor-pointer" />
         </Link>
