@@ -28,7 +28,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         background: isHome
           ? 'rgba(0, 0, 0, 0.30)'
           : isCatalog
-            ? 'rgba(18, 83, 102, 0.96)'
+            ? 'rgba(80, 69, 50, 0.96)'
             : 'rgba(243, 238, 229, 0.65)',
         backdropFilter: 'blur(32px) saturate(160%)',
         WebkitBackdropFilter: 'blur(32px) saturate(160%)',
@@ -138,8 +138,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         className="bg-primary text-primary-foreground py-20 border-t border-border"
         style={isCatalog ? {
           '--primary': '38 37% 93%',
-          '--primary-foreground': '194 70% 24%',
-          '--border': '194 70% 24%',
+          '--primary-foreground': '38 23% 25%',
+          '--border': '38 23% 25%',
         } as React.CSSProperties : undefined}
       >
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8">
