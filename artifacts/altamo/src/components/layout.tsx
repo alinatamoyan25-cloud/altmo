@@ -124,57 +124,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      {/* Lace divider */}
-      <div className="relative w-full overflow-hidden leading-[0]" style={{ height: 64, background: 'transparent' }}>
-        <svg
-          viewBox="0 0 1440 64"
-          preserveAspectRatio="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="absolute inset-0 w-full h-full"
-          aria-hidden="true"
-        >
-          {/* Bolotny fill for bottom half */}
-          <rect x="0" y="32" width="1440" height="32" fill="#504532" />
-
-          {/* Scallop arch row */}
-          {Array.from({ length: 24 }).map((_, i) => {
-            const cx = i * 60 + 30;
-            return (
-              <path
-                key={`arch-${i}`}
-                d={`M${cx - 30},32 Q${cx},2 ${cx + 30},32 Z`}
-                fill="#504532"
-              />
-            );
-          })}
-
-          {/* Tiny circle at top of each scallop */}
-          {Array.from({ length: 24 }).map((_, i) => {
-            const cx = i * 60 + 30;
-            return (
-              <circle key={`dot-top-${i}`} cx={cx} cy={7} r={3.5} fill="#504532" />
-            );
-          })}
-
-          {/* Connecting horizontal thread */}
-          <line x1="0" y1="7" x2="1440" y2="7" stroke="#504532" strokeWidth="1.5" />
-
-          {/* Small diamond ornaments between scallops */}
-          {Array.from({ length: 23 }).map((_, i) => {
-            const cx = i * 60 + 60;
-            return (
-              <path
-                key={`diamond-${i}`}
-                d={`M${cx},22 l4,6 l-4,6 l-4,-6 Z`}
-                fill="none"
-                stroke="#504532"
-                strokeWidth="1"
-              />
-            );
-          })}
-        </svg>
-      </div>
-
       <footer
         className="bg-[#504532] text-[#F3EEE5] py-20"
       >
