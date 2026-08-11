@@ -20,13 +20,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col font-sans text-foreground bg-background selection:bg-primary selection:text-primary-foreground">
       <header className="sticky top-0 z-50 w-full transition-colors duration-300" style={{
-        background: isHome ? 'rgba(0, 0, 0, 0.30)' : 'rgba(243, 238, 229, 0.65)',
+        background: isHome ? 'rgba(0, 0, 0, 0.30)' : 'rgba(80, 69, 50, 0.97)',
         backdropFilter: 'blur(32px) saturate(160%)',
         WebkitBackdropFilter: 'blur(32px) saturate(160%)',
-        borderBottom: isHome ? '1px solid rgba(255, 255, 255, 0.09)' : '1px solid rgba(255, 255, 255, 0.50)',
+        borderBottom: isHome ? '1px solid rgba(255, 255, 255, 0.09)' : '1px solid rgba(255, 255, 255, 0.08)',
         boxShadow: isHome
           ? '0 8px 32px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.10)'
-          : '0 4px 24px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.5)',
+          : '0 4px 24px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.06)',
       }}>
         <div className="container mx-auto px-4 h-24 flex items-center justify-between">
           <div className="flex items-center gap-4 lg:hidden">
@@ -60,7 +60,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </Sheet>
           </div>
 
-          <div className={`hidden lg:flex items-center gap-10 text-xs uppercase tracking-[0.15em] font-medium ${isHome ? 'text-white/90' : 'text-foreground'}`}>
+          <div className={`hidden lg:flex items-center gap-10 text-xs uppercase tracking-[0.15em] font-medium ${isHome ? 'text-white/90' : 'text-white/90'}`}>
             <Link href="/catalog" className={`transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-px after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left ${isHome ? 'hover:text-white/60 after:bg-white' : 'hover:text-muted-foreground after:bg-foreground'} ${location.startsWith('/catalog') ? 'after:scale-x-100' : ''}`}>
               Каталог
             </Link>
@@ -83,9 +83,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 />
               ) : (
                 <img
-                  src={logoBlack}
+                  src={logoWhite}
                   alt="ALTAMO"
                   className="h-full max-h-16 object-contain"
+                  style={{ mixBlendMode: 'screen' }}
                 />
               )}
             </Link>
@@ -125,16 +126,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      <footer className="bg-[#F3EEE5] text-[#1a1a1a] py-20">
+      <footer className="bg-[#504532] text-[#F3EEE5] py-20">
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8">
           <div className="col-span-1 md:col-span-12 lg:col-span-5 flex flex-col items-start">
-            <img src={logoBlack} alt="ALTAMO" className="h-24 object-contain mb-8" />
-            <p className="text-[#1a1a1a]/60 max-w-sm leading-relaxed font-light text-sm">
+            <img src={logoWhite} alt="ALTAMO" className="h-24 object-contain mb-8" style={{ mixBlendMode: 'screen' }} />
+            <p className="text-[#F3EEE5]/60 max-w-sm leading-relaxed font-light text-sm">
               Коллекция винтажной посуды и декора. Мы находим редкие предметы с историей для вашего дома.
             </p>
           </div>
           <div className="col-span-1 md:col-span-4 lg:col-span-2">
-            <h4 className="font-sans text-xs uppercase tracking-widest mb-8 text-[#1a1a1a]/50">Навигация</h4>
+            <h4 className="font-sans text-xs uppercase tracking-widest mb-8 text-[#F3EEE5]/50">Навигация</h4>
             <ul className="space-y-4 text-sm font-light">
               <li><Link href="/catalog" className="hover:opacity-60 transition-opacity">Каталог</Link></li>
               <li><Link href="/events" className="hover:opacity-60 transition-opacity">Мероприятия</Link></li>
@@ -142,7 +143,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </ul>
           </div>
           <div className="col-span-1 md:col-span-4 lg:col-span-2">
-            <h4 className="font-sans text-xs uppercase tracking-widest mb-8 text-[#1a1a1a]/50">Информация</h4>
+            <h4 className="font-sans text-xs uppercase tracking-widest mb-8 text-[#F3EEE5]/50">Информация</h4>
             <ul className="space-y-4 text-sm font-light">
               <li><Link href="/about" className="hover:opacity-60 transition-opacity">О нас</Link></li>
               <li><Link href="/payment-delivery" className="hover:opacity-60 transition-opacity">Оплата и доставка</Link></li>
@@ -151,17 +152,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </ul>
           </div>
           <div className="col-span-1 md:col-span-4 lg:col-span-3">
-            <h4 className="font-sans text-xs uppercase tracking-widest mb-8 text-[#1a1a1a]/50">Рассылка</h4>
-            <p className="text-sm font-light text-[#1a1a1a]/60 mb-4">
+            <h4 className="font-sans text-xs uppercase tracking-widest mb-8 text-[#F3EEE5]/50">Рассылка</h4>
+            <p className="text-sm font-light text-[#F3EEE5]/60 mb-4">
               Узнавайте первыми о новых редких поступлениях.
             </p>
-            <div className="flex border-b border-[#1a1a1a]/20 pb-2">
-              <input type="email" placeholder="Ваш Email" className="bg-transparent border-none outline-none w-full text-sm font-light placeholder:text-[#1a1a1a]/30 text-[#1a1a1a]" />
+            <div className="flex border-b border-[#F3EEE5]/20 pb-2">
+              <input type="email" placeholder="Ваш Email" className="bg-transparent border-none outline-none w-full text-sm font-light placeholder:text-[#F3EEE5]/30 text-[#F3EEE5]" />
               <button className="uppercase tracking-widest text-[10px] font-medium hover:opacity-60 transition-opacity">Подписаться</button>
             </div>
           </div>
         </div>
-        <div className="container mx-auto px-4 mt-20 pt-8 border-t border-[#1a1a1a]/10 text-center text-xs tracking-widest uppercase text-[#1a1a1a]/40">
+        <div className="container mx-auto px-4 mt-20 pt-8 border-t border-[#F3EEE5]/10 text-center text-xs tracking-widest uppercase text-[#F3EEE5]/40">
           © {new Date().getFullYear()} ALTAMO Moscow. Все права защищены.
         </div>
       </footer>
