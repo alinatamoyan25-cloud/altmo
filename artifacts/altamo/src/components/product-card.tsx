@@ -4,7 +4,7 @@ import { Heart } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useShop } from '@/hooks/use-shop';
 import { Button } from './ui/button';
-import { productImages, darkBgProducts } from '@/data/product-images';
+import { productImages } from '@/data/product-images';
 
 type ProductCardProps = {
   product: {
@@ -21,7 +21,6 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
   const { wishlist, toggleWishlist, addToCart } = useShop();
   const isWishlisted = wishlist.includes(product.id);
   const imageUrl = productImages[product.id];
-  const isDark = darkBgProducts.has(product.id);
 
   const formatPrice = (price: number) =>
     new Intl.NumberFormat('ru-RU', {
@@ -38,18 +37,22 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
     >
-      <div className="relative overflow-hidden rounded-2xl bg-[#F3EEE5] group">
+      <div
+        className={`relative overflow-hidden rounded-2xl ${
+          view === 'large' ? 'aspect-[5/4] md:aspect-[4/3]' : 'aspect-square'
+        }`}
+      >
         <Link href={`/product/${product.id}`}>
           {imageUrl ? (
             <motion.img
               src={imageUrl}
               alt={product.name}
-              className="w-full h-auto block cursor-pointer"
-              whileHover={{ scale: 1.04 }}
+              className="absolute inset-0 w-full h-full object-cover cursor-pointer"
+              whileHover={{ scale: 1.06 }}
               transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
             />
           ) : (
-            <div className="w-full aspect-[3/4] bg-secondary/40" />
+            <div className="absolute inset-0 bg-white/10" />
           )}
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500 cursor-pointer" />
         </Link>
@@ -74,15 +77,15 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
       </div>
 
       <div className="flex flex-col gap-1 px-1">
-        <span className="text-[10px] uppercase tracking-[0.15em] text-muted-foreground/70">
+        <span className="text-[10px] uppercase tracking-[0.15em] opacity-60">
           {product.brand}
         </span>
         <Link href={`/product/${product.id}`}>
-          <h3 className="font-serif text-lg cursor-pointer hover:text-muted-foreground transition-colors line-clamp-1 leading-snug">
+          <h3 className="font-serif text-lg cursor-pointer hover:opacity-70 transition-opacity line-clamp-1 leading-snug">
             {product.name}
           </h3>
         </Link>
-        <span className="text-sm font-medium mt-1 tracking-wide">
+        <span className="text-sm font-medium mt-1 tracking-wide opacity-90">
           {formatPrice(product.price)}
         </span>
       </div>
