@@ -41,7 +41,7 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
       <div
         className={`relative overflow-hidden rounded-2xl ${
           view === 'large' ? 'aspect-[5/4] md:aspect-[4/3]' : 'aspect-square'
-        } bg-[#E8E3D5]`}
+        } bg-[#F3EEE5]`}
       >
         <Link href={`/product/${product.id}`}>
           {imageUrl ? (
