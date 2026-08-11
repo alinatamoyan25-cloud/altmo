@@ -124,11 +124,64 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      <footer className="bg-primary text-primary-foreground py-20 border-t border-border">
+      {/* Lace divider */}
+      <div className="relative w-full overflow-hidden leading-[0]" style={{ height: 64, background: 'transparent' }}>
+        <svg
+          viewBox="0 0 1440 64"
+          preserveAspectRatio="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="absolute inset-0 w-full h-full"
+          aria-hidden="true"
+        >
+          {/* Bolotny fill for bottom half */}
+          <rect x="0" y="32" width="1440" height="32" fill="#504532" />
+
+          {/* Scallop arch row */}
+          {Array.from({ length: 24 }).map((_, i) => {
+            const cx = i * 60 + 30;
+            return (
+              <path
+                key={`arch-${i}`}
+                d={`M${cx - 30},32 Q${cx},2 ${cx + 30},32 Z`}
+                fill="#504532"
+              />
+            );
+          })}
+
+          {/* Tiny circle at top of each scallop */}
+          {Array.from({ length: 24 }).map((_, i) => {
+            const cx = i * 60 + 30;
+            return (
+              <circle key={`dot-top-${i}`} cx={cx} cy={7} r={3.5} fill="#504532" />
+            );
+          })}
+
+          {/* Connecting horizontal thread */}
+          <line x1="0" y1="7" x2="1440" y2="7" stroke="#504532" strokeWidth="1.5" />
+
+          {/* Small diamond ornaments between scallops */}
+          {Array.from({ length: 23 }).map((_, i) => {
+            const cx = i * 60 + 60;
+            return (
+              <path
+                key={`diamond-${i}`}
+                d={`M${cx},22 l4,6 l-4,6 l-4,-6 Z`}
+                fill="none"
+                stroke="#504532"
+                strokeWidth="1"
+              />
+            );
+          })}
+        </svg>
+      </div>
+
+      <footer
+        className="bg-[#504532] text-[#F3EEE5] py-20"
+      >
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8">
           <div className="col-span-1 md:col-span-12 lg:col-span-5 flex flex-col items-start">
              <img src={logoWhite} alt="ALTAMO" className="h-24 object-contain mb-8" style={{ mixBlendMode: 'screen' }} />
-            <p className="text-primary-foreground/70 max-w-sm leading-relaxed font-light text-sm">
+            <p className="text-[#F3EEE5]/70 max-w-sm leading-relaxed font-light text-sm">
               Коллекция винтажной посуды и декора. Мы находим редкие предметы с историей для вашего дома.
             </p>
           </div>
@@ -151,16 +204,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
           <div className="col-span-1 md:col-span-4 lg:col-span-3">
              <h4 className="font-sans text-xs uppercase tracking-widest mb-8 opacity-50">Рассылка</h4>
-             <p className="text-sm font-light text-primary-foreground/70 mb-4">
+             <p className="text-sm font-light text-[#F3EEE5]/70 mb-4">
                Узнавайте первыми о новых редких поступлениях.
              </p>
-             <div className="flex border-b border-primary-foreground/30 pb-2">
-               <input type="email" placeholder="Ваш Email" className="bg-transparent border-none outline-none w-full text-sm font-light placeholder:text-primary-foreground/30" />
+             <div className="flex border-b border-[#F3EEE5]/30 pb-2">
+               <input type="email" placeholder="Ваш Email" className="bg-transparent border-none outline-none w-full text-sm font-light placeholder:text-[#F3EEE5]/30" />
                <button className="uppercase tracking-widest text-[10px] font-medium hover:opacity-70 transition-opacity">Подписаться</button>
              </div>
           </div>
         </div>
-        <div className="container mx-auto px-4 mt-20 pt-8 border-t border-primary-foreground/10 text-center text-xs tracking-widest uppercase text-primary-foreground/40">
+        <div className="container mx-auto px-4 mt-20 pt-8 border-t border-[#F3EEE5]/10 text-center text-xs tracking-widest uppercase text-[#F3EEE5]/40">
           © {new Date().getFullYear()} ALTAMO Moscow. Все права защищены.
         </div>
       </footer>
