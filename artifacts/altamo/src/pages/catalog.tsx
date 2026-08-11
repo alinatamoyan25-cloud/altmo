@@ -16,46 +16,52 @@ const catalogViewStorageKey = 'altamo-catalog-view';
 
 function getInitialCatalogView(): CatalogView {
   if (typeof window === 'undefined') return 'large';
-
   const savedView = window.localStorage.getItem(catalogViewStorageKey);
   if (savedView === 'large' || savedView === 'compact') return savedView;
-
   return window.matchMedia('(min-width: 768px)').matches ? 'compact' : 'large';
+}
+
+/* ─── Ornamental SVG divider ──────────────────────────────── */
+function OrnamentRule({ className = '' }: { className?: string }) {
+  return (
+    <div className={`flex items-center gap-3 ${className}`}>
+      <div className="h-px bg-[#504532]/25 flex-1 max-w-24" />
+      <svg width="28" height="10" viewBox="0 0 28 10" fill="none" aria-hidden="true">
+        <circle cx="14" cy="5" r="2" fill="#6B1C39" fillOpacity="0.5" />
+        <circle cx="3"  cy="5" r="1" fill="#6B1C39" fillOpacity="0.35" />
+        <circle cx="25" cy="5" r="1" fill="#6B1C39" fillOpacity="0.35" />
+        <line x1="5"  y1="5" x2="11" y2="5" stroke="#504532" strokeWidth="0.6" strokeOpacity="0.35" />
+        <line x1="17" y1="5" x2="23" y2="5" stroke="#504532" strokeWidth="0.6" strokeOpacity="0.35" />
+      </svg>
+      <div className="h-px bg-[#504532]/25 flex-1 max-w-24" />
+    </div>
+  );
 }
 
 export default function Catalog({ params }: { params?: { category?: string } }) {
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('newest');
   const [catalogView, setCatalogView] = useState<CatalogView>(getInitialCatalogView);
-  
+
   const categoryFilter = params?.category ? decodeURIComponent(params.category) : null;
-  
+
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [selectedMaterials, setSelectedMaterials] = useState<string[]>([]);
 
-  // Get URL search params for brand (from brands page)
   useEffect(() => {
     const queryParams = new URLSearchParams(window.location.search);
     const brandParam = queryParams.get('brand');
     if (brandParam) {
-      setSelectedBrands([brandParam]);
+      setSelectedBrands([decodeURIComponent(brandParam)]);
     }
   }, []);
 
-  useEffect(() => {
-    window.localStorage.setItem(catalogViewStorageKey, catalogView);
-  }, [catalogView]);
+  const allBrands = [...new Set(products.map(p => p.brand))];
+  const allMaterials = [...new Set(products.flatMap(p => p.material))];
 
-  const allBrands = Array.from(new Set(products.map(p => p.brand))).sort();
-  const allMaterials = Array.from(new Set(products.map(p => p.material.split(',')[0].trim()))).sort();
-
-  const toggleFilter = (item: string, list: string[], setList: (l: string[]) => void) => {
-    if (list.includes(item)) {
-      setList(list.filter(i => i !== item));
-    } else {
-      setList([...list, item]);
-    }
-  };
+  function toggleFilter(val: string, state: string[], setState: (v: string[]) => void) {
+    setState(state.includes(val) ? state.filter(v => v !== val) : [...state, val]);
+  }
 
   const filteredProducts = products.filter(p => {
     if (categoryFilter && p.category.toLowerCase() !== categoryFilter.toLowerCase() && p.subcategory.toLowerCase() !== categoryFilter.toLowerCase()) return false;
@@ -66,15 +72,14 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   }).sort((a, b) => {
     if (sort === 'price-asc') return a.price - b.price;
     if (sort === 'price-desc') return b.price - a.price;
-    return 0; // default newest (mocked)
+    return 0;
   });
 
-  const setView = (view: CatalogView) => {
-    setCatalogView(view);
-  };
+  const setView = (view: CatalogView) => setCatalogView(view);
 
   return (
     <Layout>
+      {/* ── Background: fixed vintage photo + atmospheric layers ── */}
       <div
         className="catalog-surface flex-1 text-foreground relative"
         style={{
@@ -84,152 +89,212 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
           backgroundAttachment: 'fixed',
         }}
       >
-        {/* Subtle overlay so text stays readable */}
-        <div className="absolute inset-0 bg-[#F3EEE5]/70 pointer-events-none" />
-        <div className="relative z-10 container mx-auto px-4 py-12">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6 pb-6 border-b border-border">
-          <div>
-            <span className="uppercase tracking-[0.2em] text-xs text-muted-foreground mb-2 block">Коллекция</span>
-            <h1 className="font-serif text-5xl">{categoryFilter ? categoryFilter.charAt(0).toUpperCase() + categoryFilter.slice(1) : 'Все предметы'}</h1>
-          </div>
-          
-          <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto items-stretch sm:items-end">
-            <div className="flex items-center justify-between sm:justify-start gap-4">
-              <p className="text-xs uppercase tracking-widest text-muted-foreground md:mr-2">{filteredProducts.length} предметов</p>
-              <div className="flex items-center gap-2" role="group" aria-label="Вид каталога">
-                <span className="text-[10px] uppercase tracking-widest text-muted-foreground hidden xl:inline">Вид</span>
-                <button
-                  type="button"
-                  aria-label="Показывать крупные карточки"
-                  aria-pressed={catalogView === 'large'}
-                  title="Крупные карточки"
-                  onClick={() => setView('large')}
-                  className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
-                    catalogView === 'large'
-                      ? 'border-primary bg-primary text-primary-foreground'
-                      : 'border-border text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  <Rows3 className="h-4 w-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Показывать компактную сетку"
-                  aria-pressed={catalogView === 'compact'}
-                  title="Компактная сетка"
-                  onClick={() => setView('compact')}
-                  className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
-                    catalogView === 'compact'
-                      ? 'border-primary bg-primary text-primary-foreground'
-                      : 'border-border text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  <Grid2X2 className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
+        {/* Dark warm grounding */}
+        <div className="absolute inset-0 bg-[#120D08]/20 pointer-events-none" />
+        {/* Cream atmosphere — let the photo breathe through */}
+        <div className="absolute inset-0 bg-[#F3EEE5]/60 pointer-events-none" />
+        {/* Radial edge vignette */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(ellipse 95% 75% at 50% 25%, transparent 45%, rgba(12,7,3,0.30) 100%)',
+          }}
+        />
+        {/* Top fade connecting to header */}
+        <div className="absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-[#F3EEE5]/80 to-transparent pointer-events-none" />
+
+        {/* ── Content ─────────────────────────────────────────────── */}
+        <div className="relative z-10 container mx-auto px-4 py-14">
+
+          {/* Header row */}
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-14 gap-8 pb-8 border-b border-[#504532]/15">
+
+            {/* Title block */}
+            <div>
+              <span className="uppercase tracking-[0.35em] text-[9px] text-[#6B1C39]/65 mb-3 block font-medium">
+                Коллекция
+              </span>
+              <h1 className="font-serif text-6xl font-light leading-none tracking-wide">
+                {categoryFilter
+                  ? categoryFilter.charAt(0).toUpperCase() + categoryFilter.slice(1)
+                  : 'Все предметы'}
+              </h1>
+              <OrnamentRule className="mt-5" />
             </div>
-            <Input 
-              placeholder="Поиск..." 
-              value={search}
-              onChange={e => setSearch(e.target.value)}
-              className="rounded-xl border-border bg-transparent w-full sm:w-64 h-10"
-            />
-            <select 
-              value={sort} 
-              onChange={e => setSort(e.target.value)}
-              className="h-10 px-4 py-2 border border-border bg-transparent rounded-xl text-sm focus:outline-none focus:ring-1 focus:ring-primary uppercase tracking-widest text-xs min-w-[200px]"
-            >
-              <option value="newest">Новые поступления</option>
-              <option value="price-asc">Сначала дешевле</option>
-              <option value="price-desc">Сначала дороже</option>
-            </select>
-          </div>
-        </div>
 
-        <div className="flex flex-col lg:flex-row gap-12">
-          {/* Sidebar Filters */}
-          <aside className="w-full lg:w-64 shrink-0">
-            <Accordion type="multiple" defaultValue={['category', 'brand', 'material']} className="w-full">
-              <AccordionItem value="category" className="border-border">
-                <AccordionTrigger className="font-serif text-lg hover:no-underline">Категории</AccordionTrigger>
-                <AccordionContent>
-                  <ul className="space-y-3 text-sm font-light mt-2">
-                    <li><Link href="/catalog" className={`hover:text-muted-foreground transition-colors ${!categoryFilter ? 'font-medium' : 'text-muted-foreground'}`}>Все предметы</Link></li>
-                    <li><Link href="/catalog/посуда" className={`hover:text-muted-foreground transition-colors ${categoryFilter === 'посуда' ? 'font-medium' : 'text-muted-foreground'}`}>Посуда</Link></li>
-                    <li><Link href="/catalog/декор" className={`hover:text-muted-foreground transition-colors ${categoryFilter === 'декор' ? 'font-medium' : 'text-muted-foreground'}`}>Декор</Link></li>
-                  </ul>
-                </AccordionContent>
-              </AccordionItem>
-              
-              <AccordionItem value="brand" className="border-border">
-                <AccordionTrigger className="font-serif text-lg hover:no-underline">Мануфактуры</AccordionTrigger>
-                <AccordionContent>
-                  <div className="space-y-3 mt-2">
-                    {allBrands.map(brand => (
-                      <div key={brand} className="flex items-center space-x-3">
-                        <Checkbox 
-                          id={`brand-${brand}`} 
-                          checked={selectedBrands.includes(brand)}
-                          onCheckedChange={() => toggleFilter(brand, selectedBrands, setSelectedBrands)}
-                          className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
-                        />
-                        <Label htmlFor={`brand-${brand}`} className="text-sm font-light cursor-pointer leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                          {brand}
-                        </Label>
-                      </div>
-                    ))}
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
+            {/* Controls */}
+            <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto items-stretch sm:items-end">
+              {/* Count + view toggles */}
+              <div className="flex items-center justify-between sm:justify-start gap-4">
+                <p className="text-[10px] uppercase tracking-[0.2em] text-[#504532]/60">
+                  {filteredProducts.length} предметов
+                </p>
+                <div className="flex items-center gap-1.5" role="group" aria-label="Вид каталога">
+                  <button
+                    type="button"
+                    aria-label="Крупные карточки"
+                    aria-pressed={catalogView === 'large'}
+                    onClick={() => setView('large')}
+                    className={`inline-flex h-9 w-9 items-center justify-center border transition-all duration-200 ${
+                      catalogView === 'large'
+                        ? 'border-[#6B1C39] bg-[#6B1C39] text-[#F3EEE5]'
+                        : 'border-[#504532]/30 text-[#504532]/50 hover:border-[#504532]/60 hover:text-[#504532]'
+                    }`}
+                  >
+                    <Rows3 className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Компактная сетка"
+                    aria-pressed={catalogView === 'compact'}
+                    onClick={() => setView('compact')}
+                    className={`inline-flex h-9 w-9 items-center justify-center border transition-all duration-200 ${
+                      catalogView === 'compact'
+                        ? 'border-[#6B1C39] bg-[#6B1C39] text-[#F3EEE5]'
+                        : 'border-[#504532]/30 text-[#504532]/50 hover:border-[#504532]/60 hover:text-[#504532]'
+                    }`}
+                  >
+                    <Grid2X2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
 
-              <AccordionItem value="material" className="border-border">
-                <AccordionTrigger className="font-serif text-lg hover:no-underline">Материал</AccordionTrigger>
-                <AccordionContent>
-                  <div className="space-y-3 mt-2">
-                    {allMaterials.map(mat => (
-                      <div key={mat} className="flex items-center space-x-3">
-                        <Checkbox 
-                          id={`mat-${mat}`} 
-                          checked={selectedMaterials.includes(mat)}
-                          onCheckedChange={() => toggleFilter(mat, selectedMaterials, setSelectedMaterials)}
-                          className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
-                        />
-                        <Label htmlFor={`mat-${mat}`} className="text-sm font-light cursor-pointer leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                          {mat}
-                        </Label>
-                      </div>
-                    ))}
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-          </aside>
+              <Input
+                placeholder="Поиск..."
+                value={search}
+                onChange={e => setSearch(e.target.value)}
+                className="border-[#504532]/25 bg-[#F3EEE5]/50 backdrop-blur-sm w-full sm:w-60 h-9 text-sm tracking-wide placeholder:text-[#504532]/40 rounded-none focus-visible:ring-[#6B1C39]/30"
+              />
 
-          {/* Grid */}
-          <div className="flex-1">
-            {filteredProducts.length > 0 ? (
-              <div className={catalogView === 'large'
-                ? 'grid grid-cols-1 gap-y-14'
-                : 'grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3'}
+              <select
+                value={sort}
+                onChange={e => setSort(e.target.value)}
+                className="h-9 px-4 border border-[#504532]/25 bg-[#F3EEE5]/50 backdrop-blur-sm text-[10px] uppercase tracking-[0.18em] focus:outline-none focus:border-[#6B1C39]/40 text-[#504532]/70 min-w-[200px] cursor-pointer"
               >
-                {filteredProducts.map(product => (
-                  <ProductCard key={product.id} product={product} view={catalogView} />
-                ))}
-              </div>
-            ) : (
-              <div className="py-24 text-center bg-secondary/50 border border-border rounded-2xl">
-                <p className="text-muted-foreground mb-6 font-light">По вашему запросу ничего не найдено.</p>
-                <Button variant="outline" className="rounded-xl uppercase tracking-widest text-xs h-12 px-8 bg-transparent" onClick={() => {
-                  setSearch(''); 
-                  setSelectedBrands([]);
-                  setSelectedMaterials([]);
-                }}>
-                  Сбросить фильтры
-                </Button>
-              </div>
-            )}
+                <option value="newest">Новые поступления</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+              </select>
+            </div>
           </div>
-        </div>
+
+          {/* Main layout: sidebar + grid */}
+          <div className="flex flex-col lg:flex-row gap-14">
+
+            {/* ── Sidebar ─────────────────────────────────────────── */}
+            <aside className="w-full lg:w-56 shrink-0">
+              <Accordion type="multiple" defaultValue={['category', 'brand', 'material']} className="w-full">
+
+                <AccordionItem value="category" className="border-[#504532]/15">
+                  <AccordionTrigger className="font-serif text-xl font-light hover:no-underline tracking-wide text-[#0F0C0A] py-4">
+                    Категории
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <ul className="space-y-3.5 mt-1 pb-2">
+                      {[
+                        { href: '/catalog', label: 'Все предметы', active: !categoryFilter },
+                        { href: '/catalog/посуда', label: 'Посуда', active: categoryFilter === 'посуда' },
+                        { href: '/catalog/декор', label: 'Декор', active: categoryFilter === 'декор' },
+                      ].map(({ href, label, active }) => (
+                        <li key={href}>
+                          <Link href={href}>
+                            <span className={`text-xs uppercase tracking-[0.18em] transition-colors cursor-pointer flex items-center gap-2 ${
+                              active
+                                ? 'text-[#6B1C39] font-medium'
+                                : 'text-[#504532]/60 hover:text-[#504532]'
+                            }`}>
+                              {active && <span className="inline-block w-1 h-1 bg-[#6B1C39] rounded-full" />}
+                              {label}
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="brand" className="border-[#504532]/15">
+                  <AccordionTrigger className="font-serif text-xl font-light hover:no-underline tracking-wide text-[#0F0C0A] py-4">
+                    Мануфактуры
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <div className="space-y-3.5 mt-1 pb-2">
+                      {allBrands.map(brand => (
+                        <div key={brand} className="flex items-center gap-3">
+                          <Checkbox
+                            id={`brand-${brand}`}
+                            checked={selectedBrands.includes(brand)}
+                            onCheckedChange={() => toggleFilter(brand, selectedBrands, setSelectedBrands)}
+                            className="rounded-none border-[#504532]/35 data-[state=checked]:bg-[#6B1C39] data-[state=checked]:border-[#6B1C39]"
+                          />
+                          <Label htmlFor={`brand-${brand}`} className="text-xs uppercase tracking-[0.15em] text-[#504532]/65 cursor-pointer font-normal">
+                            {brand}
+                          </Label>
+                        </div>
+                      ))}
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="material" className="border-[#504532]/15">
+                  <AccordionTrigger className="font-serif text-xl font-light hover:no-underline tracking-wide text-[#0F0C0A] py-4">
+                    Материал
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <div className="space-y-3.5 mt-1 pb-2">
+                      {allMaterials.map(mat => (
+                        <div key={mat} className="flex items-center gap-3">
+                          <Checkbox
+                            id={`mat-${mat}`}
+                            checked={selectedMaterials.includes(mat)}
+                            onCheckedChange={() => toggleFilter(mat, selectedMaterials, setSelectedMaterials)}
+                            className="rounded-none border-[#504532]/35 data-[state=checked]:bg-[#6B1C39] data-[state=checked]:border-[#6B1C39]"
+                          />
+                          <Label htmlFor={`mat-${mat}`} className="text-xs uppercase tracking-[0.15em] text-[#504532]/65 cursor-pointer font-normal">
+                            {mat}
+                          </Label>
+                        </div>
+                      ))}
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+
+              </Accordion>
+            </aside>
+
+            {/* ── Product grid ────────────────────────────────────── */}
+            <div className="flex-1">
+              {filteredProducts.length > 0 ? (
+                <div
+                  className={
+                    catalogView === 'large'
+                      ? 'grid grid-cols-1 gap-y-16'
+                      : 'grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3'
+                  }
+                >
+                  {filteredProducts.map(product => (
+                    <ProductCard key={product.id} product={product} view={catalogView} />
+                  ))}
+                </div>
+              ) : (
+                <div className="py-24 text-center border border-[#504532]/15 bg-[#F3EEE5]/40 backdrop-blur-sm">
+                  <OrnamentRule className="mb-8 justify-center" />
+                  <p className="text-[#504532]/60 mb-8 font-light tracking-wide text-sm">
+                    По вашему запросу ничего не найдено.
+                  </p>
+                  <Button
+                    variant="outline"
+                    className="rounded-none border-[#504532]/30 uppercase tracking-[0.18em] text-[10px] h-11 px-8 bg-transparent text-[#504532] hover:bg-[#6B1C39] hover:text-[#F3EEE5] hover:border-[#6B1C39] transition-all duration-300"
+                    onClick={() => { setSearch(''); setSelectedBrands([]); setSelectedMaterials([]); }}
+                  >
+                    Сбросить фильтры
+                  </Button>
+                </div>
+              )}
+            </div>
+          </div>
+
         </div>
       </div>
     </Layout>
