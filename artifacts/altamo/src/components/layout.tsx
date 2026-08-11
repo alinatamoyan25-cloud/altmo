@@ -9,30 +9,55 @@ import logoBlack from '@assets/logo_black_nobg_1783694481163.webp';
 import logoWhite from '@assets/logo_white_1783689786646.webp';
 
 function LaceDivider() {
-  const cream = '#F3EEE5';
-  const lace  = '#C0B098'; // warm taupe detail on cream
+  const cream  = '#F3EEE5';
+  const cord   = '#B8A88A';  // lace cord colour
+  const detail = '#C9BAA3';  // softer detail
 
-  const n      = 24;          // scallop count
-  const period = 60;          // px per scallop in viewBox
-  const peakY  = 8;
-  const baseY  = 44;
-  const svgH   = 58;
-  const W      = n * period;  // viewBox width = 1440
+  // Scallop geometry
+  const period = 28;   // px per scallop — fine pitch
+  const n      = 52;   // enough to span any screen at preserveAspectRatio="none"
+  const W      = n * period; // 1456 viewBox units
+  const top    = 2;    // top of fill (leave room for cord shadow)
+  const cordY  = 16;   // where the horizontal cord sits
+  const valleyY = cordY; // scallop starts from cord line
+  const peakY  = cordY + 14; // scallop hangs DOWN from cord
+  const svgH   = peakY + 10; // total height with cream fill
 
-  // Build scalloped path
-  const scallop = Array.from({ length: n }, (_, i) => {
-    const x = i * period;
-    return `C ${x + period * 0.25},${peakY} ${x + period * 0.75},${peakY} ${x + period},${baseY}`;
+  // Scallop arcs hanging below the cord line
+  // Each arc: valley → peak → valley (one semicircle)
+  const arcD = Array.from({ length: n }, (_, i) => {
+    const x0 = i * period;
+    const x1 = x0 + period;
+    const xm  = x0 + period / 2;
+    const r   = period / 2;
+    // Arc going downward (large arc, clockwise)
+    return `M ${x0},${valleyY} A ${r},${r} 0 0,0 ${x1},${valleyY}`;
   }).join(' ');
 
-  const fillPath = `M 0,${baseY} ${scallop} L ${W},${svgH} L 0,${svgH} Z`;
-  const edgePath = `M 0,${baseY} ${scallop}`;
+  // Fill path: horizontal strip + scallop bottom edge
+  // Start top-left, go right, come back via scallops, then up left
+  const scallopFillD = (() => {
+    let d = `M 0,${top} L ${W},${top} L ${W},${valleyY}`;
+    for (let i = n - 1; i >= 0; i--) {
+      const x0 = i * period;
+      const x1 = x0 + period;
+      const r  = period / 2;
+      // traverse scallops right-to-left, arcs going downward
+      d += ` A ${r},${r} 0 0,1 ${x0},${valleyY}`;
+    }
+    d += ` Z`;
+    return d;
+  })();
 
-  // Peak centers
-  const peaks = Array.from({ length: n }, (_, i) => ({
+  // Peak centres for picot dots
+  const peakCentres = Array.from({ length: n }, (_, i) => ({
     cx: i * period + period / 2,
-    cy: peakY + (baseY - peakY) * 0.38,
+    cy: cordY + 14,
   }));
+
+  // Tiny picot circle pairs at each scallop base (peak of downward arc)
+  // Valley dots along the cord line
+  const valleyDots = Array.from({ length: n + 1 }, (_, i) => i * period);
 
   return (
     <div style={{ position: 'absolute', top: -svgH + 1, left: 0, right: 0, lineHeight: 0, pointerEvents: 'none', zIndex: 10 }}>
@@ -43,61 +68,34 @@ function LaceDivider() {
         preserveAspectRatio="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        {/* Cream fill */}
-        <path d={fillPath} fill={cream} />
-        {/* Scalloped edge stroke */}
-        <path d={edgePath} fill="none" stroke={lace} strokeWidth="1.3" />
+        <defs>
+          {/* Soft drop shadow so the lace reads against bolotny */}
+          <filter id="laceShadow" x="-5%" y="-20%" width="110%" height="160%">
+            <feDropShadow dx="0" dy="-2" stdDeviation="2" floodColor="#000" floodOpacity="0.18" />
+          </filter>
+        </defs>
 
-        {/* Valley dots */}
-        {Array.from({ length: n + 1 }, (_, i) => (
-          <circle key={`v${i}`} cx={i * period} cy={baseY} r={1.5} fill={lace} />
+        {/* Cream fill — the body of the footer */}
+        <path d={scallopFillD} fill={cream} />
+
+        {/* Scallop arcs — drawn as individual semicircle arcs */}
+        <path d={arcD} fill="none" stroke={cord} strokeWidth="1.8" strokeLinecap="round" filter="url(#laceShadow)" />
+
+        {/* Horizontal cord above the scallops */}
+        <line x1="0" y1={cordY} x2={W} y2={cordY} stroke={cord} strokeWidth="1.4" />
+
+        {/* Second fine cord 5px above — inner border of the lace band */}
+        <line x1="0" y1={cordY - 5} x2={W} y2={cordY - 5} stroke={detail} strokeWidth="0.6" strokeDasharray="3 3" opacity="0.7" />
+
+        {/* Valley dots — where scallops meet the cord */}
+        {valleyDots.map((x, i) => (
+          <circle key={`vd${i}`} cx={x} cy={cordY} r={2} fill={cream} stroke={cord} strokeWidth="1.2" />
         ))}
 
-        {/* Flower + leaves at each peak */}
-        {peaks.map(({ cx, cy }, i) => {
-          const petalAngles = [0, 60, 120, 180, 240, 300];
-          const pr = 4.5; // petal reach
-          return (
-            <g key={`f${i}`}>
-              {/* 6 petals */}
-              {petalAngles.map(a => {
-                const rad = (a - 90) * Math.PI / 180;
-                const tx = cx + Math.cos(rad) * pr;
-                const ty = cy + Math.sin(rad) * pr;
-                const c1x = cx + Math.cos(rad - 0.55) * pr * 0.55;
-                const c1y = cy + Math.sin(rad - 0.55) * pr * 0.55;
-                const c2x = cx + Math.cos(rad + 0.55) * pr * 0.55;
-                const c2y = cy + Math.sin(rad + 0.55) * pr * 0.55;
-                return (
-                  <path
-                    key={a}
-                    d={`M ${cx.toFixed(1)},${cy.toFixed(1)} Q ${c1x.toFixed(1)},${c1y.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)} Q ${c2x.toFixed(1)},${c2y.toFixed(1)} ${cx.toFixed(1)},${cy.toFixed(1)}`}
-                    fill={lace}
-                  />
-                );
-              })}
-              {/* Centre dot */}
-              <circle cx={cx} cy={cy} r={1.8} fill={cream} />
-              <circle cx={cx} cy={cy} r={0.8} fill={lace} />
-
-              {/* Leaf spray left */}
-              <path d={`M ${cx - 5},${cy + 1} Q ${cx - 10},${cy - 3} ${cx - 14},${cy}`}
-                    fill="none" stroke={lace} strokeWidth="0.75" strokeLinecap="round" />
-              <ellipse cx={cx - 10} cy={cy - 2.5} rx="2.2" ry="1.1"
-                       transform={`rotate(-30 ${cx - 10} ${cy - 2.5})`} fill={lace} />
-
-              {/* Leaf spray right */}
-              <path d={`M ${cx + 5},${cy + 1} Q ${cx + 10},${cy - 3} ${cx + 14},${cy}`}
-                    fill="none" stroke={lace} strokeWidth="0.75" strokeLinecap="round" />
-              <ellipse cx={cx + 10} cy={cy - 2.5} rx="2.2" ry="1.1"
-                       transform={`rotate(30 ${cx + 10} ${cy - 2.5})`} fill={lace} />
-            </g>
-          );
-        })}
-
-        {/* Fine inner rule */}
-        <line x1="0" y1={baseY + 9} x2={W} y2={baseY + 9}
-              stroke={lace} strokeWidth="0.5" strokeDasharray="6 4" opacity="0.6" />
+        {/* Picot dots at scallop peaks */}
+        {peakCentres.map(({ cx, cy }, i) => (
+          <circle key={`pk${i}`} cx={cx} cy={cy} r={1.4} fill={cord} />
+        ))}
       </svg>
     </div>
   );
