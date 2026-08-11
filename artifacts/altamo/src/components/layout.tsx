@@ -15,21 +15,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
   const wishlistCount = wishlist.length;
   const isHome = location === '/' || location === '/about';
-  const isCatalog = location.startsWith('/catalog');
-  const isDarkHeader = isHome || isCatalog;
 
   return (
     <div className="min-h-screen flex flex-col font-sans text-foreground bg-background selection:bg-primary selection:text-primary-foreground">
       <header className="sticky top-0 z-50 w-full transition-colors duration-300" style={{
-        background: isHome
-          ? 'rgba(0, 0, 0, 0.30)'
-          : isCatalog
-            ? 'rgba(107, 28, 57, 0.94)'
-            : 'rgba(243, 238, 229, 0.65)',
+        background: isHome ? 'rgba(0, 0, 0, 0.30)' : 'rgba(243, 238, 229, 0.65)',
         backdropFilter: 'blur(32px) saturate(160%)',
         WebkitBackdropFilter: 'blur(32px) saturate(160%)',
-        borderBottom: isDarkHeader ? '1px solid rgba(255, 255, 255, 0.18)' : '1px solid rgba(255, 255, 255, 0.50)',
-        boxShadow: isDarkHeader
+        borderBottom: isHome ? '1px solid rgba(255, 255, 255, 0.09)' : '1px solid rgba(255, 255, 255, 0.50)',
+        boxShadow: isHome
           ? '0 8px 32px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.10)'
           : '0 4px 24px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.5)',
       }}>
@@ -37,7 +31,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center gap-4 lg:hidden">
             <Sheet>
               <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className={`rounded-xl ${isDarkHeader ? 'text-white hover:bg-white/10' : 'text-foreground hover:bg-muted/50'}`}>
+                  <Button variant="ghost" size="icon" className={`rounded-xl ${isHome ? 'text-white hover:bg-white/10' : 'text-foreground hover:bg-muted/50'}`}>
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
@@ -65,21 +59,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </Sheet>
           </div>
 
-          <div className={`hidden lg:flex items-center gap-10 text-xs uppercase tracking-[0.15em] font-medium ${isDarkHeader ? 'text-white/90' : 'text-foreground'}`}>
-            <Link href="/catalog" className={`transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-px after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left ${isDarkHeader ? 'hover:text-white/60 after:bg-white' : 'hover:text-muted-foreground after:bg-foreground'} ${location.startsWith('/catalog') ? 'after:scale-x-100' : ''}`}>
+          <div className={`hidden lg:flex items-center gap-10 text-xs uppercase tracking-[0.15em] font-medium ${isHome ? 'text-white/90' : 'text-foreground'}`}>
+            <Link href="/catalog" className={`transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-px after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left ${isHome ? 'hover:text-white/60 after:bg-white' : 'hover:text-muted-foreground after:bg-foreground'} ${location.startsWith('/catalog') ? 'after:scale-x-100' : ''}`}>
               Каталог
             </Link>
-            <Link href="/events" className={`transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-px after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left ${isDarkHeader ? 'hover:text-white/60 after:bg-white' : 'hover:text-muted-foreground after:bg-foreground'} ${location.startsWith('/events') ? 'after:scale-x-100' : ''}`}>
+            <Link href="/events" className={`transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-px after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left ${isHome ? 'hover:text-white/60 after:bg-white' : 'hover:text-muted-foreground after:bg-foreground'} ${location.startsWith('/events') ? 'after:scale-x-100' : ''}`}>
               Мероприятия
             </Link>
-            <Link href="/about" className={`transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-px after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left ${isDarkHeader ? 'hover:text-white/60 after:bg-white' : 'hover:text-muted-foreground after:bg-foreground'} ${location === '/about' ? 'after:scale-x-100' : ''}`}>
+            <Link href="/about" className={`transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-px after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left ${isHome ? 'hover:text-white/60 after:bg-white' : 'hover:text-muted-foreground after:bg-foreground'} ${location === '/about' ? 'after:scale-x-100' : ''}`}>
               О нас
             </Link>
           </div>
 
           <div className="absolute left-1/2 -translate-x-1/2 h-full py-3">
             <Link href="/" className="h-full flex items-center">
-              {isDarkHeader ? (
+              {isHome ? (
                 <img
                   src={logoWhite}
                   alt="ALTAMO"
@@ -98,12 +92,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
           <div className="flex items-center gap-2">
             <Link href="/login">
-              <Button variant="ghost" size="icon" className={`hidden lg:flex rounded-xl ${isDarkHeader ? 'text-white hover:bg-white/10' : 'text-foreground hover:bg-muted/50'}`}>
+              <Button variant="ghost" size="icon" className={`hidden lg:flex rounded-xl ${isHome ? 'text-white hover:bg-white/10' : 'text-foreground hover:bg-muted/50'}`}>
                 <User className="h-5 w-5 stroke-[1.5]" />
               </Button>
             </Link>
             <Link href="/wishlist">
-              <Button variant="ghost" size="icon" className={`relative rounded-xl ${isDarkHeader ? 'text-white hover:bg-white/10' : 'text-foreground hover:bg-muted/50'}`}>
+              <Button variant="ghost" size="icon" className={`relative rounded-xl ${isHome ? 'text-white hover:bg-white/10' : 'text-foreground hover:bg-muted/50'}`}>
                 <Heart className="h-5 w-5 stroke-[1.5]" />
                 {wishlistCount > 0 && (
                   <Badge className="absolute top-0 right-0 h-4 min-w-4 px-1 flex items-center justify-center rounded-none bg-primary text-primary-foreground text-[9px] font-medium -translate-y-1/3 translate-x-1/3 border-none">
@@ -113,7 +107,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </Button>
             </Link>
             <Link href="/cart">
-              <Button variant="ghost" size="icon" className={`relative rounded-xl ${isDarkHeader ? 'text-white hover:bg-white/10' : 'text-foreground hover:bg-muted/50'}`}>
+              <Button variant="ghost" size="icon" className={`relative rounded-xl ${isHome ? 'text-white hover:bg-white/10' : 'text-foreground hover:bg-muted/50'}`}>
                 <ShoppingBag className="h-5 w-5 stroke-[1.5]" />
                 {cartCount > 0 && (
                   <Badge className="absolute top-0 right-0 h-4 min-w-4 px-1 flex items-center justify-center rounded-none bg-primary text-primary-foreground text-[9px] font-medium -translate-y-1/3 translate-x-1/3 border-none">

@@ -76,7 +76,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   return (
     <Layout>
       <div
-        className="catalog-surface flex-1 bg-background text-foreground"
+        className="catalog-surface flex-1"
         style={{
           '--background': '338 58% 26%',
           '--foreground': '38 37% 93%',
