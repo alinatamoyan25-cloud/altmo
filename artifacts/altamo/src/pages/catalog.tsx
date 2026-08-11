@@ -76,27 +76,27 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   return (
     <Layout>
       <div
-        className="catalog-surface flex-1"
+        className="catalog-surface flex-1 bg-background text-foreground"
         style={{
-          '--background': '338 58% 26%',
+          '--background': '38 23% 25%',
           '--foreground': '38 37% 93%',
-          '--border': '38 25% 68%',
-          '--input': '38 25% 68%',
+          '--border': '38 18% 55%',
+          '--input': '38 18% 55%',
           '--ring': '38 37% 93%',
-          '--card': '338 48% 23%',
+          '--card': '38 20% 29%',
           '--card-foreground': '38 37% 93%',
-          '--card-border': '38 25% 68%',
-          '--popover': '338 48% 23%',
+          '--card-border': '38 18% 48%',
+          '--popover': '38 20% 29%',
           '--popover-foreground': '38 37% 93%',
-          '--popover-border': '38 25% 68%',
+          '--popover-border': '38 18% 48%',
           '--primary': '38 37% 93%',
-          '--primary-foreground': '338 58% 26%',
-          '--secondary': '338 48% 21%',
+          '--primary-foreground': '38 23% 25%',
+          '--secondary': '38 20% 20%',
           '--secondary-foreground': '38 37% 93%',
-          '--muted': '338 42% 30%',
-          '--muted-foreground': '38 25% 78%',
+          '--muted': '38 18% 34%',
+          '--muted-foreground': '38 20% 76%',
           '--accent': '38 37% 93%',
-          '--accent-foreground': '338 58% 26%',
+          '--accent-foreground': '38 23% 25%',
         } as React.CSSProperties}
       >
         <div className="container mx-auto px-4 py-12">
