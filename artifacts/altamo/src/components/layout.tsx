@@ -124,45 +124,43 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      <footer
-        className="bg-[#504532] text-[#F3EEE5] py-20"
-      >
+      <footer className="bg-[#F3EEE5] text-[#1a1a1a] py-20">
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8">
           <div className="col-span-1 md:col-span-12 lg:col-span-5 flex flex-col items-start">
-             <img src={logoWhite} alt="ALTAMO" className="h-24 object-contain mb-8" style={{ mixBlendMode: 'screen' }} />
-            <p className="text-[#F3EEE5]/70 max-w-sm leading-relaxed font-light text-sm">
+            <img src={logoBlack} alt="ALTAMO" className="h-24 object-contain mb-8" />
+            <p className="text-[#1a1a1a]/60 max-w-sm leading-relaxed font-light text-sm">
               Коллекция винтажной посуды и декора. Мы находим редкие предметы с историей для вашего дома.
             </p>
           </div>
           <div className="col-span-1 md:col-span-4 lg:col-span-2">
-            <h4 className="font-sans text-xs uppercase tracking-widest mb-8 opacity-50">Навигация</h4>
+            <h4 className="font-sans text-xs uppercase tracking-widest mb-8 text-[#1a1a1a]/50">Навигация</h4>
             <ul className="space-y-4 text-sm font-light">
-              <li><Link href="/catalog" className="hover:opacity-70 transition-opacity">Каталог</Link></li>
-              <li><Link href="/events" className="hover:opacity-70 transition-opacity">Мероприятия</Link></li>
-              <li><Link href="/gift-cards" className="hover:opacity-70 transition-opacity">Подарочные карты</Link></li>
+              <li><Link href="/catalog" className="hover:opacity-60 transition-opacity">Каталог</Link></li>
+              <li><Link href="/events" className="hover:opacity-60 transition-opacity">Мероприятия</Link></li>
+              <li><Link href="/gift-cards" className="hover:opacity-60 transition-opacity">Подарочные карты</Link></li>
             </ul>
           </div>
           <div className="col-span-1 md:col-span-4 lg:col-span-2">
-            <h4 className="font-sans text-xs uppercase tracking-widest mb-8 opacity-50">Информация</h4>
+            <h4 className="font-sans text-xs uppercase tracking-widest mb-8 text-[#1a1a1a]/50">Информация</h4>
             <ul className="space-y-4 text-sm font-light">
-              <li><Link href="/about" className="hover:opacity-70 transition-opacity">О нас</Link></li>
-              <li><Link href="/payment-delivery" className="hover:opacity-70 transition-opacity">Оплата и доставка</Link></li>
-              <li><Link href="/contacts" className="hover:opacity-70 transition-opacity">Контакты</Link></li>
-              <li><Link href="/login" className="hover:opacity-70 transition-opacity">Личный кабинет</Link></li>
+              <li><Link href="/about" className="hover:opacity-60 transition-opacity">О нас</Link></li>
+              <li><Link href="/payment-delivery" className="hover:opacity-60 transition-opacity">Оплата и доставка</Link></li>
+              <li><Link href="/contacts" className="hover:opacity-60 transition-opacity">Контакты</Link></li>
+              <li><Link href="/login" className="hover:opacity-60 transition-opacity">Личный кабинет</Link></li>
             </ul>
           </div>
           <div className="col-span-1 md:col-span-4 lg:col-span-3">
-             <h4 className="font-sans text-xs uppercase tracking-widest mb-8 opacity-50">Рассылка</h4>
-             <p className="text-sm font-light text-[#F3EEE5]/70 mb-4">
-               Узнавайте первыми о новых редких поступлениях.
-             </p>
-             <div className="flex border-b border-[#F3EEE5]/30 pb-2">
-               <input type="email" placeholder="Ваш Email" className="bg-transparent border-none outline-none w-full text-sm font-light placeholder:text-[#F3EEE5]/30" />
-               <button className="uppercase tracking-widest text-[10px] font-medium hover:opacity-70 transition-opacity">Подписаться</button>
-             </div>
+            <h4 className="font-sans text-xs uppercase tracking-widest mb-8 text-[#1a1a1a]/50">Рассылка</h4>
+            <p className="text-sm font-light text-[#1a1a1a]/60 mb-4">
+              Узнавайте первыми о новых редких поступлениях.
+            </p>
+            <div className="flex border-b border-[#1a1a1a]/20 pb-2">
+              <input type="email" placeholder="Ваш Email" className="bg-transparent border-none outline-none w-full text-sm font-light placeholder:text-[#1a1a1a]/30 text-[#1a1a1a]" />
+              <button className="uppercase tracking-widest text-[10px] font-medium hover:opacity-60 transition-opacity">Подписаться</button>
+            </div>
           </div>
         </div>
-        <div className="container mx-auto px-4 mt-20 pt-8 border-t border-[#F3EEE5]/10 text-center text-xs tracking-widest uppercase text-[#F3EEE5]/40">
+        <div className="container mx-auto px-4 mt-20 pt-8 border-t border-[#1a1a1a]/10 text-center text-xs tracking-widest uppercase text-[#1a1a1a]/40">
           © {new Date().getFullYear()} ALTAMO Moscow. Все права защищены.
         </div>
       </footer>
