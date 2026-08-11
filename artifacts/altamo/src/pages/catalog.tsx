@@ -93,8 +93,8 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                     onClick={() => setCatalogView('large')}
                     className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
                       catalogView === 'large'
-                        ? 'border-primary bg-primary text-primary-foreground'
-                        : 'border-border text-muted-foreground hover:text-foreground'
+                        ? 'border-[#F3EEE5] bg-[#F3EEE5] text-[#504532]'
+                        : 'border-[#F3EEE5]/30 text-[#F3EEE5]/50 hover:text-[#F3EEE5]'
                     }`}
                   >
                     <Rows3 className="h-4 w-4" aria-hidden="true" />
@@ -106,8 +106,8 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                     onClick={() => setCatalogView('compact')}
                     className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
                       catalogView === 'compact'
-                        ? 'border-primary bg-primary text-primary-foreground'
-                        : 'border-border text-muted-foreground hover:text-foreground'
+                        ? 'border-[#F3EEE5] bg-[#F3EEE5] text-[#504532]'
+                        : 'border-[#F3EEE5]/30 text-[#F3EEE5]/50 hover:text-[#F3EEE5]'
                     }`}
                   >
                     <Grid2X2 className="h-4 w-4" aria-hidden="true" />
