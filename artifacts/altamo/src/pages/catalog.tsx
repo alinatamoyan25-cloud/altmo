@@ -83,26 +83,17 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
       <div
         className="catalog-surface flex-1 text-foreground relative"
         style={{
-          backgroundImage: "url('/images/catalog-bg.jpg')",
-          backgroundSize: 'cover',
-          backgroundPosition: 'center top',
-          backgroundAttachment: 'fixed',
+          backgroundColor: '#F3EEE5',
+          // Subtle paper grain via SVG fractalNoise — monochrome, 3% opacity
+          backgroundImage: [
+            `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E")`,
+            // Very faint warm crosshatch for linen weave depth
+            `repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(160,140,110,0.022) 3px, rgba(160,140,110,0.022) 4px)`,
+            `repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(160,140,110,0.015) 3px, rgba(160,140,110,0.015) 4px)`,
+          ].join(', '),
+          backgroundSize: '320px 320px, 4px 4px, 4px 4px',
         }}
       >
-        {/* Dark warm grounding */}
-        <div className="absolute inset-0 bg-[#120D08]/20 pointer-events-none" />
-        {/* Cream atmosphere — let the photo breathe through */}
-        <div className="absolute inset-0 bg-[#F3EEE5]/60 pointer-events-none" />
-        {/* Radial edge vignette */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(ellipse 95% 75% at 50% 25%, transparent 45%, rgba(12,7,3,0.30) 100%)',
-          }}
-        />
-        {/* Top fade connecting to header */}
-        <div className="absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-[#F3EEE5]/80 to-transparent pointer-events-none" />
 
         {/* ── Content ─────────────────────────────────────────────── */}
         <div className="relative z-10 container mx-auto px-4 py-14">
