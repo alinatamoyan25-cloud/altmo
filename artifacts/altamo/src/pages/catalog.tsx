@@ -58,12 +58,13 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
       <div
         className="catalog-surface flex-1 bg-[#504532]"
         style={{
-          '--foreground':         '243 238 229',
-          '--muted-foreground':   '196 182 158',
-          '--border':             '255 255 255 / 0.12',
-          '--input':              '255 255 255 / 0.08',
-          '--secondary':          '255 255 255 / 0.06',
-          '--accent':             '107 28 57',
+          '--foreground':         '38 37% 93%',   /* #F3EEE5 cream */
+          '--muted-foreground':   '38 18% 64%',   /* muted sand */
+          '--border':             '38 15% 48%',   /* warm subtle border */
+          '--input':              '38 12% 36%',   /* input bg */
+          '--secondary':          '38 12% 36%',
+          '--primary':            '0 0% 8%',      /* near-black active toggle */
+          '--primary-foreground': '38 37% 93%',
           color: '#F3EEE5',
         } as React.CSSProperties}
       >
