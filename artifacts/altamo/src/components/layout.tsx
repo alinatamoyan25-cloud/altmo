@@ -20,19 +20,19 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col font-sans text-foreground bg-background selection:bg-primary selection:text-primary-foreground">
       <header className="sticky top-0 z-50 w-full transition-colors duration-300" style={{
-        background: isHome ? 'rgba(0, 0, 0, 0.30)' : 'rgba(243, 238, 229, 0.55)',
-        backdropFilter: 'blur(24px) saturate(160%)',
-        WebkitBackdropFilter: 'blur(24px) saturate(160%)',
-        borderBottom: isHome ? '1px solid rgba(255, 255, 255, 0.09)' : '1px solid rgba(80, 69, 50, 0.12)',
+        background: isHome ? 'rgba(0, 0, 0, 0.30)' : '#504532',
+        backdropFilter: 'blur(32px) saturate(160%)',
+        WebkitBackdropFilter: 'blur(32px) saturate(160%)',
+        borderBottom: isHome ? '1px solid rgba(255, 255, 255, 0.09)' : 'none',
         boxShadow: isHome
           ? '0 8px 32px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.10)'
-          : '0 4px 24px rgba(80, 69, 50, 0.06)',
+          : '0 4px 24px rgba(0, 0, 0, 0.18)',
       }}>
         <div className="container mx-auto px-4 h-24 flex items-center justify-between">
           <div className="flex items-center gap-4 lg:hidden">
             <Sheet>
               <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className={`rounded-xl ${isHome ? 'text-white hover:bg-white/10' : 'text-[#504532] hover:bg-[#504532]/10'}`}>
+                  <Button variant="ghost" size="icon" className={`rounded-xl ${isHome ? 'text-white hover:bg-white/10' : 'text-white hover:bg-white/10'}`}>
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
@@ -60,7 +60,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </Sheet>
           </div>
 
-          <div className={`hidden lg:flex items-center gap-10 text-xs uppercase tracking-[0.15em] font-medium ${isHome ? 'text-white/90' : 'text-[#504532]'}`}>
+          <div className={`hidden lg:flex items-center gap-10 text-xs uppercase tracking-[0.15em] font-medium ${isHome ? 'text-white/90' : 'text-[#F3EEE5]/90'}`}>
             <Link href="/catalog" className={`transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-px after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left ${isHome ? 'hover:text-white/60 after:bg-white' : 'hover:text-muted-foreground after:bg-foreground'} ${location.startsWith('/catalog') ? 'after:scale-x-100' : ''}`}>
               Каталог
             </Link>
@@ -83,9 +83,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 />
               ) : (
                 <img
-                  src={logoBlack}
+                  src={logoWhite}
                   alt="ALTAMO"
                   className="h-full max-h-16 object-contain"
+                  style={{ mixBlendMode: 'screen' }}
                 />
               )}
             </Link>
@@ -93,12 +94,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
           <div className="flex items-center gap-2">
             <Link href="/login">
-              <Button variant="ghost" size="icon" className={`hidden lg:flex rounded-xl ${isHome ? 'text-white hover:bg-white/10' : 'text-[#504532] hover:bg-[#504532]/10'}`}>
+              <Button variant="ghost" size="icon" className={`hidden lg:flex rounded-xl ${isHome ? 'text-white hover:bg-white/10' : 'text-white hover:bg-white/10'}`}>
                 <User className="h-5 w-5 stroke-[1.5]" />
               </Button>
             </Link>
             <Link href="/wishlist">
-              <Button variant="ghost" size="icon" className={`relative rounded-xl ${isHome ? 'text-white hover:bg-white/10' : 'text-[#504532] hover:bg-[#504532]/10'}`}>
+              <Button variant="ghost" size="icon" className={`relative rounded-xl ${isHome ? 'text-white hover:bg-white/10' : 'text-white hover:bg-white/10'}`}>
                 <Heart className="h-5 w-5 stroke-[1.5]" />
                 {wishlistCount > 0 && (
                   <Badge className="absolute top-0 right-0 h-4 min-w-4 px-1 flex items-center justify-center rounded-none bg-primary text-primary-foreground text-[9px] font-medium -translate-y-1/3 translate-x-1/3 border-none">
@@ -108,7 +109,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </Button>
             </Link>
             <Link href="/cart">
-              <Button variant="ghost" size="icon" className={`relative rounded-xl ${isHome ? 'text-white hover:bg-white/10' : 'text-[#504532] hover:bg-[#504532]/10'}`}>
+              <Button variant="ghost" size="icon" className={`relative rounded-xl ${isHome ? 'text-white hover:bg-white/10' : 'text-white hover:bg-white/10'}`}>
                 <ShoppingBag className="h-5 w-5 stroke-[1.5]" />
                 {cartCount > 0 && (
                   <Badge className="absolute top-0 right-0 h-4 min-w-4 px-1 flex items-center justify-center rounded-none bg-primary text-primary-foreground text-[9px] font-medium -translate-y-1/3 translate-x-1/3 border-none">
