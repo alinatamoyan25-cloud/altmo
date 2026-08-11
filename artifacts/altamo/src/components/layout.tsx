@@ -8,6 +8,101 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import logoBlack from '@assets/logo_black_nobg_1783694481163.webp';
 import logoWhite from '@assets/logo_white_1783689786646.webp';
 
+function LaceDivider() {
+  const cream = '#F3EEE5';
+  const lace  = '#C0B098'; // warm taupe detail on cream
+
+  const n      = 24;          // scallop count
+  const period = 60;          // px per scallop in viewBox
+  const peakY  = 8;
+  const baseY  = 44;
+  const svgH   = 58;
+  const W      = n * period;  // viewBox width = 1440
+
+  // Build scalloped path
+  const scallop = Array.from({ length: n }, (_, i) => {
+    const x = i * period;
+    return `C ${x + period * 0.25},${peakY} ${x + period * 0.75},${peakY} ${x + period},${baseY}`;
+  }).join(' ');
+
+  const fillPath = `M 0,${baseY} ${scallop} L ${W},${svgH} L 0,${svgH} Z`;
+  const edgePath = `M 0,${baseY} ${scallop}`;
+
+  // Peak centers
+  const peaks = Array.from({ length: n }, (_, i) => ({
+    cx: i * period + period / 2,
+    cy: peakY + (baseY - peakY) * 0.38,
+  }));
+
+  return (
+    <div style={{ position: 'absolute', top: -svgH + 1, left: 0, right: 0, lineHeight: 0, pointerEvents: 'none', zIndex: 10 }}>
+      <svg
+        viewBox={`0 0 ${W} ${svgH}`}
+        width="100%"
+        height={svgH}
+        preserveAspectRatio="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        {/* Cream fill */}
+        <path d={fillPath} fill={cream} />
+        {/* Scalloped edge stroke */}
+        <path d={edgePath} fill="none" stroke={lace} strokeWidth="1.3" />
+
+        {/* Valley dots */}
+        {Array.from({ length: n + 1 }, (_, i) => (
+          <circle key={`v${i}`} cx={i * period} cy={baseY} r={1.5} fill={lace} />
+        ))}
+
+        {/* Flower + leaves at each peak */}
+        {peaks.map(({ cx, cy }, i) => {
+          const petalAngles = [0, 60, 120, 180, 240, 300];
+          const pr = 4.5; // petal reach
+          return (
+            <g key={`f${i}`}>
+              {/* 6 petals */}
+              {petalAngles.map(a => {
+                const rad = (a - 90) * Math.PI / 180;
+                const tx = cx + Math.cos(rad) * pr;
+                const ty = cy + Math.sin(rad) * pr;
+                const c1x = cx + Math.cos(rad - 0.55) * pr * 0.55;
+                const c1y = cy + Math.sin(rad - 0.55) * pr * 0.55;
+                const c2x = cx + Math.cos(rad + 0.55) * pr * 0.55;
+                const c2y = cy + Math.sin(rad + 0.55) * pr * 0.55;
+                return (
+                  <path
+                    key={a}
+                    d={`M ${cx.toFixed(1)},${cy.toFixed(1)} Q ${c1x.toFixed(1)},${c1y.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)} Q ${c2x.toFixed(1)},${c2y.toFixed(1)} ${cx.toFixed(1)},${cy.toFixed(1)}`}
+                    fill={lace}
+                  />
+                );
+              })}
+              {/* Centre dot */}
+              <circle cx={cx} cy={cy} r={1.8} fill={cream} />
+              <circle cx={cx} cy={cy} r={0.8} fill={lace} />
+
+              {/* Leaf spray left */}
+              <path d={`M ${cx - 5},${cy + 1} Q ${cx - 10},${cy - 3} ${cx - 14},${cy}`}
+                    fill="none" stroke={lace} strokeWidth="0.75" strokeLinecap="round" />
+              <ellipse cx={cx - 10} cy={cy - 2.5} rx="2.2" ry="1.1"
+                       transform={`rotate(-30 ${cx - 10} ${cy - 2.5})`} fill={lace} />
+
+              {/* Leaf spray right */}
+              <path d={`M ${cx + 5},${cy + 1} Q ${cx + 10},${cy - 3} ${cx + 14},${cy}`}
+                    fill="none" stroke={lace} strokeWidth="0.75" strokeLinecap="round" />
+              <ellipse cx={cx + 10} cy={cy - 2.5} rx="2.2" ry="1.1"
+                       transform={`rotate(30 ${cx + 10} ${cy - 2.5})`} fill={lace} />
+            </g>
+          );
+        })}
+
+        {/* Fine inner rule */}
+        <line x1="0" y1={baseY + 9} x2={W} y2={baseY + 9}
+              stroke={lace} strokeWidth="0.5" strokeDasharray="6 4" opacity="0.6" />
+      </svg>
+    </div>
+  );
+}
+
 export function Layout({ children }: { children: React.ReactNode }) {
   const { cart, wishlist } = useShop();
   const [location] = useLocation();
@@ -124,7 +219,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      <footer className="bg-[#F3EEE5] text-[#1a1a1a] py-20">
+      <footer className="bg-[#F3EEE5] text-[#1a1a1a] py-20 relative">
+        <LaceDivider />
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8">
           <div className="col-span-1 md:col-span-12 lg:col-span-5 flex flex-col items-start">
             <img src={logoBlack} alt="ALTAMO" className="h-24 object-contain mb-8" />
