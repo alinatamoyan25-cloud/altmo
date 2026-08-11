@@ -48,8 +48,8 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
             <motion.img
               src={imageUrl}
               alt={product.name}
-              className="absolute inset-0 w-full h-full object-cover cursor-pointer"
-              whileHover={{ scale: 1.06 }}
+              className="absolute inset-0 w-full h-full object-contain p-6 cursor-pointer"
+              whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
             />
           ) : (
