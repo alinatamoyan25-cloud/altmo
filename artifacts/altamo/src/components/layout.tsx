@@ -8,98 +8,6 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import logoBlack from '@assets/logo_black_nobg_1783694481163.webp';
 import logoWhite from '@assets/logo_white_1783689786646.webp';
 
-function LaceDivider() {
-  const cream  = '#F3EEE5';
-  const cord   = '#B8A88A';  // lace cord colour
-  const detail = '#C9BAA3';  // softer detail
-
-  // Scallop geometry
-  const period = 28;   // px per scallop — fine pitch
-  const n      = 52;   // enough to span any screen at preserveAspectRatio="none"
-  const W      = n * period; // 1456 viewBox units
-  const top    = 2;    // top of fill (leave room for cord shadow)
-  const cordY  = 16;   // where the horizontal cord sits
-  const valleyY = cordY; // scallop starts from cord line
-  const peakY  = cordY + 14; // scallop hangs DOWN from cord
-  const svgH   = peakY + 10; // total height with cream fill
-
-  // Scallop arcs hanging below the cord line
-  // Each arc: valley → peak → valley (one semicircle)
-  const arcD = Array.from({ length: n }, (_, i) => {
-    const x0 = i * period;
-    const x1 = x0 + period;
-    const xm  = x0 + period / 2;
-    const r   = period / 2;
-    // Arc going downward (large arc, clockwise)
-    return `M ${x0},${valleyY} A ${r},${r} 0 0,0 ${x1},${valleyY}`;
-  }).join(' ');
-
-  // Fill path: horizontal strip + scallop bottom edge
-  // Start top-left, go right, come back via scallops, then up left
-  const scallopFillD = (() => {
-    let d = `M 0,${top} L ${W},${top} L ${W},${valleyY}`;
-    for (let i = n - 1; i >= 0; i--) {
-      const x0 = i * period;
-      const x1 = x0 + period;
-      const r  = period / 2;
-      // traverse scallops right-to-left, arcs going downward
-      d += ` A ${r},${r} 0 0,1 ${x0},${valleyY}`;
-    }
-    d += ` Z`;
-    return d;
-  })();
-
-  // Peak centres for picot dots
-  const peakCentres = Array.from({ length: n }, (_, i) => ({
-    cx: i * period + period / 2,
-    cy: cordY + 14,
-  }));
-
-  // Tiny picot circle pairs at each scallop base (peak of downward arc)
-  // Valley dots along the cord line
-  const valleyDots = Array.from({ length: n + 1 }, (_, i) => i * period);
-
-  return (
-    <div style={{ position: 'absolute', top: -svgH + 1, left: 0, right: 0, lineHeight: 0, pointerEvents: 'none', zIndex: 10 }}>
-      <svg
-        viewBox={`0 0 ${W} ${svgH}`}
-        width="100%"
-        height={svgH}
-        preserveAspectRatio="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          {/* Soft drop shadow so the lace reads against bolotny */}
-          <filter id="laceShadow" x="-5%" y="-20%" width="110%" height="160%">
-            <feDropShadow dx="0" dy="-2" stdDeviation="2" floodColor="#000" floodOpacity="0.18" />
-          </filter>
-        </defs>
-
-        {/* Cream fill — the body of the footer */}
-        <path d={scallopFillD} fill={cream} />
-
-        {/* Scallop arcs — drawn as individual semicircle arcs */}
-        <path d={arcD} fill="none" stroke={cord} strokeWidth="1.8" strokeLinecap="round" filter="url(#laceShadow)" />
-
-        {/* Horizontal cord above the scallops */}
-        <line x1="0" y1={cordY} x2={W} y2={cordY} stroke={cord} strokeWidth="1.4" />
-
-        {/* Second fine cord 5px above — inner border of the lace band */}
-        <line x1="0" y1={cordY - 5} x2={W} y2={cordY - 5} stroke={detail} strokeWidth="0.6" strokeDasharray="3 3" opacity="0.7" />
-
-        {/* Valley dots — where scallops meet the cord */}
-        {valleyDots.map((x, i) => (
-          <circle key={`vd${i}`} cx={x} cy={cordY} r={2} fill={cream} stroke={cord} strokeWidth="1.2" />
-        ))}
-
-        {/* Picot dots at scallop peaks */}
-        {peakCentres.map(({ cx, cy }, i) => (
-          <circle key={`pk${i}`} cx={cx} cy={cy} r={1.4} fill={cord} />
-        ))}
-      </svg>
-    </div>
-  );
-}
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const { cart, wishlist } = useShop();
@@ -217,8 +125,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      <footer className="bg-[#F3EEE5] text-[#1a1a1a] py-20 relative">
-        <LaceDivider />
+      <footer className="bg-[#F3EEE5] text-[#1a1a1a] py-20">
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8">
           <div className="col-span-1 md:col-span-12 lg:col-span-5 flex flex-col items-start">
             <img src={logoBlack} alt="ALTAMO" className="h-24 object-contain mb-8" />
