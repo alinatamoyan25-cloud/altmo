@@ -56,16 +56,16 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   return (
     <Layout>
       <div
-        className="catalog-surface flex-1 bg-[#504532]"
+        className="catalog-surface flex-1 bg-[#F3EEE5]"
         style={{
-          '--foreground':         '38 37% 93%',   /* #F3EEE5 cream */
-          '--muted-foreground':   '38 18% 64%',   /* muted sand */
-          '--border':             '38 15% 48%',   /* warm subtle border */
-          '--input':              '38 12% 36%',   /* input bg */
-          '--secondary':          '38 12% 36%',
-          '--primary':            '0 0% 8%',
+          '--foreground':         '31 24% 22%',   /* #504532 bolotny */
+          '--muted-foreground':   '31 12% 46%',   /* muted warm brown */
+          '--border':             '31 14% 72%',   /* soft warm border */
+          '--input':              '38 30% 90%',   /* light input bg */
+          '--secondary':          '38 30% 90%',
+          '--primary':            '31 24% 22%',
           '--primary-foreground': '38 37% 93%',
-          color: '#F3EEE5',
+          color: '#504532',
         } as React.CSSProperties}
       >
         <div className="container mx-auto px-4 py-12">
@@ -93,8 +93,8 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                     onClick={() => setCatalogView('large')}
                     className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
                       catalogView === 'large'
-                        ? 'border-[#F3EEE5] bg-[#F3EEE5] text-[#504532]'
-                        : 'border-[#F3EEE5]/30 text-[#F3EEE5]/50 hover:text-[#F3EEE5]'
+                        ? 'border-[#504532] bg-[#504532] text-[#F3EEE5]'
+                        : 'border-[#504532]/30 text-[#504532]/40 hover:text-[#504532]'
                     }`}
                   >
                     <Rows3 className="h-4 w-4" aria-hidden="true" />
@@ -106,8 +106,8 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                     onClick={() => setCatalogView('compact')}
                     className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
                       catalogView === 'compact'
-                        ? 'border-[#F3EEE5] bg-[#F3EEE5] text-[#504532]'
-                        : 'border-[#F3EEE5]/30 text-[#F3EEE5]/50 hover:text-[#F3EEE5]'
+                        ? 'border-[#504532] bg-[#504532] text-[#F3EEE5]'
+                        : 'border-[#504532]/30 text-[#504532]/40 hover:text-[#504532]'
                     }`}
                   >
                     <Grid2X2 className="h-4 w-4" aria-hidden="true" />
