@@ -139,7 +139,7 @@ export default function Home() {
           style={{ y: heroY }}
         >
           <img
-            src={heroImg}
+            src={platesCollectionImg}
             alt="ALTAMO"
             className="w-full h-full object-cover"
           />
@@ -326,7 +326,7 @@ export default function Home() {
       <section className="relative h-[75vh] min-h-[500px] overflow-hidden flex items-center justify-center">
         <FadeIn className="absolute inset-0 z-0">
           <img
-            src={platesCollectionImg}
+            src={heroImg}
             alt="Коллекция посуды"
             className="w-full h-full object-cover"
           />
