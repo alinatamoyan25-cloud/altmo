@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 
 // Hero & atmospheric
-import heroImg from '@assets/IMG_7285_1786573084286.jpeg';
+import heroImg from '@assets/e3f990286a2eef82cad6e1f7ea6de46bcefedb1f_1783679793166.webp';
 import keyholePlatesImg from '@assets/66a1acd36dde2b9954603d1fabb9c401badd09f4_1783679793165.webp';
 import platesCollectionImg from '@assets/8c27f3e260a41a3a3362919afe04c61d1e3be61a_1783679793164.webp';
 
