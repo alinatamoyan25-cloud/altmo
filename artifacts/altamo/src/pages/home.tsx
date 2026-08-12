@@ -128,86 +128,37 @@ export default function Home() {
 
   return (
     <Layout>
-      {/* ── HERO ─────────────────────────────────────────────────────────── */}
-      <section
-        ref={heroRef}
-        className="relative h-screen min-h-[600px] overflow-hidden flex items-center justify-center -mt-24"
-      >
-        {/* Parallax background */}
-        <motion.div
-          className="absolute inset-0 z-0 scale-110"
-          style={{ y: heroY }}
-        >
+      {/* ── FULL-BLEED EDITORIAL: PLATES (moved to top) ──────────────────── */}
+      <section className="relative h-screen min-h-[600px] overflow-hidden flex items-center justify-center -mt-24">
+        <FadeIn className="absolute inset-0 z-0">
           <img
-            src={heroImg}
-            alt="ALTAMO"
+            src={platesCollectionImg}
+            alt="Коллекция посуды"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-black/30" />
-        </motion.div>
-
-        {/* Liquid glass text card */}
-        <motion.div
-          className="relative z-10 text-center px-8 py-12 md:px-16 md:py-16 max-w-3xl mx-4 glass"
-          style={{ opacity: heroOpacity }}
-          initial={{ opacity: 0, y: 30, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 1.2, ease: [0.25, 0.1, 0.25, 1], delay: 0.2 }}
-        >
-          <motion.span
-            className="uppercase tracking-[0.35em] text-xs mb-6 block text-white/70 font-light"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6, duration: 1 }}
-          >
-            Основано в MMXXV
-          </motion.span>
-          <motion.h1
-            className="font-serif text-5xl md:text-6xl lg:text-7xl text-white mb-8 leading-none"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
-          >
-            Искусство{' '}
-            <span className="italic font-light">повседневной</span>{' '}
-            роскоши
-          </motion.h1>
-          <motion.p
-            className="text-base md:text-lg text-white/75 mb-10 font-light leading-relaxed"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8, duration: 1 }}
-          >
-            Кураторская коллекция винтажного фарфора, хрусталя и серебра.
-            Редкие предметы с историей для ценителей.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.0, duration: 0.8 }}
-          >
+          <div className="absolute inset-0 bg-black/50" />
+        </FadeIn>
+        <div className="relative z-10 text-center px-4 max-w-2xl mx-auto">
+          <FadeUp>
+            <span className="text-white/40 text-[10px] uppercase tracking-[0.35em] block mb-6">
+              Редкое собрание
+            </span>
+          </FadeUp>
+          <FadeUp delay={0.15}>
+            <blockquote className="font-serif text-3xl md:text-4xl lg:text-5xl text-white leading-tight italic font-light mb-8">
+              «Красота предмета — в следах прожитых эпох»
+            </blockquote>
+          </FadeUp>
+          <FadeUp delay={0.3}>
             <Link href="/catalog">
-              <Button className="h-13 px-10 text-xs uppercase tracking-[0.2em] rounded-none bg-white text-black hover:bg-white/90 font-medium">
-                Смотреть коллекцию
-              </Button>
+              <div className="inline-block border border-white/70 bg-white/10 backdrop-blur-sm px-10 py-4 cursor-pointer hover:bg-white/20 transition-colors">
+                <span className="text-white text-[11px] uppercase tracking-[0.3em] font-medium">
+                  Смотреть весь каталог →
+                </span>
+              </div>
             </Link>
-          </motion.div>
-        </motion.div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5, duration: 1 }}
-        >
-          <span className="text-white/40 text-[9px] uppercase tracking-[0.3em]">Scroll</span>
-          <motion.div
-            className="w-px h-12 bg-white/30"
-            animate={{ scaleY: [0, 1, 0], originY: 0 }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-          />
-        </motion.div>
+          </FadeUp>
+        </div>
       </section>
 
       {/* ── MARQUEE ──────────────────────────────────────────────────────── */}
@@ -322,37 +273,71 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── FULL-BLEED EDITORIAL: PLATES ─────────────────────────────────── */}
-      <section className="relative h-[75vh] min-h-[500px] overflow-hidden flex items-center justify-center">
-        <FadeIn className="absolute inset-0 z-0">
+      {/* ── HERO (moved here) ────────────────────────────────────────────── */}
+      <section
+        ref={heroRef}
+        className="relative h-[75vh] min-h-[500px] overflow-hidden flex items-center justify-center"
+      >
+        {/* Parallax background */}
+        <motion.div
+          className="absolute inset-0 z-0 scale-110"
+          style={{ y: heroY }}
+        >
           <img
-            src={platesCollectionImg}
-            alt="Коллекция посуды"
+            src={heroImg}
+            alt="ALTAMO"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-black/50" />
-        </FadeIn>
-        <div className="relative z-10 text-center px-4 max-w-2xl mx-auto">
-          <FadeUp>
-            <span className="text-white/40 text-[10px] uppercase tracking-[0.35em] block mb-6">
-              Редкое собрание
-            </span>
-          </FadeUp>
-          <FadeUp delay={0.15}>
-            <blockquote className="font-serif text-3xl md:text-4xl lg:text-5xl text-white leading-tight italic font-light mb-8">
-              «Красота предмета — в следах прожитых эпох»
-            </blockquote>
-          </FadeUp>
-          <FadeUp delay={0.3}>
+          <div className="absolute inset-0 bg-black/30" />
+        </motion.div>
+
+        {/* Liquid glass text card */}
+        <motion.div
+          className="relative z-10 text-center px-8 py-12 md:px-16 md:py-16 max-w-3xl mx-4 glass"
+          style={{ opacity: heroOpacity }}
+          initial={{ opacity: 0, y: 30, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 1.2, ease: [0.25, 0.1, 0.25, 1], delay: 0.2 }}
+        >
+          <motion.span
+            className="uppercase tracking-[0.35em] text-xs mb-6 block text-white/70 font-light"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.6, duration: 1 }}
+          >
+            Основано в MMXXV
+          </motion.span>
+          <motion.h1
+            className="font-serif text-5xl md:text-6xl lg:text-7xl text-white mb-8 leading-none"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
+          >
+            Искусство{' '}
+            <span className="italic font-light">повседневной</span>{' '}
+            роскоши
+          </motion.h1>
+          <motion.p
+            className="text-base md:text-lg text-white/75 mb-10 font-light leading-relaxed"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.8, duration: 1 }}
+          >
+            Кураторская коллекция винтажного фарфора, хрусталя и серебра.
+            Редкие предметы с историей для ценителей.
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.0, duration: 0.8 }}
+          >
             <Link href="/catalog">
-              <div className="inline-block border border-white/70 bg-white/10 backdrop-blur-sm px-10 py-4 cursor-pointer hover:bg-white/20 transition-colors">
-                <span className="text-white text-[11px] uppercase tracking-[0.3em] font-medium">
-                  Смотреть весь каталог →
-                </span>
-              </div>
+              <Button className="h-13 px-10 text-xs uppercase tracking-[0.2em] rounded-none bg-white text-black hover:bg-white/90 font-medium">
+                Смотреть коллекцию
+              </Button>
             </Link>
-          </FadeUp>
-        </div>
+          </motion.div>
+        </motion.div>
       </section>
 
       {/* ── CUTLERY FLOAT ────────────────────────────────────────────────── */}
