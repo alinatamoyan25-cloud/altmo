@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 
 // Hero & atmospheric
-import heroImg from '@assets/IMG_7285_1786573084286.jpeg';
+import heroImg from '@assets/hf_20260619_144043_98837591-84a8-4bf9-a29d-71cdf20b8423_1786574211671.jpeg';
 import keyholePlatesImg from '@assets/66a1acd36dde2b9954603d1fabb9c401badd09f4_1783679793165.webp';
 import platesCollectionImg from '@assets/8c27f3e260a41a3a3362919afe04c61d1e3be61a_1783679793164.webp';
 
@@ -141,7 +141,7 @@ export default function Home() {
           <img
             src={heroImg}
             alt="ALTAMO"
-            className="w-full h-full object-cover object-top"
+            className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-black/30" />
         </motion.div>
