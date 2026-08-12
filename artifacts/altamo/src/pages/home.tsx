@@ -168,9 +168,9 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            Искусство{' '}
-            <span className="italic font-light">повседневной</span>{' '}
-            роскоши
+            Красота,{' '}
+            <span className="italic font-light">пережившая</span>{' '}
+            время
           </motion.h1>
           <motion.p
             className="text-base md:text-lg text-white/75 mb-10 font-light leading-relaxed"
