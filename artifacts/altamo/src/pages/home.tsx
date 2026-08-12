@@ -287,21 +287,19 @@ export default function Home() {
       </section>
 
       {/* ── FEATURED PRODUCTS ────────────────────────────────────────────── */}
-      <section className="py-28 bg-[#6B1C39]" style={{ color: '#F3EEE5' }}>
-        <div className="container mx-auto px-4">
+      <section className="py-28 container mx-auto px-4">
         <FadeUp>
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
             <div>
-              <span className="text-[10px] uppercase tracking-[0.3em] block mb-4" style={{ color: 'rgba(243,238,229,0.55)' }}>
+              <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground/60 block mb-4">
                 Новые поступления
               </span>
-              <h2 className="font-serif text-4xl md:text-5xl" style={{ color: '#F3EEE5' }}>Выбор куратора</h2>
+              <h2 className="font-serif text-4xl md:text-5xl">Выбор куратора</h2>
             </div>
             <Link href="/catalog">
               <Button
                 variant="outline"
                 className="rounded-none uppercase tracking-[0.2em] text-[10px] h-12 px-8 shrink-0"
-                style={{ borderColor: 'rgba(243,238,229,0.5)', color: '#F3EEE5', background: 'transparent' }}
               >
                 Все поступления
               </Button>
@@ -321,7 +319,6 @@ export default function Home() {
               <ProductCard product={product} />
             </motion.div>
           ))}
-        </div>
         </div>
       </section>
 
