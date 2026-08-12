@@ -340,7 +340,7 @@ export default function Home() {
           </FadeUp>
           <FadeUp delay={0.15}>
             <blockquote className="font-serif text-3xl md:text-4xl lg:text-5xl text-white leading-tight italic font-light mb-8">
-              «Искусство собирать прекрасное»
+              «Из прошлого — в вашу историю»
             </blockquote>
           </FadeUp>
           <FadeUp delay={0.3}>
