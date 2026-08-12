@@ -289,7 +289,7 @@ export default function Home() {
       {/* ── FEATURED PRODUCTS ────────────────────────────────────────────── */}
       <section className="py-28 container mx-auto px-4">
         <FadeUp>
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
             <div>
               <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground/60 block mb-4">
                 Новые поступления
