@@ -141,7 +141,8 @@ export default function Home() {
           <img
             src={heroImg}
             alt="ALTAMO"
-            className="w-full h-full object-cover object-top"
+            className="w-full h-full object-cover"
+            style={{ objectPosition: 'center 20%' }}
           />
           <div className="absolute inset-0 bg-black/30" />
         </motion.div>
