@@ -246,7 +246,7 @@ export default function Home() {
           />
           <div className="absolute inset-0 bg-black/20" />
         </SlideIn>
-        <div className="bg-[#0c0c0c] flex items-center px-12 py-20 lg:px-20 order-1 lg:order-2">
+        <div className="bg-[#0c0c0c] flex items-center px-8 py-10 lg:px-20 lg:py-20 order-1 lg:order-2">
           <div className="max-w-lg">
             <FadeUp delay={0.1}>
               <span className="text-white/30 text-[10px] uppercase tracking-[0.3em] mb-8 block">
@@ -287,7 +287,7 @@ export default function Home() {
       </section>
 
       {/* ── FEATURED PRODUCTS ────────────────────────────────────────────── */}
-      <section className="py-28 container mx-auto px-4">
+      <section className="py-12 md:py-28 container mx-auto px-4">
         <FadeUp>
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
             <div>
@@ -356,7 +356,7 @@ export default function Home() {
       </section>
 
       {/* ── CUTLERY FLOAT ────────────────────────────────────────────────── */}
-      <section className="bg-[#050505] py-16 overflow-hidden">
+      <section className="bg-[#050505] py-10 md:py-16 overflow-hidden">
         <div className="container mx-auto px-4 mb-10">
           <FadeUp>
             <span className="text-white/25 text-[10px] uppercase tracking-[0.35em] block mb-4">
@@ -501,7 +501,7 @@ export default function Home() {
         </div>
 
         {/* Three floating keys */}
-        <div className="container mx-auto px-4 py-20">
+        <div className="container mx-auto px-4 py-10 md:py-20">
           <div className="grid grid-cols-3 gap-6 max-w-2xl mx-auto">
             {[
               { src: keyOrnateImg, label: 'Ключ с эмалью', delay: 0 },
@@ -537,7 +537,7 @@ export default function Home() {
       </section>
 
       {/* ── BRAND STORY ──────────────────────────────────────────────────── */}
-      <section className="bg-background py-28">
+      <section className="bg-background py-12 md:py-28">
         <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <SlideIn from="left">
             <div className="relative flex items-center justify-center">
