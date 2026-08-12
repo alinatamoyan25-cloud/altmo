@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 
 // Hero & atmospheric
-import heroImg from '@assets/e3f990286a2eef82cad6e1f7ea6de46bcefedb1f_1783679793166.webp';
+import heroImg from '@assets/IMG_7285_1786573084286.jpeg';
 import keyholePlatesImg from '@assets/66a1acd36dde2b9954603d1fabb9c401badd09f4_1783679793165.webp';
 import platesCollectionImg from '@assets/8c27f3e260a41a3a3362919afe04c61d1e3be61a_1783679793164.webp';
 
@@ -134,17 +134,16 @@ export default function Home() {
         className="relative h-screen min-h-[600px] overflow-hidden flex items-center justify-center -mt-24"
       >
         {/* Parallax background */}
-        <div className="absolute inset-0 z-0 bg-[#7a6845]" />
         <motion.div
-          className="absolute inset-0 z-0"
+          className="absolute inset-0 z-0 scale-110"
           style={{ y: heroY }}
         >
           <img
             src={heroImg}
             alt="ALTAMO"
-            className="w-full h-full object-contain"
+            className="w-full h-full object-cover object-top"
           />
-          <div className="absolute inset-0 bg-black/10" />
+          <div className="absolute inset-0 bg-black/30" />
         </motion.div>
 
         {/* Liquid glass text card */}
