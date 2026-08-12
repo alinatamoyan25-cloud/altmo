@@ -287,7 +287,7 @@ export default function Home() {
       </section>
 
       {/* ── FEATURED PRODUCTS ────────────────────────────────────────────── */}
-      <section className="py-28 bg-[#725366]" style={{ color: '#F3EEE5' }}>
+      <section className="py-28 bg-[#6B1C39]" style={{ color: '#F3EEE5' }}>
         <div className="container mx-auto px-4">
         <FadeUp>
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
