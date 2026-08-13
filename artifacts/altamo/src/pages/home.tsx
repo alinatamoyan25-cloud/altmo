@@ -172,7 +172,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            <span style={{ fontFamily: "'AltamoForum', 'Forum', serif", fontWeight: 400, fontStyle: 'normal', display: 'block', marginBottom: '0.15em' }}>Красота,</span>
+            <span style={{ fontFamily: "'AltamoCormorant', 'Cormorant Garamond', serif", fontWeight: 500, fontStyle: 'normal', display: 'block', marginBottom: '0.15em' }}>Красота,</span>
             <span style={{ fontFamily: "'AltamoForum', 'Forum', serif", fontWeight: 400, fontStyle: 'normal', display: 'block' }}>пережившая время</span>
           </motion.h1>
           <motion.p
