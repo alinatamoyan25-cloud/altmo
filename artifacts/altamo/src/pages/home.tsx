@@ -157,7 +157,7 @@ export default function Home() {
           transition={{ duration: 1.2, ease: [0.25, 0.1, 0.25, 1], delay: 0.2 }}
         >
           <motion.span
-            className="uppercase tracking-[0.2em] md:tracking-[0.35em] text-[9px] md:text-xs mb-6 block text-white/60"
+            className="uppercase tracking-[0.2em] md:tracking-[0.35em] text-[9px] md:text-xs mb-6 block text-white/60 text-center w-full"
             style={{ fontFamily: "'AltamoForum', 'Forum', serif", fontWeight: 400 }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
