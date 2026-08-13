@@ -16,6 +16,7 @@ import PaymentDelivery from "@/pages/payment-delivery";
 import GiftCards from "@/pages/gift-cards";
 import Login from "@/pages/login";
 import About from "@/pages/about";
+import FontsPage from "@/pages/fonts";
 
 const queryClient = new QueryClient();
 
@@ -35,6 +36,7 @@ function Router() {
       <Route path="/gift-cards" component={GiftCards} />
       <Route path="/login" component={Login} />
       <Route path="/about" component={About} />
+      <Route path="/fonts" component={FontsPage} />
       <Route component={NotFound} />
     </Switch>
   );
