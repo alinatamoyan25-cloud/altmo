@@ -176,14 +176,13 @@ export default function Home() {
             <em style={{ fontFamily: "'AltamoCormorant', 'Cormorant Garamond', serif", fontWeight: 500, fontStyle: 'italic', display: 'block' }}>пережившая время</em>
           </motion.h1>
           <motion.p
-            className="text-base md:text-lg text-white/80 mb-10 leading-[110%] text-center"
-            style={{ fontFamily: "'AltamoForum', 'Forum', serif", fontWeight: 400 }}
+            className="text-base md:text-lg text-white/80 mb-10 leading-[110%] text-center mx-auto max-w-sm md:max-w-md"
+            style={{ fontFamily: "'AltamoForum', 'Forum', serif", fontWeight: 400, textWrap: 'balance' }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8, duration: 1 }}
           >
-            Кураторская коллекция винтажного фарфора, хрусталя и серебра.
-            Редкие предметы с историей для ценителей.
+            Кураторская коллекция винтажного фарфора, хрусталя и серебра. Редкие предметы с историей для ценителей.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
