@@ -166,14 +166,14 @@ export default function Home() {
             Основано в MMXXV
           </motion.span>
           <motion.h1
-            className="text-5xl md:text-6xl lg:text-7xl text-white mb-8"
+            className="text-4xl md:text-6xl lg:text-7xl text-white mb-8"
             style={{ fontFamily: "'AltamoCormorant', 'Cormorant Garamond', serif", lineHeight: '85%' }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
           >
             <span style={{ fontFamily: "'AltamoCormorant', 'Cormorant Garamond', serif", fontWeight: 300, fontStyle: 'normal', display: 'block', marginBottom: '0.15em' }}>Красота,</span>
-            <em style={{ fontFamily: "'AltamoCormorant', 'Cormorant Garamond', serif", fontWeight: 500, fontStyle: 'italic', display: 'block' }}>пережившая время</em>
+            <em style={{ fontFamily: "'AltamoCormorant', 'Cormorant Garamond', serif", fontWeight: 500, fontStyle: 'italic', display: 'block', whiteSpace: 'nowrap' }}>пережившая время</em>
           </motion.h1>
           <motion.p
             className="text-base md:text-lg text-white/80 mb-10 leading-[110%] text-center mx-auto max-w-sm md:max-w-md"
