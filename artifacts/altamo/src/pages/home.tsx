@@ -134,18 +134,17 @@ export default function Home() {
         className="relative h-screen min-h-[600px] overflow-hidden flex items-center justify-center -mt-24"
       >
         {/* Parallax background */}
-        <div className="absolute inset-0 z-0 bg-[#7a6845]" />
         <motion.div
-          className="absolute inset-0 z-0 flex items-center justify-center overflow-hidden"
+          className="absolute inset-0 z-0 scale-110"
           style={{ y: heroY }}
         >
           <img
             src={heroImg}
             alt="ALTAMO"
-            className="h-[170%] w-auto flex-shrink-0"
+            className="w-full h-full object-cover"
             style={{ objectPosition: 'center 60%' }}
           />
-          <div className="absolute inset-0 bg-black/25" />
+          <div className="absolute inset-0 bg-black/30" />
         </motion.div>
 
         {/* Liquid glass text card */}
