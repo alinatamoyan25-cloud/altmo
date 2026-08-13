@@ -85,7 +85,7 @@ export default function FontComparison() {
             maxWidth: "860px",
             borderTop: i === 0 ? "1px solid rgba(255,255,255,0.08)" : "none",
             borderBottom: "1px solid rgba(255,255,255,0.08)",
-            padding: "36px 40px",
+            padding: "20px 40px",
             display: "flex",
             alignItems: "center",
             gap: "40px",
@@ -100,10 +100,10 @@ export default function FontComparison() {
                 letterSpacing: "0.2em",
                 textTransform: "uppercase",
                 fontFamily: "system-ui",
-                marginBottom: "4px",
+                marginBottom: "3px",
               }}
             >
-              {font.label}
+              {i + 1}. {font.label}
             </div>
             <div
               style={{
@@ -122,15 +122,14 @@ export default function FontComparison() {
             <span
               style={{
                 fontFamily: font.family,
-                fontSize: "clamp(28px, 4vw, 46px)",
+                fontSize: "clamp(24px, 3vw, 40px)",
                 color: "#f3eee5",
                 lineHeight: 1.2,
                 letterSpacing: "-0.01em",
               }}
             >
               Красота,{" "}
-              <em style={{ fontStyle: "italic" }}>пережившая</em>
-              <br />
+              <em style={{ fontStyle: "italic" }}>пережившая</em>{" "}
               время
             </span>
           </div>
