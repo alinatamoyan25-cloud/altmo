@@ -164,7 +164,7 @@ export default function Home() {
             Основано в MMXXV
           </motion.span>
           <motion.h1
-            className="text-3xl md:text-4xl lg:text-5xl text-white mb-8 leading-snug"
+            className="text-5xl md:text-6xl lg:text-7xl text-white mb-8 leading-none"
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -172,7 +172,7 @@ export default function Home() {
           >
             <span style={{ fontWeight: 400, fontStyle: 'normal' }}>Красота,</span>
             <br />
-            <em style={{ fontStyle: 'italic', fontWeight: 400 }}>пережившая время</em>
+            <em style={{ fontStyle: 'italic', fontWeight: 400, fontFamily: "'Caveat', cursive" }}>пережившая время</em>
           </motion.h1>
           <motion.p
             className="text-base md:text-lg text-white/75 mb-10 font-light leading-relaxed"
