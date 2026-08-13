@@ -182,7 +182,7 @@ export default function Home() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8, duration: 1 }}
           >
-            Кураторская коллекция винтажного фарфора, хрусталя и серебра. Редкие предметы с историей для ценителей.
+            Кураторская коллекция винтажного фарфора, хрусталя и серебра.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
