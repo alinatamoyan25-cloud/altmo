@@ -133,19 +133,19 @@ export default function Home() {
         ref={heroRef}
         className="relative h-screen min-h-[600px] overflow-hidden flex items-center justify-center -mt-24"
       >
-        {/* Parallax background */}
-        <motion.div
-          className="absolute inset-0 z-0 scale-110"
-          style={{ y: heroY }}
-        >
-          <img
-            src={heroImg}
-            alt="ALTAMO"
-            className="w-full h-full object-cover"
-            style={{ objectPosition: 'center 60%' }}
-          />
-          <div className="absolute inset-0 bg-black/30" />
-        </motion.div>
+        {/* Video background */}
+        <div className="absolute inset-0 z-0 bg-black">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-full object-contain"
+          >
+            <source src="/hero.mp4" type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-black/20" />
+        </div>
 
         {/* Liquid glass text card */}
         <motion.div
