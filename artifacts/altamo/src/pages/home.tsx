@@ -188,7 +188,7 @@ export default function Home() {
             transition={{ delay: 1.0, duration: 0.8 }}
           >
             <Link href="/catalog">
-              <Button className="h-13 px-10 text-xs uppercase tracking-[0.2em] rounded-none bg-white text-black hover:bg-white/90 font-medium">
+              <Button className="h-13 px-10 text-xs uppercase tracking-[0.2em] rounded-none bg-black text-white hover:bg-black/80 font-medium">
                 Смотреть коллекцию
               </Button>
             </Link>
