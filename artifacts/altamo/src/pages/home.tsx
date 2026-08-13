@@ -157,7 +157,8 @@ export default function Home() {
           transition={{ duration: 1.2, ease: [0.25, 0.1, 0.25, 1], delay: 0.2 }}
         >
           <motion.span
-            className="uppercase tracking-[0.35em] text-xs mb-6 block text-white/70 font-light"
+            className="uppercase tracking-[0.35em] text-xs mb-6 block text-white/60"
+            style={{ fontFamily: "'AltamoForum', 'Forum', serif", fontWeight: 400 }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6, duration: 1 }}
@@ -165,18 +166,18 @@ export default function Home() {
             Основано в MMXXV
           </motion.span>
           <motion.h1
-            className="text-5xl md:text-6xl lg:text-7xl text-white mb-8 leading-none"
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="text-5xl md:text-6xl lg:text-7xl text-white mb-8"
+            style={{ fontFamily: "'AltamoCormorant', 'Cormorant Garamond', serif", lineHeight: '85%' }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            <span style={{ fontWeight: 400, fontStyle: 'normal' }}>Красота,</span>
-            <br />
-            <em style={{ fontStyle: 'italic', fontWeight: 400, fontFamily: "'Caveat', cursive" }}>пережившая время</em>
+            <span style={{ fontWeight: 300, fontStyle: 'normal', display: 'block', marginBottom: '0.15em' }}>Красота,</span>
+            <em style={{ fontWeight: 500, fontStyle: 'italic', display: 'block' }}>пережившая время</em>
           </motion.h1>
           <motion.p
-            className="text-base md:text-lg text-white/75 mb-10 font-light leading-relaxed text-center"
+            className="text-base md:text-lg text-white/80 mb-10 leading-[110%] text-center"
+            style={{ fontFamily: "'AltamoForum', 'Forum', serif", fontWeight: 400 }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8, duration: 1 }}
@@ -190,7 +191,10 @@ export default function Home() {
             transition={{ delay: 1.0, duration: 0.8 }}
           >
             <Link href="/catalog">
-              <Button className="h-13 px-10 text-xs uppercase tracking-[0.2em] rounded-none bg-white text-black hover:bg-white/90 font-medium">
+              <Button
+                className="h-13 px-10 text-xs uppercase tracking-[0.2em] rounded-none bg-white text-black hover:bg-white/90"
+                style={{ fontFamily: "'AltamoForum', 'Forum', serif", fontWeight: 400 }}
+              >
                 Смотреть коллекцию
               </Button>
             </Link>

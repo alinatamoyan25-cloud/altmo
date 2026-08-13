@@ -1,0 +1,1 @@
+- [ALTAMO Brand Fonts](brand-fonts.md) — фирменные TTF-шрифты (AltamoCormorant Light/Medium, AltamoForum); иерархия и @font-face в index.css
