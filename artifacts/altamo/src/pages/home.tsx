@@ -165,7 +165,7 @@ export default function Home() {
           </motion.span>
           <motion.h1
             className="text-5xl md:text-6xl lg:text-7xl text-white mb-8 leading-none"
-            style={{ fontFamily: "'EB Garamond', serif" }}
+            style={{ fontFamily: "'Caveat', cursive", fontWeight: 400 }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
