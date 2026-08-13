@@ -175,7 +175,7 @@ export default function Home() {
             <em style={{ fontStyle: 'italic', fontWeight: 400, fontFamily: "'Caveat', cursive" }}>пережившая время</em>
           </motion.h1>
           <motion.p
-            className="text-base md:text-lg text-white/75 mb-10 font-light leading-relaxed"
+            className="text-base md:text-lg text-white/75 mb-10 font-light leading-relaxed text-center"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8, duration: 1 }}
