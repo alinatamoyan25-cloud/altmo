@@ -3,8 +3,7 @@ import { useEffect } from "react";
 const fonts = [
   {
     id: "cormorant",
-    name: "Cormorant Garamond",
-    label: "Cormorant Garamond",
+    label: "1. Cormorant Garamond",
     desc: "Утончённая антиквенная классика",
     family: "'Cormorant Garamond', serif",
     googleUrl:
@@ -12,8 +11,7 @@ const fonts = [
   },
   {
     id: "playfair",
-    name: "Playfair Display",
-    label: "Playfair Display",
+    label: "2. Playfair Display",
     desc: "Элегантный редакционный",
     family: "'Playfair Display', serif",
     googleUrl:
@@ -21,8 +19,7 @@ const fonts = [
   },
   {
     id: "libre",
-    name: "Libre Baskerville",
-    label: "Libre Baskerville",
+    label: "3. Libre Baskerville",
     desc: "Строгая книжная классика",
     family: "'Libre Baskerville', serif",
     googleUrl:
@@ -30,12 +27,43 @@ const fonts = [
   },
   {
     id: "eb",
-    name: "EB Garamond",
-    label: "EB Garamond",
+    label: "4. EB Garamond ★ сейчас",
     desc: "Ренессансный рукописный",
     family: "'EB Garamond', serif",
     googleUrl:
       "https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap",
+  },
+  {
+    id: "lora",
+    label: "5. Lora",
+    desc: "Мягкий современный антиква",
+    family: "'Lora', serif",
+    googleUrl:
+      "https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap",
+  },
+  {
+    id: "spectral",
+    label: "6. Spectral",
+    desc: "Редакционный, экранный",
+    family: "'Spectral', serif",
+    googleUrl:
+      "https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400;1,600&display=swap",
+  },
+  {
+    id: "crimson",
+    label: "7. Crimson Pro",
+    desc: "Изящный книжный антиква",
+    family: "'Crimson Pro', serif",
+    googleUrl:
+      "https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400;1,600&display=swap",
+  },
+  {
+    id: "gfs",
+    label: "8. GFS Didot",
+    desc: "Классический дидот, контраст штрихов",
+    family: "'GFS Didot', serif",
+    googleUrl:
+      "https://fonts.googleapis.com/css2?family=GFS+Didot&display=swap",
   },
 ];
 
@@ -103,7 +131,7 @@ export default function FontComparison() {
                 marginBottom: "3px",
               }}
             >
-              {i + 1}. {font.label}
+              {font.label}
             </div>
             <div
               style={{
