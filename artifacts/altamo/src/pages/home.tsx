@@ -166,7 +166,7 @@ export default function Home() {
             Основано в MMXXV
           </motion.span>
           <motion.h1
-            className="text-4xl md:text-6xl lg:text-7xl text-white mb-8 font-serif leading-tight"
+            className="text-4xl md:text-6xl lg:text-7xl text-white mb-4 font-serif leading-tight"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
