@@ -255,37 +255,25 @@ export default function Home() {
         <div className="bg-[#0c0c0c] flex items-center px-8 py-10 lg:px-20 lg:py-20 order-1 lg:order-2">
           <div className="max-w-lg">
             <FadeUp delay={0.1}>
-              <span
-                className="text-white/30 text-[10px] uppercase tracking-[0.3em] mb-8 block"
-                style={{ fontFamily: "'AltamoForum', 'Forum', serif" }}
-              >
+              <span className="text-white/30 text-[10px] uppercase tracking-[0.3em] mb-8 block">
                 Дух коллекции
               </span>
             </FadeUp>
             <FadeUp delay={0.2}>
-              <h2
-                className="text-4xl md:text-5xl text-white mb-8"
-                style={{ fontFamily: "'AltamoCormorant', 'Cormorant Garamond', serif", lineHeight: '85%' }}
-              >
-                <span style={{ fontWeight: 300, display: 'block', marginBottom: '0.15em' }}>Сквозь замочную скважину</span>
-                <em style={{ fontWeight: 500, fontStyle: 'italic' }}>времени</em>
+              <h2 className="font-serif text-4xl md:text-5xl text-white mb-8 leading-tight">
+                Сквозь замочную скважину{' '}
+                <span className="italic font-light">времени</span>
               </h2>
             </FadeUp>
             <FadeUp delay={0.3}>
-              <p
-                className="text-white/55 text-lg leading-[110%] mb-6"
-                style={{ fontFamily: "'AltamoForum', 'Forum', serif", fontWeight: 400 }}
-              >
+              <p className="text-white/55 text-lg font-light leading-relaxed mb-6">
                 Каждый предмет из нашего собрания несёт в себе взгляд ушедшей эпохи. Мы
                 находим их в закрытых частных коллекциях, на аукционах старых домов,
                 в семейных особняках — там, куда не добирается время.
               </p>
             </FadeUp>
             <FadeUp delay={0.4}>
-              <p
-                className="text-white/40 text-base leading-[110%] mb-10"
-                style={{ fontFamily: "'AltamoForum', 'Forum', serif", fontWeight: 400 }}
-              >
+              <p className="text-white/40 text-base font-light leading-relaxed mb-10">
                 Традиция «lover's eye» — миниатюрных портретов глаза на ювелирных изделиях — 
                 возникла в Георгианской Англии как знак тайной любви. ALTAMO возрождает этот язык.
               </p>
@@ -295,7 +283,6 @@ export default function Home() {
                 <Button
                   variant="outline"
                   className="rounded-none border-white/20 text-white/70 hover:bg-white/10 hover:text-white uppercase tracking-[0.2em] text-[10px] h-12 px-8"
-                  style={{ fontFamily: "'AltamoForum', 'Forum', serif", fontWeight: 400 }}
                 >
                   Изучить коллекцию
                 </Button>
