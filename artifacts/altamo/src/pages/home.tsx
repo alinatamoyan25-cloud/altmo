@@ -171,7 +171,7 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            <span className="font-normal block" style={{ marginBottom: '-0.1em' }}>Красота,</span>
+            <span className="font-normal block" style={{ marginBottom: '-0.25em' }}>Красота,</span>
             <em className="italic font-light block" style={{ whiteSpace: 'nowrap' }}>пережившая время</em>
           </motion.h1>
           <motion.p
