@@ -267,8 +267,8 @@ export default function Home() {
                 className="text-4xl md:text-5xl text-white mb-8"
                 style={{ fontFamily: "'AltamoCormorant', 'Cormorant Garamond', serif", lineHeight: '85%' }}
               >
-                <span style={{ fontWeight: 300, display: 'block', marginBottom: '0.15em' }}>Сквозь замочную скважину</span>
-                <em style={{ fontWeight: 500, fontStyle: 'italic' }}>времени</em>
+                <span style={{ fontWeight: 300, display: 'block', marginBottom: '0.15em' }}>Сквозь замочную</span>
+                <span style={{ fontWeight: 300 }}>скважину </span><em style={{ fontWeight: 500, fontStyle: 'italic' }}>времени</em>
               </h2>
             </FadeUp>
             <FadeUp delay={0.3}>
