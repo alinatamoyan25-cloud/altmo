@@ -158,7 +158,6 @@ export default function Home() {
         >
           <motion.span
             className="uppercase tracking-[0.2em] md:tracking-[0.35em] text-[9px] md:text-xs mb-6 block text-white/60 text-center w-full"
-            style={{ fontFamily: "'AltamoForum', 'Forum', serif", fontWeight: 400 }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6, duration: 1 }}
@@ -166,18 +165,16 @@ export default function Home() {
             Основано в MMXXV
           </motion.span>
           <motion.h1
-            className="text-4xl md:text-6xl lg:text-7xl text-white mb-4"
-            style={{ fontFamily: "'AltamoCormorant', 'Cormorant Garamond', serif", lineHeight: '85%' }}
+            className="text-4xl md:text-6xl lg:text-7xl text-white mb-4 font-serif leading-tight"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            <span style={{ fontWeight: 300, fontStyle: 'normal', display: 'block', marginBottom: '0.15em' }}>Красота,</span>
-            <em style={{ fontWeight: 500, fontStyle: 'italic', display: 'block', whiteSpace: 'nowrap' }}>пережившая время</em>
+            <span className="font-normal block">Красота,</span>
+            <em className="italic font-light block" style={{ whiteSpace: 'nowrap' }}>пережившая время</em>
           </motion.h1>
           <motion.p
             className="text-base md:text-lg text-white/80 mb-10 leading-[110%] text-center mx-auto max-w-sm md:max-w-md"
-            style={{ fontFamily: "'AltamoForum', 'Forum', serif", fontWeight: 400, textWrap: 'balance' }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8, duration: 1 }}
@@ -192,7 +189,6 @@ export default function Home() {
             <Link href="/catalog">
               <Button
                 className="h-13 px-10 text-xs uppercase tracking-[0.2em] rounded-none bg-white text-black hover:bg-white/90"
-                style={{ fontFamily: "'AltamoForum', 'Forum', serif", fontWeight: 400 }}
               >
                 Смотреть коллекцию
               </Button>
@@ -255,37 +251,25 @@ export default function Home() {
         <div className="bg-[#0c0c0c] flex items-center px-8 py-10 lg:px-20 lg:py-20 order-1 lg:order-2">
           <div className="max-w-lg">
             <FadeUp delay={0.1}>
-              <span
-                className="text-white/30 text-[10px] uppercase tracking-[0.3em] mb-8 block"
-                style={{ fontFamily: "'AltamoForum', 'Forum', serif", fontWeight: 400 }}
-              >
+              <span className="text-white/30 text-[10px] uppercase tracking-[0.3em] mb-8 block">
                 Дух коллекции
               </span>
             </FadeUp>
             <FadeUp delay={0.2}>
-              <h2
-                className="text-4xl md:text-5xl text-white mb-8"
-                style={{ fontFamily: "'AltamoCormorant', 'Cormorant Garamond', serif", lineHeight: '85%' }}
-              >
-                <span style={{ fontWeight: 300, display: 'block', marginBottom: '0.15em' }}>Сквозь замочную</span>
-                <span style={{ fontWeight: 300 }}>скважину</span><em style={{ fontWeight: 500, fontStyle: 'italic', marginLeft: '0.2em' }}>времени</em>
+              <h2 className="font-serif text-4xl md:text-5xl text-white mb-8 leading-tight">
+                Сквозь замочную скважину{' '}
+                <span className="italic font-light">времени</span>
               </h2>
             </FadeUp>
             <FadeUp delay={0.3}>
-              <p
-                className="text-white/55 text-lg leading-relaxed mb-6"
-                style={{ fontFamily: "'AltamoForum', 'Forum', serif", fontWeight: 400 }}
-              >
+              <p className="text-white/55 text-lg font-light leading-relaxed mb-6">
                 Каждый предмет из нашего собрания несёт в себе взгляд ушедшей эпохи. Мы
                 находим их в закрытых частных коллекциях, на аукционах старых домов,
                 в семейных особняках — там, куда не добирается время.
               </p>
             </FadeUp>
             <FadeUp delay={0.4}>
-              <p
-                className="text-white/40 text-base leading-relaxed mb-10"
-                style={{ fontFamily: "'AltamoForum', 'Forum', serif", fontWeight: 400 }}
-              >
+              <p className="text-white/40 text-base font-light leading-relaxed mb-10">
                 Традиция «lover's eye» — миниатюрных портретов глаза на ювелирных изделиях — 
                 возникла в Георгианской Англии как знак тайной любви. ALTAMO возрождает этот язык.
               </p>
@@ -295,7 +279,6 @@ export default function Home() {
                 <Button
                   variant="outline"
                   className="rounded-none border-white/20 text-white/70 hover:bg-white/10 hover:text-white uppercase tracking-[0.2em] text-[10px] h-12 px-8"
-                  style={{ fontFamily: "'AltamoForum', 'Forum', serif", fontWeight: 400 }}
                 >
                   Изучить коллекцию
                 </Button>
