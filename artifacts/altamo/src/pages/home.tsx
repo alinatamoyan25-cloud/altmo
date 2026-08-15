@@ -489,7 +489,7 @@ export default function Home() {
               <span className="text-white/30 text-[10px] uppercase tracking-[0.35em] block mb-5">
                 Антиквариат
               </span>
-              <h2 className="font-serif text-4xl md:text-5xl text-white mb-6 leading-tight">
+              <h2 className="font-serif text-4xl md:text-5xl text-white mb-6 leading-tight whitespace-nowrap">
                 Ключи к{' '}
                 <span className="italic font-light">тайным комнатам</span>
               </h2>
