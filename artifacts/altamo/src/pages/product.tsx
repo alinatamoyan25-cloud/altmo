@@ -120,7 +120,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   <span className="text-muted-foreground">Страна</span>
                   <span>{product.country}</span>
                 </div>
-                <p className="text-muted-foreground/60 text-xs pt-2 leading-relaxed">Дорогой друг, мы продаем вещи, которые уже прожили целую жизнь. Мы отбираем лучшее, но на некоторых все же могут присутствовать следы времени и бытования.</p>
+                <p className="text-muted-foreground/60 text-xs pt-2 leading-relaxed">Дорогой друг, мы продаем вещи, которые уже прожили целую жизнь. Мы отбираем лучшее, но абсолютно уместно присутствие следов времени и бытования на некоторых из них.</p>
               </TabsContent>
               <TabsContent value="delivery" className="text-sm font-light leading-relaxed text-foreground/80">
                 <p className="mb-4">Мы осуществляем бережную доставку антикварных и хрупких предметов специализированными курьерскими службами с полной страховкой груза.</p>
