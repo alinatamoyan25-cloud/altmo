@@ -122,7 +122,10 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   <span>{product.country}</span>
                 </div>
                 <div className="flex items-start gap-2 pt-3 pl-3 border-l-2 border-border">
-                  <span className="text-muted-foreground/60 text-xs leading-relaxed italic">Дорогой друг, мы продаем вещи, которые уже прожили целую жизнь. Мы отбираем лучшее, но на некоторых предметах абсолютно допустимо присутствие следов времени и бытования.</span>
+                  <span className="text-muted-foreground/60 text-xs leading-relaxed italic">
+                    <span className="block font-semibold not-italic text-foreground/70 mb-1">Дорогой друг,</span>
+                    мы дарим вторую жизнь вещам, у которых уже есть своя история. Мы тщательно отбираем для вас самое лучшее, но просим помнить: некоторые предметы могут иметь следы времени и бытования — для винтажных вещей это абсолютно естественно.
+                  </span>
                   <TooltipProvider>
                     <Tooltip>
                       <TooltipTrigger asChild>
