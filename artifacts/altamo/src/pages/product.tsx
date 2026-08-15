@@ -5,6 +5,7 @@ import products from '@/data/products.json';
 import { Button } from '@/components/ui/button';
 import { useShop } from '@/hooks/use-shop';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@/components/ui/tooltip';
 import { Heart } from 'lucide-react';
 import { productImages, darkBgProducts } from '@/data/product-images';
 
@@ -120,7 +121,19 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   <span className="text-muted-foreground">Страна</span>
                   <span>{product.country}</span>
                 </div>
-                <p className="text-muted-foreground/60 text-xs pt-2 leading-relaxed">Дорогой друг, мы продаем вещи, которые уже прожили целую жизнь. Мы отбираем лучшее, но абсолютно уместно присутствие следов времени и бытования на некоторых из них.</p>
+                <div className="flex items-center gap-1 pt-2">
+                  <span className="text-muted-foreground/60 text-xs">*Возможно присутствие следов времени и бытования</span>
+                  <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-muted-foreground/20 text-muted-foreground/60 text-[9px] font-medium cursor-default leading-none mb-2 flex-shrink-0">!</span>
+                      </TooltipTrigger>
+                      <TooltipContent className="max-w-xs text-xs leading-relaxed">
+                        Дорогой друг, мы продаем вещи, которые уже прожили целую жизнь. Мы отбираем лучшее, но абсолютно уместно присутствие следов времени и бытования на некоторых из них.
+                      </TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
+                </div>
               </TabsContent>
               <TabsContent value="delivery" className="text-sm font-light leading-relaxed text-foreground/80">
                 <p className="mb-4">Мы осуществляем бережную доставку антикварных и хрупких предметов специализированными курьерскими службами с полной страховкой груза.</p>
