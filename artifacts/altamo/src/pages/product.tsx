@@ -109,16 +109,16 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   <span>{product.brand}</span>
                 </div>
                 <div className="flex justify-between border-b border-border/50 pb-2">
+                  <span className="text-muted-foreground">Коллекция / Эпоха</span>
+                  <span>{product.collection}</span>
+                </div>
+                <div className="flex justify-between border-b border-border/50 pb-2">
                   <span className="text-muted-foreground">Материал</span>
                   <span>{product.material}</span>
                 </div>
                 <div className="flex justify-between border-b border-border/50 pb-2">
                   <span className="text-muted-foreground">Страна</span>
                   <span>{product.country}</span>
-                </div>
-                <div className="flex justify-between border-b border-border/50 pb-2">
-                  <span className="text-muted-foreground">Эпоха / Коллекция</span>
-                  <span>{product.collection}</span>
                 </div>
               </TabsContent>
               <TabsContent value="delivery" className="text-sm font-light leading-relaxed text-foreground/80">
