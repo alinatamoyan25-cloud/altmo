@@ -121,16 +121,15 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   <span className="text-muted-foreground">Страна</span>
                   <span>{product.country}</span>
                 </div>
-                <div className="flex items-center gap-1 pt-2">
-                  <span className="text-muted-foreground/60 text-xs">*Возможно присутствие следов времени и бытования</span>
+                <div className="flex items-start gap-1 pt-2">
+                  <span className="text-muted-foreground/60 text-xs leading-relaxed">Дорогой друг, мы продаем вещи, которые уже прожили целую жизнь. Мы отбираем лучшее, но на некоторых из них абсолютно допустимо присутствие следов времени и бытования.</span>
                   <TooltipProvider>
                     <Tooltip>
                       <TooltipTrigger asChild>
-                        <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-muted-foreground/20 text-muted-foreground/60 text-[9px] font-medium cursor-default leading-none mb-2 flex-shrink-0">!</span>
+                        <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-muted-foreground/20 text-muted-foreground/60 text-[9px] font-medium cursor-default leading-none mt-0.5 flex-shrink-0">!</span>
                       </TooltipTrigger>
                       <TooltipContent className="max-w-xs text-xs leading-relaxed">
-                        <p>Дорогой друг, мы продаем вещи, которые уже прожили целую жизнь. Мы отбираем лучшее, но на некоторых их них абсолютно уместно присутствие следов времени и бытования.</p>
-                        <p className="mt-2">Из любви и большого уважения к нашим покупателям, после оформления заказа наш менеджер свяжется с вами для направления самых детальных фото со всех ракурсов.</p>
+                        Из любви и большого уважения к нашим покупателям, по вашему желанию, после оформления заказа наш менеджер свяжется с вами для направления самых детальных фото со всех возможных ракурсов.
                       </TooltipContent>
                     </Tooltip>
                   </TooltipProvider>
