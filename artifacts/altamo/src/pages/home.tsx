@@ -240,7 +240,7 @@ export default function Home() {
 
       {/* ── KEYHOLE EDITORIAL ────────────────────────────────────────────── */}
       <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[85vh]">
-        <SlideIn from="left" className="relative overflow-hidden min-h-[60vh] lg:min-h-auto order-2 lg:order-1">
+        <SlideIn from="left" className="relative overflow-hidden min-h-[60vh] lg:min-h-auto order-1 lg:order-1">
           <img
             src={keyholePlatesImg}
             alt="Коллекция"
@@ -248,7 +248,7 @@ export default function Home() {
           />
           <div className="absolute inset-0 bg-black/20" />
         </SlideIn>
-        <div className="bg-[#0c0c0c] flex items-center px-8 py-10 lg:px-20 lg:py-20 order-1 lg:order-2">
+        <div className="bg-[#0c0c0c] flex items-center px-8 py-10 lg:px-20 lg:py-20 order-2 lg:order-2">
           <div className="max-w-lg">
             <FadeUp delay={0.1}>
               <span className="text-white/30 text-[10px] uppercase tracking-[0.3em] mb-8 block">
