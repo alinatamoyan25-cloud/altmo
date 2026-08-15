@@ -121,7 +121,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   <span className="text-muted-foreground">Страна</span>
                   <span>{product.country}</span>
                 </div>
-                <div className="flex items-start gap-2 pt-3 pl-3 border-l-2 border-border">
+                <div className="flex items-start gap-2 p-3 border border-dashed border-border/60 rounded-sm">
                   <span className="text-muted-foreground/60 text-xs leading-relaxed italic">Дорогой друг, мы продаем вещи, которые уже прожили целую жизнь. Мы отбираем лучшее, но на некоторых из них абсолютно допустимо присутствие следов времени и бытования.</span>
                   <TooltipProvider>
                     <Tooltip>
