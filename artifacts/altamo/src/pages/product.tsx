@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useLocation } from 'wouter';
 import { Layout } from '@/components/layout';
-import products from '@/data/products.json';
+import products from '@/data/products';
 import { Button } from '@/components/ui/button';
 import { useShop } from '@/hooks/use-shop';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';

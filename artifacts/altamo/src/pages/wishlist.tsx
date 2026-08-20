@@ -2,7 +2,7 @@ import React from 'react';
 import { Layout } from '@/components/layout';
 import { ProductCard } from '@/components/product-card';
 import { useShop } from '@/hooks/use-shop';
-import products from '@/data/products.json';
+import products from '@/data/products';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 

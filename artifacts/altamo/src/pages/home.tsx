@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import { Layout } from '@/components/layout';
 import { ProductCard } from '@/components/product-card';
-import products from '@/data/products.json';
+import products from '@/data/products';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 

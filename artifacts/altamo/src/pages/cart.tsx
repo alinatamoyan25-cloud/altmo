@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Layout } from '@/components/layout';
 import { useShop } from '@/hooks/use-shop';
-import products from '@/data/products.json';
+import products from '@/data/products';
 import { productImages, darkBgProducts } from '@/data/product-images';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
