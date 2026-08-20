@@ -41,7 +41,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24">
           {/* Image Gallery */}
           <div className="space-y-4">
-            <div className="aspect-square w-full relative overflow-hidden bg-muted">
+            <div className="aspect-[3/4] w-full relative overflow-hidden bg-muted">
               {mainImage ? (
                 <img
                   src={thumbImages[activeImg] ?? mainImage}
