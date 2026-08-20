@@ -7,7 +7,6 @@ import { useShop } from '@/hooks/use-shop';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@/components/ui/tooltip';
 import { Heart } from 'lucide-react';
-import { productImages, darkBgProducts } from '@/data/product-images';
 
 export default function ProductDetail({ params }: { params: { id: string } }) {
   const [, setLocation] = useLocation();
@@ -29,11 +28,8 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
 
   const [activeImg, setActiveImg] = useState(0);
   const isWishlisted = wishlist.includes(product.id);
-  const mainImage = productImages[product.id];
-  const isDark = darkBgProducts.has(product.id);
-  // Show up to 3 thumbnails (cycling through nearby product images for variety)
-  const thumbIds = [product.id, ...Object.keys(productImages).filter(k => k !== product.id).slice(0, 2)];
-  const thumbImages = thumbIds.map(id => productImages[id]).filter(Boolean);
+  const mainImage = product.images[0];
+  const thumbImages = product.images;
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(price);
@@ -45,7 +41,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24">
           {/* Image Gallery */}
           <div className="space-y-4">
-            <div className={`aspect-square w-full relative overflow-hidden ${isDark ? 'bg-[#0a0a0a]' : 'bg-muted'}`}>
+            <div className="aspect-square w-full relative overflow-hidden bg-muted">
               {mainImage ? (
                 <img
                   src={thumbImages[activeImg] ?? mainImage}
@@ -62,7 +58,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   <button
                     key={i}
                     onClick={() => setActiveImg(i)}
-                    className={`aspect-square overflow-hidden border-2 transition-colors ${activeImg === i ? 'border-primary' : 'border-transparent'} ${isDark ? 'bg-[#0a0a0a]' : 'bg-muted'}`}
+                    className={`aspect-square overflow-hidden border-2 transition-colors ${activeImg === i ? 'border-primary' : 'border-transparent'} bg-muted`}
                     aria-label={`Фото ${i + 1}`}
                   >
                     <img src={src} alt="" className="w-full h-full object-contain" />

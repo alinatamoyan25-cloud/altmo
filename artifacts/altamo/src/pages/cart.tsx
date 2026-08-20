@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Layout } from '@/components/layout';
 import { useShop } from '@/hooks/use-shop';
 import products from '@/data/products';
-import { productImages, darkBgProducts } from '@/data/product-images';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -82,9 +81,9 @@ export default function Cart() {
                     <div key={item.id} className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center pb-8 border-b border-border">
                       <div className="md:col-span-6 flex gap-6">
                         <Link href={`/product/${item.product.id}`}>
-                          <div className={`w-24 h-24 shrink-0 cursor-pointer overflow-hidden ${darkBgProducts.has(item.product.id) ? 'bg-[#0a0a0a]' : 'bg-muted'}`}>
-                            {productImages[item.product.id] && (
-                              <img src={productImages[item.product.id]} alt={item.product.name} className="w-full h-full object-contain" />
+                          <div className="w-24 h-24 shrink-0 cursor-pointer overflow-hidden bg-muted">
+                            {item.product.images[0] && (
+                              <img src={item.product.images[0]} alt={item.product.name} className="w-full h-full object-contain" />
                             )}
                           </div>
                         </Link>

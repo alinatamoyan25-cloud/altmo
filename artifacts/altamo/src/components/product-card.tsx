@@ -4,23 +4,17 @@ import { Heart } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useShop } from '@/hooks/use-shop';
 import { Button } from './ui/button';
-import { productImages } from '@/data/product-images';
+import type { Product } from '@/data/products';
 
 type ProductCardProps = {
-  product: {
-    id: string;
-    name: string;
-    brand: string;
-    price: number;
-    category: string;
-  };
+  product: Product;
   view?: 'large' | 'compact';
 };
 
 export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
   const { wishlist, toggleWishlist, addToCart } = useShop();
   const isWishlisted = wishlist.includes(product.id);
-  const imageUrl = productImages[product.id];
+  const imageUrl = product.images[0];
 
   const formatPrice = (price: number) =>
     new Intl.NumberFormat('ru-RU', {
