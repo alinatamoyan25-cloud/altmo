@@ -32,9 +32,7 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
       transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
     >
       <div
-        className={`relative overflow-hidden rounded-2xl ${
-          view === 'large' ? 'aspect-[5/4] md:aspect-[4/3]' : 'aspect-square'
-        }`}
+        className="relative overflow-hidden rounded-2xl aspect-[3/4]"
         style={{
           backgroundColor: '#F3EEE5',
           outline: '1px solid rgba(80, 69, 50, 0.10)',
