@@ -1,10 +1,6 @@
-import photoMain from '@assets/IMG_0037_1787232708569.jpeg';
-import photoClose from '@assets/IMG_0045_1787232708569.jpeg';
-import photoBack from '@assets/IMG_0050_1787232708569.jpeg';
-import photoOverhead from '@assets/IMG_0066_1787232708569.jpeg';
-import photoPair from '@assets/IMG_0081_1787232708569.jpeg';
-import photoDetail from '@assets/IMG_0082_1787232708569.jpeg';
-import trayPhoto from '@assets/IMG_3056_1787236663756.png';
+import floralTeaSetPhoto from '@assets/IMG_3273_1787340776968.png';
+import blueEggBoxPhoto from '@assets/IMG_3275_1787340776968.png';
+import secondTeaSetPhoto from '@assets/IMG_3274_1787340776968.png';
 
 export type Product = {
   id: string;
@@ -23,8 +19,8 @@ export type Product = {
 
 const products: Product[] = [
   {
-    id: '1',
-    name: 'Чайная пара «Цветочный сад»',
+    id: '3',
+    name: 'Чайная пара с цветочным декором',
     brand: 'ALTAMO',
     category: 'Посуда',
     subcategory: 'Чайные пары',
@@ -33,22 +29,36 @@ const products: Product[] = [
     color: 'Молочный, разноцветный',
     collection: 'Винтажная коллекция',
     country: 'Не указана',
-    description: 'Винтажная чайная пара с цветочным декором, рельефным краем и тонкой золотой каймой. Комплект сохранён с естественными следами времени и подойдёт для особенного чаепития или коллекции.',
-    images: [photoMain, photoClose, photoBack, photoOverhead, photoPair, photoDetail],
+    description: 'Винтажная чайная пара с цветочным декором, рельефным краем и тонкой золотой каймой. Предмет с естественными следами времени для особенного чаепития или коллекции.',
+    images: [floralTeaSetPhoto],
   },
   {
-    id: '2',
-    name: 'Овальный поднос с зеркальной поверхностью',
+    id: '4',
+    name: 'Синяя шкатулка-яйцо с портретами',
     brand: 'ALTAMO',
     category: 'Декор',
-    subcategory: 'Предметы сервировки',
+    subcategory: 'Шкатулки',
     price: 0,
-    material: 'Металл',
-    color: 'Серебряный',
+    material: 'Эмалированный металл',
+    color: 'Синий, золотой',
     collection: 'Винтажная коллекция',
     country: 'Не указана',
-    description: 'Винтажный овальный поднос с рельефным бортиком и зеркальной поверхностью. Выразительный предмет для сервировки, декора или создания натюрмортов.',
-    images: [trayPhoto],
+    description: 'Декоративная шкатулка в форме яйца с глубоким синим эмалевым покрытием, золотистым орнаментом и портретными медальонами.',
+    images: [blueEggBoxPhoto],
+  },
+  {
+    id: '5',
+    name: 'Чайная пара с рельефным декором',
+    brand: 'ALTAMO',
+    category: 'Посуда',
+    subcategory: 'Чайные пары',
+    price: 0,
+    material: 'Фарфор, позолота',
+    color: 'Белый, разноцветный',
+    collection: 'Винтажная коллекция',
+    country: 'Не указана',
+    description: 'Винтажная чайная пара с рельефным жемчужным краем, цветочным декором и тонкой золотой каймой. Изящный предмет для сервировки и коллекции.',
+    images: [secondTeaSetPhoto],
   },
 ];
 
