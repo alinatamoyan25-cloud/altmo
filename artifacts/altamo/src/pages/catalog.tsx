@@ -87,17 +87,13 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
           {/* Header */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 md:mb-12 gap-6 pb-4 md:pb-6 border-b border-border">
             <div>
-              <span className="uppercase tracking-[0.2em] text-xs text-muted-foreground mb-2 block">Коллекция</span>
               <h1 className="font-serif text-5xl">
                 {categoryFilter ? categoryFilter.charAt(0).toUpperCase() + categoryFilter.slice(1) : 'Все предметы'}
               </h1>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto items-stretch sm:items-end">
-              <div className="flex items-center justify-between sm:justify-start gap-4">
-                <p className="text-xs uppercase tracking-widest text-muted-foreground md:mr-2">
-                  {filteredProducts.length} предметов
-                </p>
+              <div className="flex items-center justify-end sm:justify-start gap-4">
                 <div className="flex items-center gap-2" role="group" aria-label="Вид каталога">
                   <span className="text-[10px] uppercase tracking-widest text-muted-foreground hidden xl:inline">Вид</span>
                   <button
