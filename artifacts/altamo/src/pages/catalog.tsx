@@ -118,9 +118,6 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
           {/* Header */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 md:mb-12 gap-6 pb-4 md:pb-6 border-b border-border">
             <div>
-              {hasActiveFilters && (
-                <span className="uppercase tracking-[0.2em] text-xs text-muted-foreground mb-2 block">Коллекция</span>
-              )}
               <h1 className="font-serif text-5xl">
                 {categoryFilter ? categoryFilter.charAt(0).toUpperCase() + categoryFilter.slice(1) : 'Все предметы'}
               </h1>
