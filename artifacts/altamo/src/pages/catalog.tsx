@@ -26,6 +26,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   const [catalogView, setCatalogView]             = useState<CatalogView>(getInitialCatalogView);
   const categoryFilter                            = params?.category ? decodeURIComponent(params.category) : null;
   const [selectedBrands, setSelectedBrands]       = useState<string[]>([]);
+  const [selectedCollections, setSelectedCollections] = useState<string[]>([]);
   const [selectedMaterials, setSelectedMaterials] = useState<string[]>([]);
 
   useEffect(() => {
@@ -35,6 +36,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   }, []);
 
   const allBrands    = [...new Set(products.map(p => p.brand))];
+  const allCollections = [...new Set(products.map(p => p.collection))];
   const allMaterials = [...new Set(products.flatMap(p => p.material))];
 
   function toggleFilter(val: string, state: string[], setState: (v: string[]) => void) {
@@ -45,6 +47,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     if (categoryFilter && p.category.toLowerCase() !== categoryFilter.toLowerCase() && p.subcategory.toLowerCase() !== categoryFilter.toLowerCase()) return false;
     if (search && !p.name.toLowerCase().includes(search.toLowerCase()) && !p.brand.toLowerCase().includes(search.toLowerCase())) return false;
     if (selectedBrands.length > 0 && !selectedBrands.includes(p.brand)) return false;
+    if (selectedCollections.length > 0 && !selectedCollections.includes(p.collection)) return false;
     if (selectedMaterials.length > 0 && !selectedMaterials.some(m => p.material.includes(m))) return false;
     return true;
   }).sort((a, b) => {
@@ -135,7 +138,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
           {/* Sidebar + grid */}
           <div className="flex flex-col lg:flex-row gap-12">
             <aside className="w-full lg:w-64 shrink-0">
-              <Accordion type="multiple" defaultValue={['category','brand','material']} className="w-full">
+              <Accordion type="multiple" defaultValue={['category','brand','series','material']} className="w-full">
 
                 <AccordionItem value="category" className="border-border">
                   <AccordionTrigger className="font-serif text-lg hover:no-underline">Категории</AccordionTrigger>
@@ -149,7 +152,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                 </AccordionItem>
 
                 <AccordionItem value="brand" className="border-border">
-                  <AccordionTrigger className="font-serif text-lg hover:no-underline">Мануфактуры</AccordionTrigger>
+                  <AccordionTrigger className="font-serif text-lg hover:no-underline">Мануфактура</AccordionTrigger>
                   <AccordionContent>
                     <div className="space-y-3 mt-2">
                       {allBrands.map(brand => (
@@ -161,6 +164,25 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                             className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
                           />
                           <Label htmlFor={`brand-${brand}`} className="text-sm font-light cursor-pointer leading-none">{brand}</Label>
+                        </div>
+                      ))}
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="series" className="border-border">
+                  <AccordionTrigger className="font-serif text-lg hover:no-underline">Серия</AccordionTrigger>
+                  <AccordionContent>
+                    <div className="space-y-3 mt-2">
+                      {allCollections.map(collection => (
+                        <div key={collection} className="flex items-center space-x-3">
+                          <Checkbox
+                            id={`series-${collection}`}
+                            checked={selectedCollections.includes(collection)}
+                            onCheckedChange={() => toggleFilter(collection, selectedCollections, setSelectedCollections)}
+                            className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+                          />
+                          <Label htmlFor={`series-${collection}`} className="text-sm font-light cursor-pointer leading-none">{collection}</Label>
                         </div>
                       ))}
                     </div>
@@ -201,7 +223,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                 <div className="py-24 text-center bg-secondary/50 border border-border rounded-2xl">
                   <p className="text-muted-foreground mb-6 font-light">По вашему запросу ничего не найдено.</p>
                   <Button variant="outline" className="rounded-xl uppercase tracking-widest text-xs h-12 px-8 bg-transparent"
-                    onClick={() => { setSearch(''); setSelectedBrands([]); setSelectedMaterials([]); }}>
+                    onClick={() => { setSearch(''); setSelectedBrands([]); setSelectedCollections([]); setSelectedMaterials([]); }}>
                     Сбросить фильтры
                   </Button>
                 </div>
