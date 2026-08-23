@@ -13,6 +13,23 @@ import { Grid2X2, Rows3, Search, X } from 'lucide-react';
 type CatalogView = 'large' | 'compact';
 const catalogViewStorageKey = 'altamo-catalog-view';
 
+function formatColorName(color: string) {
+  const trimmedColor = color.trim();
+  return trimmedColor
+    ? `${trimmedColor.charAt(0).toLocaleUpperCase('ru-RU')}${trimmedColor.slice(1)}`
+    : trimmedColor;
+}
+
+function formatProductCount(count: number) {
+  const lastTwoDigits = count % 100;
+  const lastDigit = count % 10;
+
+  if (lastTwoDigits >= 11 && lastTwoDigits <= 14) return `${count} предметов`;
+  if (lastDigit === 1) return `${count} предмет`;
+  if (lastDigit >= 2 && lastDigit <= 4) return `${count} предмета`;
+  return `${count} предметов`;
+}
+
 function getInitialCatalogView(): CatalogView {
   if (typeof window === 'undefined') return 'large';
   const saved = window.localStorage.getItem(catalogViewStorageKey);
@@ -43,7 +60,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   const allBrands    = [...new Set(products.map(p => p.brand))];
   const allCollections = [...new Set(products.map(p => p.collection))];
   const allMaterials = [...new Set(products.flatMap(p => p.material))];
-  const allColors = [...new Set(products.flatMap(p => p.color.split(',').map(color => color.trim())))];
+  const allColors = [...new Set(products.flatMap(p => p.color.split(',').map(formatColorName)))];
   const allCountries = [...new Set(products.map(p => p.country))];
   const hasActiveFilters = Boolean(
     categoryFilter
@@ -67,7 +84,10 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     if (selectedBrands.length > 0 && !selectedBrands.includes(p.brand)) return false;
     if (selectedCollections.length > 0 && !selectedCollections.includes(p.collection)) return false;
     if (selectedMaterials.length > 0 && !selectedMaterials.some(m => p.material.includes(m))) return false;
-    if (selectedColors.length > 0 && !selectedColors.some(color => p.color.includes(color))) return false;
+    if (selectedColors.length > 0) {
+      const productColors = p.color.split(',').map(formatColorName);
+      if (!selectedColors.some(color => productColors.includes(color))) return false;
+    }
     if (selectedCountries.length > 0 && !selectedCountries.includes(p.country)) return false;
     if (minPrice && p.price < Number(minPrice)) return false;
     if (maxPrice && p.price > Number(maxPrice)) return false;
@@ -110,7 +130,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
               <div className="flex items-center justify-between sm:justify-start gap-4">
                 {hasActiveFilters && (
                   <p className="text-xs uppercase tracking-widest text-muted-foreground md:mr-2">
-                    {filteredProducts.length} предметов
+                    {formatProductCount(filteredProducts.length)}
                   </p>
                 )}
                 <div className="flex items-center gap-2" role="group" aria-label="Вид каталога">
