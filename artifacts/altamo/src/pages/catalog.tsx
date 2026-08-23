@@ -28,6 +28,10 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   const [selectedBrands, setSelectedBrands]       = useState<string[]>([]);
   const [selectedCollections, setSelectedCollections] = useState<string[]>([]);
   const [selectedMaterials, setSelectedMaterials] = useState<string[]>([]);
+  const [selectedColors, setSelectedColors]       = useState<string[]>([]);
+  const [selectedCountries, setSelectedCountries] = useState<string[]>([]);
+  const [minPrice, setMinPrice]                   = useState('');
+  const [maxPrice, setMaxPrice]                   = useState('');
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -38,6 +42,8 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   const allBrands    = [...new Set(products.map(p => p.brand))];
   const allCollections = [...new Set(products.map(p => p.collection))];
   const allMaterials = [...new Set(products.flatMap(p => p.material))];
+  const allColors = [...new Set(products.flatMap(p => p.color.split(',').map(color => color.trim())))];
+  const allCountries = [...new Set(products.map(p => p.country))];
 
   function toggleFilter(val: string, state: string[], setState: (v: string[]) => void) {
     setState(state.includes(val) ? state.filter(v => v !== val) : [...state, val]);
@@ -49,6 +55,10 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     if (selectedBrands.length > 0 && !selectedBrands.includes(p.brand)) return false;
     if (selectedCollections.length > 0 && !selectedCollections.includes(p.collection)) return false;
     if (selectedMaterials.length > 0 && !selectedMaterials.some(m => p.material.includes(m))) return false;
+    if (selectedColors.length > 0 && !selectedColors.some(color => p.color.includes(color))) return false;
+    if (selectedCountries.length > 0 && !selectedCountries.includes(p.country)) return false;
+    if (minPrice && p.price < Number(minPrice)) return false;
+    if (maxPrice && p.price > Number(maxPrice)) return false;
     return true;
   }).sort((a, b) => {
     if (sort === 'price-asc') return a.price - b.price;
@@ -208,6 +218,77 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                   </AccordionContent>
                 </AccordionItem>
 
+                <AccordionItem value="more-filters" className="border-border">
+                  <AccordionTrigger className="font-serif text-lg hover:no-underline">Еще фильтры</AccordionTrigger>
+                  <AccordionContent>
+                    <div className="space-y-6 mt-2">
+                      <section>
+                        <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-3">Цвет</h3>
+                        <div className="space-y-3">
+                          {allColors.map(color => (
+                            <div key={color} className="flex items-center space-x-3">
+                              <Checkbox
+                                id={`color-${color}`}
+                                checked={selectedColors.includes(color)}
+                                onCheckedChange={() => toggleFilter(color, selectedColors, setSelectedColors)}
+                                className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+                              />
+                              <Label htmlFor={`color-${color}`} className="text-sm font-light cursor-pointer leading-none">{color}</Label>
+                            </div>
+                          ))}
+                        </div>
+                      </section>
+
+                      <section>
+                        <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-3">Страна</h3>
+                        <div className="space-y-3">
+                          {allCountries.map(country => (
+                            <div key={country} className="flex items-center space-x-3">
+                              <Checkbox
+                                id={`country-${country}`}
+                                checked={selectedCountries.includes(country)}
+                                onCheckedChange={() => toggleFilter(country, selectedCountries, setSelectedCountries)}
+                                className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+                              />
+                              <Label htmlFor={`country-${country}`} className="text-sm font-light cursor-pointer leading-none">{country}</Label>
+                            </div>
+                          ))}
+                        </div>
+                      </section>
+
+                      <section>
+                        <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-3">Цена</h3>
+                        <div className="grid grid-cols-2 gap-3">
+                          <div className="space-y-2">
+                            <Label htmlFor="min-price" className="text-xs font-light text-muted-foreground">От, ₽</Label>
+                            <Input
+                              id="min-price"
+                              type="number"
+                              min="0"
+                              inputMode="numeric"
+                              value={minPrice}
+                              onChange={event => setMinPrice(event.target.value)}
+                              className="h-10 rounded-xl border-border bg-transparent"
+                            />
+                          </div>
+                          <div className="space-y-2">
+                            <Label htmlFor="max-price" className="text-xs font-light text-muted-foreground">До, ₽</Label>
+                            <Input
+                              id="max-price"
+                              type="number"
+                              min="0"
+                              inputMode="numeric"
+                              value={maxPrice}
+                              onChange={event => setMaxPrice(event.target.value)}
+                              className="h-10 rounded-xl border-border bg-transparent"
+                            />
+                          </div>
+                        </div>
+                      </section>
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+
               </Accordion>
             </aside>
 
@@ -223,7 +304,16 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                 <div className="py-24 text-center bg-secondary/50 border border-border rounded-2xl">
                   <p className="text-muted-foreground mb-6 font-light">По вашему запросу ничего не найдено.</p>
                   <Button variant="outline" className="rounded-xl uppercase tracking-widest text-xs h-12 px-8 bg-transparent"
-                    onClick={() => { setSearch(''); setSelectedBrands([]); setSelectedCollections([]); setSelectedMaterials([]); }}>
+                    onClick={() => {
+                      setSearch('');
+                      setSelectedBrands([]);
+                      setSelectedCollections([]);
+                      setSelectedMaterials([]);
+                      setSelectedColors([]);
+                      setSelectedCountries([]);
+                      setMinPrice('');
+                      setMaxPrice('');
+                    }}>
                     Сбросить фильтры
                   </Button>
                 </div>
