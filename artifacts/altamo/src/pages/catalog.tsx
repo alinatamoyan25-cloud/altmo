@@ -176,7 +176,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
           {/* Sidebar + grid */}
           <div className="flex flex-col lg:flex-row gap-12">
             <aside className="w-full lg:w-64 shrink-0">
-              <Accordion type="multiple" defaultValue={['category','brand','series','material']} className="w-full">
+              <Accordion type="multiple" className="w-full">
 
                 <AccordionItem value="category" className="border-border">
                   <AccordionTrigger className="font-serif text-lg hover:no-underline">Категории</AccordionTrigger>
