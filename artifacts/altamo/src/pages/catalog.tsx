@@ -126,22 +126,6 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                   >
                     <Grid2X2 className="h-4 w-4" aria-hidden="true" />
                   </button>
-                  <button
-                    type="button"
-                    aria-label={isSearchOpen ? 'Закрыть поиск' : 'Открыть поиск'}
-                    aria-expanded={isSearchOpen}
-                    onClick={() => {
-                      if (isSearchOpen) setSearch('');
-                      setIsSearchOpen(open => !open);
-                    }}
-                    className={`inline-flex h-10 w-10 items-center justify-center rounded-xl transition-colors ${
-                      isSearchOpen
-                        ? 'bg-[#504532]/10 text-[#504532]'
-                        : 'text-[#504532]/55 hover:bg-[#504532]/8 hover:text-[#504532]'
-                    }`}
-                  >
-                    {isSearchOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
-                  </button>
                 </div>
               </div>
               {isSearchOpen && (
@@ -159,15 +143,33 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                   className="rounded-xl border-border bg-transparent w-full sm:w-64 h-10"
                 />
               )}
-              <select
-                value={sort}
-                onChange={e => setSort(e.target.value)}
-                className="h-10 px-4 py-2 border border-border bg-transparent rounded-xl text-sm focus:outline-none focus:ring-1 focus:ring-primary uppercase tracking-widest text-xs min-w-[200px]"
-              >
-                <option value="newest">Новые поступления</option>
-                <option value="price-asc">Сначала дешевле</option>
-                <option value="price-desc">Сначала дороже</option>
-              </select>
+              <div className="flex items-center gap-2 w-full sm:w-auto">
+                <button
+                  type="button"
+                  aria-label={isSearchOpen ? 'Закрыть поиск' : 'Открыть поиск'}
+                  aria-expanded={isSearchOpen}
+                  onClick={() => {
+                    if (isSearchOpen) setSearch('');
+                    setIsSearchOpen(open => !open);
+                  }}
+                  className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                    isSearchOpen
+                      ? 'bg-[#504532]/10 text-[#504532]'
+                      : 'text-[#504532]/55 hover:bg-[#504532]/8 hover:text-[#504532]'
+                  }`}
+                >
+                  {isSearchOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
+                </button>
+                <select
+                  value={sort}
+                  onChange={e => setSort(e.target.value)}
+                  className="flex-1 sm:flex-none h-10 px-4 py-2 border border-border bg-transparent rounded-xl text-sm focus:outline-none focus:ring-1 focus:ring-primary uppercase tracking-widest text-xs min-w-[200px]"
+                >
+                  <option value="newest">Новые поступления</option>
+                  <option value="price-asc">Сначала дешевле</option>
+                  <option value="price-desc">Сначала дороже</option>
+                </select>
+              </div>
             </div>
           </div>
 
