@@ -136,9 +136,15 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                       setIsSearchOpen(false);
                     }
                   }}
-                  className="rounded-xl border-border bg-transparent w-full sm:w-64 h-10"
+                  className="md:hidden rounded-xl border-border bg-transparent w-full sm:w-64 h-10"
                 />
               )}
+              <Input
+                placeholder="Поиск..."
+                value={search}
+                onChange={e => setSearch(e.target.value)}
+                className="hidden md:block rounded-xl border-border bg-transparent w-full sm:w-64 h-10"
+              />
               <div className="flex items-center gap-2 w-full sm:w-auto">
                 <button
                   type="button"
@@ -148,7 +154,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                     if (isSearchOpen) setSearch('');
                     setIsSearchOpen(open => !open);
                   }}
-                  className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                  className={`md:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
                     isSearchOpen
                       ? 'bg-[#504532]/10 text-[#504532]'
                       : 'text-[#504532]/55 hover:bg-[#504532]/8 hover:text-[#504532]'
