@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Grid2X2, Rows3 } from 'lucide-react';
+import { Grid2X2, Rows3, Search, X } from 'lucide-react';
 
 type CatalogView = 'large' | 'compact';
 const catalogViewStorageKey = 'altamo-catalog-view';
@@ -22,6 +22,7 @@ function getInitialCatalogView(): CatalogView {
 
 export default function Catalog({ params }: { params?: { category?: string } }) {
   const [search, setSearch]                       = useState('');
+  const [isSearchOpen, setIsSearchOpen]           = useState(false);
   const [sort, setSort]                           = useState('newest');
   const [catalogView, setCatalogView]             = useState<CatalogView>(getInitialCatalogView);
   const categoryFilter                            = params?.category ? decodeURIComponent(params.category) : null;
@@ -125,14 +126,39 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                   >
                     <Grid2X2 className="h-4 w-4" aria-hidden="true" />
                   </button>
+                  <button
+                    type="button"
+                    aria-label={isSearchOpen ? 'Закрыть поиск' : 'Открыть поиск'}
+                    aria-expanded={isSearchOpen}
+                    onClick={() => {
+                      if (isSearchOpen) setSearch('');
+                      setIsSearchOpen(open => !open);
+                    }}
+                    className={`inline-flex h-10 w-10 items-center justify-center rounded-xl transition-colors ${
+                      isSearchOpen
+                        ? 'bg-[#504532]/10 text-[#504532]'
+                        : 'text-[#504532]/55 hover:bg-[#504532]/8 hover:text-[#504532]'
+                    }`}
+                  >
+                    {isSearchOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
+                  </button>
                 </div>
               </div>
-              <Input
-                placeholder="Поиск..."
-                value={search}
-                onChange={e => setSearch(e.target.value)}
-                className="rounded-xl border-border bg-transparent w-full sm:w-64 h-10"
-              />
+              {isSearchOpen && (
+                <Input
+                  autoFocus
+                  placeholder="Поиск..."
+                  value={search}
+                  onChange={e => setSearch(e.target.value)}
+                  onKeyDown={event => {
+                    if (event.key === 'Escape') {
+                      setSearch('');
+                      setIsSearchOpen(false);
+                    }
+                  }}
+                  className="rounded-xl border-border bg-transparent w-full sm:w-64 h-10"
+                />
+              )}
               <select
                 value={sort}
                 onChange={e => setSort(e.target.value)}
