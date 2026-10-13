@@ -3,6 +3,8 @@ import blueEggBoxPhoto from '@assets/IMG_3275_1787340776968.png';
 import secondTeaSetPhoto from '@assets/IMG_3274_1787340776968.png';
 import roseTeaSetPhoto from '@assets/IMG_3338_1787454601019.jpeg';
 import blueRimTeaSetPhoto from '@assets/IMG_3337_1787454601019.jpeg';
+import servingDishPhoto from '@assets/IMG_6781_1791921534905.jpeg';
+import teaServicePhoto from '@assets/IMG_6277_1791921534905.jpeg';
 
 export type Product = {
   id: string;
@@ -89,6 +91,34 @@ const products: Product[] = [
     country: 'Не указана',
     description: 'Винтажная чайная пара с волнистым синим контуром и деликатным декором из полевых цветов. Лёгкий и выразительный предмет для сервировки.',
     images: [blueRimTeaSetPhoto],
+  },
+  {
+    id: '8',
+    name: 'Сервировочное блюдо с цветочным декором',
+    brand: 'ALTAMO',
+    category: 'Посуда',
+    subcategory: 'Сервировочные блюда',
+    price: 0,
+    material: 'Фарфор, позолота',
+    color: 'Молочный, разноцветный, золотой',
+    collection: 'Винтажная коллекция',
+    country: 'Не указана',
+    description: 'Фарфоровое сервировочное блюдо с рельефным орнаментом, цветочными мотивами и тонкой золотой каймой.',
+    images: [servingDishPhoto],
+  },
+  {
+    id: '9',
+    name: 'Чайный набор с цветочным декором',
+    brand: 'ALTAMO',
+    category: 'Посуда',
+    subcategory: 'Чайные сервизы',
+    price: 0,
+    material: 'Фарфор, позолота',
+    color: 'Молочный, разноцветный, золотой',
+    collection: 'Винтажная коллекция',
+    country: 'Не указана',
+    description: 'Винтажный чайный набор из фарфора с цветочным декором, рельефной поверхностью и золотой отделкой.',
+    images: [teaServicePhoto],
   },
 ];
 
