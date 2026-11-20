@@ -74,7 +74,7 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
       </div>
 
       <div className="flex flex-col gap-1 px-1">
-        <span className="text-[10px] tracking-[0.15em] opacity-60">
+        <span className="text-[10px] uppercase tracking-[0.15em] opacity-60">
           {product.brand}
         </span>
         <Link href={`/product/${product.id}`}>
