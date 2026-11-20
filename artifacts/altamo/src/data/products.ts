@@ -87,8 +87,9 @@ const products: Product[] = [
   },
   {
     id: '14',
-    name: 'Тарелка · Burgenland',
+    name: 'Блюдо для масла · Burgenland',
     brand: 'VILLEROY & BOCH',
+    dimensions: '16 см',
     category: 'Посуда',
     subcategory: 'Тарелки',
     price: 4500,
@@ -115,8 +116,9 @@ const products: Product[] = [
   },
   {
     id: '16',
-    name: 'Блюдо прямоугольное · Burgenland',
+    name: 'Блюдо с ушками · Burgenland',
     brand: 'VILLEROY & BOCH',
+    dimensions: '28 см',
     category: 'Посуда',
     subcategory: 'Блюда',
     price: 4800,
@@ -143,8 +145,9 @@ const products: Product[] = [
   },
   {
     id: '18',
-    name: 'Подставка для яйца · Burgenland',
+    name: 'Пашотница · Burgenland',
     brand: 'VILLEROY & BOCH',
+    dimensions: '5 см',
     category: 'Посуда',
     subcategory: 'Подставки для яиц',
     price: 4000,
