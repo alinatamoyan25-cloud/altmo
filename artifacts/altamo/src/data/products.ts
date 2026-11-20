@@ -19,8 +19,8 @@ export type Product = {
 const products: Product[] = [
   {
     id: '10',
-    name: 'Чайная пара с чёрным орнаментом',
-    brand: 'ALTAMO',
+    name: 'Чайная пара Burgenland',
+    brand: 'VILLEROY&BOCH',
     category: 'Посуда',
     subcategory: 'Чайные пары',
     price: 0,
