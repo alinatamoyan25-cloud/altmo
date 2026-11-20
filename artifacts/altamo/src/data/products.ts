@@ -1,5 +1,5 @@
-import darkFloralTeaSetPhoto from '@assets/IMG_9057_1795204633081.jpeg';
-import darkFloralTeaPotPhoto from '@assets/IMG_9102_1795205280000.jpeg';
+import darkFloralTeaSetPhoto from '@assets/IMG_9057_1795204633081_3x4.jpeg';
+import darkFloralTeaPotPhoto from '@assets/IMG_9102_1795205280000_3x4.jpeg';
 
 export type Product = {
   id: string;

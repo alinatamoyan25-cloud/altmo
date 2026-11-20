@@ -1,1 +1,2 @@
 - [ALTAMO Brand Fonts](brand-fonts.md) — фирменные TTF-шрифты (AltamoCormorant Light/Medium, AltamoForum); иерархия и @font-face в index.css
+- [ALTAMO Product Photo Fidelity](product-photo-fidelity.md) — сохранять исходное разрешение фото товаров при обрезке, не уменьшать без согласования
