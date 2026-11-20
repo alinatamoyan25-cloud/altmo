@@ -19,7 +19,7 @@ export type Product = {
 const products: Product[] = [
   {
     id: '10',
-    name: 'Чайная пара Burgenland',
+    name: 'Чайная пара · 250 мл · Burgenland',
     brand: 'VILLEROY&BOCH',
     category: 'Посуда',
     subcategory: 'Чайные пары',
