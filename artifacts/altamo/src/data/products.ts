@@ -44,7 +44,7 @@ const products: Product[] = [
   {
     id: '11',
     name: 'Чайник',
-    brand: 'ALTAMO',
+    brand: 'VILLEROY & BOCH',
     volume: '1.1 л',
     category: 'Посуда',
     subcategory: 'Чайники',
@@ -53,7 +53,7 @@ const products: Product[] = [
     color: 'Молочный, чёрный',
     collection: 'Винтажная коллекция',
     country: 'Не указана',
-    description: 'Винтажный фарфоровый чайник с контрастным чёрным цветочным орнаментом и пейзажным декором.',
+    description: 'Винтажный фарфоровый чайник с декором Burgenland.',
     images: [darkFloralTeaPotPhoto],
   },
   {
