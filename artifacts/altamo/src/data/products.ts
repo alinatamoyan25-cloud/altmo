@@ -21,7 +21,7 @@ const products: Product[] = [
   {
     id: '10',
     name: 'Чайная пара · Burgenland',
-    brand: 'VILLEROY&BOCH',
+    brand: 'VILLEROY & BOCH',
     volume: '250 мл',
     category: 'Посуда',
     subcategory: 'Чайные пары',
