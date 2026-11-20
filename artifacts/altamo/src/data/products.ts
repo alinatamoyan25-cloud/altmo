@@ -43,8 +43,9 @@ const products: Product[] = [
   },
   {
     id: '11',
-    name: 'Чайник с чёрным орнаментом',
+    name: 'Чайник',
     brand: 'ALTAMO',
+    volume: '1.1 л',
     category: 'Посуда',
     subcategory: 'Чайники',
     price: 0,
