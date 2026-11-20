@@ -70,7 +70,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
 
           {/* Details */}
           <div className="flex flex-col pt-8">
-            <span className="uppercase tracking-[0.2em] text-xs text-muted-foreground mb-4">{product.brand}</span>
+            <span className="tracking-[0.2em] text-xs text-muted-foreground mb-4">{product.brand}</span>
             <h1 className="font-serif text-3xl md:text-5xl mb-6 leading-tight">{product.name}</h1>
             {product.volume && (
               <span className="text-xs tracking-[0.2em] text-muted-foreground mb-4">{product.volume}</span>
