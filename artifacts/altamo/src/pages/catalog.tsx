@@ -89,12 +89,21 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
       if (!selectedColors.some(color => productColors.includes(color))) return false;
     }
     if (selectedCountries.length > 0 && !selectedCountries.includes(p.country)) return false;
-    if (minPrice && p.price < Number(minPrice)) return false;
-    if (maxPrice && p.price > Number(maxPrice)) return false;
+    if ((minPrice || maxPrice) && p.price === null) return false;
+    if (minPrice && p.price !== null && p.price < Number(minPrice)) return false;
+    if (maxPrice && p.price !== null && p.price > Number(maxPrice)) return false;
     return true;
   }).sort((a, b) => {
-    if (sort === 'price-asc') return a.price - b.price;
-    if (sort === 'price-desc') return b.price - a.price;
+    if (sort === 'price-asc') {
+      if (a.price === null) return b.price === null ? 0 : 1;
+      if (b.price === null) return -1;
+      return a.price - b.price;
+    }
+    if (sort === 'price-desc') {
+      if (a.price === null) return b.price === null ? 0 : 1;
+      if (b.price === null) return -1;
+      return b.price - a.price;
+    }
     return 0;
   });
 

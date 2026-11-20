@@ -22,6 +22,7 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
       currency: 'RUB',
       maximumFractionDigits: 0,
     }).format(price);
+  const priceLabel = product.price === null ? 'Цена уточняется' : formatPrice(product.price);
 
   return (
     <motion.div
@@ -66,9 +67,10 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
         <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-400 ease-out z-10">
           <Button
             className="w-full glass-dark text-white hover:bg-white/20 border-white/20 rounded-xl uppercase tracking-widest text-[10px] h-11 font-medium"
+            disabled={product.price === null}
             onClick={() => addToCart(product.id)}
           >
-            В корзину
+            {product.price === null ? 'Цена уточняется' : 'В корзину'}
           </Button>
         </div>
       </div>
@@ -85,8 +87,11 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
         {product.volume && (
           <span className="text-[10px] tracking-[0.15em] opacity-60">{product.volume}</span>
         )}
+        {product.dimensions && (
+          <span className="text-[10px] tracking-[0.15em] opacity-60">{product.dimensions}</span>
+        )}
         <span className="text-sm font-medium mt-1 tracking-wide opacity-90">
-          {formatPrice(product.price)}
+          {priceLabel}
         </span>
       </div>
     </motion.div>

@@ -75,7 +75,12 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
             {product.volume && (
               <span className="text-xs tracking-[0.2em] text-muted-foreground mb-4">{product.volume}</span>
             )}
-            <div className="text-2xl font-medium mb-8">{formatPrice(product.price)}</div>
+            {product.dimensions && (
+              <span className="text-xs tracking-[0.2em] text-muted-foreground mb-4">{product.dimensions}</span>
+            )}
+            <div className="text-2xl font-medium mb-8">
+              {product.price === null ? 'Цена уточняется' : formatPrice(product.price)}
+            </div>
 
             <p className="text-foreground/80 leading-relaxed font-light mb-10">
               {product.description}
@@ -84,9 +89,10 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
             <div className="flex gap-4 mb-12">
               <Button 
                 className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 rounded-none uppercase tracking-widest text-xs h-14"
+                disabled={product.price === null}
                 onClick={() => addToCart(product.id)}
               >
-                Добавить в корзину
+                {product.price === null ? 'Цена уточняется' : 'Добавить в корзину'}
               </Button>
               <Button 
                 variant="outline"
@@ -108,6 +114,12 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   <span className="text-muted-foreground">Бренд</span>
                   <span>{product.brand}</span>
                 </div>
+                {product.dimensions && (
+                  <div className="flex justify-between border-b border-border/50 pb-2">
+                    <span className="text-muted-foreground">Размеры</span>
+                    <span>{product.dimensions}</span>
+                  </div>
+                )}
                 <div className="flex justify-between border-b border-border/50 pb-2">
                   <span className="text-muted-foreground">Коллекция / Эпоха</span>
                   <span>{product.collection}</span>

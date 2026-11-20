@@ -17,7 +17,8 @@ export default function Cart() {
     return { ...item, product };
   }).filter(item => item.product !== undefined) as (typeof cart[0] & { product: typeof products[0] })[];
 
-  const subtotal = cartItems.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
+  const hasUnpricedItems = cartItems.some(item => item.product.price === null);
+  const subtotal = cartItems.reduce((acc, item) => acc + (item.product.price ?? 0) * item.quantity, 0);
   const delivery = subtotal > 50000 ? 0 : 1500;
   const total = subtotal + delivery;
 
@@ -92,7 +93,9 @@ export default function Cart() {
                           <Link href={`/product/${item.product.id}`}>
                             <h3 className="font-serif text-lg hover:text-muted-foreground transition-colors cursor-pointer line-clamp-2">{item.product.name}</h3>
                           </Link>
-                          <span className="text-sm font-medium mt-2 md:hidden">{formatPrice(item.product.price)}</span>
+                          <span className="text-sm font-medium mt-2 md:hidden">
+                            {item.product.price === null ? 'Цена уточняется' : formatPrice(item.product.price)}
+                          </span>
                         </div>
                       </div>
                       
@@ -109,7 +112,9 @@ export default function Cart() {
                       </div>
 
                       <div className="md:col-span-3 flex justify-between md:justify-end items-center">
-                        <span className="text-lg font-medium hidden md:block">{formatPrice(item.product.price * item.quantity)}</span>
+                        <span className="text-lg font-medium hidden md:block">
+                          {item.product.price === null ? 'Цена уточняется' : formatPrice(item.product.price * item.quantity)}
+                        </span>
                         <button onClick={() => removeFromCart(item.id)} className="text-muted-foreground hover:text-destructive transition-colors ml-4 p-2">
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -187,7 +192,9 @@ export default function Cart() {
                         <div className="w-12 h-12 bg-muted shrink-0" />
                         <div>
                           <p className="font-medium line-clamp-1">{item.product.name}</p>
-                          <p className="text-muted-foreground">{item.quantity} × {formatPrice(item.product.price)}</p>
+                          <p className="text-muted-foreground">
+                            {item.product.price === null ? 'Цена уточняется' : `${item.quantity} × ${formatPrice(item.product.price)}`}
+                          </p>
                         </div>
                       </div>
                     ))}
@@ -212,6 +219,7 @@ export default function Cart() {
                 {step === 'cart' ? (
                   <Button 
                     className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-none h-14 uppercase tracking-widest text-xs group"
+                    disabled={hasUnpricedItems}
                     onClick={() => setStep('checkout')}
                   >
                     Оформить заказ
