@@ -1,4 +1,5 @@
 import darkFloralTeaSetPhoto from '@assets/IMG_9057_1795204633081.jpeg';
+import darkFloralTeaPotPhoto from '@assets/IMG_9102_1795205280000.jpeg';
 
 export type Product = {
   id: string;
@@ -29,6 +30,20 @@ const products: Product[] = [
     country: 'Не указана',
     description: 'Винтажная фарфоровая чайная пара с контрастным чёрным цветочным орнаментом и пейзажным медальоном.',
     images: [darkFloralTeaSetPhoto],
+  },
+  {
+    id: '11',
+    name: 'Чайник с чёрным орнаментом',
+    brand: 'ALTAMO',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: 0,
+    material: 'Фарфор',
+    color: 'Молочный, чёрный',
+    collection: 'Винтажная коллекция',
+    country: 'Не указана',
+    description: 'Винтажный фарфоровый чайник с контрастным чёрным цветочным орнаментом и пейзажным декором.',
+    images: [darkFloralTeaPotPhoto],
   },
 ];
 
