@@ -82,6 +82,9 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
             {product.name}
           </h3>
         </Link>
+        {product.volume && (
+          <span className="text-[10px] tracking-[0.15em] opacity-60">{product.volume}</span>
+        )}
         <span className="text-sm font-medium mt-1 tracking-wide opacity-90">
           {formatPrice(product.price)}
         </span>

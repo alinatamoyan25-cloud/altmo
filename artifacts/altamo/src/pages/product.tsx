@@ -72,6 +72,9 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
           <div className="flex flex-col pt-8">
             <span className="uppercase tracking-[0.2em] text-xs text-muted-foreground mb-4">{product.brand}</span>
             <h1 className="font-serif text-3xl md:text-5xl mb-6 leading-tight">{product.name}</h1>
+            {product.volume && (
+              <span className="text-xs tracking-[0.2em] text-muted-foreground mb-4">{product.volume}</span>
+            )}
             <div className="text-2xl font-medium mb-8">{formatPrice(product.price)}</div>
 
             <p className="text-foreground/80 leading-relaxed font-light mb-10">
