@@ -43,7 +43,7 @@ const products: Product[] = [
   },
   {
     id: '11',
-    name: 'Чайник',
+    name: 'Чайник · Burgenland',
     brand: 'VILLEROY & BOCH',
     volume: '1.1 л',
     category: 'Посуда',
