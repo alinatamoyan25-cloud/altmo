@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { Layout } from '@/components/layout';
 import { ProductCard } from '@/components/product-card';
-import products from '@/data/products';
+import products, { type Product } from '@/data/products';
 import { collectionDescriptions } from '@/data/collections';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -41,6 +41,20 @@ const catalogCategories: CatalogCategory[] = [
 
 const catalogViewStorageKey = 'altamo-catalog-view';
 
+function matchesCatalogCategory(product: Product, category: CatalogCategory) {
+  const matchesSubcategory = category.subcategories.some(
+    subcategory => subcategory.toLowerCase() === product.subcategory.toLowerCase(),
+  );
+  const matchesProductCategory = category.productCategories?.some(
+    productCategory => productCategory.toLowerCase() === product.category.toLowerCase(),
+  ) ?? false;
+  const matchesProductName = category.productNameIncludes?.some(
+    phrase => product.name.toLowerCase().includes(phrase.toLowerCase()),
+  ) ?? false;
+
+  return matchesSubcategory || matchesProductCategory || matchesProductName;
+}
+
 function formatColorName(color: string) {
   const trimmedColor = color.trim();
   return trimmedColor
@@ -66,11 +80,13 @@ function getInitialCatalogView(): CatalogView {
 }
 
 export default function Catalog({ params }: { params?: { category?: string } }) {
+  const [, setLocation]                            = useLocation();
   const [search, setSearch]                       = useState('');
   const [isSearchOpen, setIsSearchOpen]           = useState(false);
   const [sort, setSort]                           = useState('newest');
   const [catalogView, setCatalogView]             = useState<CatalogView>(getInitialCatalogView);
   const categoryFilter                            = params?.category ? decodeURIComponent(params.category) : null;
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedBrands, setSelectedBrands]       = useState<string[]>([]);
   const [selectedCollections, setSelectedCollections] = useState<string[]>([]);
   const [selectedMaterials, setSelectedMaterials] = useState<string[]>([]);
@@ -96,6 +112,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     : undefined;
   const hasActiveFilters = Boolean(
     categoryFilter
+    || selectedCategories.length
     || search
     || selectedBrands.length
     || selectedCollections.length
@@ -110,18 +127,26 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     setState(state.includes(val) ? state.filter(v => v !== val) : [...state, val]);
   }
 
+  function toggleCategory(slug: string) {
+    if (categoryFilter) {
+      if (categoryFilter === slug && selectedCategories.length === 0) {
+        setLocation('/catalog');
+        return;
+      }
+      setLocation('/catalog');
+    }
+    toggleFilter(slug, selectedCategories, setSelectedCategories);
+  }
+
   const filteredProducts = products.filter(p => {
-    if (categoryFilter && selectedCatalogCategory) {
-      const matchesSubcategory = selectedCatalogCategory.subcategories.some(
-        subcategory => subcategory.toLowerCase() === p.subcategory.toLowerCase(),
-      );
-      const matchesProductCategory = selectedCatalogCategory.productCategories?.some(
-        category => category.toLowerCase() === p.category.toLowerCase(),
-      ) ?? false;
-      const matchesProductName = selectedCatalogCategory.productNameIncludes?.some(
-        phrase => p.name.toLowerCase().includes(phrase.toLowerCase()),
-      ) ?? false;
-      if (!matchesSubcategory && !matchesProductCategory && !matchesProductName) return false;
+    if (selectedCategories.length > 0) {
+      const matchesAnySelectedCategory = selectedCategories.some(slug => {
+        const category = catalogCategories.find(option => option.slug === slug);
+        return category ? matchesCatalogCategory(p, category) : false;
+      });
+      if (!matchesAnySelectedCategory) return false;
+    } else if (categoryFilter && selectedCatalogCategory) {
+      if (!matchesCatalogCategory(p, selectedCatalogCategory)) return false;
     } else if (categoryFilter && p.category.toLowerCase() !== categoryFilter.toLowerCase() && p.subcategory.toLowerCase() !== categoryFilter.toLowerCase()) {
       return false;
     }
@@ -173,7 +198,11 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 md:mb-12 gap-6 pb-4 md:pb-6 border-b border-border">
             <div>
               <h1 className="font-serif text-5xl">
-                {selectedCatalogCategory?.label ?? (categoryFilter ? categoryFilter.charAt(0).toUpperCase() + categoryFilter.slice(1) : 'Все предметы')}
+                {selectedCategories.length === 1
+                  ? catalogCategories.find(category => category.slug === selectedCategories[0])?.label
+                  : selectedCategories.length > 1
+                    ? 'Выбранные категории'
+                    : selectedCatalogCategory?.label ?? (categoryFilter ? categoryFilter.charAt(0).toUpperCase() + categoryFilter.slice(1) : 'Все предметы')}
               </h1>
             </div>
 
@@ -273,19 +302,31 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                 <AccordionItem value="category" className="border-border">
                   <AccordionTrigger className="font-serif text-lg hover:no-underline">Категории</AccordionTrigger>
                   <AccordionContent>
-                    <ul className="space-y-3 text-sm font-light mt-2">
-                      <li><Link href="/catalog" className={`hover:text-muted-foreground transition-colors ${!categoryFilter ? 'font-medium' : 'text-muted-foreground'}`}>Все предметы</Link></li>
+                    <div className="space-y-3 mt-2">
+                      <Link
+                        href="/catalog"
+                        onClick={() => setSelectedCategories([])}
+                        className="inline-block text-sm font-light leading-none hover:text-muted-foreground transition-colors"
+                      >
+                        Все предметы
+                      </Link>
                       {catalogCategories.map(category => (
-                        <li key={category.slug}>
-                          <Link
-                            href={`/catalog/${category.slug}`}
-                            className={`hover:text-muted-foreground transition-colors ${categoryFilter === category.slug ? 'font-medium' : 'text-muted-foreground'}`}
-                          >
+                        <div key={category.slug} className="flex items-center space-x-3">
+                          <Checkbox
+                            id={`category-${category.slug}`}
+                            checked={
+                              selectedCategories.includes(category.slug)
+                              || (categoryFilter === category.slug && selectedCategories.length === 0)
+                            }
+                            onCheckedChange={() => toggleCategory(category.slug)}
+                            className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+                          />
+                          <Label htmlFor={`category-${category.slug}`} className="text-sm font-light cursor-pointer leading-none">
                             {category.label}
-                          </Link>
-                        </li>
+                          </Label>
+                        </div>
                       ))}
-                    </ul>
+                    </div>
                   </AccordionContent>
                 </AccordionItem>
 
