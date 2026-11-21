@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useLocation } from 'wouter';
+import { useLocation } from 'wouter';
 import { Layout } from '@/components/layout';
 import { ProductCard } from '@/components/product-card';
 import products, { type Product } from '@/data/products';
@@ -303,13 +303,20 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                   <AccordionTrigger className="font-serif text-lg hover:no-underline">Категории</AccordionTrigger>
                   <AccordionContent>
                     <div className="space-y-3 mt-2">
-                      <Link
-                        href="/catalog"
-                        onClick={() => setSelectedCategories([])}
-                        className="inline-block text-sm font-light leading-none hover:text-muted-foreground transition-colors"
-                      >
-                        Все предметы
-                      </Link>
+                      <div className="flex items-center space-x-3">
+                        <Checkbox
+                          id="category-all"
+                          checked={selectedCategories.length === 0 && !categoryFilter}
+                          onCheckedChange={() => {
+                            setSelectedCategories([]);
+                            setLocation('/catalog');
+                          }}
+                          className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+                        />
+                        <Label htmlFor="category-all" className="text-sm font-light cursor-pointer leading-none">
+                          Все предметы
+                        </Label>
+                      </div>
                       {catalogCategories.map(category => (
                         <div key={category.slug} className="flex items-center space-x-3">
                           <Checkbox
