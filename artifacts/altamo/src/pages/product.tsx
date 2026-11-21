@@ -62,7 +62,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                     className={`aspect-[4/5] overflow-hidden border-2 transition-colors ${activeImg === i ? 'border-primary' : 'border-transparent'} bg-muted`}
                     aria-label={`Фото ${i + 1}`}
                   >
-                    <img src={src} alt="" className="w-full h-full object-cover" />
+                    <img src={src} alt="" className="w-full h-full object-contain" />
                   </button>
                 ))}
               </div>
