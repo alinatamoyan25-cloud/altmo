@@ -3,8 +3,8 @@ name: ALTAMO Product Photo Fidelity
 description: User preference for preserving quality when preparing ALTAMO product photos.
 ---
 
-For ALTAMO product photos, preserve the uploaded resolution when preparing catalog images. Crop to the agreed aspect ratio without downsampling unless the user asks for resizing.
+For ALTAMO product photos, keep uploaded originals at full resolution and 3:4. Show the complete 3:4 image in the main product viewer; display 4:5 thumbnails cropped with object-fit cover. Do not alter or downsample the source files unless the user asks.
 
-**Why:** The user said image quality is important and questioned reducing the uploaded photo resolution.
+**Why:** The user wants full-resolution 3:4 uploads, while choosing a separate 4:5 crop only for small gallery thumbnails.
 
-**How to apply:** When a product photo needs a new aspect ratio, crop the source at full resolution, keep the original unchanged, and update the catalog to use the crop.
+**How to apply:** Preserve each original file. Keep the primary product image at 3:4 with the whole photo visible, and use a 4:5 thumbnail frame with visual cropping only.
