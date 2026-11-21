@@ -3,8 +3,8 @@ name: ALTAMO Product Photo Fidelity
 description: User preference for preserving quality when preparing ALTAMO product photos.
 ---
 
-For ALTAMO product photos, keep uploaded originals at full resolution and 3:4. Show the complete 3:4 image in the main product viewer; display 4:5 thumbnails cropped with object-fit cover. Do not alter or downsample the source files unless the user asks.
+For ALTAMO product photos, preserve uploaded originals at full resolution. Use a 3:4 main-image frame and 4:5 thumbnail frames; fill both frames with visual cropping only. Do not alter or downsample source files unless the user asks.
 
-**Why:** The user wants full-resolution 3:4 uploads, while choosing a separate 4:5 crop only for small gallery thumbnails.
+**Why:** The user wants the main viewer and thumbnails to use different display ratios while preserving source quality; actual uploaded files may have different ratios.
 
-**How to apply:** Preserve each original file. Keep the primary product image at 3:4 with the whole photo visible, and use a 4:5 thumbnail frame with visual cropping only.
+**How to apply:** Keep originals unchanged. Use object-fit: cover in a 3:4 main frame and 4:5 thumbnail frames so neither shows letterboxing.
