@@ -186,7 +186,7 @@ const products: Product[] = [
     collection: 'Fasan',
     country: 'Не указана',
     description: 'Винтажная фарфоровая кофейная пара с декором Fasan.',
-    images: [fasanCoffeePairPhoto, fasanCoffeePairDetailPhoto, fasanCoffeePairLifestylePhoto],
+    images: [fasanCoffeePairDetailPhoto, fasanCoffeePairPhoto, fasanCoffeePairLifestylePhoto],
   },
 ];
 
