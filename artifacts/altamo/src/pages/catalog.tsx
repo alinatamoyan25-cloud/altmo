@@ -105,7 +105,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   const allBrands    = [...new Set(products.map(p => p.brand))];
   const allCollections = [...new Set(products.map(p => p.collection))];
   const allMaterials = [...new Set(products.flatMap(p => p.material))];
-  const allColors = [...new Set(products.flatMap(p => p.color.split(',').map(formatColorName)))];
+  const allColors = [...new Set(products.flatMap(p => p.color.map(formatColorName)))];
   const allCountries = [...new Set(products.map(p => p.country))];
   const selectedCollectionDescription = selectedCollections.length === 1
     ? collectionDescriptions[selectedCollections[0]]
@@ -155,7 +155,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     if (selectedCollections.length > 0 && !selectedCollections.includes(p.collection)) return false;
     if (selectedMaterials.length > 0 && !selectedMaterials.some(m => p.material.includes(m))) return false;
     if (selectedColors.length > 0) {
-      const productColors = p.color.split(',').map(formatColorName);
+      const productColors = p.color.map(formatColorName);
       if (!selectedColors.some(color => productColors.includes(color))) return false;
     }
     if (selectedCountries.length > 0 && !selectedCountries.includes(p.country)) return false;

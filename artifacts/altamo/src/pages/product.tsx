@@ -141,7 +141,13 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 </div>
                 <div className="flex justify-between border-b border-border/50 pb-2">
                   <span className="text-muted-foreground">Цвет</span>
-                  <span>{product.color}</span>
+                  <div className="flex flex-wrap justify-end gap-2">
+                    {product.color.map(color => (
+                      <span key={color} className="rounded-sm border border-border/60 px-2 py-0.5 text-xs">
+                        {color}
+                      </span>
+                    ))}
+                  </div>
                 </div>
                 <div className="flex justify-between border-b border-border/50 pb-2">
                   <span className="text-muted-foreground">Страна</span>

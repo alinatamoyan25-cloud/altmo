@@ -1,4 +1,5 @@
 - [ALTAMO Brand Fonts](brand-fonts.md) — фирменные TTF-шрифты (AltamoCormorant Light/Medium, AltamoForum); иерархия и @font-face в index.css
 - [ALTAMO Product Photo Fidelity](product-photo-fidelity.md) — сохранять исходное разрешение фото товаров при обрезке, не уменьшать без согласования
 - [ALTAMO Product Entry Updates](product-entry-updates.md) — менять только тип товара и сообщённую меру; не менять остальные поля или придумывать цены
+- [ALTAMO Product Colors](product-colors.md) — хранить и фильтровать каждый цвет отдельно; не объединять разные цвета в одну настройку
 - [ALTAMO Catalog Category Order](catalog-category-order.md) — сохранять порядок категорий в той последовательности, в которой пользователь перечислил их

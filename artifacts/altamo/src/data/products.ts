@@ -27,7 +27,7 @@ export type Product = {
   subcategory: string;
   price: number | null;
   material: string;
-  color: string;
+  color: string[];
   collection: string;
   country: string;
   description: string;
@@ -44,7 +44,7 @@ const products: Product[] = [
     subcategory: 'Чайные пары',
     price: 0,
     material: 'Фарфор',
-    color: 'Молочный, белый и зелёный',
+    color: ['Молочный', 'Зелёный'],
     collection: 'Винтажная коллекция',
     country: 'Не указана',
     description: 'Винтажная фарфоровая чайная пара с контрастным чёрным цветочным орнаментом и пейзажным медальоном.',
@@ -59,7 +59,7 @@ const products: Product[] = [
     subcategory: 'Чайники',
     price: 0,
     material: 'Фарфор',
-    color: 'Молочный, белый и зелёный',
+    color: ['Молочный', 'Зелёный'],
     collection: 'Винтажная коллекция',
     country: 'Не указана',
     description: 'Винтажный фарфоровый чайник с декором Burgenland.',
@@ -74,7 +74,7 @@ const products: Product[] = [
     subcategory: 'Рулетницы',
     price: 4700,
     material: 'Фарфор',
-    color: 'Молочный, белый и зелёный',
+    color: ['Молочный', 'Зелёный'],
     collection: 'Burgenland',
     country: 'Не указана',
     description: 'Винтажная фарфоровая рулетница с декором Burgenland.',
@@ -89,7 +89,7 @@ const products: Product[] = [
     subcategory: 'Сахарницы',
     price: 4900,
     material: 'Фарфор',
-    color: 'Молочный, белый и зелёный',
+    color: ['Молочный', 'Зелёный'],
     collection: 'Burgenland',
     country: 'Не указана',
     description: 'Винтажная фарфоровая сахарница с крышкой и декором Burgenland.',
@@ -104,7 +104,7 @@ const products: Product[] = [
     subcategory: 'Тарелки',
     price: 4500,
     material: 'Фарфор',
-    color: 'Молочный, белый и зелёный',
+    color: ['Молочный', 'Зелёный'],
     collection: 'Burgenland',
     country: 'Не указана',
     description: 'Винтажная фарфоровая тарелка с декором Burgenland.',
@@ -119,7 +119,7 @@ const products: Product[] = [
     subcategory: 'Кувшины',
     price: 4300,
     material: 'Фарфор',
-    color: 'Молочный, белый и зелёный',
+    color: ['Молочный', 'Зелёный'],
     collection: 'Burgenland',
     country: 'Не указана',
     description: 'Винтажный фарфоровый кувшин с декором Burgenland.',
@@ -134,7 +134,7 @@ const products: Product[] = [
     subcategory: 'Блюда',
     price: 4800,
     material: 'Фарфор',
-    color: 'Молочный, белый и зелёный',
+    color: ['Молочный', 'Зелёный'],
     collection: 'Burgenland',
     country: 'Не указана',
     description: 'Винтажное прямоугольное фарфоровое блюдо с декором Burgenland.',
@@ -149,7 +149,7 @@ const products: Product[] = [
     subcategory: 'Блюда',
     price: 4400,
     material: 'Фарфор',
-    color: 'Молочный, белый и зелёный',
+    color: ['Молочный', 'Зелёный'],
     collection: 'Burgenland',
     country: 'Не указана',
     description: 'Винтажное круглое фарфоровое блюдо с декором Burgenland.',
@@ -164,7 +164,7 @@ const products: Product[] = [
     subcategory: 'Подставки для яиц',
     price: 4000,
     material: 'Фарфор',
-    color: 'Молочный, белый и зелёный',
+    color: ['Молочный', 'Зелёный'],
     collection: 'Burgenland',
     country: 'Не указана',
     description: 'Винтажная фарфоровая подставка для яйца на ножке с декором Burgenland.',
