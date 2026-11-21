@@ -7,6 +7,15 @@ import jugPhoto from '@assets/IMG_9141_1795211865843.jpeg';
 import rectangularDishPhoto from '@assets/IMG_9111_1795211865843.jpeg';
 import roundDishPhoto from '@assets/IMG_9136_1795211865843.jpeg';
 import eggCupPhoto from '@assets/IMG_9143_1795211865843.jpeg';
+import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
+import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
+import sugarBowlDetailPhoto from '@assets/IMG_9106_1795251964414.jpeg';
+import rouladeTrayDetailPhoto from '@assets/IMG_9109_1795251964414.jpeg';
+import plateDetailPhoto from '@assets/IMG_9139_1795251964414.jpeg';
+import plateCloseupPhoto from '@assets/IMG_9140_1795251964414.jpeg';
+import milkJugDetailPhoto from '@assets/IMG_9142_1795251964414.jpeg';
+import butterDishDetailPhoto from '@assets/IMG_9131_1795251964414.jpeg';
+import dishDetailPhoto from '@assets/IMG_9134_1795251964414.jpeg';
 
 export type Product = {
   id: string;
@@ -39,7 +48,7 @@ const products: Product[] = [
     collection: 'Винтажная коллекция',
     country: 'Не указана',
     description: 'Винтажная фарфоровая чайная пара с контрастным чёрным цветочным орнаментом и пейзажным медальоном.',
-    images: [darkFloralTeaSetPhoto],
+    images: [darkFloralTeaSetPhoto, teaPairDetailPhoto],
   },
   {
     id: '11',
@@ -54,7 +63,7 @@ const products: Product[] = [
     collection: 'Винтажная коллекция',
     country: 'Не указана',
     description: 'Винтажный фарфоровый чайник с декором Burgenland.',
-    images: [darkFloralTeaPotPhoto],
+    images: [darkFloralTeaPotPhoto, teapotDetailPhoto],
   },
   {
     id: '12',
@@ -69,7 +78,7 @@ const products: Product[] = [
     collection: 'Burgenland',
     country: 'Не указана',
     description: 'Винтажная фарфоровая рулетница с декором Burgenland.',
-    images: [ovalPlatterPhoto],
+    images: [ovalPlatterPhoto, rouladeTrayDetailPhoto],
   },
   {
     id: '13',
@@ -84,7 +93,7 @@ const products: Product[] = [
     collection: 'Burgenland',
     country: 'Не указана',
     description: 'Винтажная фарфоровая сахарница с крышкой и декором Burgenland.',
-    images: [sugarBowlPhoto],
+    images: [sugarBowlPhoto, sugarBowlDetailPhoto],
   },
   {
     id: '14',
@@ -99,7 +108,7 @@ const products: Product[] = [
     collection: 'Burgenland',
     country: 'Не указана',
     description: 'Винтажная фарфоровая тарелка с декором Burgenland.',
-    images: [platePhoto],
+    images: [platePhoto, plateDetailPhoto, plateCloseupPhoto],
   },
   {
     id: '15',
@@ -114,7 +123,7 @@ const products: Product[] = [
     collection: 'Burgenland',
     country: 'Не указана',
     description: 'Винтажный фарфоровый кувшин с декором Burgenland.',
-    images: [jugPhoto],
+    images: [jugPhoto, milkJugDetailPhoto],
   },
   {
     id: '16',
@@ -129,7 +138,7 @@ const products: Product[] = [
     collection: 'Burgenland',
     country: 'Не указана',
     description: 'Винтажное прямоугольное фарфоровое блюдо с декором Burgenland.',
-    images: [rectangularDishPhoto],
+    images: [rectangularDishPhoto, butterDishDetailPhoto],
   },
   {
     id: '17',
@@ -144,7 +153,7 @@ const products: Product[] = [
     collection: 'Burgenland',
     country: 'Не указана',
     description: 'Винтажное круглое фарфоровое блюдо с декором Burgenland.',
-    images: [roundDishPhoto],
+    images: [roundDishPhoto, dishDetailPhoto],
   },
   {
     id: '18',
