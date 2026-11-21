@@ -9,13 +9,13 @@ import roundDishPhoto from '@assets/5_IMG_9136_1795266587131.jpeg';
 import eggCupPhoto from '@assets/IMG_9143_1795266843307.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
-import sugarBowlDetailPhoto from '@assets/IMG_9106_1795251964414.jpeg';
-import rouladeTrayDetailPhoto from '@assets/IMG_9109_1795251964414.jpeg';
-import plateDetailPhoto from '@assets/IMG_9139_1795251964414.jpeg';
-import plateCloseupPhoto from '@assets/IMG_9140_1795251964414.jpeg';
-import milkJugDetailPhoto from '@assets/IMG_9142_1795251964414.jpeg';
-import butterDishDetailPhoto from '@assets/IMG_9131_1795251964414.jpeg';
-import dishDetailPhoto from '@assets/IMG_9134_1795251964414.jpeg';
+import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
+import rouladeTrayDetailPhoto from '@assets/IMG_9109_1795268103386.jpeg';
+import plateDetailPhoto from '@assets/IMG_9139_1795268103386.jpeg';
+import plateCloseupPhoto from '@assets/IMG_9140_1795268103386.jpeg';
+import milkJugDetailPhoto from '@assets/IMG_9142_1795268103386.jpeg';
+import butterDishDetailPhoto from '@assets/IMG_9131_1795268103386.jpeg';
+import dishDetailPhoto from '@assets/IMG_9134_1795268103386.jpeg';
 
 export type Product = {
   id: string;
