@@ -16,6 +16,9 @@ import plateCloseupPhoto from '@assets/IMG_9140_1795268103386.jpeg';
 import milkJugDetailPhoto from '@assets/IMG_9142_1795268103386.jpeg';
 import butterDishDetailPhoto from '@assets/IMG_9131_1795268103386.jpeg';
 import dishDetailPhoto from '@assets/IMG_9134_1795268103386.jpeg';
+import fasanCoffeePairPhoto from '@assets/IMG_9187_1795272980631.jpeg';
+import fasanCoffeePairDetailPhoto from '@assets/IMG_9184_1795272980631.jpeg';
+import fasanCoffeePairLifestylePhoto from '@assets/IMG_9186_1795272980631.jpeg';
 
 export type Product = {
   id: string;
@@ -169,6 +172,21 @@ const products: Product[] = [
     country: 'Не указана',
     description: 'Винтажная фарфоровая подставка для яйца на ножке с декором Burgenland.',
     images: [eggCupPhoto],
+  },
+  {
+    id: '19',
+    name: 'Кофейная пара · Fasan',
+    brand: 'VILLEROY & BOCH',
+    volume: '150 мл',
+    category: 'Посуда',
+    subcategory: 'Кофейные пары',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажная фарфоровая кофейная пара с декором Fasan.',
+    images: [fasanCoffeePairPhoto, fasanCoffeePairDetailPhoto, fasanCoffeePairLifestylePhoto],
   },
 ];
 
