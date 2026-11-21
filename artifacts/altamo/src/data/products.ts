@@ -133,9 +133,9 @@ const products: Product[] = [
   },
   {
     id: '17',
-    name: 'Тарелка · Burgenland',
+    name: 'Блюдо · Burgenland',
     brand: 'VILLEROY & BOCH',
-    dimensions: '19 см',
+    dimensions: '28 см',
     category: 'Посуда',
     subcategory: 'Блюда',
     price: 4400,
