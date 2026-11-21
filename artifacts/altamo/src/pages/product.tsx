@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useLocation } from 'wouter';
 import { Layout } from '@/components/layout';
 import products from '@/data/products';
+import { collectionDescriptions } from '@/data/collections';
 import { Button } from '@/components/ui/button';
 import { useShop } from '@/hooks/use-shop';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -85,6 +86,16 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
             <p className="text-foreground/80 leading-relaxed font-light mb-10">
               {product.description}
             </p>
+            {collectionDescriptions[product.collection] && (
+              <section className="mb-10" aria-labelledby="product-collection-description-title">
+                <h2 id="product-collection-description-title" className="font-serif text-2xl mb-3">
+                  Коллекция {product.collection}
+                </h2>
+                <p className="text-sm leading-7 font-light text-muted-foreground">
+                  {collectionDescriptions[product.collection]}
+                </p>
+              </section>
+            )}
 
             <div className="flex gap-4 mb-12">
               <Button 
