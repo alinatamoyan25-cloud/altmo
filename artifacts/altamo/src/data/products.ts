@@ -75,6 +75,7 @@ const products: Product[] = [
     id: '13',
     name: 'Сахарница · Burgenland',
     brand: 'VILLEROY & BOCH',
+    volume: '230 мл',
     category: 'Посуда',
     subcategory: 'Сахарницы',
     price: 4900,
@@ -102,8 +103,9 @@ const products: Product[] = [
   },
   {
     id: '15',
-    name: 'Кувшин · Burgenland',
+    name: 'Молочник · Burgenland',
     brand: 'VILLEROY & BOCH',
+    volume: '400 мл',
     category: 'Посуда',
     subcategory: 'Кувшины',
     price: 4300,
@@ -116,7 +118,7 @@ const products: Product[] = [
   },
   {
     id: '16',
-    name: 'Блюдо с ушками · Burgenland',
+    name: 'Блюдо · Burgenland',
     brand: 'VILLEROY & BOCH',
     dimensions: '28 см',
     category: 'Посуда',
@@ -131,8 +133,9 @@ const products: Product[] = [
   },
   {
     id: '17',
-    name: 'Блюдо круглое · Burgenland',
+    name: 'Тарелка · Burgenland',
     brand: 'VILLEROY & BOCH',
+    dimensions: '19 см',
     category: 'Посуда',
     subcategory: 'Блюда',
     price: 4400,
