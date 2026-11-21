@@ -6,7 +6,7 @@ import platePhoto from '@assets/4_IMG_9138_1795266587131.jpeg';
 import jugPhoto from '@assets/1_IMG_9141_1795266587131.jpeg';
 import rectangularDishPhoto from '@assets/2_IMG_9111_1795266587131.jpeg';
 import roundDishPhoto from '@assets/5_IMG_9136_1795266587131.jpeg';
-import eggCupPhoto from '@assets/0_IMG_9143_1795266587130.jpeg';
+import eggCupPhoto from '@assets/IMG_9143_1795266843307.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795251964414.jpeg';
