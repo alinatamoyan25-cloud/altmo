@@ -140,6 +140,10 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   <span>{product.material}</span>
                 </div>
                 <div className="flex justify-between border-b border-border/50 pb-2">
+                  <span className="text-muted-foreground">Цвет</span>
+                  <span>{product.color}</span>
+                </div>
+                <div className="flex justify-between border-b border-border/50 pb-2">
                   <span className="text-muted-foreground">Страна</span>
                   <span>{product.country}</span>
                 </div>
