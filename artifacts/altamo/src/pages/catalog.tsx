@@ -12,6 +12,33 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Grid2X2, Rows3, Search, X } from 'lucide-react';
 
 type CatalogView = 'large' | 'compact';
+type CatalogCategory = {
+  slug: string;
+  label: string;
+  subcategories: string[];
+  productCategories?: string[];
+  productNameIncludes?: string[];
+};
+
+const catalogCategories: CatalogCategory[] = [
+  { slug: 'tea-coffee-pairs-trios', label: 'Чайные пары / Кофейные пары / Трио', subcategories: ['Чайные пары', 'Кофейные пары', 'Трио'] },
+  { slug: 'teapots', label: 'Чайники', subcategories: ['Чайники'] },
+  { slug: 'dishes', label: 'Блюда', subcategories: ['Блюда'] },
+  { slug: 'plates', label: 'Тарелки', subcategories: ['Тарелки'] },
+  { slug: 'sugar-bowls', label: 'Сахарницы', subcategories: ['Сахарницы'] },
+  { slug: 'milk-jugs', label: 'Молочники', subcategories: ['Молочники', 'Кувшины'], productNameIncludes: ['молочник'] },
+  { slug: 'soup-tureens', label: 'Супницы', subcategories: ['Супницы'] },
+  { slug: 'candlesticks', label: 'Подсвечники', subcategories: ['Подсвечники'] },
+  { slug: 'salad-bowls', label: 'Салатники', subcategories: ['Салатники'] },
+  { slug: 'glassware', label: 'Бокалы / Стопки / Рюмки', subcategories: ['Бокалы', 'Стопки', 'Рюмки'] },
+  { slug: 'cutlery', label: 'Приборы', subcategories: ['Приборы'] },
+  { slug: 'vases', label: 'Вазы', subcategories: ['Вазы'] },
+  { slug: 'decor', label: 'Декор', subcategories: ['Декор'], productCategories: ['Декор'] },
+  { slug: 'tiered-stands', label: 'Этажерки', subcategories: ['Этажерки'] },
+  { slug: 'butter-dishes', label: 'Масленки', subcategories: ['Масленки'], productNameIncludes: ['для масла'] },
+  { slug: 'trays', label: 'Подносы', subcategories: ['Подносы'] },
+];
+
 const catalogViewStorageKey = 'altamo-catalog-view';
 
 function formatColorName(color: string) {
@@ -51,6 +78,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   const [selectedCountries, setSelectedCountries] = useState<string[]>([]);
   const [minPrice, setMinPrice]                   = useState('');
   const [maxPrice, setMaxPrice]                   = useState('');
+  const selectedCatalogCategory = catalogCategories.find(category => category.slug === categoryFilter);
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -83,7 +111,20 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   }
 
   const filteredProducts = products.filter(p => {
-    if (categoryFilter && p.category.toLowerCase() !== categoryFilter.toLowerCase() && p.subcategory.toLowerCase() !== categoryFilter.toLowerCase()) return false;
+    if (categoryFilter && selectedCatalogCategory) {
+      const matchesSubcategory = selectedCatalogCategory.subcategories.some(
+        subcategory => subcategory.toLowerCase() === p.subcategory.toLowerCase(),
+      );
+      const matchesProductCategory = selectedCatalogCategory.productCategories?.some(
+        category => category.toLowerCase() === p.category.toLowerCase(),
+      ) ?? false;
+      const matchesProductName = selectedCatalogCategory.productNameIncludes?.some(
+        phrase => p.name.toLowerCase().includes(phrase.toLowerCase()),
+      ) ?? false;
+      if (!matchesSubcategory && !matchesProductCategory && !matchesProductName) return false;
+    } else if (categoryFilter && p.category.toLowerCase() !== categoryFilter.toLowerCase() && p.subcategory.toLowerCase() !== categoryFilter.toLowerCase()) {
+      return false;
+    }
     if (search && !p.name.toLowerCase().includes(search.toLowerCase()) && !p.brand.toLowerCase().includes(search.toLowerCase())) return false;
     if (selectedBrands.length > 0 && !selectedBrands.includes(p.brand)) return false;
     if (selectedCollections.length > 0 && !selectedCollections.includes(p.collection)) return false;
@@ -132,7 +173,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 md:mb-12 gap-6 pb-4 md:pb-6 border-b border-border">
             <div>
               <h1 className="font-serif text-5xl">
-                {categoryFilter ? categoryFilter.charAt(0).toUpperCase() + categoryFilter.slice(1) : 'Все предметы'}
+                {selectedCatalogCategory?.label ?? (categoryFilter ? categoryFilter.charAt(0).toUpperCase() + categoryFilter.slice(1) : 'Все предметы')}
               </h1>
             </div>
 
@@ -234,8 +275,16 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                   <AccordionContent>
                     <ul className="space-y-3 text-sm font-light mt-2">
                       <li><Link href="/catalog" className={`hover:text-muted-foreground transition-colors ${!categoryFilter ? 'font-medium' : 'text-muted-foreground'}`}>Все предметы</Link></li>
-                      <li><Link href="/catalog/посуда" className={`hover:text-muted-foreground transition-colors ${categoryFilter === 'посуда' ? 'font-medium' : 'text-muted-foreground'}`}>Посуда</Link></li>
-                      <li><Link href="/catalog/декор" className={`hover:text-muted-foreground transition-colors ${categoryFilter === 'декор' ? 'font-medium' : 'text-muted-foreground'}`}>Декор</Link></li>
+                      {catalogCategories.map(category => (
+                        <li key={category.slug}>
+                          <Link
+                            href={`/catalog/${category.slug}`}
+                            className={`hover:text-muted-foreground transition-colors ${categoryFilter === category.slug ? 'font-medium' : 'text-muted-foreground'}`}
+                          >
+                            {category.label}
+                          </Link>
+                        </li>
+                      ))}
                     </ul>
                   </AccordionContent>
                 </AccordionItem>
