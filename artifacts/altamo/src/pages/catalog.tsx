@@ -3,6 +3,7 @@ import { Link } from 'wouter';
 import { Layout } from '@/components/layout';
 import { ProductCard } from '@/components/product-card';
 import products from '@/data/products';
+import { collectionDescriptions } from '@/data/collections';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -62,6 +63,9 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   const allMaterials = [...new Set(products.flatMap(p => p.material))];
   const allColors = [...new Set(products.flatMap(p => p.color.split(',').map(formatColorName)))];
   const allCountries = [...new Set(products.map(p => p.country))];
+  const selectedCollectionDescription = selectedCollections.length === 1
+    ? collectionDescriptions[selectedCollections[0]]
+    : undefined;
   const hasActiveFilters = Boolean(
     categoryFilter
     || search
@@ -368,6 +372,16 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
             </aside>
 
             <div className="flex-1">
+              {selectedCollectionDescription && (
+                <section className="mb-10 max-w-3xl" aria-labelledby="collection-description-title">
+                  <h2 id="collection-description-title" className="font-serif text-3xl mb-3">
+                    {selectedCollections[0]}
+                  </h2>
+                  <p className="text-sm leading-7 font-light text-muted-foreground">
+                    {selectedCollectionDescription}
+                  </p>
+                </section>
+              )}
               {filteredProducts.length > 0 ? (
                 <div className={catalogView === 'large'
                   ? 'grid grid-cols-1 gap-y-14'
