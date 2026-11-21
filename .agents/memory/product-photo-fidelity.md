@@ -3,8 +3,8 @@ name: ALTAMO Product Photo Fidelity
 description: User preference for preserving quality when preparing ALTAMO product photos.
 ---
 
-For ALTAMO product photos, preserve uploaded originals at full resolution and do not crop or zoom them. Show the whole photo in the 3:4 main frame and in 4:5 thumbnail frames, even if aspect-ratio differences leave empty space.
+For ALTAMO product photos, preserve uploaded originals at full resolution. Show the entire original in 3:4 catalog cards and the 3:4 main viewer without cropping, zooming, color blending, or dimming. Use compact square thumbnails that crop only their display to fill with no empty edges.
 
-**Why:** The user uploads finished 3:4 photos and wants them displayed unchanged in both the main viewer and thumbnails.
+**Why:** The user considers catalog-card and main-view photos primary images, not thumbnails; only the small gallery previews may be visually cropped.
 
-**How to apply:** Keep originals unchanged. Use object-fit: contain in both the 3:4 main frame and 4:5 thumbnail frames; do not use cover.
+**How to apply:** Keep originals unchanged. Use object-fit: contain in catalog cards and the 3:4 main frame; remove hover zoom and color overlays. Use object-fit: cover in square gallery thumbnails; clicking one must open its full original in the main viewer.

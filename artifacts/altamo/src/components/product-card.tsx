@@ -41,18 +41,14 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
       >
         <Link href={`/product/${product.id}`}>
           {imageUrl ? (
-            <motion.img
+            <img
               src={imageUrl}
               alt={product.name}
-              className="absolute inset-0 w-full h-full object-cover cursor-pointer"
-              style={{ mixBlendMode: 'multiply' }}
-              whileHover={{ scale: 1.06 }}
-              transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+              className="absolute inset-0 w-full h-full object-contain cursor-pointer"
             />
           ) : (
             <div className="absolute inset-0" />
           )}
-          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500 cursor-pointer" />
         </Link>
 
         <Button
