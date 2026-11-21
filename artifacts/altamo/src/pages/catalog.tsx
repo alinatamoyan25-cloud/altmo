@@ -23,20 +23,20 @@ type CatalogCategory = {
 const catalogCategories: CatalogCategory[] = [
   { slug: 'tea-coffee-pairs-trios', label: 'Чайные пары / Кофейные пары / Трио', subcategories: ['Чайные пары', 'Кофейные пары', 'Трио'] },
   { slug: 'teapots', label: 'Чайники', subcategories: ['Чайники'] },
-  { slug: 'dishes', label: 'Блюда', subcategories: ['Блюда'] },
-  { slug: 'plates', label: 'Тарелки', subcategories: ['Тарелки'] },
   { slug: 'sugar-bowls', label: 'Сахарницы', subcategories: ['Сахарницы'] },
   { slug: 'milk-jugs', label: 'Молочники', subcategories: ['Молочники', 'Кувшины'], productNameIncludes: ['молочник'] },
+  { slug: 'dishes', label: 'Блюда', subcategories: ['Блюда'] },
+  { slug: 'salad-bowls', label: 'Салатники', subcategories: ['Салатники'] },
+  { slug: 'plates', label: 'Тарелки', subcategories: ['Тарелки'] },
   { slug: 'soup-tureens', label: 'Супницы', subcategories: ['Супницы'] },
   { slug: 'candlesticks', label: 'Подсвечники', subcategories: ['Подсвечники'] },
-  { slug: 'salad-bowls', label: 'Салатники', subcategories: ['Салатники'] },
+  { slug: 'butter-dishes', label: 'Масленки', subcategories: ['Масленки'], productNameIncludes: ['для масла'] },
   { slug: 'glassware', label: 'Бокалы / Стопки / Рюмки', subcategories: ['Бокалы', 'Стопки', 'Рюмки'] },
   { slug: 'cutlery', label: 'Приборы', subcategories: ['Приборы'] },
+  { slug: 'tiered-stands', label: 'Этажерки', subcategories: ['Этажерки'] },
+  { slug: 'trays', label: 'Подносы', subcategories: ['Подносы'] },
   { slug: 'vases', label: 'Вазы', subcategories: ['Вазы'] },
   { slug: 'decor', label: 'Декор', subcategories: ['Декор'], productCategories: ['Декор'] },
-  { slug: 'tiered-stands', label: 'Этажерки', subcategories: ['Этажерки'] },
-  { slug: 'butter-dishes', label: 'Масленки', subcategories: ['Масленки'], productNameIncludes: ['для масла'] },
-  { slug: 'trays', label: 'Подносы', subcategories: ['Подносы'] },
 ];
 
 const catalogViewStorageKey = 'altamo-catalog-view';
