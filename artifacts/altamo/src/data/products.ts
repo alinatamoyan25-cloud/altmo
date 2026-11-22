@@ -41,7 +41,6 @@ import fasanSugarBowlDetailPhoto from '@assets/IMG_9199_1795369808929.jpeg';
 import fasanSugarBowlAdditionalPhoto from '@assets/IMG_9202_1795369808929.jpeg';
 import fasanSmallSaladBowlPrimaryPhoto from '@assets/IMG_9051_1795370521231.jpeg';
 import fasanSmallSaladBowlDetailPhoto from '@assets/070951E5-CD23-4B8A-A837-C6CC2A2E80C2_1795370964134.jpeg';
-import fasanSmallSaladBowlLifestylePhoto from '@assets/AC2C9155-4922-4E76-905E-29EB52136376_1795370964134.jpeg';
 
 export type Product = {
   id: string;
@@ -350,6 +349,22 @@ const products: Product[] = [
     images: [fasanSaltCellarsPrimaryPhoto, fasanSaltCellarsDetailPhoto, fasanSaltCellarsLifestylePhoto],
   },
   {
+    id: '27',
+    name: 'Салатник · Fasan',
+    brand: 'VILLEROY & BOCH',
+    length: '15 см',
+    width: '15 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажный фарфоровый салатник с декором Fasan.',
+    images: [fasanSmallSaladBowlPrimaryPhoto, fasanSmallSaladBowlDetailPhoto],
+  },
+  {
     id: '26',
     name: 'Сахарница · Fasan',
     brand: 'VILLEROY & BOCH',
@@ -363,22 +378,6 @@ const products: Product[] = [
     country: 'Не указана',
     description: 'Винтажная фарфоровая сахарница с декором Fasan.',
     images: [fasanSugarBowlPrimaryPhoto, fasanSugarBowlDetailPhoto, fasanSugarBowlAdditionalPhoto],
-  },
-  {
-    id: '27',
-    name: 'Салатник малый · Fasan',
-    brand: 'VILLEROY & BOCH',
-    length: '15 см',
-    width: '15 см',
-    category: 'Посуда',
-    subcategory: 'Салатники',
-    price: null,
-    material: 'Фарфор',
-    color: ['Молочный', 'Зелёный'],
-    collection: 'Fasan',
-    country: 'Не указана',
-    description: 'Винтажный малый фарфоровый салатник с декором Fasan.',
-    images: [fasanSmallSaladBowlPrimaryPhoto, fasanSmallSaladBowlDetailPhoto, fasanSmallSaladBowlLifestylePhoto],
   },
 ];
 
