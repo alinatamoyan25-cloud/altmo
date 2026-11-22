@@ -22,12 +22,13 @@ type CatalogCategory = {
 
 const catalogCategories: CatalogCategory[] = [
   { slug: 'tea-coffee-pairs-trios', label: 'Чайные пары / Кофейные пары / Трио', subcategories: ['Чайные пары', 'Кофейные пары', 'Трио'] },
-  { slug: 'teapots', label: 'Чайники', subcategories: ['Чайники'] },
+  { slug: 'teapots', label: 'Чайники/ Кофейники', subcategories: ['Чайники', 'Кофейники'] },
   { slug: 'sugar-bowls', label: 'Сахарницы', subcategories: ['Сахарницы'] },
   { slug: 'salt-cellars', label: 'Солонки', subcategories: ['Солонки'] },
   { slug: 'egg-cups', label: 'Пашотницы', subcategories: ['Пашотница'], productNameIncludes: ['пашотница'] },
   { slug: 'milk-jugs', label: 'Молочники', subcategories: ['Молочники', 'Кувшины'], productNameIncludes: ['молочник'] },
   { slug: 'dishes', label: 'Блюда', subcategories: ['Блюда'] },
+  { slug: 'sauceboats', label: 'Соусники', subcategories: ['Соусники'] },
   { slug: 'salad-bowls', label: 'Салатники', subcategories: ['Салатники'] },
   { slug: 'plates', label: 'Тарелки / Пиалы', subcategories: ['Тарелки', 'Пиалы'] },
   { slug: 'soup-tureens', label: 'Супницы', subcategories: ['Супницы'] },

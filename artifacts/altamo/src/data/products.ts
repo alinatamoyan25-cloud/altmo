@@ -70,6 +70,23 @@ import fasanSaltCellar37DetailPhoto from '@assets/IMG_9231_1795382553398.jpeg';
 import fasanPlatter36PrimaryPhoto from '@assets/IMG_9239_1795383482311.jpeg';
 import fasanPlatter36DetailPhoto from '@assets/IMG_9241_1795383482311.jpeg';
 import fasanPlatter36LifestylePhoto from '@assets/IMG_9240_1795383482311.jpeg';
+import fasanSauceboatPrimaryPhoto from '@assets/IMG_9254_1795383995463.jpeg';
+import fasanSauceboatDetailPhoto from '@assets/IMG_9215_1795383995463.jpeg';
+import fasanSauceboatLifestylePhoto from '@assets/IMG_9052_1795384007491.jpeg';
+import fasanSugarBowl100PrimaryPhoto from '@assets/IMG_9203_1795384303788.jpeg';
+import fasanSugarBowl100DetailPhoto from '@assets/IMG_9206_1795384303788.jpeg';
+import fasanSugarBowl100LifestylePhoto from '@assets/IMG_9205_1795384303788.jpeg';
+import fasanPlatter27PrimaryPhoto from '@assets/IMG_9261_1795384495721.jpeg';
+import fasanPlatter27DetailPhoto from '@assets/IMG_9262_1795384495721.jpeg';
+import fasanPlatter27LifestylePhoto from '@assets/IMG_9235_1795384495721.jpeg';
+import fasanSaladBowl22PrimaryPhoto from '@assets/IMG_9209_1795384666045.jpeg';
+import fasanSaladBowl22DetailPhoto from '@assets/IMG_9348_1795384666045.jpeg';
+import fasanSaladBowl22LifestylePhoto from '@assets/IMG_9051_1795384666045.jpeg';
+import fasanCoffeePotPrimaryPhoto from '@assets/IMG_9270_1795385119131.jpeg';
+import fasanCoffeePotDetailPhoto from '@assets/IMG_9265_1795385119131.jpeg';
+import fasanButterDish20PrimaryPhoto from '@assets/IMG_9210_1795385705697.jpeg';
+import fasanButterDish20DetailPhoto from '@assets/IMG_9211_1795385705698.jpeg';
+import fasanButterDish20LifestylePhoto from '@assets/IMG_9199_1795385705698.jpeg';
 
 export type Product = {
   id: string;
@@ -582,7 +599,100 @@ const products: Product[] = [
     collection: 'Fasan',
     country: 'Не указана',
     description: 'Винтажное фарфоровое блюдо с декором Fasan.',
-    images: [fasanPlatter36PrimaryPhoto, fasanPlatter36DetailPhoto, fasanPlatter36LifestylePhoto],
+    images: [fasanPlatter36LifestylePhoto, fasanPlatter36DetailPhoto, fasanPlatter36PrimaryPhoto],
+  },
+  {
+    id: '39',
+    name: 'Соусник · Fasan',
+    brand: 'VILLEROY & BOCH',
+    volume: '300 мл',
+    category: 'Посуда',
+    subcategory: 'Соусники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажный фарфоровый соусник с декором Fasan.',
+    images: [fasanSauceboatPrimaryPhoto, fasanSauceboatDetailPhoto, fasanSauceboatLifestylePhoto],
+  },
+  {
+    id: '40',
+    name: 'Сахарница · Fasan',
+    brand: 'VILLEROY & BOCH',
+    volume: '100 мл',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажная фарфоровая сахарница с декором Fasan.',
+    images: [fasanSugarBowl100LifestylePhoto, fasanSugarBowl100DetailPhoto, fasanSugarBowl100PrimaryPhoto],
+  },
+  {
+    id: '41',
+    name: 'Блюдо · Fasan',
+    brand: 'VILLEROY & BOCH',
+    diameter: '27 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажное фарфоровое блюдо с декором Fasan.',
+    images: [fasanPlatter27DetailPhoto, fasanPlatter27PrimaryPhoto, fasanPlatter27LifestylePhoto],
+  },
+  {
+    id: '42',
+    name: 'Салатник · Fasan',
+    brand: 'VILLEROY & BOCH',
+    length: '22 см',
+    width: '22 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажный фарфоровый салатник с декором Fasan.',
+    images: [fasanSaladBowl22DetailPhoto, fasanSaladBowl22PrimaryPhoto, fasanSaladBowl22LifestylePhoto],
+  },
+  {
+    id: '43',
+    name: 'Кофейник · Fasan',
+    brand: 'VILLEROY & BOCH',
+    volume: '320 мл',
+    height: '10 см',
+    category: 'Посуда',
+    subcategory: 'Кофейники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажный фарфоровый кофейник с декором Fasan.',
+    images: [fasanCoffeePotPrimaryPhoto, fasanCoffeePotDetailPhoto],
+  },
+  {
+    id: '44',
+    name: 'Блюдо для масла · Fasan',
+    brand: 'VILLEROY & BOCH',
+    length: '20 см',
+    width: '16 см',
+    category: 'Посуда',
+    subcategory: 'Масленки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажное фарфоровое блюдо для масла с декором Fasan.',
+    images: [fasanButterDish20PrimaryPhoto, fasanButterDish20DetailPhoto, fasanButterDish20LifestylePhoto],
   },
 ];
 
