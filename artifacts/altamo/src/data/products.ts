@@ -26,6 +26,7 @@ import fasanTeapotPrimaryPhoto from '@assets/IMG_9265_1795364137305.jpeg';
 import fasanTeapotDetailPhoto from '@assets/IMG_9189_1795364137305.jpeg';
 import fasanBouillonPairPrimaryPhoto from '@assets/IMG_9242_1795364816297.jpeg';
 import fasanBouillonPairDetailPhoto from '@assets/IMG_9258_1795364816297.jpeg';
+import fasanBouillonPairAdditionalPhoto from '@assets/IMG_9259_1795365343949.jpeg';
 import fasanCandlestickPrimaryPhoto from '@assets/IMG_9055_1795365171057.jpeg';
 import fasanCandlestickDetailPhoto from '@assets/IMG_9250_1795365171057.jpeg';
 
@@ -288,7 +289,7 @@ const products: Product[] = [
     collection: 'Fasan',
     country: 'Не указана',
     description: 'Винтажная фарфоровая бульонная пара с декором Fasan.',
-    images: [fasanBouillonPairPrimaryPhoto, fasanBouillonPairDetailPhoto],
+    images: [fasanBouillonPairPrimaryPhoto, fasanBouillonPairDetailPhoto, fasanBouillonPairAdditionalPhoto],
   },
   {
     id: '23',
