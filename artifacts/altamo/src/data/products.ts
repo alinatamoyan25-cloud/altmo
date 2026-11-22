@@ -268,7 +268,7 @@ const products: Product[] = [
     collection: 'Fasan',
     country: 'Не указана',
     description: 'Винтажный фарфоровый чайник с декором Fasan.',
-    images: [fasanTeapotPrimaryPhoto, fasanTeapotDetailPhoto],
+    images: [fasanTeapotDetailPhoto, fasanTeapotPrimaryPhoto],
   },
 ];
 
