@@ -63,8 +63,10 @@ import fasanMilkJugLifestylePhoto from '@assets/IMG_9278_1795381230578.jpeg';
 import fasanMilkJug150PrimaryPhoto from '@assets/IMG_9274_1795381303212.jpeg';
 import fasanMilkJug150DetailPhoto from '@assets/IMG_9199_1795381303212.jpeg';
 import fasanMilkJug150LifestylePhoto from '@assets/IMG_9275_1795381303212.jpeg';
-import fasanSaladBowl18PrimaryPhoto from '@assets/070951E5-CD23-4B8A-A837-C6CC2A2E80C2_1795381930583.jpeg';
+import fasanSaladBowl18PrimaryPhoto from '@assets/IMG_9219_1795382402682.jpeg';
 import fasanSaladBowl18DetailPhoto from '@assets/IMG_9228_1795381930583.jpeg';
+import fasanSaltCellar37PrimaryPhoto from '@assets/IMG_9232_1795382553398.jpeg';
+import fasanSaltCellar37DetailPhoto from '@assets/IMG_9231_1795382553398.jpeg';
 
 export type Product = {
   id: string;
@@ -542,6 +544,21 @@ const products: Product[] = [
     country: 'Не указана',
     description: 'Винтажный фарфоровый салатник с декором Fasan.',
     images: [fasanSaladBowl18PrimaryPhoto, fasanSaladBowl18DetailPhoto],
+  },
+  {
+    id: '37',
+    name: 'Солонка · Fasan',
+    brand: 'VILLEROY & BOCH',
+    height: '8 см',
+    category: 'Посуда',
+    subcategory: 'Солонки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажная фарфоровая солонка с декором Fasan.',
+    images: [fasanSaltCellar37PrimaryPhoto, fasanSaltCellar37DetailPhoto],
   },
 ];
 
