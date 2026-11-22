@@ -67,6 +67,9 @@ import fasanSaladBowl18PrimaryPhoto from '@assets/IMG_9219_1795382402682.jpeg';
 import fasanSaladBowl18DetailPhoto from '@assets/IMG_9228_1795381930583.jpeg';
 import fasanSaltCellar37PrimaryPhoto from '@assets/IMG_9232_1795382553398.jpeg';
 import fasanSaltCellar37DetailPhoto from '@assets/IMG_9231_1795382553398.jpeg';
+import fasanPlatter36PrimaryPhoto from '@assets/IMG_9239_1795383482311.jpeg';
+import fasanPlatter36DetailPhoto from '@assets/IMG_9241_1795383482311.jpeg';
+import fasanPlatter36LifestylePhoto from '@assets/IMG_9240_1795383482311.jpeg';
 
 export type Product = {
   id: string;
@@ -564,6 +567,22 @@ const products: Product[] = [
     country: 'Не указана',
     description: 'Винтажная фарфоровая солонка с декором Fasan.',
     images: [fasanSaltCellar37PrimaryPhoto, fasanSaltCellar37DetailPhoto],
+  },
+  {
+    id: '38',
+    name: 'Блюдо · Fasan',
+    brand: 'VILLEROY & BOCH',
+    length: '36 см',
+    width: '24 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажное фарфоровое блюдо с декором Fasan.',
+    images: [fasanPlatter36PrimaryPhoto, fasanPlatter36DetailPhoto, fasanPlatter36LifestylePhoto],
   },
 ];
 
