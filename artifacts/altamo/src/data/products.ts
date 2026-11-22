@@ -26,6 +26,8 @@ import fasanTeapotPrimaryPhoto from '@assets/IMG_9265_1795364137305.jpeg';
 import fasanTeapotDetailPhoto from '@assets/IMG_9189_1795364137305.jpeg';
 import fasanBouillonPairPrimaryPhoto from '@assets/IMG_9242_1795364816297.jpeg';
 import fasanBouillonPairDetailPhoto from '@assets/IMG_9258_1795364816297.jpeg';
+import fasanCandlestickPrimaryPhoto from '@assets/IMG_9055_1795365171057.jpeg';
+import fasanCandlestickDetailPhoto from '@assets/IMG_9250_1795365171057.jpeg';
 
 export type Product = {
   id: string;
@@ -287,6 +289,21 @@ const products: Product[] = [
     country: 'Не указана',
     description: 'Винтажная фарфоровая бульонная пара с декором Fasan.',
     images: [fasanBouillonPairPrimaryPhoto, fasanBouillonPairDetailPhoto],
+  },
+  {
+    id: '23',
+    name: 'Подсвечник · Fasan',
+    brand: 'VILLEROY & BOCH',
+    height: '11 см',
+    category: 'Посуда',
+    subcategory: 'Подсвечники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажный фарфоровый подсвечник с декором Fasan.',
+    images: [fasanCandlestickPrimaryPhoto, fasanCandlestickDetailPhoto],
   },
 ];
 
