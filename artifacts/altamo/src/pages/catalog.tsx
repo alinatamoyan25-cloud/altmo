@@ -28,7 +28,7 @@ const catalogCategories: CatalogCategory[] = [
   { slug: 'milk-jugs', label: 'Молочники', subcategories: ['Молочники', 'Кувшины'], productNameIncludes: ['молочник'] },
   { slug: 'dishes', label: 'Блюда', subcategories: ['Блюда'] },
   { slug: 'salad-bowls', label: 'Салатники', subcategories: ['Салатники'] },
-  { slug: 'plates', label: 'Тарелки', subcategories: ['Тарелки'] },
+  { slug: 'plates', label: 'Тарелки / Пиалы', subcategories: ['Тарелки', 'Пиалы'] },
   { slug: 'soup-tureens', label: 'Супницы', subcategories: ['Супницы'] },
   { slug: 'candlesticks', label: 'Подсвечники', subcategories: ['Подсвечники'] },
   { slug: 'butter-dishes', label: 'Масленки', subcategories: ['Масленки'], productNameIncludes: ['для масла'] },
