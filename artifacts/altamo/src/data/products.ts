@@ -33,6 +33,9 @@ import fasanCandlestickAdditionalPhoto from '@assets/IMG_9248_1795366278464.jpeg
 import fasanPlatePrimaryPhoto from '@assets/IMG_9234_1795365718260.jpeg';
 import fasanPlateDetailPhoto from '@assets/IMG_9236_1795365718260.jpeg';
 import fasanPlateLifestylePhoto from '@assets/IMG_9235_1795365718260.jpeg';
+import fasanSaltCellarsPrimaryPhoto from '@assets/IMG_9230_1795367898486.jpeg';
+import fasanSaltCellarsDetailPhoto from '@assets/IMG_9232_1795367898486.jpeg';
+import fasanSaltCellarsLifestylePhoto from '@assets/IMG_9229_1795367898486.jpeg';
 
 export type Product = {
   id: string;
@@ -324,6 +327,21 @@ const products: Product[] = [
     country: 'Не указана',
     description: 'Винтажная фарфоровая тарелка с декором Fasan.',
     images: [fasanPlatePrimaryPhoto, fasanPlateDetailPhoto, fasanPlateLifestylePhoto],
+  },
+  {
+    id: '25',
+    name: 'Солонки · Fasan',
+    brand: 'VILLEROY & BOCH',
+    height: '8 см',
+    category: 'Посуда',
+    subcategory: 'Солонки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажные фарфоровые солонки с декором Fasan.',
+    images: [fasanSaltCellarsPrimaryPhoto, fasanSaltCellarsDetailPhoto, fasanSaltCellarsLifestylePhoto],
   },
 ];
 

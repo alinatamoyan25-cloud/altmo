@@ -24,6 +24,7 @@ const catalogCategories: CatalogCategory[] = [
   { slug: 'tea-coffee-pairs-trios', label: 'Чайные пары / Кофейные пары / Трио', subcategories: ['Чайные пары', 'Кофейные пары', 'Трио'] },
   { slug: 'teapots', label: 'Чайники', subcategories: ['Чайники'] },
   { slug: 'sugar-bowls', label: 'Сахарницы', subcategories: ['Сахарницы'] },
+  { slug: 'salt-cellars', label: 'Солонки', subcategories: ['Солонки'] },
   { slug: 'milk-jugs', label: 'Молочники', subcategories: ['Молочники', 'Кувшины'], productNameIncludes: ['молочник'] },
   { slug: 'dishes', label: 'Блюда', subcategories: ['Блюда'] },
   { slug: 'salad-bowls', label: 'Салатники', subcategories: ['Салатники'] },
