@@ -29,6 +29,7 @@ import fasanBouillonPairDetailPhoto from '@assets/IMG_9258_1795364816297.jpeg';
 import fasanBouillonPairAdditionalPhoto from '@assets/IMG_9259_1795365343949.jpeg';
 import fasanCandlestickPrimaryPhoto from '@assets/IMG_9055_1795365171057.jpeg';
 import fasanCandlestickDetailPhoto from '@assets/IMG_9250_1795365171057.jpeg';
+import fasanCandlestickAdditionalPhoto from '@assets/IMG_9248_1795366278464.jpeg';
 import fasanPlatePrimaryPhoto from '@assets/IMG_9234_1795365718260.jpeg';
 import fasanPlateDetailPhoto from '@assets/IMG_9236_1795365718260.jpeg';
 import fasanPlateLifestylePhoto from '@assets/IMG_9235_1795365718260.jpeg';
@@ -307,7 +308,7 @@ const products: Product[] = [
     collection: 'Fasan',
     country: 'Не указана',
     description: 'Винтажный фарфоровый подсвечник с декором Fasan.',
-    images: [fasanCandlestickPrimaryPhoto, fasanCandlestickDetailPhoto],
+    images: [fasanCandlestickPrimaryPhoto, fasanCandlestickDetailPhoto, fasanCandlestickAdditionalPhoto],
   },
   {
     id: '24',
