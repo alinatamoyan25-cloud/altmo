@@ -52,6 +52,9 @@ import fasanSmallBowl12DetailPhoto from '@assets/IMG_9235_1795373639868.jpeg';
 import fasanSmallBowl12LifestylePhoto from '@assets/IMG_9238_1795373639868.jpeg';
 import fasanSmallTeapotPrimaryPhoto from '@assets/IMG_9269_1795377913282.jpeg';
 import fasanSmallTeapotDetailPhoto from '@assets/IMG_9268_1795377913282.jpeg';
+import fasanPoachedEggCupPrimaryPhoto from '@assets/IMG_9208_1795378200777.jpeg';
+import fasanPoachedEggCupDetailPhoto from '@assets/070951E5-CD23-4B8A-A837-C6CC2A2E80C2_1795378200777.jpeg';
+import fasanPoachedEggCupLifestylePhoto from '@assets/IMG_9209_1795378200777.jpeg';
 
 export type Product = {
   id: string;
@@ -241,13 +244,13 @@ const products: Product[] = [
     brand: 'VILLEROY & BOCH',
     dimensions: '5 см',
     category: 'Посуда',
-    subcategory: 'Подставки для яиц',
+    subcategory: 'Пашотница',
     price: 4000,
     material: 'Фарфор',
     color: ['Молочный', 'Зелёный'],
     collection: 'Burgenland',
     country: 'Не указана',
-    description: 'Винтажная фарфоровая подставка для яйца на ножке с декором Burgenland.',
+    description: 'Винтажная фарфоровая пашотница на ножке с декором Burgenland.',
     images: [eggCupPhoto],
   },
   {
@@ -313,6 +316,21 @@ const products: Product[] = [
     country: 'Не указана',
     description: 'Винтажный фарфоровый чайник с декором Fasan.',
     images: [fasanSmallTeapotPrimaryPhoto, fasanSmallTeapotDetailPhoto],
+  },
+  {
+    id: '32',
+    name: 'Пашотница · Fasan',
+    brand: 'VILLEROY & BOCH',
+    height: '5 см',
+    category: 'Посуда',
+    subcategory: 'Пашотница',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажная фарфоровая пашотница с декором Fasan.',
+    images: [fasanPoachedEggCupPrimaryPhoto, fasanPoachedEggCupDetailPhoto, fasanPoachedEggCupLifestylePhoto],
   },
   {
     id: '22',
