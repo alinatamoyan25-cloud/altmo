@@ -36,6 +36,8 @@ import fasanPlateLifestylePhoto from '@assets/IMG_9235_1795365718260.jpeg';
 import fasanSaltCellarsPrimaryPhoto from '@assets/IMG_9230_1795367898486.jpeg';
 import fasanSaltCellarsDetailPhoto from '@assets/IMG_9232_1795367898486.jpeg';
 import fasanSaltCellarsLifestylePhoto from '@assets/IMG_9229_1795367898486.jpeg';
+import fasanSugarBowlPrimaryPhoto from '@assets/IMG_9195_1795369020790.jpeg';
+import fasanSugarBowlDetailPhoto from '@assets/IMG_9196_1795369020790.jpeg';
 
 export type Product = {
   id: string;
@@ -342,6 +344,21 @@ const products: Product[] = [
     country: 'Не указана',
     description: 'Винтажные фарфоровые солонки с декором Fasan.',
     images: [fasanSaltCellarsPrimaryPhoto, fasanSaltCellarsDetailPhoto, fasanSaltCellarsLifestylePhoto],
+  },
+  {
+    id: '26',
+    name: 'Сахарница · Fasan',
+    brand: 'VILLEROY & BOCH',
+    volume: '200 мл',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажная фарфоровая сахарница с декором Fasan.',
+    images: [fasanSugarBowlPrimaryPhoto, fasanSugarBowlDetailPhoto],
   },
 ];
 
