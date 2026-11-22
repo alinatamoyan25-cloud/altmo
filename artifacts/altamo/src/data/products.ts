@@ -47,6 +47,9 @@ import fasanButterDishLifestylePhoto from '@assets/IMG_9052_1795372309502.jpeg';
 import fasanBowlPrimaryPhoto from '@assets/IMG_9237_1795373538575.jpeg';
 import fasanBowlDetailPhoto from '@assets/IMG_9238_1795373538575.jpeg';
 import fasanBowlLifestylePhoto from '@assets/IMG_9236_1795373538576.jpeg';
+import fasanSmallBowl12PrimaryPhoto from '@assets/IMG_9233_1795373639868.jpeg';
+import fasanSmallBowl12DetailPhoto from '@assets/IMG_9235_1795373639868.jpeg';
+import fasanSmallBowl12LifestylePhoto from '@assets/IMG_9238_1795373639868.jpeg';
 
 export type Product = {
   id: string;
@@ -416,6 +419,21 @@ const products: Product[] = [
     country: 'Не указана',
     description: 'Винтажная фарфоровая пиала с декором Fasan.',
     images: [fasanBowlPrimaryPhoto, fasanBowlDetailPhoto, fasanBowlLifestylePhoto],
+  },
+  {
+    id: '30',
+    name: 'Пиала · Fasan',
+    brand: 'VILLEROY & BOCH',
+    diameter: '12 см',
+    category: 'Посуда',
+    subcategory: 'Пиалы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажная фарфоровая пиала с декором Fasan.',
+    images: [fasanSmallBowl12PrimaryPhoto, fasanSmallBowl12DetailPhoto, fasanSmallBowl12LifestylePhoto],
   },
 ];
 
