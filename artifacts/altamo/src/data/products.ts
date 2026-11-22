@@ -70,6 +70,20 @@ export function getProductMeasurementSummary(product: Product) {
   return summary.join(' · ');
 }
 
+export function getPrimaryProductMeasurement(product: Product) {
+  const isButterDish = /масленк|блюдо для масла/i.test(`${product.name} ${product.subcategory}`);
+
+  if (product.subcategory === 'Этажерки' && product.height) return product.height;
+  if (isButterDish && product.length) return product.length;
+  if (product.volume) return product.volume;
+  if (product.diameter) return product.diameter;
+  if (product.length) return product.length;
+  if (product.saucerDiameter) return product.saucerDiameter;
+  if (product.height) return product.height;
+  if (product.width) return product.width;
+  return product.dimensions ?? '';
+}
+
 const products: Product[] = [
   {
     id: '10',

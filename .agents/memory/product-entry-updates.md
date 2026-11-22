@@ -15,8 +15,9 @@ Measurement fields by product type:
 - Round dishes and salad bowls: diameter.
 - Egg cups: height.
 - Vases and candlesticks: height.
+- Tiered stands: height is the primary measurement shown on catalog cards; include tier diameters inside the product page.
 - Butter dishes: length, width, and volume.
 
 **Why:** The user wants consistent, category-specific measurements in product characteristics and has said not to invent values they have not provided.
 
-**How to apply:** Add each available measurement as its own labeled characteristic with units (for example, “Диаметр блюдца — 14 см”). Keep descriptions in the existing collection/product prose style. If a required measurement is missing, leave it unset until the user provides it. Do not invent or modify prices.
+**How to apply:** Add each available measurement as its own labeled characteristic with units (for example, “Диаметр блюдца — 14 см”). On catalog cards, show only one primary measurement as a bare value without its label; show all available measurements with labels inside the product page. Keep descriptions in the existing collection/product prose style. If a required measurement is missing, leave it unset until the user provides it. Do not invent or modify prices.
