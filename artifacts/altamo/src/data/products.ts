@@ -63,6 +63,8 @@ import fasanMilkJugLifestylePhoto from '@assets/IMG_9278_1795381230578.jpeg';
 import fasanMilkJug150PrimaryPhoto from '@assets/IMG_9274_1795381303212.jpeg';
 import fasanMilkJug150DetailPhoto from '@assets/IMG_9199_1795381303212.jpeg';
 import fasanMilkJug150LifestylePhoto from '@assets/IMG_9275_1795381303212.jpeg';
+import fasanSaladBowl18PrimaryPhoto from '@assets/070951E5-CD23-4B8A-A837-C6CC2A2E80C2_1795381930583.jpeg';
+import fasanSaladBowl18DetailPhoto from '@assets/IMG_9228_1795381930583.jpeg';
 
 export type Product = {
   id: string;
@@ -524,6 +526,22 @@ const products: Product[] = [
     country: 'Не указана',
     description: 'Винтажный фарфоровый молочник с декором Fasan.',
     images: [fasanMilkJugPrimaryPhoto, fasanMilkJugDetailPhoto, fasanMilkJugLifestylePhoto],
+  },
+  {
+    id: '36',
+    name: 'Салатник · Fasan',
+    brand: 'VILLEROY & BOCH',
+    length: '18 см',
+    width: '18 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажный фарфоровый салатник с декором Fasan.',
+    images: [fasanSaladBowl18PrimaryPhoto, fasanSaladBowl18DetailPhoto],
   },
 ];
 
