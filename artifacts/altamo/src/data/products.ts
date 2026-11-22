@@ -29,6 +29,9 @@ import fasanBouillonPairDetailPhoto from '@assets/IMG_9258_1795364816297.jpeg';
 import fasanBouillonPairAdditionalPhoto from '@assets/IMG_9259_1795365343949.jpeg';
 import fasanCandlestickPrimaryPhoto from '@assets/IMG_9055_1795365171057.jpeg';
 import fasanCandlestickDetailPhoto from '@assets/IMG_9250_1795365171057.jpeg';
+import fasanPlatePrimaryPhoto from '@assets/IMG_9234_1795365718260.jpeg';
+import fasanPlateDetailPhoto from '@assets/IMG_9236_1795365718260.jpeg';
+import fasanPlateLifestylePhoto from '@assets/IMG_9235_1795365718260.jpeg';
 
 export type Product = {
   id: string;
@@ -305,6 +308,21 @@ const products: Product[] = [
     country: 'Не указана',
     description: 'Винтажный фарфоровый подсвечник с декором Fasan.',
     images: [fasanCandlestickPrimaryPhoto, fasanCandlestickDetailPhoto],
+  },
+  {
+    id: '24',
+    name: 'Тарелка · Fasan',
+    brand: 'VILLEROY & BOCH',
+    diameter: '24 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажная фарфоровая тарелка с декором Fasan.',
+    images: [fasanPlatePrimaryPhoto, fasanPlateDetailPhoto, fasanPlateLifestylePhoto],
   },
 ];
 
