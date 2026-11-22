@@ -41,6 +41,9 @@ import fasanSugarBowlDetailPhoto from '@assets/IMG_9199_1795369808929.jpeg';
 import fasanSugarBowlAdditionalPhoto from '@assets/IMG_9202_1795369808929.jpeg';
 import fasanSmallSaladBowlPrimaryPhoto from '@assets/IMG_9051_1795370521231.jpeg';
 import fasanSmallSaladBowlDetailPhoto from '@assets/070951E5-CD23-4B8A-A837-C6CC2A2E80C2_1795370964134.jpeg';
+import fasanButterDishPrimaryPhoto from '@assets/IMG_9212_1795372309502.jpeg';
+import fasanButterDishDetailPhoto from '@assets/IMG_9213_1795372309502.jpeg';
+import fasanButterDishLifestylePhoto from '@assets/IMG_9052_1795372309502.jpeg';
 
 export type Product = {
   id: string;
@@ -378,6 +381,23 @@ const products: Product[] = [
     country: 'Не указана',
     description: 'Винтажная фарфоровая сахарница с декором Fasan.',
     images: [fasanSugarBowlPrimaryPhoto, fasanSugarBowlDetailPhoto, fasanSugarBowlAdditionalPhoto],
+  },
+  {
+    id: '28',
+    name: 'Маслёнка · Fasan',
+    brand: 'VILLEROY & BOCH',
+    length: '15 см',
+    width: '12 см',
+    height: '7 см',
+    category: 'Посуда',
+    subcategory: 'Масленки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажная фарфоровая маслёнка с декором Fasan.',
+    images: [fasanButterDishPrimaryPhoto, fasanButterDishDetailPhoto, fasanButterDishLifestylePhoto],
   },
 ];
 
