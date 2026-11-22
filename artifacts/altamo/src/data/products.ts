@@ -22,6 +22,8 @@ import fasanCoffeePairLifestylePhoto from '@assets/IMG_9186_1795272980631.jpeg';
 import fasanTieredStandPrimaryPhoto from '@assets/IMG_9054_1795362585115.jpeg';
 import fasanTieredStandDetailPhoto from '@assets/IMG_9194_1795362585115.jpeg';
 import fasanTieredStandAlternatePhoto from '@assets/IMG_9193_1795362585115.jpeg';
+import fasanTeapotPrimaryPhoto from '@assets/IMG_9265_1795364137305.jpeg';
+import fasanTeapotDetailPhoto from '@assets/IMG_9189_1795364137305.jpeg';
 
 export type Product = {
   id: string;
@@ -251,6 +253,22 @@ const products: Product[] = [
     country: 'Не указана',
     description: 'Винтажная фарфоровая этажерка на металлической стойке с декором Fasan.',
     images: [fasanTieredStandPrimaryPhoto, fasanTieredStandDetailPhoto, fasanTieredStandAlternatePhoto],
+  },
+  {
+    id: '21',
+    name: 'Чайник · Fasan',
+    brand: 'VILLEROY & BOCH',
+    volume: '1.1 л',
+    height: '19 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажный фарфоровый чайник с декором Fasan.',
+    images: [fasanTeapotPrimaryPhoto, fasanTeapotDetailPhoto],
   },
 ];
 
