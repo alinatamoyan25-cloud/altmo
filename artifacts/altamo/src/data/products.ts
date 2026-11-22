@@ -25,6 +25,11 @@ export type Product = {
   name: string;
   brand: string;
   volume?: string;
+  height?: string;
+  diameter?: string;
+  saucerDiameter?: string;
+  length?: string;
+  width?: string;
   dimensions?: string;
   category: string;
   subcategory: string;
@@ -36,6 +41,31 @@ export type Product = {
   description: string;
   images: string[];
 };
+
+export function getProductMeasurements(product: Product) {
+  return [
+    { label: 'Объём', value: product.volume },
+    { label: 'Высота', value: product.height },
+    { label: 'Диаметр', value: product.diameter },
+    { label: 'Диаметр блюдца', value: product.saucerDiameter },
+    { label: 'Длина', value: product.length },
+    { label: 'Ширина', value: product.width },
+    { label: 'Размеры', value: product.dimensions },
+  ].filter((measurement): measurement is { label: string; value: string } => Boolean(measurement.value));
+}
+
+export function getProductMeasurementSummary(product: Product) {
+  const summary: string[] = [];
+  if (product.volume) summary.push(product.volume);
+  if (product.height) summary.push(`Высота ${product.height}`);
+  if (product.diameter) summary.push(`Ø ${product.diameter}`);
+  if (product.saucerDiameter) summary.push(`блюдце Ø ${product.saucerDiameter}`);
+  if (product.length || product.width) {
+    summary.push([product.length, product.width].filter(Boolean).join(' × '));
+  }
+  if (product.dimensions) summary.push(product.dimensions);
+  return summary.join(' · ');
+}
 
 const products: Product[] = [
   {
@@ -178,6 +208,7 @@ const products: Product[] = [
     name: 'Кофейная пара · Fasan',
     brand: 'VILLEROY & BOCH',
     volume: '150 мл',
+    saucerDiameter: '14 см',
     category: 'Посуда',
     subcategory: 'Кофейные пары',
     price: null,

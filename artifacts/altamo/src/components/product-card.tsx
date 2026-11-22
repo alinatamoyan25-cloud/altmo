@@ -4,7 +4,7 @@ import { Heart } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useShop } from '@/hooks/use-shop';
 import { Button } from './ui/button';
-import type { Product } from '@/data/products';
+import { getProductMeasurementSummary, type Product } from '@/data/products';
 
 type ProductCardProps = {
   product: Product;
@@ -15,6 +15,7 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
   const { wishlist, toggleWishlist, addToCart } = useShop();
   const isWishlisted = wishlist.includes(product.id);
   const imageUrl = product.images[0];
+  const measurementSummary = getProductMeasurementSummary(product);
 
   const formatPrice = (price: number) =>
     new Intl.NumberFormat('ru-RU', {
@@ -80,11 +81,8 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
             {product.name}
           </h3>
         </Link>
-        {product.volume && (
-          <span className="text-[10px] tracking-[0.15em] opacity-60">{product.volume}</span>
-        )}
-        {product.dimensions && (
-          <span className="text-[10px] tracking-[0.15em] opacity-60">{product.dimensions}</span>
+        {measurementSummary && (
+          <span className="text-[10px] tracking-[0.12em] opacity-60">{measurementSummary}</span>
         )}
         <span className="text-sm font-medium mt-1 tracking-wide opacity-90">
           {priceLabel}

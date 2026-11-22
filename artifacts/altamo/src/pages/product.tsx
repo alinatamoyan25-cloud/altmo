@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useLocation } from 'wouter';
 import { Layout } from '@/components/layout';
-import products from '@/data/products';
+import products, { getProductMeasurementSummary, getProductMeasurements } from '@/data/products';
 import { collectionDescriptions } from '@/data/collections';
 import { Button } from '@/components/ui/button';
 import { useShop } from '@/hooks/use-shop';
@@ -31,6 +31,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
   const isWishlisted = wishlist.includes(product.id);
   const mainImage = product.images[0];
   const thumbImages = product.images;
+  const measurementSummary = getProductMeasurementSummary(product);
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(price);
@@ -73,11 +74,8 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
           <div className="flex flex-col pt-8">
             <span className="uppercase tracking-[0.2em] text-xs text-muted-foreground mb-4">{product.brand}</span>
             <h1 className="font-serif text-3xl md:text-5xl mb-6 leading-tight">{product.name}</h1>
-            {product.volume && (
-              <span className="text-xs tracking-[0.2em] text-muted-foreground mb-4">{product.volume}</span>
-            )}
-            {product.dimensions && (
-              <span className="text-xs tracking-[0.2em] text-muted-foreground mb-4">{product.dimensions}</span>
+            {measurementSummary && (
+              <span className="text-xs tracking-[0.15em] text-muted-foreground mb-4">{measurementSummary}</span>
             )}
             <div className="text-2xl font-medium mb-8">
               {product.price === null ? 'Цена уточняется' : formatPrice(product.price)}
@@ -125,12 +123,12 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   <span className="text-muted-foreground">Бренд</span>
                   <span>{product.brand}</span>
                 </div>
-                {product.dimensions && (
-                  <div className="flex justify-between border-b border-border/50 pb-2">
-                    <span className="text-muted-foreground">Размеры</span>
-                    <span>{product.dimensions}</span>
+                {getProductMeasurements(product).map(measurement => (
+                  <div key={measurement.label} className="flex justify-between border-b border-border/50 pb-2">
+                    <span className="text-muted-foreground">{measurement.label}</span>
+                    <span>{measurement.value}</span>
                   </div>
-                )}
+                ))}
                 <div className="flex justify-between border-b border-border/50 pb-2">
                   <span className="text-muted-foreground">Коллекция / Эпоха</span>
                   <span>{product.collection}</span>
