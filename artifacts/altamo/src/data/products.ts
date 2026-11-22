@@ -19,6 +19,9 @@ import dishDetailPhoto from '@assets/IMG_9134_1795268103386.jpeg';
 import fasanCoffeePairPhoto from '@assets/IMG_9187_1795272980631.jpeg';
 import fasanCoffeePairDetailPhoto from '@assets/IMG_9184_1795272980631.jpeg';
 import fasanCoffeePairLifestylePhoto from '@assets/IMG_9186_1795272980631.jpeg';
+import fasanTieredStandPrimaryPhoto from '@assets/IMG_9054_1795362585115.jpeg';
+import fasanTieredStandDetailPhoto from '@assets/IMG_9194_1795362585115.jpeg';
+import fasanTieredStandAlternatePhoto from '@assets/IMG_9193_1795362585115.jpeg';
 
 export type Product = {
   id: string;
@@ -218,6 +221,22 @@ const products: Product[] = [
     country: 'Не указана',
     description: 'Винтажная фарфоровая кофейная пара с декором Fasan.',
     images: [fasanCoffeePairDetailPhoto, fasanCoffeePairPhoto, fasanCoffeePairLifestylePhoto],
+  },
+  {
+    id: '20',
+    name: 'Этажерка · Fasan',
+    brand: 'VILLEROY & BOCH',
+    height: '35 см',
+    diameter: '16 / 21 / 25 см',
+    category: 'Посуда',
+    subcategory: 'Этажерки',
+    price: null,
+    material: 'Фарфор и металл',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажная фарфоровая этажерка на металлической стойке с декором Fasan.',
+    images: [fasanTieredStandPrimaryPhoto, fasanTieredStandDetailPhoto, fasanTieredStandAlternatePhoto],
   },
 ];
 
