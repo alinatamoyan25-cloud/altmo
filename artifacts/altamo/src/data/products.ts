@@ -24,6 +24,8 @@ import fasanTieredStandDetailPhoto from '@assets/IMG_9194_1795362585115.jpeg';
 import fasanTieredStandAlternatePhoto from '@assets/IMG_9193_1795362585115.jpeg';
 import fasanTeapotPrimaryPhoto from '@assets/IMG_9265_1795364137305.jpeg';
 import fasanTeapotDetailPhoto from '@assets/IMG_9189_1795364137305.jpeg';
+import fasanBouillonPairPrimaryPhoto from '@assets/IMG_9242_1795364816297.jpeg';
+import fasanBouillonPairDetailPhoto from '@assets/IMG_9258_1795364816297.jpeg';
 
 export type Product = {
   id: string;
@@ -269,6 +271,22 @@ const products: Product[] = [
     country: 'Не указана',
     description: 'Винтажный фарфоровый чайник с декором Fasan.',
     images: [fasanTeapotDetailPhoto, fasanTeapotPrimaryPhoto],
+  },
+  {
+    id: '22',
+    name: 'Бульонная пара · Fasan',
+    brand: 'VILLEROY & BOCH',
+    volume: '330 мл',
+    saucerDiameter: '17 см',
+    category: 'Посуда',
+    subcategory: 'Супницы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажная фарфоровая бульонная пара с декором Fasan.',
+    images: [fasanBouillonPairPrimaryPhoto, fasanBouillonPairDetailPhoto],
   },
 ];
 
