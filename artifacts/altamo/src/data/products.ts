@@ -50,6 +50,8 @@ import fasanBowlLifestylePhoto from '@assets/IMG_9236_1795373538576.jpeg';
 import fasanSmallBowl12PrimaryPhoto from '@assets/IMG_9233_1795373639868.jpeg';
 import fasanSmallBowl12DetailPhoto from '@assets/IMG_9235_1795373639868.jpeg';
 import fasanSmallBowl12LifestylePhoto from '@assets/IMG_9238_1795373639868.jpeg';
+import fasanSmallTeapotPrimaryPhoto from '@assets/IMG_9269_1795377913282.jpeg';
+import fasanSmallTeapotDetailPhoto from '@assets/IMG_9268_1795377913282.jpeg';
 
 export type Product = {
   id: string;
@@ -295,6 +297,22 @@ const products: Product[] = [
     country: 'Не указана',
     description: 'Винтажный фарфоровый чайник с декором Fasan.',
     images: [fasanTeapotDetailPhoto, fasanTeapotPrimaryPhoto],
+  },
+  {
+    id: '31',
+    name: 'Чайник · Fasan',
+    brand: 'VILLEROY & BOCH',
+    volume: '1.1 л',
+    height: '15 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажный фарфоровый чайник с декором Fasan.',
+    images: [fasanSmallTeapotPrimaryPhoto, fasanSmallTeapotDetailPhoto],
   },
   {
     id: '22',
