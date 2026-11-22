@@ -55,6 +55,14 @@ import fasanSmallTeapotDetailPhoto from '@assets/IMG_9268_1795377913282.jpeg';
 import fasanPoachedEggCupPrimaryPhoto from '@assets/IMG_9208_1795378200777.jpeg';
 import fasanPoachedEggCupDetailPhoto from '@assets/070951E5-CD23-4B8A-A837-C6CC2A2E80C2_1795378200777.jpeg';
 import fasanPoachedEggCupLifestylePhoto from '@assets/IMG_9209_1795378200777.jpeg';
+import fasanPlatterPrimaryPhoto from '@assets/IMG_9241_1795380910864.jpeg';
+import fasanPlatterDetailPhoto from '@assets/IMG_9243_1795380910864.jpeg';
+import fasanMilkJugPrimaryPhoto from '@assets/IMG_9277_1795381230578.jpeg';
+import fasanMilkJugDetailPhoto from '@assets/IMG_9275_1795381230578.jpeg';
+import fasanMilkJugLifestylePhoto from '@assets/IMG_9278_1795381230578.jpeg';
+import fasanMilkJug150PrimaryPhoto from '@assets/IMG_9274_1795381303212.jpeg';
+import fasanMilkJug150DetailPhoto from '@assets/IMG_9199_1795381303212.jpeg';
+import fasanMilkJug150LifestylePhoto from '@assets/IMG_9275_1795381303212.jpeg';
 
 export type Product = {
   id: string;
@@ -470,6 +478,52 @@ const products: Product[] = [
     country: 'Не указана',
     description: 'Винтажная фарфоровая пашотница с декором Fasan.',
     images: [fasanPoachedEggCupPrimaryPhoto, fasanPoachedEggCupDetailPhoto, fasanPoachedEggCupLifestylePhoto],
+  },
+  {
+    id: '33',
+    name: 'Блюдо · Fasan',
+    brand: 'VILLEROY & BOCH',
+    length: '28 см',
+    width: '18 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажное фарфоровое блюдо с декором Fasan.',
+    images: [fasanPlatterPrimaryPhoto, fasanPlatterDetailPhoto],
+  },
+  {
+    id: '34',
+    name: 'Молочник · Fasan',
+    brand: 'VILLEROY & BOCH',
+    volume: '100 мл',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажный фарфоровый молочник с декором Fasan.',
+    images: [fasanMilkJugPrimaryPhoto, fasanMilkJugDetailPhoto, fasanMilkJugLifestylePhoto],
+  },
+  {
+    id: '35',
+    name: 'Молочник · Fasan',
+    brand: 'VILLEROY & BOCH',
+    volume: '150 мл',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Не указана',
+    description: 'Винтажный фарфоровый молочник с декором Fasan.',
+    images: [fasanMilkJug150PrimaryPhoto, fasanMilkJug150DetailPhoto, fasanMilkJug150LifestylePhoto],
   },
 ];
 
