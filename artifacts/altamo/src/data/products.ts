@@ -104,6 +104,9 @@ import hutschenreutherSugarBowlSetDetailPhoto from '@assets/IMG_9442_17954033025
 import hutschenreutherMilkJugPrimaryPhoto from '@assets/IMG_9455_1795403442221.jpeg';
 import hutschenreutherMilkJugSetPhoto from '@assets/IMG_9443_1795403442221.jpeg';
 import hutschenreutherMilkJugSetDetailPhoto from '@assets/IMG_9442_1795403442221.jpeg';
+import hutschenreutherDishPrimaryPhoto from '@assets/IMG_9459_1795403706202.jpeg';
+import hutschenreutherDishSetPhoto from '@assets/IMG_9443_1795403706202.jpeg';
+import hutschenreutherDishDetailPhoto from '@assets/IMG_9460_1795403706202.jpeg';
 
 export type Product = {
   id: string;
@@ -801,6 +804,26 @@ const products: Product[] = [
     ],
   },
   {
+    id: '50',
+    name: 'Молочник',
+    brand: 'Hutschenreuther',
+    volume: '120 мл',
+    height: '9 см',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Зеленый'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровый молочник Hutschenreuther.',
+    images: [
+      hutschenreutherMilkJugPrimaryPhoto,
+      hutschenreutherMilkJugSetPhoto,
+      hutschenreutherMilkJugSetDetailPhoto,
+    ],
+  },
+  {
     id: '49',
     name: 'Сахарница',
     brand: 'Hutschenreuther',
@@ -821,23 +844,23 @@ const products: Product[] = [
     ],
   },
   {
-    id: '50',
-    name: 'Молочник',
+    id: '51',
+    name: 'Блюдо',
     brand: 'Hutschenreuther',
-    volume: '120 мл',
-    height: '9 см',
+    length: '26 см',
+    width: '16 см',
     category: 'Посуда',
-    subcategory: 'Молочники',
+    subcategory: 'Блюда',
     price: null,
     material: 'Фарфор',
     color: ['Белый', 'Зеленый'],
     collection: '',
     country: 'Германия',
-    description: 'Фарфоровый молочник Hutschenreuther.',
+    description: 'Фарфоровое блюдо Hutschenreuther.',
     images: [
-      hutschenreutherMilkJugPrimaryPhoto,
-      hutschenreutherMilkJugSetPhoto,
-      hutschenreutherMilkJugSetDetailPhoto,
+      hutschenreutherDishPrimaryPhoto,
+      hutschenreutherDishSetPhoto,
+      hutschenreutherDishDetailPhoto,
     ],
   },
 ];
