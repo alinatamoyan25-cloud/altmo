@@ -11,6 +11,12 @@ For products without a series name, use only the product type in the title; show
 
 **How to apply:** Keep the manufacturer in the brand field and omit it from the product title whenever the series name is blank.
 
+Until the user says otherwise, set the country for every catalog product to “Германия”.
+
+**Why:** the user asked for this catalog-wide rule.
+
+**How to apply:** Use “Германия” for all existing and future product country values, without an asterisk.
+
 Measurement fields by product type:
 - Teapots: volume and height.
 - Milk jugs: volume.
