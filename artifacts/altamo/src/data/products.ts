@@ -98,6 +98,12 @@ import hutschenreutherPlateDetailPhoto from '@assets/IMG_9439_1795400593822.jpeg
 import hutschenreutherPlateLifestylePhoto from '@assets/IMG_9438_1795400593822.jpeg';
 import hutschenreutherTeaSetPrimaryPhoto from '@assets/IMG_9443_1795401252460.jpeg';
 import hutschenreutherTeaSetDetailPhoto from '@assets/IMG_9442_1795401252460.jpeg';
+import hutschenreutherSugarBowlPrimaryPhoto from '@assets/IMG_9441_1795403302544.jpeg';
+import hutschenreutherSugarBowlSetPhoto from '@assets/IMG_9443_1795403302544.jpeg';
+import hutschenreutherSugarBowlSetDetailPhoto from '@assets/IMG_9442_1795403302544.jpeg';
+import hutschenreutherMilkJugPrimaryPhoto from '@assets/IMG_9455_1795403442221.jpeg';
+import hutschenreutherMilkJugSetPhoto from '@assets/IMG_9443_1795403442221.jpeg';
+import hutschenreutherMilkJugSetDetailPhoto from '@assets/IMG_9442_1795403442221.jpeg';
 
 export type Product = {
   id: string;
@@ -732,25 +738,6 @@ const products: Product[] = [
     ],
   },
   {
-    id: '47',
-    name: 'Тарелка',
-    brand: 'Hutschenreuther',
-    diameter: '19 см',
-    category: 'Посуда',
-    subcategory: 'Тарелки',
-    price: null,
-    material: 'Фарфор',
-    color: ['Белый', 'Зеленый'],
-    collection: '',
-    country: 'Германия',
-    description: 'Фарфоровая тарелка Hutschenreuther.',
-    images: [
-      hutschenreutherPlatePrimaryPhoto,
-      hutschenreutherPlateDetailPhoto,
-      hutschenreutherPlateLifestylePhoto,
-    ],
-  },
-  {
     id: '48',
     name: 'Чайный набор',
     brand: 'Hutschenreuther',
@@ -775,6 +762,25 @@ const products: Product[] = [
     ],
   },
   {
+    id: '47',
+    name: 'Тарелка',
+    brand: 'Hutschenreuther',
+    diameter: '19 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Зеленый'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровая тарелка Hutschenreuther.',
+    images: [
+      hutschenreutherPlatePrimaryPhoto,
+      hutschenreutherPlateDetailPhoto,
+      hutschenreutherPlateLifestylePhoto,
+    ],
+  },
+  {
     id: '46',
     name: 'Кофейная пара',
     brand: 'Hutschenreuther',
@@ -792,6 +798,46 @@ const products: Product[] = [
       hutschenreutherCoffeePairPrimaryPhoto,
       hutschenreutherCoffeePairDetailPhoto,
       hutschenreutherCoffeePairLifestylePhoto,
+    ],
+  },
+  {
+    id: '49',
+    name: 'Сахарница',
+    brand: 'Hutschenreuther',
+    volume: '220 мл',
+    height: '10 см',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Зеленый'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровая сахарница Hutschenreuther.',
+    images: [
+      hutschenreutherSugarBowlPrimaryPhoto,
+      hutschenreutherSugarBowlSetPhoto,
+      hutschenreutherSugarBowlSetDetailPhoto,
+    ],
+  },
+  {
+    id: '50',
+    name: 'Молочник',
+    brand: 'Hutschenreuther',
+    volume: '120 мл',
+    height: '9 см',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Зеленый'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровый молочник Hutschenreuther.',
+    images: [
+      hutschenreutherMilkJugPrimaryPhoto,
+      hutschenreutherMilkJugSetPhoto,
+      hutschenreutherMilkJugSetDetailPhoto,
     ],
   },
 ];
