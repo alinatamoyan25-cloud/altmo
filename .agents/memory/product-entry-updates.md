@@ -5,6 +5,12 @@ description: User's rules for product names, measurements, and prices.
 
 For ALTAMO catalog updates, change only the product type/name and the measurements the user provides. Do not invent missing measurements or modify prices; preserve other product fields unless the user explicitly requests a correction. Keep product descriptions as consistent prose and show measurements as separately named values in the characteristics.
 
+For products without a series name, use only the product type in the title; show the manufacturer separately, not after a middle dot. Apply this to existing and future products.
+
+**Why:** the user asked for this naming rule.
+
+**How to apply:** Keep the manufacturer in the brand field and omit it from the product title whenever the series name is blank.
+
 Measurement fields by product type:
 - Teapots: volume and height.
 - Milk jugs: volume.

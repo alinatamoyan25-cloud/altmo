@@ -22,6 +22,7 @@ type CatalogCategory = {
 
 const catalogCategories: CatalogCategory[] = [
   { slug: 'tea-coffee-pairs-trios', label: 'Чайные пары / Кофейные пары / Трио', subcategories: ['Чайные пары', 'Кофейные пары', 'Трио'] },
+  { slug: 'sets', label: 'Наборы', subcategories: ['Наборы'] },
   { slug: 'teapots', label: 'Чайники/ Кофейники', subcategories: ['Чайники', 'Кофейники'] },
   { slug: 'sugar-bowls', label: 'Сахарницы', subcategories: ['Сахарницы'] },
   { slug: 'salt-cellars', label: 'Солонки', subcategories: ['Солонки'] },

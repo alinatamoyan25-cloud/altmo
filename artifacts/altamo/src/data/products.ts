@@ -96,6 +96,8 @@ import hutschenreutherCoffeePairLifestylePhoto from '@assets/IMG_9433_1795400313
 import hutschenreutherPlatePrimaryPhoto from '@assets/IMG_9440_1795400593822.jpeg';
 import hutschenreutherPlateDetailPhoto from '@assets/IMG_9439_1795400593822.jpeg';
 import hutschenreutherPlateLifestylePhoto from '@assets/IMG_9438_1795400593822.jpeg';
+import hutschenreutherTeaSetPrimaryPhoto from '@assets/IMG_9443_1795401252460.jpeg';
+import hutschenreutherTeaSetDetailPhoto from '@assets/IMG_9442_1795401252460.jpeg';
 
 export type Product = {
   id: string;
@@ -108,6 +110,8 @@ export type Product = {
   length?: string;
   width?: string;
   dimensions?: string;
+  catalogHighlight?: string;
+  customMeasurements?: { label: string; value: string }[];
   category: string;
   subcategory: string;
   price: number | null;
@@ -120,7 +124,7 @@ export type Product = {
 };
 
 export function getProductMeasurements(product: Product) {
-  return [
+  const measurements = [
     { label: 'Объём', value: product.volume },
     { label: 'Высота', value: product.height },
     { label: 'Диаметр', value: product.diameter },
@@ -128,7 +132,10 @@ export function getProductMeasurements(product: Product) {
     { label: 'Длина', value: product.length },
     { label: 'Ширина', value: product.width },
     { label: 'Размеры', value: product.dimensions },
-  ].filter((measurement): measurement is { label: string; value: string } => Boolean(measurement.value));
+  ];
+
+  return [...measurements, ...(product.customMeasurements ?? [])]
+    .filter((measurement): measurement is { label: string; value: string } => Boolean(measurement.value));
 }
 
 export function getProductMeasurementSummary(product: Product) {
@@ -147,6 +154,7 @@ export function getProductMeasurementSummary(product: Product) {
 export function getPrimaryProductMeasurement(product: Product) {
   const isButterDish = /масленк|блюдо для масла/i.test(`${product.name} ${product.subcategory}`);
 
+  if (product.catalogHighlight) return product.catalogHighlight;
   if (product.subcategory === 'Этажерки' && product.height) return product.height;
   if (isButterDish && product.length) return product.length;
   if (product.volume) return product.volume;
@@ -705,7 +713,7 @@ const products: Product[] = [
   },
   {
     id: '45',
-    name: 'Трио · Hutschenreuther',
+    name: 'Трио',
     brand: 'Hutschenreuther',
     volume: '180 мл',
     saucerDiameter: '14 / 19 см',
@@ -725,7 +733,7 @@ const products: Product[] = [
   },
   {
     id: '47',
-    name: 'Тарелка · Hutschenreuther',
+    name: 'Тарелка',
     brand: 'Hutschenreuther',
     diameter: '19 см',
     category: 'Посуда',
@@ -744,7 +752,7 @@ const products: Product[] = [
   },
   {
     id: '46',
-    name: 'Кофейная пара · Hutschenreuther',
+    name: 'Кофейная пара',
     brand: 'Hutschenreuther',
     volume: '180 мл',
     saucerDiameter: '14 см',
@@ -760,6 +768,29 @@ const products: Product[] = [
       hutschenreutherCoffeePairPrimaryPhoto,
       hutschenreutherCoffeePairDetailPhoto,
       hutschenreutherCoffeePairLifestylePhoto,
+    ],
+  },
+  {
+    id: '48',
+    name: 'Чайный набор',
+    brand: 'Hutschenreuther',
+    catalogHighlight: 'Сахарница, Молочник, Блюдо',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Зеленый'],
+    collection: '',
+    country: 'Не указана',
+    description: 'Фарфоровый чайный набор Hutschenreuther.',
+    customMeasurements: [
+      { label: 'Объём', value: 'Сахарница — 220 мл; Молочник — 120 мл' },
+      { label: 'Длина блюда', value: '26 см' },
+      { label: 'Ширина блюда', value: '16 см' },
+    ],
+    images: [
+      hutschenreutherTeaSetPrimaryPhoto,
+      hutschenreutherTeaSetDetailPhoto,
     ],
   },
 ];
