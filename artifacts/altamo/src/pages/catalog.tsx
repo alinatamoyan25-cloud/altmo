@@ -42,7 +42,7 @@ const catalogCategories: CatalogCategory[] = [
   { slug: 'decor', label: 'Декор', subcategories: ['Декор'], productCategories: ['Декор'] },
 ];
 
-const catalogViewStorageKey = 'altamo-catalog-view';
+const catalogViewStorageKey = 'altamo-catalog-view-preference';
 
 function matchesCatalogCategory(product: Product, category: CatalogCategory) {
   const matchesSubcategory = category.subcategories.some(
@@ -76,10 +76,10 @@ function formatProductCount(count: number) {
 }
 
 function getInitialCatalogView(): CatalogView {
-  if (typeof window === 'undefined') return 'large';
+  if (typeof window === 'undefined') return 'compact';
   const saved = window.localStorage.getItem(catalogViewStorageKey);
   if (saved === 'large' || saved === 'compact') return saved;
-  return window.matchMedia('(min-width: 768px)').matches ? 'compact' : 'large';
+  return 'compact';
 }
 
 export default function Catalog({ params }: { params?: { category?: string } }) {
@@ -128,6 +128,11 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
 
   function toggleFilter(val: string, state: string[], setState: (v: string[]) => void) {
     setState(state.includes(val) ? state.filter(v => v !== val) : [...state, val]);
+  }
+
+  function chooseCatalogView(view: CatalogView) {
+    setCatalogView(view);
+    window.localStorage.setItem(catalogViewStorageKey, view);
   }
 
   function toggleCategory(slug: string) {
@@ -222,7 +227,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                     type="button"
                     aria-label="Показывать крупные карточки"
                     aria-pressed={catalogView === 'large'}
-                    onClick={() => setCatalogView('large')}
+                    onClick={() => chooseCatalogView('large')}
                     className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
                       catalogView === 'large'
                         ? 'border-[#504532] bg-[#504532] text-[#F3EEE5]'
@@ -235,7 +240,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                     type="button"
                     aria-label="Показывать компактную сетку"
                     aria-pressed={catalogView === 'compact'}
-                    onClick={() => setCatalogView('compact')}
+                    onClick={() => chooseCatalogView('compact')}
                     className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
                       catalogView === 'compact'
                         ? 'border-[#504532] bg-[#504532] text-[#F3EEE5]'
