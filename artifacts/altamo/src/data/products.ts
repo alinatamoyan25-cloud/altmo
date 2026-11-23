@@ -90,6 +90,9 @@ import fasanButterDish20LifestylePhoto from '@assets/IMG_9199_1795385705698.jpeg
 import hutschenreutherTeaTrioPrimaryPhoto from '@assets/IMG_9426_1795398724430.jpeg';
 import hutschenreutherTeaTrioDetailPhoto from '@assets/IMG_9427_1795398724430.jpeg';
 import hutschenreutherTeaTrioLifestylePhoto from '@assets/IMG_9428_1795398724430.jpeg';
+import hutschenreutherCoffeePairPrimaryPhoto from '@assets/IMG_9432_1795400313847.jpeg';
+import hutschenreutherCoffeePairDetailPhoto from '@assets/IMG_9434_1795400313847.jpeg';
+import hutschenreutherCoffeePairLifestylePhoto from '@assets/IMG_9433_1795400313847.jpeg';
 
 export type Product = {
   id: string;
@@ -707,7 +710,7 @@ const products: Product[] = [
     subcategory: 'Трио',
     price: null,
     material: 'Фарфор',
-    color: ['Молочный', 'Зелёный'],
+    color: ['Белый', 'Зеленый'],
     collection: '',
     country: 'Не указана',
     description: 'Фарфоровое чайное трио Hutschenreuther.',
@@ -715,6 +718,26 @@ const products: Product[] = [
       hutschenreutherTeaTrioPrimaryPhoto,
       hutschenreutherTeaTrioDetailPhoto,
       hutschenreutherTeaTrioLifestylePhoto,
+    ],
+  },
+  {
+    id: '46',
+    name: 'Кофейная пара · Hutschenreuther',
+    brand: 'Hutschenreuther',
+    volume: '180 мл',
+    saucerDiameter: '14 см',
+    category: 'Посуда',
+    subcategory: 'Кофейные пары',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Зеленый'],
+    collection: '',
+    country: 'Не указана',
+    description: 'Фарфоровая кофейная пара Hutschenreuther.',
+    images: [
+      hutschenreutherCoffeePairPrimaryPhoto,
+      hutschenreutherCoffeePairDetailPhoto,
+      hutschenreutherCoffeePairLifestylePhoto,
     ],
   },
 ];
