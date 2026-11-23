@@ -93,6 +93,9 @@ import hutschenreutherTeaTrioLifestylePhoto from '@assets/IMG_9428_1795398724430
 import hutschenreutherCoffeePairPrimaryPhoto from '@assets/IMG_9432_1795400313847.jpeg';
 import hutschenreutherCoffeePairDetailPhoto from '@assets/IMG_9434_1795400313847.jpeg';
 import hutschenreutherCoffeePairLifestylePhoto from '@assets/IMG_9433_1795400313847.jpeg';
+import hutschenreutherPlatePrimaryPhoto from '@assets/IMG_9440_1795400593822.jpeg';
+import hutschenreutherPlateDetailPhoto from '@assets/IMG_9439_1795400593822.jpeg';
+import hutschenreutherPlateLifestylePhoto from '@assets/IMG_9438_1795400593822.jpeg';
 
 export type Product = {
   id: string;
@@ -718,6 +721,25 @@ const products: Product[] = [
       hutschenreutherTeaTrioPrimaryPhoto,
       hutschenreutherTeaTrioDetailPhoto,
       hutschenreutherTeaTrioLifestylePhoto,
+    ],
+  },
+  {
+    id: '47',
+    name: 'Тарелка · Hutschenreuther',
+    brand: 'Hutschenreuther',
+    diameter: '19 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Зеленый'],
+    collection: '',
+    country: 'Не указана',
+    description: 'Фарфоровая тарелка Hutschenreuther.',
+    images: [
+      hutschenreutherPlatePrimaryPhoto,
+      hutschenreutherPlateDetailPhoto,
+      hutschenreutherPlateLifestylePhoto,
     ],
   },
   {
