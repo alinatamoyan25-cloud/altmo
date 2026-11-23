@@ -630,7 +630,7 @@ const products: Product[] = [
     collection: 'Fasan',
     country: 'Не указана',
     description: 'Винтажный фарфоровый салатник с декором Fasan.',
-    images: [fasanSaladBowl22DetailPhoto, fasanSaladBowl22PrimaryPhoto, fasanSaladBowl22LifestylePhoto],
+    images: [fasanSaladBowl22PrimaryPhoto, fasanSaladBowl22DetailPhoto, fasanSaladBowl22LifestylePhoto],
   },
   {
     id: '41',
