@@ -130,6 +130,8 @@ import rosenthalMilkJugLifestylePhoto from '@assets/IMG_9490_1795425859366.jpeg'
 import rosenthalTeaPot26PrimaryPhoto from '@assets/IMG_9502_1795425975857.jpeg';
 import rosenthalPlatePrimaryPhoto from '@assets/IMG_9504_1795426088598.jpeg';
 import rosenthalPlateDetailPhoto from '@assets/IMG_9503_1795426088598.jpeg';
+import rosenthalParzivalTeaPotPrimaryPhoto from '@assets/IMG_9507_1795437274166.jpeg';
+import rosenthalParzivalTeaPotDetailPhoto from '@assets/IMG_9506_1795437274166.jpeg';
 
 export type Product = {
   id: string;
@@ -1081,6 +1083,22 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровая тарелка Rosenthal из серии Romance.',
     images: [rosenthalPlatePrimaryPhoto, rosenthalPlateDetailPhoto],
+  },
+  {
+    id: '63',
+    name: 'Чайник · Parzival',
+    brand: 'Rosenthal',
+    volume: '1.6 л',
+    height: '28 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Золотой'],
+    collection: 'Parzival',
+    country: 'Германия',
+    description: 'Фарфоровый чайник Rosenthal из серии Parzival.',
+    images: [rosenthalParzivalTeaPotPrimaryPhoto, rosenthalParzivalTeaPotDetailPhoto],
   },
 ];
 
