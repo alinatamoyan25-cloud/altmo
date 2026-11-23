@@ -699,7 +699,7 @@ const products: Product[] = [
   },
   {
     id: '45',
-    name: 'Чайное трио · Hutschenreuther',
+    name: 'Трио · Hutschenreuther',
     brand: 'Hutschenreuther',
     volume: '180 мл',
     saucerDiameter: '14 / 19 см',
