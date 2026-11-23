@@ -119,6 +119,8 @@ import rosenthalRosetteLifestylePhoto from '@assets/IMG_9490_1795423214857.jpeg'
 import rosenthalSugarBowlPrimaryPhoto from '@assets/IMG_9492_1795424054329.jpeg';
 import rosenthalSugarBowlLifestylePhoto from '@assets/IMG_9490_1795424054329.jpeg';
 import rosenthalSugarBowlDetailPhoto from '@assets/IMG_9493_1795424054329.jpeg';
+import rosenthalCakeStandPrimaryPhoto from '@assets/IMG_9496_1795424156736.jpeg';
+import rosenthalCakeStandDetailPhoto from '@assets/IMG_9497_1795424156736.jpeg';
 
 export type Product = {
   id: string;
@@ -977,6 +979,21 @@ const products: Product[] = [
       rosenthalSugarBowlLifestylePhoto,
       rosenthalSugarBowlDetailPhoto,
     ],
+  },
+  {
+    id: '57',
+    name: 'Тортница · Romance',
+    brand: 'Rosenthal',
+    diameter: '28 см',
+    category: 'Посуда',
+    subcategory: 'Тортницы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
+    collection: 'Romance',
+    country: 'Германия',
+    description: 'Фарфоровая тортница Rosenthal из серии Romance.',
+    images: [rosenthalCakeStandPrimaryPhoto, rosenthalCakeStandDetailPhoto],
   },
 ];
 

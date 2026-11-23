@@ -29,6 +29,7 @@ const catalogCategories: CatalogCategory[] = [
   { slug: 'egg-cups', label: 'Пашотницы', subcategories: ['Пашотница'], productNameIncludes: ['пашотница'] },
   { slug: 'milk-jugs', label: 'Молочники', subcategories: ['Молочники', 'Кувшины'], productNameIncludes: ['молочник'] },
   { slug: 'dishes', label: 'Блюда', subcategories: ['Блюда'] },
+  { slug: 'cake-stands', label: 'Тортницы', subcategories: ['Тортницы'] },
   { slug: 'sauceboats', label: 'Соусники', subcategories: ['Соусники'] },
   { slug: 'salad-bowls', label: 'Салатники', subcategories: ['Салатники'] },
   { slug: 'plates', label: 'Тарелки', subcategories: ['Тарелки'] },
