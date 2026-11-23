@@ -109,6 +109,7 @@ import hutschenreutherDishSetPhoto from '@assets/IMG_9443_1795403706202.jpeg';
 import hutschenreutherDishDetailPhoto from '@assets/IMG_9460_1795403706202.jpeg';
 import hutschenreutherTeaPotPrimaryPhoto from '@assets/IMG_9428_1795404091963.jpeg';
 import hutschenreutherTeaPotDetailPhoto from '@assets/IMG_9462_1795404091963.jpeg';
+import rosenthalCoffeePairPhoto from '@assets/IMG_9475_1795422278705.jpeg';
 
 export type Product = {
   id: string;
@@ -881,6 +882,22 @@ const products: Product[] = [
       hutschenreutherTeaPotPrimaryPhoto,
       hutschenreutherTeaPotDetailPhoto,
     ],
+  },
+  {
+    id: '53',
+    name: 'Кофейная пара · Romance',
+    brand: 'Rosenthal',
+    volume: '180 мл',
+    saucerDiameter: '15 см',
+    category: 'Посуда',
+    subcategory: 'Кофейные пары',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
+    collection: 'Romance',
+    country: 'Германия',
+    description: 'Фарфоровая кофейная пара Rosenthal из серии Romance.',
+    images: [rosenthalCoffeePairPhoto],
   },
 ];
 
