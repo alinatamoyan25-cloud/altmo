@@ -279,7 +279,7 @@ const products: Product[] = [
     id: '18',
     name: 'Пашотница · Burgenland',
     brand: 'VILLEROY & BOCH',
-    dimensions: '5 см',
+    height: '5 см',
     category: 'Посуда',
     subcategory: 'Пашотница',
     price: 4000,
