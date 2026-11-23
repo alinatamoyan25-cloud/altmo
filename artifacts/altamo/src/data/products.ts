@@ -135,12 +135,18 @@ export type Product = {
   images: string[];
 };
 
+const cupVolumeSubcategories = new Set(['Чайные пары', 'Кофейные пары', 'Трио']);
+
+function getVolumeLabel(product: Product) {
+  return cupVolumeSubcategories.has(product.subcategory) ? 'Объем чашки' : 'Объём';
+}
+
 export function getProductMeasurements(product: Product) {
   const measurements = [
-    { label: 'Объём', value: product.volume },
+    { label: getVolumeLabel(product), value: product.volume },
     { label: 'Высота', value: product.height },
     { label: 'Диаметр', value: product.diameter },
-    { label: 'Диаметр блюдца', value: product.saucerDiameter },
+    { label: product.subcategory === 'Трио' ? 'Диаметры блюдец' : 'Диаметр блюдца', value: product.saucerDiameter },
     { label: 'Длина', value: product.length },
     { label: 'Ширина', value: product.width },
     { label: 'Размеры', value: product.dimensions },
@@ -152,10 +158,16 @@ export function getProductMeasurements(product: Product) {
 
 export function getProductMeasurementSummary(product: Product) {
   const summary: string[] = [];
-  if (product.volume) summary.push(product.volume);
+  if (product.volume) summary.push(`${cupVolumeSubcategories.has(product.subcategory) ? 'Объем чашки ' : ''}${product.volume}`);
   if (product.height) summary.push(`Высота ${product.height}`);
   if (product.diameter) summary.push(`Ø ${product.diameter}`);
-  if (product.saucerDiameter) summary.push(`блюдце Ø ${product.saucerDiameter}`);
+  if (product.saucerDiameter) {
+    summary.push(
+      product.subcategory === 'Трио'
+        ? `Диаметры блюдец ${product.saucerDiameter}`
+        : `Диаметр блюдца ${product.saucerDiameter}`,
+    );
+  }
   if (product.length || product.width) {
     summary.push([product.length, product.width].filter(Boolean).join(' × '));
   }
