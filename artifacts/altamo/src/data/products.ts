@@ -164,7 +164,7 @@ export function getProductMeasurements(product: Product) {
 
 export function getProductMeasurementSummary(product: Product) {
   const summary: string[] = [];
-  if (product.volume) summary.push(`${cupVolumeSubcategories.has(product.subcategory) ? 'Объем чашки ' : ''}${product.volume}`);
+  if (product.volume) summary.push(product.volume);
   if (product.height) summary.push(`Высота ${product.height}`);
   if (product.diameter) summary.push(`Ø ${product.diameter}`);
   if (product.saucerDiameter) {

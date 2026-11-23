@@ -21,7 +21,7 @@ Measurement fields by product type:
 - Teapots: volume and height.
 - Milk jugs: volume.
 - Sugar bowls: volume.
-- Tea/coffee pairs and trios: label cup volume “Объем чашки” in product-page summaries and characteristics; use “Диаметры блюдец” for trios. Keep catalog tiles limited to the primary measurement value.
+- Tea/coffee pairs and trios: use “Объем чашки” in product characteristics, but show the bare cup-volume value in the summary line; use “Диаметры блюдец” for trios. Keep catalog tiles limited to the primary measurement value.
 - Plates and bowls: diameter.
 - Rectangular, oval, and square dishes and salad bowls: length and width.
 - Round dishes and salad bowls: diameter.
@@ -32,7 +32,7 @@ Measurement fields by product type:
 
 **Why:** The user wants consistent, category-specific measurements in product characteristics and has said not to invent values they have not provided.
 
-**How to apply:** Add each available measurement as its own labeled characteristic with units (for example, “Диаметр блюдца — 14 см”). For tea pairs, coffee pairs, and trios, label the cup volume “Объем чашки” in product-page summaries and characteristics; for trios, label saucer measurements “Диаметры блюдец”, and for single pairs use “Диаметр блюдца”. On catalog cards, show only the primary measurement value without its label. Keep descriptions in the existing collection/product prose style. If a required measurement is missing, leave it unset until the user provides it. Do not invent or modify prices.
+**How to apply:** Add each available measurement as its own labeled characteristic with units (for example, “Диаметр блюдца — 14 см”). For tea pairs, coffee pairs, and trios, label the cup volume “Объем чашки” in product characteristics, but show only its bare value in the product-page summary line; for trios, label saucer measurements “Диаметры блюдец”, and for single pairs use “Диаметр блюдца”. On catalog cards, show only the primary measurement value without its label. Keep descriptions in the existing collection/product prose style. If a required measurement is missing, leave it unset until the user provides it. Do not invent or modify prices.
 
 Catalog ordering follows the user's upload sequence. Manufacturer and other filters must preserve the relative order of the remaining products; only an explicitly selected price sort may reorder them.
 
