@@ -110,6 +110,12 @@ import hutschenreutherDishDetailPhoto from '@assets/IMG_9460_1795403706202.jpeg'
 import hutschenreutherTeaPotPrimaryPhoto from '@assets/IMG_9428_1795404091963.jpeg';
 import hutschenreutherTeaPotDetailPhoto from '@assets/IMG_9462_1795404091963.jpeg';
 import rosenthalCoffeePairPhoto from '@assets/IMG_9475_1795422278705.jpeg';
+import rosenthalTeaPotPrimaryPhoto from '@assets/IMG_9485_1795422994322.jpeg';
+import rosenthalTeaPotDetailPhoto from '@assets/IMG_9486_1795422994322.jpeg';
+import rosenthalTeaPotLifestylePhoto from '@assets/IMG_9484_1795422994322.jpeg';
+import rosenthalRosettePrimaryPhoto from '@assets/IMG_9488_1795423214857.jpeg';
+import rosenthalRosetteDetailPhoto from '@assets/IMG_9489_1795423214857.jpeg';
+import rosenthalRosetteLifestylePhoto from '@assets/IMG_9490_1795423214857.jpeg';
 
 export type Product = {
   id: string;
@@ -910,6 +916,45 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровая кофейная пара Rosenthal из серии Romance.',
     images: [rosenthalCoffeePairPhoto],
+  },
+  {
+    id: '54',
+    name: 'Чайник · Romance',
+    brand: 'Rosenthal',
+    volume: '1.5 л',
+    height: '20 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
+    collection: 'Romance',
+    country: 'Германия',
+    description: 'Фарфоровый чайник Rosenthal из серии Romance.',
+    images: [
+      rosenthalTeaPotPrimaryPhoto,
+      rosenthalTeaPotDetailPhoto,
+      rosenthalTeaPotLifestylePhoto,
+    ],
+  },
+  {
+    id: '55',
+    name: 'Розетка · Romance',
+    brand: 'Rosenthal',
+    diameter: '10 см',
+    category: 'Посуда',
+    subcategory: 'Розетки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
+    collection: 'Romance',
+    country: 'Германия',
+    description: 'Фарфоровая розетка Rosenthal из серии Romance.',
+    images: [
+      rosenthalRosettePrimaryPhoto,
+      rosenthalRosetteDetailPhoto,
+      rosenthalRosetteLifestylePhoto,
+    ],
   },
 ];
 

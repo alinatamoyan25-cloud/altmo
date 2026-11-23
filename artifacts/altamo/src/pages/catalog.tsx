@@ -32,6 +32,7 @@ const catalogCategories: CatalogCategory[] = [
   { slug: 'sauceboats', label: 'Соусники', subcategories: ['Соусники'] },
   { slug: 'salad-bowls', label: 'Салатники', subcategories: ['Салатники'] },
   { slug: 'plates', label: 'Тарелки', subcategories: ['Тарелки'] },
+  { slug: 'rosettes', label: 'Розетки', subcategories: ['Розетки'] },
   { slug: 'pials', label: 'Пиалы', subcategories: ['Пиалы'] },
   { slug: 'soup-tureens', label: 'Супницы', subcategories: ['Супницы'] },
   { slug: 'candlesticks', label: 'Подсвечники', subcategories: ['Подсвечники'] },
