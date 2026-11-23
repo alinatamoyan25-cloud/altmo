@@ -123,6 +123,13 @@ import rosenthalCakeStandPrimaryPhoto from '@assets/IMG_9496_1795424156736.jpeg'
 import rosenthalCakeStandDetailPhoto from '@assets/IMG_9497_1795424156736.jpeg';
 import rosenthalTrioPrimaryPhoto from '@assets/IMG_9479_1795424848310.jpeg';
 import rosenthalTrioDetailPhoto from '@assets/IMG_9480_1795424848310.jpeg';
+import rosenthalDishPrimaryPhoto from '@assets/IMG_9056_1795425662605.jpeg';
+import rosenthalDishDetailPhoto from '@assets/IMG_9500_1795425662605.jpeg';
+import rosenthalMilkJugPrimaryPhoto from '@assets/IMG_9501_1795425859366.jpeg';
+import rosenthalMilkJugLifestylePhoto from '@assets/IMG_9490_1795425859366.jpeg';
+import rosenthalTeaPot26PrimaryPhoto from '@assets/IMG_9502_1795425975857.jpeg';
+import rosenthalPlatePrimaryPhoto from '@assets/IMG_9504_1795426088598.jpeg';
+import rosenthalPlateDetailPhoto from '@assets/IMG_9503_1795426088598.jpeg';
 
 export type Product = {
   id: string;
@@ -909,20 +916,20 @@ const products: Product[] = [
     ],
   },
   {
-    id: '53',
-    name: 'Кофейная пара · Romance',
+    id: '59',
+    name: 'Блюдо · Romance',
     brand: 'Rosenthal',
-    volume: '180 мл',
-    saucerDiameter: '15 см',
+    length: '36 см',
+    width: '17 см',
     category: 'Посуда',
-    subcategory: 'Кофейные пары',
+    subcategory: 'Блюда',
     price: null,
     material: 'Фарфор',
     color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
     collection: 'Romance',
     country: 'Германия',
-    description: 'Фарфоровая кофейная пара Rosenthal из серии Romance.',
-    images: [rosenthalCoffeePairPhoto],
+    description: 'Фарфоровое блюдо Rosenthal из серии Romance.',
+    images: [rosenthalDishPrimaryPhoto, rosenthalDishDetailPhoto],
   },
   {
     id: '54',
@@ -1012,6 +1019,68 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровое трио Rosenthal из серии Romance.',
     images: [rosenthalTrioPrimaryPhoto, rosenthalTrioDetailPhoto],
+  },
+  {
+    id: '53',
+    name: 'Кофейная пара · Romance',
+    brand: 'Rosenthal',
+    volume: '180 мл',
+    saucerDiameter: '15 см',
+    category: 'Посуда',
+    subcategory: 'Кофейные пары',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
+    collection: 'Romance',
+    country: 'Германия',
+    description: 'Фарфоровая кофейная пара Rosenthal из серии Romance.',
+    images: [rosenthalCoffeePairPhoto],
+  },
+  {
+    id: '60',
+    name: 'Молочник · Romance',
+    brand: 'Rosenthal',
+    volume: '220 мл',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
+    collection: 'Romance',
+    country: 'Германия',
+    description: 'Фарфоровый молочник Rosenthal из серии Romance.',
+    images: [rosenthalMilkJugPrimaryPhoto, rosenthalMilkJugLifestylePhoto],
+  },
+  {
+    id: '61',
+    name: 'Чайник · Romance',
+    brand: 'Rosenthal',
+    volume: '1.5 л',
+    height: '26 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
+    collection: 'Romance',
+    country: 'Германия',
+    description: 'Фарфоровый чайник Rosenthal из серии Romance.',
+    images: [rosenthalTeaPot26PrimaryPhoto, rosenthalTeaPotPrimaryPhoto],
+  },
+  {
+    id: '62',
+    name: 'Тарелка · Romance',
+    brand: 'Rosenthal',
+    diameter: '19 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
+    collection: 'Romance',
+    country: 'Германия',
+    description: 'Фарфоровая тарелка Rosenthal из серии Romance.',
+    images: [rosenthalPlatePrimaryPhoto, rosenthalPlateDetailPhoto],
   },
 ];
 
