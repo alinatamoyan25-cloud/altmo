@@ -108,7 +108,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
 
   const allBrands    = [...new Set(products.map(p => p.brand))];
   const allCollections = [...new Set(products.map(p => p.collection))]
-    .filter(collection => collection !== 'Винтажная коллекция');
+    .filter(collection => Boolean(collection) && collection !== 'Винтажная коллекция');
   const allMaterials = [...new Set(products.flatMap(p => p.material))]
     .filter(material => material !== 'Фарфор и металл');
   const allColors = [...new Set(products.flatMap(p => p.color.map(formatColorName)))];

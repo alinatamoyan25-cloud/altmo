@@ -129,10 +129,12 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                     <span>{measurement.value}</span>
                   </div>
                 ))}
-                <div className="flex justify-between border-b border-border/50 pb-2">
-                  <span className="text-muted-foreground">Коллекция / Эпоха</span>
-                  <span>{product.collection}</span>
-                </div>
+                {product.collection && (
+                  <div className="flex justify-between border-b border-border/50 pb-2">
+                    <span className="text-muted-foreground">Коллекция / Эпоха</span>
+                    <span>{product.collection}</span>
+                  </div>
+                )}
                 <div className="flex justify-between border-b border-border/50 pb-2">
                   <span className="text-muted-foreground">Материал</span>
                   <span>{product.material}</span>

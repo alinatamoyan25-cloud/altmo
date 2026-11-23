@@ -87,6 +87,9 @@ import fasanCoffeePotDetailPhoto from '@assets/IMG_9265_1795385119131.jpeg';
 import fasanButterDish20PrimaryPhoto from '@assets/IMG_9210_1795385705697.jpeg';
 import fasanButterDish20DetailPhoto from '@assets/IMG_9211_1795385705698.jpeg';
 import fasanButterDish20LifestylePhoto from '@assets/IMG_9199_1795385705698.jpeg';
+import hutschenreutherTeaTrioPrimaryPhoto from '@assets/IMG_9426_1795398724430.jpeg';
+import hutschenreutherTeaTrioDetailPhoto from '@assets/IMG_9427_1795398724430.jpeg';
+import hutschenreutherTeaTrioLifestylePhoto from '@assets/IMG_9428_1795398724430.jpeg';
 
 export type Product = {
   id: string;
@@ -693,6 +696,26 @@ const products: Product[] = [
     country: 'Не указана',
     description: 'Винтажное фарфоровое блюдо для масла с декором Fasan.',
     images: [fasanButterDish20DetailPhoto, fasanButterDish20PrimaryPhoto, fasanButterDish20LifestylePhoto],
+  },
+  {
+    id: '45',
+    name: 'Чайное трио · Hutschenreuther',
+    brand: 'Hutschenreuther',
+    volume: '180 мл',
+    saucerDiameter: '14 / 19 см',
+    category: 'Посуда',
+    subcategory: 'Трио',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: '',
+    country: 'Не указана',
+    description: 'Фарфоровое чайное трио Hutschenreuther.',
+    images: [
+      hutschenreutherTeaTrioPrimaryPhoto,
+      hutschenreutherTeaTrioDetailPhoto,
+      hutschenreutherTeaTrioLifestylePhoto,
+    ],
   },
 ];
 
