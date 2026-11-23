@@ -121,6 +121,8 @@ import rosenthalSugarBowlLifestylePhoto from '@assets/IMG_9490_1795424054329.jpe
 import rosenthalSugarBowlDetailPhoto from '@assets/IMG_9493_1795424054329.jpeg';
 import rosenthalCakeStandPrimaryPhoto from '@assets/IMG_9496_1795424156736.jpeg';
 import rosenthalCakeStandDetailPhoto from '@assets/IMG_9497_1795424156736.jpeg';
+import rosenthalTrioPrimaryPhoto from '@assets/IMG_9479_1795424848310.jpeg';
+import rosenthalTrioDetailPhoto from '@assets/IMG_9480_1795424848310.jpeg';
 
 export type Product = {
   id: string;
@@ -994,6 +996,22 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровая тортница Rosenthal из серии Romance.',
     images: [rosenthalCakeStandPrimaryPhoto, rosenthalCakeStandDetailPhoto],
+  },
+  {
+    id: '58',
+    name: 'Трио · Romance',
+    brand: 'Rosenthal',
+    volume: '200 мл',
+    saucerDiameter: '15 / 19 см',
+    category: 'Посуда',
+    subcategory: 'Трио',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
+    collection: 'Romance',
+    country: 'Германия',
+    description: 'Фарфоровое трио Rosenthal из серии Romance.',
+    images: [rosenthalTrioPrimaryPhoto, rosenthalTrioDetailPhoto],
   },
 ];
 
