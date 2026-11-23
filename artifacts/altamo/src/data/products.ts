@@ -107,6 +107,8 @@ import hutschenreutherMilkJugSetDetailPhoto from '@assets/IMG_9442_1795403442221
 import hutschenreutherDishPrimaryPhoto from '@assets/IMG_9459_1795403706202.jpeg';
 import hutschenreutherDishSetPhoto from '@assets/IMG_9443_1795403706202.jpeg';
 import hutschenreutherDishDetailPhoto from '@assets/IMG_9460_1795403706202.jpeg';
+import hutschenreutherTeaPotPrimaryPhoto from '@assets/IMG_9428_1795404091963.jpeg';
+import hutschenreutherTeaPotDetailPhoto from '@assets/IMG_9462_1795404091963.jpeg';
 
 export type Product = {
   id: string;
@@ -861,6 +863,23 @@ const products: Product[] = [
       hutschenreutherDishPrimaryPhoto,
       hutschenreutherDishSetPhoto,
       hutschenreutherDishDetailPhoto,
+    ],
+  },
+  {
+    id: '52',
+    name: 'Чайник',
+    brand: 'Hutschenreuther',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Зеленый'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровый чайник Hutschenreuther.',
+    images: [
+      hutschenreutherTeaPotPrimaryPhoto,
+      hutschenreutherTeaPotDetailPhoto,
     ],
   },
 ];
