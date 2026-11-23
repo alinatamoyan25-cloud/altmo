@@ -175,19 +175,14 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     if (minPrice && p.price !== null && p.price < Number(minPrice)) return false;
     if (maxPrice && p.price !== null && p.price > Number(maxPrice)) return false;
     return true;
-  }).sort((a, b) => {
-    if (sort === 'price-asc') {
-      if (a.price === null) return b.price === null ? 0 : 1;
-      if (b.price === null) return -1;
-      return a.price - b.price;
-    }
-    if (sort === 'price-desc') {
-      if (a.price === null) return b.price === null ? 0 : 1;
-      if (b.price === null) return -1;
-      return b.price - a.price;
-    }
-    return 0;
   });
+  if (sort !== 'newest') {
+    filteredProducts.sort((a, b) => {
+      if (a.price === null) return b.price === null ? 0 : 1;
+      if (b.price === null) return -1;
+      return sort === 'price-asc' ? a.price - b.price : b.price - a.price;
+    });
+  }
 
   return (
     <Layout>

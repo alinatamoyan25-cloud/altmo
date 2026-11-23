@@ -34,8 +34,8 @@ Measurement fields by product type:
 
 **How to apply:** Add each available measurement as its own labeled characteristic with units (for example, “Диаметр блюдца — 14 см”). On catalog cards, show only one primary measurement as a bare value without its label; show all available measurements with labels inside the product page. Keep descriptions in the existing collection/product prose style. If a required measurement is missing, leave it unset until the user provides it. Do not invent or modify prices.
 
-Catalog ordering follows the user's upload sequence.
+Catalog ordering follows the user's upload sequence. Manufacturer and other filters must preserve the relative order of the remaining products; only an explicitly selected price sort may reorder them.
 
-**Why:** The user explicitly asked that new products appear in the order they are uploaded.
+**Why:** The user explicitly asked that new products appear in the order they are uploaded and that manufacturer filters not change the catalog position order.
 
-**How to apply:** Keep products in upload order. If the user explicitly specifies a relative placement, honor it while preserving upload order for the other products.
+**How to apply:** Keep products in upload order. If the user explicitly specifies a relative placement, honor it while preserving upload order for the other products. Filtering must only remove non-matching products, not reorder matches.
