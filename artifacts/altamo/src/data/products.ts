@@ -116,6 +116,9 @@ import rosenthalTeaPotLifestylePhoto from '@assets/IMG_9484_1795422994322.jpeg';
 import rosenthalRosettePrimaryPhoto from '@assets/IMG_9488_1795423214857.jpeg';
 import rosenthalRosetteDetailPhoto from '@assets/IMG_9489_1795423214857.jpeg';
 import rosenthalRosetteLifestylePhoto from '@assets/IMG_9490_1795423214857.jpeg';
+import rosenthalSugarBowlPrimaryPhoto from '@assets/IMG_9492_1795424054329.jpeg';
+import rosenthalSugarBowlLifestylePhoto from '@assets/IMG_9490_1795424054329.jpeg';
+import rosenthalSugarBowlDetailPhoto from '@assets/IMG_9493_1795424054329.jpeg';
 
 export type Product = {
   id: string;
@@ -954,6 +957,25 @@ const products: Product[] = [
       rosenthalRosettePrimaryPhoto,
       rosenthalRosetteDetailPhoto,
       rosenthalRosetteLifestylePhoto,
+    ],
+  },
+  {
+    id: '56',
+    name: 'Сахарница · Romance',
+    brand: 'Rosenthal',
+    volume: '350 мл',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
+    collection: 'Romance',
+    country: 'Германия',
+    description: 'Фарфоровая сахарница Rosenthal из серии Romance.',
+    images: [
+      rosenthalSugarBowlPrimaryPhoto,
+      rosenthalSugarBowlLifestylePhoto,
+      rosenthalSugarBowlDetailPhoto,
     ],
   },
 ];
