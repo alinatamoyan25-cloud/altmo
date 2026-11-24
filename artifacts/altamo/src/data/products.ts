@@ -217,13 +217,7 @@ export function getProductMeasurementSummary(product: Product) {
   if (product.volume) summary.push(product.volume);
   if (product.height) summary.push(`Высота ${product.height}`);
   if (product.diameter) summary.push(`Ø ${product.diameter}`);
-  if (product.saucerDiameter) {
-    summary.push(
-      product.subcategory === 'Трио'
-        ? `Диаметр блюдец ${product.saucerDiameter}`
-        : `Диаметр блюдца ${product.saucerDiameter}`,
-    );
-  }
+  if (product.saucerDiameter) summary.push(`Ø ${product.saucerDiameter}`);
   if (product.length || product.width) {
     summary.push([product.length, product.width].filter(Boolean).join(' × '));
   }
