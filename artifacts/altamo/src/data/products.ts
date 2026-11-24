@@ -1166,8 +1166,8 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровая тарелка Rosenthal из серии Parzival.',
     images: [
-      rosenthalParzivalPlateDetailPhoto,
       rosenthalParzivalPlatePrimaryPhoto,
+      rosenthalParzivalPlateDetailPhoto,
       rosenthalParzivalPlateLifestylePhoto,
     ],
   },
