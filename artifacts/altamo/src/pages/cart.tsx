@@ -7,10 +7,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Link } from 'wouter';
 import { Trash2, Plus, Minus, ArrowRight } from 'lucide-react';
+import { useInventory } from '@/hooks/use-inventory';
 
 export default function Cart() {
-  const { cart, updateQuantity, removeFromCart, clearCart } = useShop();
+  const { cart, updateQuantity, removeFromCart, clearCart, canIncreaseQuantity, quantityIsAllowed, isCheckingQuantity } = useShop();
+  const { soldOutIds, singleCopyIds, refresh: refreshInventory } = useInventory();
   const [step, setStep] = useState<'cart' | 'checkout' | 'success'>('cart');
+  const [checkoutError, setCheckoutError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   const cartItems = cart.map(item => {
     const product = products.find(p => p.id === item.id);
@@ -18,6 +22,7 @@ export default function Cart() {
   }).filter(item => item.product !== undefined) as (typeof cart[0] & { product: typeof products[0] })[];
 
   const hasUnpricedItems = cartItems.some(item => item.product.price === null);
+  const hasUnavailableItems = cartItems.some(item => !quantityIsAllowed(item.id) || soldOutIds.includes(item.id));
   const subtotal = cartItems.reduce((acc, item) => acc + (item.product.price ?? 0) * item.quantity, 0);
   const delivery = subtotal > 50000 ? 0 : 1500;
   const total = subtotal + delivery;
@@ -26,10 +31,32 @@ export default function Cart() {
     return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(price);
   };
 
-  const handleCheckout = (e: React.FormEvent) => {
+  const handleCheckout = async (e: React.FormEvent) => {
     e.preventDefault();
-    clearCart();
-    setStep('success');
+    setSubmitting(true);
+    setCheckoutError('');
+    try {
+      const response = await fetch('/api/inventory/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          items: cartItems.map(item => ({ productId: item.id, quantity: item.quantity })),
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(typeof result.error === 'string' ? result.error : 'Не удалось подтвердить наличие товара.');
+      }
+      clearCart();
+      await refreshInventory();
+      setStep('success');
+    } catch (error) {
+      setCheckoutError(error instanceof Error ? error.message : 'Не удалось оформить заказ.');
+      await refreshInventory();
+      setStep('cart');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (step === 'success') {
@@ -93,6 +120,11 @@ export default function Cart() {
                           <Link href={`/product/${item.product.id}`}>
                             <h3 className="font-serif text-lg hover:text-muted-foreground transition-colors cursor-pointer line-clamp-2">{item.product.name}</h3>
                           </Link>
+                          {soldOutIds.includes(item.id) ? (
+                            <span className="text-xs text-destructive mt-1">Товар уже продан. Удалите его из корзины.</span>
+                          ) : singleCopyIds.includes(item.id) ? (
+                            <span className="text-xs text-muted-foreground mt-1">В единственном экземпляре</span>
+                          ) : null}
                           <span className="text-sm font-medium mt-2 md:hidden">
                             {item.product.price === null ? 'Цена уточняется' : formatPrice(item.product.price)}
                           </span>
@@ -101,11 +133,16 @@ export default function Cart() {
                       
                       <div className="md:col-span-3 flex justify-start md:justify-center items-center">
                         <div className="flex items-center border border-border">
-                          <button onClick={() => updateQuantity(item.id, item.quantity - 1)} className="p-2 hover:bg-muted transition-colors">
+                          <button aria-label="Уменьшить количество" onClick={() => void updateQuantity(item.id, item.quantity - 1)} className="p-2 hover:bg-muted transition-colors">
                             <Minus className="h-3 w-3" />
                           </button>
                           <span className="w-10 text-center text-sm font-medium">{item.quantity}</span>
-                          <button onClick={() => updateQuantity(item.id, item.quantity + 1)} className="p-2 hover:bg-muted transition-colors">
+                          <button
+                            aria-label="Увеличить количество"
+                            disabled={!canIncreaseQuantity(item.id) || isCheckingQuantity(item.id) || soldOutIds.includes(item.id)}
+                            onClick={() => void updateQuantity(item.id, item.quantity + 1)}
+                            className="p-2 hover:bg-muted transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                          >
                             <Plus className="h-3 w-3" />
                           </button>
                         </div>
@@ -219,7 +256,7 @@ export default function Cart() {
                 {step === 'cart' ? (
                   <Button 
                     className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-none h-14 uppercase tracking-widest text-xs group"
-                    disabled={hasUnpricedItems}
+                    disabled={hasUnpricedItems || hasUnavailableItems}
                     onClick={() => setStep('checkout')}
                   >
                     Оформить заказ
@@ -229,10 +266,14 @@ export default function Cart() {
                   <Button 
                     form="checkout-form"
                     type="submit"
+                    disabled={submitting || hasUnavailableItems}
                     className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-none h-14 uppercase tracking-widest text-xs"
                   >
-                    Подтвердить и оплатить
+                    {submitting ? 'Проверяем наличие…' : 'Подтвердить и оплатить'}
                   </Button>
+                )}
+                {checkoutError && (
+                  <p role="alert" className="text-sm text-destructive mt-4">{checkoutError}</p>
                 )}
                 
                 {step === 'checkout' && (

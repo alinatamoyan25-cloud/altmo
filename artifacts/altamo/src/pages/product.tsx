@@ -5,6 +5,7 @@ import products, { getProductMeasurementSummary, getProductMeasurements } from '
 import { collectionDescriptions } from '@/data/collections';
 import { Button } from '@/components/ui/button';
 import { useShop } from '@/hooks/use-shop';
+import { useInventory } from '@/hooks/use-inventory';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@/components/ui/tooltip';
 import { Heart } from 'lucide-react';
@@ -13,6 +14,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
   const [, setLocation] = useLocation();
   const product = products.find(p => p.id === params.id);
   const { addToCart, toggleWishlist, wishlist } = useShop();
+  const { singleCopyIds, soldOutIds } = useInventory();
 
   if (!product) {
     return (
@@ -29,6 +31,8 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
 
   const [activeImg, setActiveImg] = useState(0);
   const isWishlisted = wishlist.includes(product.id);
+  const isSingleCopy = singleCopyIds.includes(product.id);
+  const isSoldOut = soldOutIds.includes(product.id);
   const mainImage = product.images[0];
   const thumbImages = product.images;
   const measurementSummary = getProductMeasurementSummary(product);
@@ -77,8 +81,11 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
             {measurementSummary && (
               <span className="text-xs tracking-[0.15em] text-muted-foreground mb-4">{measurementSummary}</span>
             )}
+            {isSingleCopy && !isSoldOut && (
+              <span className="text-sm text-muted-foreground mb-4">В единственном экземпляре</span>
+            )}
             <div className="text-2xl font-medium mb-8">
-              {product.price === null ? 'Цена уточняется' : formatPrice(product.price)}
+              {isSoldOut ? 'Продан' : product.price === null ? 'Цена уточняется' : formatPrice(product.price)}
             </div>
 
             <p className="text-foreground/80 leading-relaxed font-light mb-10">
@@ -98,10 +105,10 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
             <div className="flex gap-4 mb-12">
               <Button 
                 className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 rounded-none uppercase tracking-widest text-xs h-14"
-                disabled={product.price === null}
+                disabled={product.price === null || isSoldOut}
                 onClick={() => addToCart(product.id)}
               >
-                {product.price === null ? 'Цена уточняется' : 'Добавить в корзину'}
+                {isSoldOut ? 'Товар продан' : product.price === null ? 'Цена уточняется' : 'Добавить в корзину'}
               </Button>
               <Button 
                 variant="outline"

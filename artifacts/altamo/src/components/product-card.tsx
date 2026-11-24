@@ -3,6 +3,7 @@ import { Link } from 'wouter';
 import { Heart } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useShop } from '@/hooks/use-shop';
+import { useInventory } from '@/hooks/use-inventory';
 import { Button } from './ui/button';
 import { getPrimaryProductMeasurement, type Product } from '@/data/products';
 
@@ -13,7 +14,10 @@ type ProductCardProps = {
 
 export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
   const { wishlist, toggleWishlist, addToCart } = useShop();
+  const { singleCopyIds, soldOutIds } = useInventory();
   const isWishlisted = wishlist.includes(product.id);
+  const isSingleCopy = singleCopyIds.includes(product.id);
+  const isSoldOut = soldOutIds.includes(product.id);
   const imageUrl = product.images[0];
   const primaryMeasurement = getPrimaryProductMeasurement(product);
 
@@ -40,6 +44,11 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
           outline: '1px solid rgba(80, 69, 50, 0.10)',
         }}
       >
+        {isSingleCopy && (
+          <span className="absolute top-3 left-3 z-10 bg-[#F3EEE5]/95 px-3 py-2 text-[9px] uppercase tracking-widest text-[#504532]">
+            В единственном экземпляре
+          </span>
+        )}
         <Link href={`/product/${product.id}`}>
           {imageUrl ? (
             <img
@@ -64,10 +73,10 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
         <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-400 ease-out z-10">
           <Button
             className="w-full glass-dark text-white hover:bg-white/20 border-white/20 rounded-xl uppercase tracking-widest text-[10px] h-11 font-medium"
-            disabled={product.price === null}
+            disabled={product.price === null || isSoldOut}
             onClick={() => addToCart(product.id)}
           >
-            {product.price === null ? 'Цена уточняется' : 'В корзину'}
+            {isSoldOut ? 'Продан' : product.price === null ? 'Цена уточняется' : 'В корзину'}
           </Button>
         </div>
       </div>

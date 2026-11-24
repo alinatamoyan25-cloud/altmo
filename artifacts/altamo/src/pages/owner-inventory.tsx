@@ -1,0 +1,219 @@
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Layout } from "@/components/layout";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import products from "@/data/products";
+import { useInventory } from "@/hooks/use-inventory";
+import { LogOut, Save } from "lucide-react";
+
+type InventoryRow = {
+  productId: string;
+  quantity: number;
+};
+
+async function readResponse<T>(response: Response): Promise<T> {
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(typeof data.error === "string" ? data.error : "Не удалось выполнить запрос");
+  return data as T;
+}
+
+export default function OwnerInventory() {
+  const { refresh: refreshPublicStatus } = useInventory();
+  const [authenticated, setAuthenticated] = useState<boolean | null>(null);
+  const [password, setPassword] = useState("");
+  const [quantities, setQuantities] = useState<Record<string, string>>({});
+  const [search, setSearch] = useState("");
+  const [message, setMessage] = useState("");
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [loggingIn, setLoggingIn] = useState(false);
+
+  const loadInventory = useCallback(async () => {
+    const response = await fetch("/api/inventory/owner", {
+      credentials: "same-origin",
+      cache: "no-store",
+    });
+    if (response.status === 401) {
+      setAuthenticated(false);
+      return;
+    }
+    const data = await readResponse<{ items: InventoryRow[] }>(response);
+    setQuantities(Object.fromEntries(data.items.map(item => [item.productId, String(item.quantity)])));
+    setAuthenticated(true);
+  }, []);
+
+  useEffect(() => {
+    void loadInventory().catch(() => {
+      setMessage("Не удалось подключиться к учёту остатков. Попробуйте обновить страницу.");
+      setAuthenticated(false);
+    });
+  }, [loadInventory]);
+
+  const visibleProducts = useMemo(() => {
+    const term = search.trim().toLocaleLowerCase("ru");
+    return products.filter(product =>
+      !term
+      || product.name.toLocaleLowerCase("ru").includes(term)
+      || product.brand.toLocaleLowerCase("ru").includes(term)
+      || (product.article ?? "").toLocaleLowerCase("ru").includes(term),
+    );
+  }, [search]);
+
+  const handleLogin = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setLoggingIn(true);
+    setMessage("");
+    try {
+      const response = await fetch("/api/inventory/owner/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ password }),
+      });
+      await readResponse<{ authenticated: boolean }>(response);
+      setPassword("");
+      await loadInventory();
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Не удалось войти");
+    } finally {
+      setLoggingIn(false);
+    }
+  };
+
+  const saveQuantity = async (productId: string) => {
+    const raw = quantities[productId] ?? "";
+    const quantity = Number(raw);
+    if (!/^\d+$/.test(raw) || !Number.isSafeInteger(quantity) || quantity > 10000) {
+      setMessage("Введите целое количество от 0 до 10000.");
+      return;
+    }
+
+    setBusyId(productId);
+    setMessage("");
+    try {
+      const response = await fetch(`/api/inventory/owner/${encodeURIComponent(productId)}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ quantity }),
+      });
+      const data = await readResponse<{ item: InventoryRow }>(response);
+      setQuantities(prev => ({ ...prev, [productId]: String(data.item.quantity) }));
+      await refreshPublicStatus();
+      setMessage("Остаток сохранён.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Не удалось сохранить остаток");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleLogout = async () => {
+    await fetch("/api/inventory/owner/logout", {
+      method: "POST",
+      credentials: "same-origin",
+    }).catch(() => undefined);
+    setAuthenticated(false);
+    setQuantities({});
+    setMessage("");
+  };
+
+  return (
+    <Layout>
+      <main className="container mx-auto max-w-5xl px-4 py-12">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
+          <div>
+            <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">Закрытый раздел</p>
+            <h1 className="font-serif text-4xl">Остатки товаров</h1>
+          </div>
+          {authenticated && (
+            <Button variant="outline" className="rounded-none" onClick={() => void handleLogout()}>
+              <LogOut className="mr-2 h-4 w-4" />
+              Выйти
+            </Button>
+          )}
+        </div>
+
+        {authenticated !== true ? (
+          <form onSubmit={handleLogin} className="max-w-md space-y-5 border-t border-border pt-8">
+            <p className="text-sm text-muted-foreground">Введите пароль владельца, чтобы увидеть и менять точное количество товаров.</p>
+            <Input
+              autoComplete="current-password"
+              type="password"
+              value={password}
+              onChange={event => setPassword(event.target.value)}
+              placeholder="Пароль владельца"
+              required
+              className="rounded-none h-12"
+            />
+            <Button disabled={loggingIn} type="submit" className="rounded-none">
+              {loggingIn ? "Входим…" : "Войти"}
+            </Button>
+          </form>
+        ) : (
+          <section>
+            <div className="mb-6 max-w-md">
+              <Input
+                value={search}
+                onChange={event => setSearch(event.target.value)}
+                placeholder="Найти товар по названию, бренду или артикулу"
+                className="rounded-none"
+              />
+            </div>
+            <div className="divide-y divide-border border-y border-border">
+              {visibleProducts.map(product => {
+                const quantity = quantities[product.id];
+                const status = quantity === undefined
+                  ? "Количество не задано"
+                  : quantity === "0"
+                    ? "Нет в наличии"
+                    : quantity === "1"
+                      ? "В единственном экземпляре"
+                      : "В наличии";
+
+                return (
+                  <div key={product.id} className="grid gap-4 py-5 md:grid-cols-[1fr_11rem_9rem] md:items-center">
+                    <div className="flex items-center gap-4 min-w-0">
+                      <img src={product.images[0]} alt="" className="h-20 w-16 object-contain bg-muted shrink-0" />
+                      <div className="min-w-0">
+                        <p className="text-[10px] uppercase tracking-widest text-muted-foreground">{product.brand}</p>
+                        <p className="font-serif text-lg">{product.name}</p>
+                        {product.article && <p className="text-xs text-muted-foreground">Артикул: {product.article}</p>}
+                      </div>
+                    </div>
+                    <div>
+                      <label htmlFor={`stock-${product.id}`} className="block text-[10px] uppercase tracking-widest text-muted-foreground mb-2">
+                        Остаток · {status}
+                      </label>
+                      <Input
+                        id={`stock-${product.id}`}
+                        type="number"
+                        min="0"
+                        max="10000"
+                        step="1"
+                        value={quantity ?? ""}
+                        placeholder="Не задан"
+                        onChange={event => setQuantities(prev => ({ ...prev, [product.id]: event.target.value }))}
+                        className="rounded-none"
+                      />
+                    </div>
+                    <Button
+                      variant="outline"
+                      disabled={busyId === product.id || quantity === undefined}
+                      onClick={() => void saveQuantity(product.id)}
+                      className="rounded-none"
+                    >
+                      <Save className="mr-2 h-4 w-4" />
+                      {busyId === product.id ? "Сохраняем…" : "Сохранить"}
+                    </Button>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {message && <p role="status" className="mt-6 text-sm text-muted-foreground">{message}</p>}
+      </main>
+    </Layout>
+  );
+}

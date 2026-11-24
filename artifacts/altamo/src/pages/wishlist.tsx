@@ -5,11 +5,15 @@ import { useShop } from '@/hooks/use-shop';
 import products from '@/data/products';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
+import { useInventory } from '@/hooks/use-inventory';
 
 export default function Wishlist() {
   const { wishlist } = useShop();
+  const { soldOutIds } = useInventory();
 
-  const wishlistProducts = wishlist.map(id => products.find(p => p.id === id)).filter(Boolean) as typeof products;
+  const wishlistProducts = wishlist
+    .map(id => products.find(p => p.id === id))
+    .filter((product): product is typeof products[number] => product !== undefined && !soldOutIds.includes(product.id));
 
   return (
     <Layout>

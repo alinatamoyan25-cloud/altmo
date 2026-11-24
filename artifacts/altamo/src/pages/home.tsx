@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import { Layout } from '@/components/layout';
 import { ProductCard } from '@/components/product-card';
 import products from '@/data/products';
+import { useInventory } from '@/hooks/use-inventory';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 
@@ -115,7 +116,8 @@ function SlideIn({
 // ─── Home Page ───────────────────────────────────────────────────────────────
 
 export default function Home() {
-  const featuredProducts = products.slice(0, 4);
+  const { soldOutIds } = useInventory();
+  const featuredProducts = products.filter(product => !soldOutIds.includes(product.id)).slice(0, 4);
 
   // Hero parallax
   const heroRef = useRef(null);

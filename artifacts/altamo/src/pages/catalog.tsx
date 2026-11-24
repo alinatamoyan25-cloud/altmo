@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Grid2X2, Rows3, Search, X } from 'lucide-react';
+import { useInventory } from '@/hooks/use-inventory';
 
 type CatalogView = 'large' | 'compact';
 type CatalogCategory = {
@@ -87,6 +88,7 @@ function getInitialCatalogView(): CatalogView {
 }
 
 export default function Catalog({ params }: { params?: { category?: string } }) {
+  const { soldOutIds } = useInventory();
   const [, setLocation]                            = useLocation();
   const [search, setSearch]                       = useState('');
   const [isSearchOpen, setIsSearchOpen]           = useState(false);
@@ -153,6 +155,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   }
 
   const filteredProducts = products.filter(p => {
+    if (soldOutIds.includes(p.id)) return false;
     if (selectedCategories.length > 0) {
       const matchesAnySelectedCategory = selectedCategories.some(slug => {
         const category = catalogCategories.find(option => option.slug === slug);
