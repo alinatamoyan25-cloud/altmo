@@ -123,6 +123,12 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   <span className="text-muted-foreground">Бренд</span>
                   <span>{product.brand}</span>
                 </div>
+                {product.article && (
+                  <div className="flex justify-between border-b border-border/50 pb-2">
+                    <span className="text-muted-foreground">Артикул</span>
+                    <span>{product.article}</span>
+                  </div>
+                )}
                 {getProductMeasurements(product).map(measurement => (
                   <div key={measurement.label} className="flex justify-between border-b border-border/50 pb-2">
                     <span className="text-muted-foreground">{measurement.label}</span>

@@ -155,6 +155,7 @@ export type Product = {
   id: string;
   name: string;
   brand: string;
+  article?: string;
   volume?: string;
   height?: string;
   diameter?: string;
@@ -1252,6 +1253,7 @@ const products: Product[] = [
     id: '71',
     name: 'Тарелка · Pompadour',
     brand: 'Rosenthal',
+    article: 'DS-018',
     diameter: '25 см',
     category: 'Посуда',
     subcategory: 'Тарелки',
