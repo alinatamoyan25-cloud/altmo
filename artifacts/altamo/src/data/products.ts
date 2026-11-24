@@ -150,6 +150,7 @@ import rosenthalPompadourSauceboatPrimaryPhoto from '@assets/IMG_9557_1795543053
 import rosenthalPompadourSauceboatDetailPhoto from '@assets/IMG_9556_1795543053732.jpeg';
 import rosenthalPompadourDishPrimaryPhoto from '@assets/IMG_9560_1795543498299.jpeg';
 import rosenthalPompadourPlatePrimaryPhoto from '@assets/IMG_9558_1795543558549.jpeg';
+import rosenthalPompadourPlate18PrimaryPhoto from '@assets/IMG_9559_1795558271093.jpeg';
 
 export type Product = {
   id: string;
@@ -1264,6 +1265,22 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровая тарелка Rosenthal из серии Pompadour.',
     images: [rosenthalPompadourPlatePrimaryPhoto],
+  },
+  {
+    id: '72',
+    name: 'Тарелка · Pompadour',
+    brand: 'Rosenthal',
+    article: 'PL-018',
+    diameter: '25 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Pompadour',
+    country: 'Германия',
+    description: 'Фарфоровая тарелка Rosenthal из серии Pompadour.',
+    images: [rosenthalPompadourPlate18PrimaryPhoto],
   },
 ];
 
