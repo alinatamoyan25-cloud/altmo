@@ -151,6 +151,9 @@ import rosenthalPompadourSauceboatDetailPhoto from '@assets/IMG_9556_17955430537
 import rosenthalPompadourDishPrimaryPhoto from '@assets/IMG_9560_1795543498299.jpeg';
 import rosenthalPompadourPlatePrimaryPhoto from '@assets/IMG_9558_1795543558549.jpeg';
 import rosenthalPompadourPlate18PrimaryPhoto from '@assets/IMG_9559_1795558271093.jpeg';
+import rosenthalPompadourSoupTureen3LPrimaryPhoto from '@assets/IMG_9553_1795558511917.jpeg';
+import rosenthalPompadourSoupTureen3LDetailPhoto from '@assets/IMG_9554_1795558511917.jpeg';
+import rosenthalPompadourSoupTureen3LAdditionalPhoto from '@assets/IMG_9555_1795558511917.jpeg';
 
 export type Product = {
   id: string;
@@ -1281,6 +1284,26 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровая тарелка Rosenthal из серии Pompadour.',
     images: [rosenthalPompadourPlate18PrimaryPhoto],
+  },
+  {
+    id: '73',
+    name: 'Супница · Pompadour',
+    brand: 'Rosenthal',
+    article: 'TU-004',
+    volume: '3 л',
+    category: 'Посуда',
+    subcategory: 'Супницы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Pompadour',
+    country: 'Германия',
+    description: 'Фарфоровая супница Rosenthal из серии Pompadour.',
+    images: [
+      rosenthalPompadourSoupTureen3LPrimaryPhoto,
+      rosenthalPompadourSoupTureen3LDetailPhoto,
+      rosenthalPompadourSoupTureen3LAdditionalPhoto,
+    ],
   },
 ];
 
