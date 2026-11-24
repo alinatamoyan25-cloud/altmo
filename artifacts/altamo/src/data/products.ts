@@ -1253,7 +1253,7 @@ const products: Product[] = [
     id: '71',
     name: 'Тарелка · Pompadour',
     brand: 'Rosenthal',
-    article: 'DS-018',
+    article: 'PL-017',
     diameter: '25 см',
     category: 'Посуда',
     subcategory: 'Тарелки',
