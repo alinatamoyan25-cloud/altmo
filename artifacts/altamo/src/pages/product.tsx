@@ -123,12 +123,6 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   <span className="text-muted-foreground">Бренд</span>
                   <span>{product.brand}</span>
                 </div>
-                {product.article && (
-                  <div className="flex justify-between border-b border-border/50 pb-2">
-                    <span className="text-muted-foreground">Артикул</span>
-                    <span>{product.article}</span>
-                  </div>
-                )}
                 {getProductMeasurements(product).map(measurement => (
                   <div key={measurement.label} className="flex justify-between border-b border-border/50 pb-2">
                     <span className="text-muted-foreground">{measurement.label}</span>
@@ -159,6 +153,12 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   <span className="text-muted-foreground">Страна</span>
                   <span>{product.country}</span>
                 </div>
+                {product.article && (
+                  <div className="flex justify-between border-b border-border/50 pb-2">
+                    <span className="text-muted-foreground">Артикул</span>
+                    <span>{product.article}</span>
+                  </div>
+                )}
                 <div className="flex items-start gap-2 pt-3 pl-3 border-l-2 border-border">
                   <span className="text-muted-foreground/60 text-xs leading-relaxed italic">
                     <span className="block font-semibold not-italic text-foreground/70 mb-1">Дорогой друг,</span>
