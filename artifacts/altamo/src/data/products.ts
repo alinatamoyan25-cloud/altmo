@@ -140,6 +140,7 @@ import rosenthalParzivalTrioDetailPhoto from '@assets/1_IMG_9517_1795501584826.j
 import rosenthalParzivalTrioCloseupPhoto from '@assets/2_IMG_9508_1795501584826.jpeg';
 import rosenthalParzivalPlatePrimaryPhoto from '@assets/IMG_9521_1795501657805.jpeg';
 import rosenthalParzivalPlateDetailPhoto from '@assets/IMG_9520_1795501640834.jpeg';
+import rosenthalParzivalPlateLifestylePhoto from '@assets/IMG_9516_1795504091955.jpeg';
 
 export type Product = {
   id: string;
@@ -1161,7 +1162,11 @@ const products: Product[] = [
     collection: 'Parzival',
     country: 'Германия',
     description: 'Фарфоровая тарелка Rosenthal из серии Parzival.',
-    images: [rosenthalParzivalPlatePrimaryPhoto, rosenthalParzivalPlateDetailPhoto],
+    images: [
+      rosenthalParzivalPlateDetailPhoto,
+      rosenthalParzivalPlatePrimaryPhoto,
+      rosenthalParzivalPlateLifestylePhoto,
+    ],
   },
 ];
 
