@@ -132,6 +132,9 @@ import rosenthalPlatePrimaryPhoto from '@assets/IMG_9504_1795426088598.jpeg';
 import rosenthalPlateDetailPhoto from '@assets/IMG_9503_1795426088598.jpeg';
 import rosenthalParzivalTeaPotPrimaryPhoto from '@assets/IMG_9507_1795437274166.jpeg';
 import rosenthalParzivalTeaPotDetailPhoto from '@assets/IMG_9506_1795437274166.jpeg';
+import rosenthalParzivalSugarBowlPrimaryPhoto from '@assets/IMG_9516_1795500775044.jpeg';
+import rosenthalParzivalSugarBowlDetailPhoto from '@assets/IMG_9513_1795500775044.jpeg';
+import rosenthalParzivalSugarBowlCloseupPhoto from '@assets/IMG_9515_1795500775044.jpeg';
 
 export type Product = {
   id: string;
@@ -1099,6 +1102,26 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровый чайник Rosenthal из серии Parzival.',
     images: [rosenthalParzivalTeaPotPrimaryPhoto, rosenthalParzivalTeaPotDetailPhoto],
+  },
+  {
+    id: '64',
+    name: 'Сахарница · Parzival',
+    brand: 'Rosenthal',
+    volume: '320 мл',
+    height: '13 см',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Золотой'],
+    collection: 'Parzival',
+    country: 'Германия',
+    description: 'Фарфоровая сахарница Rosenthal из серии Parzival.',
+    images: [
+      rosenthalParzivalSugarBowlPrimaryPhoto,
+      rosenthalParzivalSugarBowlDetailPhoto,
+      rosenthalParzivalSugarBowlCloseupPhoto,
+    ],
   },
 ];
 
