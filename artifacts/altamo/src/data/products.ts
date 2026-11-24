@@ -144,6 +144,8 @@ import rosenthalParzivalPlateLifestylePhoto from '@assets/IMG_9516_1795504091955
 import rosenthalParzivalMilkJugPrimaryPhoto from '@assets/IMG_9536_1795504533024.jpeg';
 import rosenthalParzivalMilkJugDetailPhoto from '@assets/IMG_9537_1795504533024.jpeg';
 import rosenthalParzivalMilkJugLifestylePhoto from '@assets/IMG_9516_1795504533024.jpeg';
+import rosenthalPompadourSoupTureenPrimaryPhoto from '@assets/IMG_9554_1795542798623.jpeg';
+import rosenthalPompadourSoupTureenDetailPhoto from '@assets/IMG_9555_1795542798623.jpeg';
 
 export type Product = {
   id: string;
@@ -1189,6 +1191,24 @@ const products: Product[] = [
       rosenthalParzivalMilkJugPrimaryPhoto,
       rosenthalParzivalMilkJugDetailPhoto,
       rosenthalParzivalMilkJugLifestylePhoto,
+    ],
+  },
+  {
+    id: '68',
+    name: 'Супница · Pompadour',
+    brand: 'Rosenthal',
+    volume: '650 мл',
+    category: 'Посуда',
+    subcategory: 'Супницы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Pompadour',
+    country: 'Германия',
+    description: 'Фарфоровая супница Rosenthal из серии Pompadour.',
+    images: [
+      rosenthalPompadourSoupTureenPrimaryPhoto,
+      rosenthalPompadourSoupTureenDetailPhoto,
     ],
   },
 ];
