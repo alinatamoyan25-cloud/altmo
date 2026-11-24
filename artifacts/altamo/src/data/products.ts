@@ -135,6 +135,11 @@ import rosenthalParzivalTeaPotDetailPhoto from '@assets/IMG_9506_1795437274166.j
 import rosenthalParzivalSugarBowlPrimaryPhoto from '@assets/IMG_9516_1795500775044.jpeg';
 import rosenthalParzivalSugarBowlDetailPhoto from '@assets/IMG_9513_1795500775044.jpeg';
 import rosenthalParzivalSugarBowlCloseupPhoto from '@assets/IMG_9515_1795500775044.jpeg';
+import rosenthalParzivalTrioPrimaryPhoto from '@assets/0_IMG_9518_1795501584825.jpeg';
+import rosenthalParzivalTrioDetailPhoto from '@assets/1_IMG_9517_1795501584826.jpeg';
+import rosenthalParzivalTrioCloseupPhoto from '@assets/2_IMG_9508_1795501584826.jpeg';
+import rosenthalParzivalPlatePrimaryPhoto from '@assets/IMG_9521_1795501657805.jpeg';
+import rosenthalParzivalPlateDetailPhoto from '@assets/IMG_9520_1795501640834.jpeg';
 
 export type Product = {
   id: string;
@@ -1122,6 +1127,41 @@ const products: Product[] = [
       rosenthalParzivalSugarBowlDetailPhoto,
       rosenthalParzivalSugarBowlCloseupPhoto,
     ],
+  },
+  {
+    id: '65',
+    name: 'Трио · Parzival',
+    brand: 'Rosenthal',
+    volume: '200 мл',
+    saucerDiameter: '15 / 20 см',
+    category: 'Посуда',
+    subcategory: 'Трио',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Золотой'],
+    collection: 'Parzival',
+    country: 'Германия',
+    description: 'Фарфоровое чайное трио Rosenthal из серии Parzival.',
+    images: [
+      rosenthalParzivalTrioPrimaryPhoto,
+      rosenthalParzivalTrioDetailPhoto,
+      rosenthalParzivalTrioCloseupPhoto,
+    ],
+  },
+  {
+    id: '66',
+    name: 'Тарелка · Parzival',
+    brand: 'Rosenthal',
+    diameter: '20 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Золотой'],
+    collection: 'Parzival',
+    country: 'Германия',
+    description: 'Фарфоровая тарелка Rosenthal из серии Parzival.',
+    images: [rosenthalParzivalPlatePrimaryPhoto, rosenthalParzivalPlateDetailPhoto],
   },
 ];
 
