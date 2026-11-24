@@ -148,6 +148,8 @@ import rosenthalPompadourSoupTureenPrimaryPhoto from '@assets/IMG_9554_179554279
 import rosenthalPompadourSoupTureenDetailPhoto from '@assets/IMG_9555_1795542798623.jpeg';
 import rosenthalPompadourSauceboatPrimaryPhoto from '@assets/IMG_9557_1795543053732.jpeg';
 import rosenthalPompadourSauceboatDetailPhoto from '@assets/IMG_9556_1795543053732.jpeg';
+import rosenthalPompadourDishPrimaryPhoto from '@assets/IMG_9560_1795543498299.jpeg';
+import rosenthalPompadourPlatePrimaryPhoto from '@assets/IMG_9558_1795543558549.jpeg';
 
 export type Product = {
   id: string;
@@ -1230,6 +1232,36 @@ const products: Product[] = [
       rosenthalPompadourSauceboatPrimaryPhoto,
       rosenthalPompadourSauceboatDetailPhoto,
     ],
+  },
+  {
+    id: '70',
+    name: 'Блюдо · Pompadour',
+    brand: 'Rosenthal',
+    diameter: '33 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Pompadour',
+    country: 'Германия',
+    description: 'Фарфоровое блюдо Rosenthal из серии Pompadour.',
+    images: [rosenthalPompadourDishPrimaryPhoto],
+  },
+  {
+    id: '71',
+    name: 'Тарелка · Pompadour',
+    brand: 'Rosenthal',
+    diameter: '25 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Pompadour',
+    country: 'Германия',
+    description: 'Фарфоровая тарелка Rosenthal из серии Pompadour.',
+    images: [rosenthalPompadourPlatePrimaryPhoto],
   },
 ];
 
