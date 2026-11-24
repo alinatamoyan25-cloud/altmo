@@ -154,6 +154,9 @@ import rosenthalPompadourPlate18PrimaryPhoto from '@assets/IMG_9559_179555827109
 import rosenthalPompadourSoupTureen3LPrimaryPhoto from '@assets/IMG_9553_1795558511917.jpeg';
 import rosenthalPompadourSoupTureen3LDetailPhoto from '@assets/IMG_9554_1795558511917.jpeg';
 import rosenthalPompadourSoupTureen3LAdditionalPhoto from '@assets/IMG_9555_1795558511917.jpeg';
+import thomasIvoryTeaTrioPrimaryPhoto from '@assets/IMG_9567_1795559485139.jpeg';
+import thomasIvoryTeaTrioDetailPhoto from '@assets/IMG_9568_1795559485139.jpeg';
+import thomasIvoryTeaTrioCloseupPhoto from '@assets/IMG_9566_1795559485139.jpeg';
 
 export type Product = {
   id: string;
@@ -1303,6 +1306,27 @@ const products: Product[] = [
       rosenthalPompadourSoupTureen3LPrimaryPhoto,
       rosenthalPompadourSoupTureen3LDetailPhoto,
       rosenthalPompadourSoupTureen3LAdditionalPhoto,
+    ],
+  },
+  {
+    id: '74',
+    name: 'Чайное трио',
+    brand: 'Thomas Ivory',
+    article: 'TT-001',
+    volume: '180 мл',
+    saucerDiameter: '15 / 20 см',
+    category: 'Посуда',
+    subcategory: 'Трио',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровое чайное трио Thomas Ivory.',
+    images: [
+      thomasIvoryTeaTrioPrimaryPhoto,
+      thomasIvoryTeaTrioDetailPhoto,
+      thomasIvoryTeaTrioCloseupPhoto,
     ],
   },
 ];
