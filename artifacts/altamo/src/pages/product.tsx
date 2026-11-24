@@ -161,7 +161,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   <span>{product.country}</span>
                 </div>
                 {product.article && (
-                  <div className="flex justify-between border-b border-border/50 pb-2">
+                  <div className="flex justify-between gap-4 border-b border-border/50 py-3">
                     <span className="text-muted-foreground">Артикул</span>
                     <span>{product.article}</span>
                   </div>

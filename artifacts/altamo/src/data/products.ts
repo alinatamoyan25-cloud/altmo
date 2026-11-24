@@ -183,10 +183,18 @@ export type Product = {
   images: string[];
 };
 
-const cupVolumeSubcategories = new Set(['Чайные пары', 'Кофейные пары', 'Трио']);
+const cupVolumeSubcategories = new Set([
+  'Чайные пары',
+  'Кофейные пары',
+  'Трио',
+  'Чайные трио',
+  'Кофейные трио',
+]);
+const cupVolumeProductType = /(?:чайная|кофейная)\s+пара|(?:чайное|кофейное)\s+трио/i;
 
 function getVolumeLabel(product: Product) {
-  return cupVolumeSubcategories.has(product.subcategory) ? 'Объем чашки' : 'Объём';
+  const isCupSet = cupVolumeSubcategories.has(product.subcategory) || cupVolumeProductType.test(product.name);
+  return isCupSet ? 'Объём чашки' : 'Объём';
 }
 
 export function getProductMeasurements(product: Product) {
@@ -194,7 +202,7 @@ export function getProductMeasurements(product: Product) {
     { label: getVolumeLabel(product), value: product.volume },
     { label: 'Высота', value: product.height },
     { label: 'Диаметр', value: product.diameter },
-    { label: product.subcategory === 'Трио' ? 'Диаметры блюдец' : 'Диаметр блюдца', value: product.saucerDiameter },
+    { label: product.subcategory === 'Трио' ? 'Диаметр блюдец' : 'Диаметр блюдца', value: product.saucerDiameter },
     { label: 'Длина', value: product.length },
     { label: 'Ширина', value: product.width },
     { label: 'Размеры', value: product.dimensions },
@@ -212,7 +220,7 @@ export function getProductMeasurementSummary(product: Product) {
   if (product.saucerDiameter) {
     summary.push(
       product.subcategory === 'Трио'
-        ? `Диаметры блюдец ${product.saucerDiameter}`
+        ? `Диаметр блюдец ${product.saucerDiameter}`
         : `Диаметр блюдца ${product.saucerDiameter}`,
     );
   }
@@ -1120,7 +1128,7 @@ const products: Product[] = [
     subcategory: 'Чайники',
     price: null,
     material: 'Фарфор',
-    color: ['Белый', 'Золотой'],
+    color: ['Молочный', 'Золотой'],
     collection: 'Parzival',
     country: 'Германия',
     description: 'Фарфоровый чайник Rosenthal из серии Parzival.',
@@ -1136,7 +1144,7 @@ const products: Product[] = [
     subcategory: 'Сахарницы',
     price: null,
     material: 'Фарфор',
-    color: ['Белый', 'Золотой'],
+    color: ['Молочный', 'Золотой'],
     collection: 'Parzival',
     country: 'Германия',
     description: 'Фарфоровая сахарница Rosenthal из серии Parzival.',
@@ -1156,7 +1164,7 @@ const products: Product[] = [
     subcategory: 'Трио',
     price: null,
     material: 'Фарфор',
-    color: ['Белый', 'Золотой'],
+    color: ['Молочный', 'Золотой'],
     collection: 'Parzival',
     country: 'Германия',
     description: 'Фарфоровое чайное трио Rosenthal из серии Parzival.',
@@ -1175,7 +1183,7 @@ const products: Product[] = [
     subcategory: 'Тарелки',
     price: null,
     material: 'Фарфор',
-    color: ['Белый', 'Золотой'],
+    color: ['Молочный', 'Золотой'],
     collection: 'Parzival',
     country: 'Германия',
     description: 'Фарфоровая тарелка Rosenthal из серии Parzival.',
@@ -1195,7 +1203,7 @@ const products: Product[] = [
     subcategory: 'Молочники',
     price: null,
     material: 'Фарфор',
-    color: ['Белый', 'Золотой'],
+    color: ['Молочный', 'Золотой'],
     collection: 'Parzival',
     country: 'Германия',
     description: 'Фарфоровый молочник Rosenthal из серии Parzival.',
@@ -1319,7 +1327,7 @@ const products: Product[] = [
     subcategory: 'Трио',
     price: null,
     material: 'Фарфор',
-    color: ['Белый', 'Золотой'],
+    color: ['Молочный', 'Золотой'],
     collection: '',
     country: 'Германия',
     description: 'Фарфоровое чайное трио Thomas Ivory.',
