@@ -141,6 +141,9 @@ import rosenthalParzivalTrioCloseupPhoto from '@assets/2_IMG_9508_1795501584826.
 import rosenthalParzivalPlatePrimaryPhoto from '@assets/IMG_9521_1795501657805.jpeg';
 import rosenthalParzivalPlateDetailPhoto from '@assets/IMG_9520_1795501640834.jpeg';
 import rosenthalParzivalPlateLifestylePhoto from '@assets/IMG_9516_1795504091955.jpeg';
+import rosenthalParzivalMilkJugPrimaryPhoto from '@assets/IMG_9536_1795504533024.jpeg';
+import rosenthalParzivalMilkJugDetailPhoto from '@assets/IMG_9537_1795504533024.jpeg';
+import rosenthalParzivalMilkJugLifestylePhoto from '@assets/IMG_9516_1795504533024.jpeg';
 
 export type Product = {
   id: string;
@@ -1166,6 +1169,26 @@ const products: Product[] = [
       rosenthalParzivalPlateDetailPhoto,
       rosenthalParzivalPlatePrimaryPhoto,
       rosenthalParzivalPlateLifestylePhoto,
+    ],
+  },
+  {
+    id: '67',
+    name: 'Молочник · Parzival',
+    brand: 'Rosenthal',
+    volume: '300 мл',
+    height: '11 см',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Золотой'],
+    collection: 'Parzival',
+    country: 'Германия',
+    description: 'Фарфоровый молочник Rosenthal из серии Parzival.',
+    images: [
+      rosenthalParzivalMilkJugPrimaryPhoto,
+      rosenthalParzivalMilkJugDetailPhoto,
+      rosenthalParzivalMilkJugLifestylePhoto,
     ],
   },
 ];
