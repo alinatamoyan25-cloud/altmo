@@ -146,6 +146,8 @@ import rosenthalParzivalMilkJugDetailPhoto from '@assets/IMG_9537_1795504533024.
 import rosenthalParzivalMilkJugLifestylePhoto from '@assets/IMG_9516_1795504533024.jpeg';
 import rosenthalPompadourSoupTureenPrimaryPhoto from '@assets/IMG_9554_1795542798623.jpeg';
 import rosenthalPompadourSoupTureenDetailPhoto from '@assets/IMG_9555_1795542798623.jpeg';
+import rosenthalPompadourSauceboatPrimaryPhoto from '@assets/IMG_9557_1795543053732.jpeg';
+import rosenthalPompadourSauceboatDetailPhoto from '@assets/IMG_9556_1795543053732.jpeg';
 
 export type Product = {
   id: string;
@@ -1209,6 +1211,24 @@ const products: Product[] = [
     images: [
       rosenthalPompadourSoupTureenPrimaryPhoto,
       rosenthalPompadourSoupTureenDetailPhoto,
+    ],
+  },
+  {
+    id: '69',
+    name: 'Соусник · Pompadour',
+    brand: 'Rosenthal',
+    volume: '450 мл',
+    category: 'Посуда',
+    subcategory: 'Соусники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Pompadour',
+    country: 'Германия',
+    description: 'Фарфоровый соусник Rosenthal из серии Pompadour.',
+    images: [
+      rosenthalPompadourSauceboatPrimaryPhoto,
+      rosenthalPompadourSauceboatDetailPhoto,
     ],
   },
 ];
