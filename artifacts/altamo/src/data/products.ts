@@ -1366,6 +1366,7 @@ const products: Product[] = [
     id: '76',
     name: 'Молочник · Maria White',
     brand: 'Rosenthal',
+    article: 'MJ-026',
     volume: '180 мл',
     height: '10 см',
     category: 'Посуда',

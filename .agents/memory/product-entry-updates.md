@@ -17,6 +17,12 @@ For products without a series name, use only the product type in the title; show
 
 **How to apply:** Keep the manufacturer in the brand field and omit it from the product title whenever the series name is blank.
 
+For Maria White products, use the user's uploaded spreadsheet as the source for articles and quantities. Assign them only when the product type and every identifying characteristic listed in the sheet match exactly. After each assignment, ask the user to verify it.
+
+**Why:** the user explicitly asked for exact matching against this spreadsheet and a check after every assignment.
+
+**How to apply:** Compare the catalog entry with the matching Maria White row before writing either value, and request the user's review after applying both.
+
 Until the user says otherwise, set the country for every catalog product to “Германия”.
 
 **Why:** the user asked for this catalog-wide rule.
