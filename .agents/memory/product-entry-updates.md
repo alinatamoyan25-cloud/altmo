@@ -5,6 +5,12 @@ description: User's rules for product names, measurements, and prices.
 
 For ALTAMO catalog updates, change only the product type/name and the measurements the user provides. Do not invent missing measurements or modify prices; preserve other product fields unless the user explicitly requests a correction. Keep product descriptions as consistent prose and show measurements as separately named values in the characteristics.
 
+Only assign article numbers and stock quantities from a table when the product name/type and every listed identifying characteristic match an existing catalog item exactly. If a name or measurement differs, leave the item unassigned and ask the user; do not infer a match from approximate measurements or partial similarity.
+
+**Why:** the user explicitly requires exact matches before assigning catalog articles and quantities.
+
+**How to apply:** Compare the product name/type and all supplied measurements. Treat even small differences (for example, 1.6 L versus 1650 ml) as a mismatch; do not alter the product’s existing data to force a match.
+
 For products without a series name, use only the product type in the title; show the manufacturer separately, not after a middle dot. Apply this to existing and future products.
 
 **Why:** the user asked for this naming rule.
