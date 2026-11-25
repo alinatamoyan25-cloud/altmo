@@ -985,7 +985,6 @@ const products: Product[] = [
     id: '55',
     name: 'Розетка · Romance',
     brand: 'Rosenthal',
-    article: 'ROZ-002',
     diameter: '10 см',
     category: 'Посуда',
     subcategory: 'Розетки',
