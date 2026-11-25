@@ -157,6 +157,9 @@ import rosenthalPompadourSoupTureen3LAdditionalPhoto from '@assets/IMG_9555_1795
 import thomasIvoryTeaTrioPrimaryPhoto from '@assets/IMG_9567_1795559485139.jpeg';
 import thomasIvoryTeaTrioDetailPhoto from '@assets/IMG_9568_1795559485139.jpeg';
 import thomasIvoryTeaTrioCloseupPhoto from '@assets/IMG_9566_1795559485139.jpeg';
+import thomasIvoryTeaPotPrimaryPhoto from '@assets/0_IMG_9575_1795571213677.jpeg';
+import thomasIvoryTeaPotDetailPhoto from '@assets/1_IMG_9565_1795571213677.jpeg';
+import thomasIvoryTeaPotAdditionalPhoto from '@assets/2_IMG_9576_1795571213677.jpeg';
 
 export type Product = {
   id: string;
@@ -1334,6 +1337,26 @@ const products: Product[] = [
       thomasIvoryTeaTrioCloseupPhoto,
       thomasIvoryTeaTrioDetailPhoto,
       thomasIvoryTeaTrioPrimaryPhoto,
+    ],
+  },
+  {
+    id: '75',
+    name: 'Чайник',
+    brand: 'Thomas Ivory',
+    article: 'TK-012',
+    volume: '1.3 л',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровый чайник Thomas Ivory.',
+    images: [
+      thomasIvoryTeaPotPrimaryPhoto,
+      thomasIvoryTeaPotDetailPhoto,
+      thomasIvoryTeaPotAdditionalPhoto,
     ],
   },
 ];
