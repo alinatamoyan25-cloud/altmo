@@ -161,6 +161,8 @@ import thomasIvoryTeaTrioCloseupPhoto from '@assets/IMG_9566_1795559485139.jpeg'
 import thomasIvoryTeaPotPrimaryPhoto from '@assets/0_IMG_9575_1795571213677.jpeg';
 import thomasIvoryTeaPotDetailPhoto from '@assets/1_IMG_9565_1795571213677.jpeg';
 import thomasIvoryTeaPotAdditionalPhoto from '@assets/2_IMG_9576_1795571213677.jpeg';
+import rosenthalMariaWhiteMilkJugPrimaryPhoto from '@assets/IMG_9623_1795647345333.jpeg';
+import rosenthalMariaWhiteMilkJugDetailPhoto from '@assets/IMG_9630_1795647345333.jpeg';
 
 export type Product = {
   id: string;
@@ -1359,6 +1361,25 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровая тарелка Rosenthal из серии Pompadour.',
     images: [rosenthalPompadourPlatePrimaryPhoto],
+  },
+  {
+    id: '76',
+    name: 'Молочник · Maria White',
+    brand: 'Rosenthal',
+    volume: '180 мл',
+    height: '10 см',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Maria White',
+    country: 'Германия',
+    description: 'Фарфоровый молочник Rosenthal из серии Maria White.',
+    images: [
+      rosenthalMariaWhiteMilkJugPrimaryPhoto,
+      rosenthalMariaWhiteMilkJugDetailPhoto,
+    ],
   },
 ];
 
