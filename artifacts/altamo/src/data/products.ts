@@ -144,7 +144,7 @@ import rosenthalParzivalPlateLifestylePhoto from '@assets/IMG_9516_1795504091955
 import rosenthalParzivalMilkJugPrimaryPhoto from '@assets/IMG_9536_1795504533024.jpeg';
 import rosenthalParzivalMilkJugDetailPhoto from '@assets/IMG_9537_1795504533024.jpeg';
 import rosenthalParzivalMilkJugLifestylePhoto from '@assets/IMG_9516_1795504533024.jpeg';
-import rosenthalPompadourSoupTureenPrimaryPhoto from '@assets/IMG_9554_1795542798623.jpeg';
+import rosenthalPompadourSoupTureenPrimaryPhoto from '@assets/IMG_9612_1795646637374.jpeg';
 import rosenthalPompadourSoupTureenDetailPhoto from '@assets/IMG_9555_1795542798623.jpeg';
 import rosenthalPompadourSauceboatPrimaryPhoto from '@assets/IMG_9557_1795543053732.jpeg';
 import rosenthalPompadourSauceboatDetailPhoto from '@assets/IMG_9556_1795543053732.jpeg';
