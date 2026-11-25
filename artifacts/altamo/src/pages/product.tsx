@@ -131,21 +131,21 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
               </TabsList>
               <TabsContent value="attributes" className="text-sm font-light space-y-4">
                 <div className="flex justify-between border-b border-border/50 pb-2">
-                  <span className="text-muted-foreground">Бренд</span>
+                  <span className="text-muted-foreground">Мануфактура</span>
                   <span>{product.brand}</span>
                 </div>
+                {product.collection && (
+                  <div className="flex justify-between border-b border-border/50 pb-2">
+                    <span className="text-muted-foreground">Коллекция</span>
+                    <span>{product.collection}</span>
+                  </div>
+                )}
                 {getProductMeasurements(product).map(measurement => (
                   <div key={measurement.label} className="flex justify-between border-b border-border/50 pb-2">
                     <span className="text-muted-foreground">{measurement.label}</span>
                     <span>{measurement.value}</span>
                   </div>
                 ))}
-                {product.collection && (
-                  <div className="flex justify-between border-b border-border/50 pb-2">
-                    <span className="text-muted-foreground">Коллекция / Эпоха</span>
-                    <span>{product.collection}</span>
-                  </div>
-                )}
                 <div className="flex justify-between border-b border-border/50 pb-2">
                   <span className="text-muted-foreground">Материал</span>
                   <span>{product.material}</span>
@@ -165,7 +165,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   <span>{product.country}</span>
                 </div>
                 {product.article && (
-                  <div className="flex justify-between gap-4 border-b border-border/50 py-3">
+                  <div className="flex justify-between border-b border-border/50 pb-2">
                     <span className="text-muted-foreground">Артикул</span>
                     <span>{product.article}</span>
                   </div>

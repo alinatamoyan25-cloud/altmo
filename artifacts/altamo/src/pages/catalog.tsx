@@ -70,6 +70,12 @@ function formatColorName(color: string) {
     : trimmedColor;
 }
 
+function formatManufacturerName(brand: string) {
+  return brand
+    .toLocaleLowerCase('ru-RU')
+    .replace(/(^|\s)\S/gu, character => character.toLocaleUpperCase('ru-RU'));
+}
+
 function formatProductCount(count: number) {
   const lastTwoDigits = count % 100;
   const lastDigit = count % 10;
@@ -361,7 +367,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                             onCheckedChange={() => toggleFilter(brand, selectedBrands, setSelectedBrands)}
                             className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
                           />
-                          <Label htmlFor={`brand-${brand}`} className="text-sm font-light cursor-pointer leading-none">{brand}</Label>
+                          <Label htmlFor={`brand-${brand}`} className="text-sm font-light cursor-pointer leading-none">{formatManufacturerName(brand)}</Label>
                         </div>
                       ))}
                     </div>
