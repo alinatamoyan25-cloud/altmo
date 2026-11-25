@@ -81,9 +81,6 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
             {measurementSummary && (
               <span className="text-xs tracking-[0.15em] text-muted-foreground mb-4">{measurementSummary}</span>
             )}
-            {isSingleCopy && !isSoldOut && (
-              <span className="text-sm text-muted-foreground mb-4">В единственном экземпляре</span>
-            )}
             <div className="text-2xl font-medium mb-8">
               {isSoldOut ? 'Продан' : product.price === null ? 'Цена уточняется' : formatPrice(product.price)}
             </div>
@@ -102,22 +99,29 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
               </section>
             )}
 
-            <div className="flex gap-4 mb-12">
-              <Button 
-                className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 rounded-none uppercase tracking-widest text-xs h-14"
-                disabled={product.price === null || isSoldOut}
-                onClick={() => addToCart(product.id)}
-              >
-                {isSoldOut ? 'Товар продан' : product.price === null ? 'Цена уточняется' : 'Добавить в корзину'}
-              </Button>
-              <Button 
-                variant="outline"
-                size="icon"
-                className="h-14 w-14 rounded-none border-border hover:bg-muted"
-                onClick={() => toggleWishlist(product.id)}
-              >
-                <Heart className={`h-5 w-5 ${isWishlisted ? 'fill-primary text-primary' : ''}`} />
-              </Button>
+            <div className="mb-12">
+              {isSingleCopy && !isSoldOut && (
+                <p className="mb-3 text-xs font-light tracking-[0.12em] text-muted-foreground">
+                  В единственном экземпляре
+                </p>
+              )}
+              <div className="flex gap-4">
+                <Button 
+                  className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 rounded-none uppercase tracking-widest text-xs h-14"
+                  disabled={product.price === null || isSoldOut}
+                  onClick={() => addToCart(product.id)}
+                >
+                  {isSoldOut ? 'Товар продан' : product.price === null ? 'Цена уточняется' : 'Добавить в корзину'}
+                </Button>
+                <Button 
+                  variant="outline"
+                  size="icon"
+                  className="h-14 w-14 rounded-none border-border hover:bg-muted"
+                  onClick={() => toggleWishlist(product.id)}
+                >
+                  <Heart className={`h-5 w-5 ${isWishlisted ? 'fill-primary text-primary' : ''}`} />
+                </Button>
+              </div>
             </div>
 
             <Tabs defaultValue="attributes" className="w-full">

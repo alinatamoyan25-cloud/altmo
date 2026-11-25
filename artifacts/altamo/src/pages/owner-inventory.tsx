@@ -167,7 +167,7 @@ export default function OwnerInventory() {
                   : quantity === "0"
                     ? "Нет в наличии"
                     : quantity === "1"
-                      ? "В единственном экземпляре"
+                      ? "1 шт."
                       : "В наличии";
 
                 return (

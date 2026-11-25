@@ -14,9 +14,8 @@ type ProductCardProps = {
 
 export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
   const { wishlist, toggleWishlist, addToCart } = useShop();
-  const { singleCopyIds, soldOutIds } = useInventory();
+  const { soldOutIds } = useInventory();
   const isWishlisted = wishlist.includes(product.id);
-  const isSingleCopy = singleCopyIds.includes(product.id);
   const isSoldOut = soldOutIds.includes(product.id);
   const imageUrl = product.images[0];
   const primaryMeasurement = getPrimaryProductMeasurement(product);
@@ -44,11 +43,6 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
           outline: '1px solid rgba(80, 69, 50, 0.10)',
         }}
       >
-        {isSingleCopy && (
-          <span className="absolute top-3 left-3 z-10 bg-[#F3EEE5]/95 px-3 py-2 text-[9px] uppercase tracking-widest text-[#504532]">
-            В единственном экземпляре
-          </span>
-        )}
         <Link href={`/product/${product.id}`}>
           {imageUrl ? (
             <img

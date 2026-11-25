@@ -11,7 +11,7 @@ import { useInventory } from '@/hooks/use-inventory';
 
 export default function Cart() {
   const { cart, updateQuantity, removeFromCart, clearCart, canIncreaseQuantity, quantityIsAllowed, isCheckingQuantity } = useShop();
-  const { soldOutIds, singleCopyIds, refresh: refreshInventory } = useInventory();
+  const { soldOutIds, refresh: refreshInventory } = useInventory();
   const [step, setStep] = useState<'cart' | 'checkout' | 'success'>('cart');
   const [checkoutError, setCheckoutError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -122,8 +122,6 @@ export default function Cart() {
                           </Link>
                           {soldOutIds.includes(item.id) ? (
                             <span className="text-xs text-destructive mt-1">Товар уже продан. Удалите его из корзины.</span>
-                          ) : singleCopyIds.includes(item.id) ? (
-                            <span className="text-xs text-muted-foreground mt-1">В единственном экземпляре</span>
                           ) : null}
                           <span className="text-sm font-medium mt-2 md:hidden">
                             {item.product.price === null ? 'Цена уточняется' : formatPrice(item.product.price)}
