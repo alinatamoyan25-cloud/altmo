@@ -149,6 +149,7 @@ import rosenthalPompadourSoupTureenDetailPhoto from '@assets/IMG_9555_1795542798
 import rosenthalPompadourSauceboatPrimaryPhoto from '@assets/IMG_9557_1795543053732.jpeg';
 import rosenthalPompadourSauceboatDetailPhoto from '@assets/IMG_9556_1795543053732.jpeg';
 import rosenthalPompadourDishPrimaryPhoto from '@assets/IMG_9560_1795570819609.jpeg';
+import rosenthalPompadourDishDetailPhoto from '@assets/IMG_9610_1795646816884.jpeg';
 import rosenthalPompadourPlatePrimaryPhoto from '@assets/IMG_9558_1795543558549.jpeg';
 import rosenthalPompadourPlate18PrimaryPhoto from '@assets/IMG_9559_1795558271093.jpeg';
 import rosenthalPompadourSoupTureen3LPrimaryPhoto from '@assets/IMG_9553_1795558511917.jpeg';
@@ -1264,7 +1265,7 @@ const products: Product[] = [
     collection: 'Pompadour',
     country: 'Германия',
     description: 'Фарфоровое блюдо Rosenthal из серии Pompadour.',
-    images: [rosenthalPompadourDishPrimaryPhoto],
+    images: [rosenthalPompadourDishPrimaryPhoto, rosenthalPompadourDishDetailPhoto],
   },
   {
     id: '75',
