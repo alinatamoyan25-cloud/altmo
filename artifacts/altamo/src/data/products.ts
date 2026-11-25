@@ -148,7 +148,7 @@ import rosenthalPompadourSoupTureenPrimaryPhoto from '@assets/IMG_9554_179554279
 import rosenthalPompadourSoupTureenDetailPhoto from '@assets/IMG_9555_1795542798623.jpeg';
 import rosenthalPompadourSauceboatPrimaryPhoto from '@assets/IMG_9557_1795543053732.jpeg';
 import rosenthalPompadourSauceboatDetailPhoto from '@assets/IMG_9556_1795543053732.jpeg';
-import rosenthalPompadourDishPrimaryPhoto from '@assets/IMG_9560_1795543498299.jpeg';
+import rosenthalPompadourDishPrimaryPhoto from '@assets/IMG_9560_1795570819609.jpeg';
 import rosenthalPompadourPlatePrimaryPhoto from '@assets/IMG_9558_1795543558549.jpeg';
 import rosenthalPompadourPlate18PrimaryPhoto from '@assets/IMG_9559_1795558271093.jpeg';
 import rosenthalPompadourSoupTureen3LPrimaryPhoto from '@assets/IMG_9553_1795558511917.jpeg';
