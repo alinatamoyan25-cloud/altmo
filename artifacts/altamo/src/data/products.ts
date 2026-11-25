@@ -1116,6 +1116,7 @@ const products: Product[] = [
     id: '63',
     name: 'Чайник · Parzival',
     brand: 'Rosenthal',
+    article: 'TK-011',
     volume: '1.6 л',
     height: '28 см',
     category: 'Посуда',
