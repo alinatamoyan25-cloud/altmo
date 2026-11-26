@@ -163,6 +163,9 @@ import thomasIvoryTeaPotDetailPhoto from '@assets/1_IMG_9565_1795571213677.jpeg'
 import thomasIvoryTeaPotAdditionalPhoto from '@assets/2_IMG_9576_1795571213677.jpeg';
 import rosenthalMariaWhiteMilkJugPrimaryPhoto from '@assets/IMG_9623_1795647345333.jpeg';
 import rosenthalMariaWhiteMilkJugDetailPhoto from '@assets/IMG_9630_1795647345333.jpeg';
+import rosenthalMariaWhiteEggCupPrimaryPhoto from '@assets/IMG_9625_1795652463766.jpeg';
+import rosenthalMariaWhiteEggCupDetailPhoto from '@assets/IMG_9624_1795652463766.jpeg';
+import rosenthalMariaWhiteEggCupAdditionalPhoto from '@assets/IMG_9626_1795652463766.jpeg';
 
 export type Product = {
   id: string;
@@ -1380,6 +1383,26 @@ const products: Product[] = [
     images: [
       rosenthalMariaWhiteMilkJugPrimaryPhoto,
       rosenthalMariaWhiteMilkJugDetailPhoto,
+    ],
+  },
+  {
+    id: '77',
+    name: 'Пашотница · Maria White',
+    brand: 'Rosenthal',
+    article: 'CH-010',
+    height: '6 см',
+    category: 'Посуда',
+    subcategory: 'Пашотница',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Maria White',
+    country: 'Германия',
+    description: 'Фарфоровая пашотница Rosenthal из серии Maria White.',
+    images: [
+      rosenthalMariaWhiteEggCupPrimaryPhoto,
+      rosenthalMariaWhiteEggCupDetailPhoto,
+      rosenthalMariaWhiteEggCupAdditionalPhoto,
     ],
   },
 ];
