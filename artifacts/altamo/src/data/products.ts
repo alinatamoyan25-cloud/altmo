@@ -179,6 +179,9 @@ import rosenthalMariaWhiteTeaPairDetailPhoto from '@assets/IMG_9636_179565441768
 import rosenthalMariaWhiteTeaPairAdditionalPhoto from '@assets/IMG_9634_1795654437103.jpeg';
 import rosenthalMariaWhiteSugarBowlPrimaryPhoto from '@assets/IMG_9631_1795666516558.jpeg';
 import rosenthalMariaWhiteSugarBowlDetailPhoto from '@assets/IMG_9632_1795666516558.jpeg';
+import rosenthalMariaWhiteButterDishPrimaryPhoto from '@assets/IMG_9619_1795667000783.jpeg';
+import rosenthalMariaWhiteButterDishDetailPhoto from '@assets/IMG_9621_1795667000783.jpeg';
+import rosenthalMariaWhiteButterDishAdditionalPhoto from '@assets/IMG_9622_1795667000783.jpeg';
 
 export type Product = {
   id: string;
@@ -1519,6 +1522,27 @@ const products: Product[] = [
       rosenthalMariaWhiteSugarBowlPrimaryPhoto,
       rosenthalMariaWhiteSugarBowlDetailPhoto,
       rosenthalMariaWhiteTeaPairAdditionalPhoto,
+    ],
+  },
+  {
+    id: '83',
+    name: 'Масленка · Maria White',
+    brand: 'Rosenthal',
+    article: 'MS-003',
+    length: '21 см',
+    width: '15 см',
+    category: 'Посуда',
+    subcategory: 'Масленки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Maria White',
+    country: 'Германия',
+    description: 'Фарфоровая масленка Rosenthal из серии Maria White.',
+    images: [
+      rosenthalMariaWhiteButterDishPrimaryPhoto,
+      rosenthalMariaWhiteButterDishDetailPhoto,
+      rosenthalMariaWhiteButterDishAdditionalPhoto,
     ],
   },
 ];
