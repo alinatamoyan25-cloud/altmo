@@ -166,6 +166,9 @@ import rosenthalMariaWhiteMilkJugDetailPhoto from '@assets/IMG_9630_179564734533
 import rosenthalMariaWhiteEggCupPrimaryPhoto from '@assets/IMG_9625_1795652463766.jpeg';
 import rosenthalMariaWhiteEggCupDetailPhoto from '@assets/IMG_9624_1795652463766.jpeg';
 import rosenthalMariaWhiteEggCupAdditionalPhoto from '@assets/IMG_9626_1795652463766.jpeg';
+import rosenthalMariaWhiteRouladePrimaryPhoto from '@assets/IMG_9615_1795653171378.jpeg';
+import rosenthalMariaWhiteRouladeDetailPhoto from '@assets/IMG_9614_1795653171378.jpeg';
+import rosenthalMariaWhiteRouladeAdditionalPhoto from '@assets/IMG_9613_1795653171378.jpeg';
 
 export type Product = {
   id: string;
@@ -1403,6 +1406,27 @@ const products: Product[] = [
       rosenthalMariaWhiteEggCupPrimaryPhoto,
       rosenthalMariaWhiteEggCupDetailPhoto,
       rosenthalMariaWhiteEggCupAdditionalPhoto,
+    ],
+  },
+  {
+    id: '78',
+    name: 'Рулетница · Maria White',
+    brand: 'Rosenthal',
+    article: 'DS-045',
+    length: '36 см',
+    width: '16 см',
+    category: 'Посуда',
+    subcategory: 'Рулетницы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Maria White',
+    country: 'Германия',
+    description: 'Фарфоровая рулетница Rosenthal из серии Maria White.',
+    images: [
+      rosenthalMariaWhiteRouladePrimaryPhoto,
+      rosenthalMariaWhiteRouladeDetailPhoto,
+      rosenthalMariaWhiteRouladeAdditionalPhoto,
     ],
   },
 ];
