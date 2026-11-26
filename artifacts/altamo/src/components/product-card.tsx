@@ -19,6 +19,12 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
   const isSoldOut = soldOutIds.includes(product.id);
   const imageUrl = product.images[0];
   const primaryMeasurement = getPrimaryProductMeasurement(product);
+  const cardName = product.collection === 'Maria White' && primaryMeasurement
+    ? `${product.name.replace(' · Maria White', '')} · ${primaryMeasurement}`
+    : product.name;
+  const cardDetail = product.collection === 'Maria White'
+    ? product.collection
+    : primaryMeasurement;
 
   const formatPrice = (price: number) =>
     new Intl.NumberFormat('ru-RU', {
@@ -81,11 +87,11 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
         </span>
         <Link href={`/product/${product.id}`}>
           <h3 className="font-serif text-lg cursor-pointer hover:opacity-70 transition-opacity line-clamp-1 leading-snug">
-            {product.name}
+            {cardName}
           </h3>
         </Link>
-        {primaryMeasurement && (
-          <span className="text-[10px] tracking-[0.03em] opacity-60">{primaryMeasurement}</span>
+        {cardDetail && (
+          <span className="text-[10px] tracking-[0.03em] opacity-60">{cardDetail}</span>
         )}
         <span className="text-sm font-medium mt-1 tracking-wide opacity-90">
           {priceLabel}
