@@ -171,6 +171,9 @@ import rosenthalMariaWhiteRouladeDetailPhoto from '@assets/IMG_9614_179565317137
 import rosenthalMariaWhiteRouladeAdditionalPhoto from '@assets/IMG_9613_1795653171378.jpeg';
 import rosenthalMariaWhiteTeaPotPrimaryPhoto from '@assets/IMG_9645_1795654104467.jpeg';
 import rosenthalMariaWhiteTeaPotDetailPhoto from '@assets/IMG_9644_1795654104467.jpeg';
+import rosenthalMariaWhiteCakeStandPrimaryPhoto from '@assets/IMG_9651_1795654251710.jpeg';
+import rosenthalMariaWhiteCakeStandDetailPhoto from '@assets/IMG_9649_1795654251710.jpeg';
+import rosenthalMariaWhiteCakeStandAdditionalPhoto from '@assets/IMG_9650_1795654251710.jpeg';
 
 export type Product = {
   id: string;
@@ -1449,6 +1452,26 @@ const products: Product[] = [
     images: [
       rosenthalMariaWhiteTeaPotPrimaryPhoto,
       rosenthalMariaWhiteTeaPotDetailPhoto,
+    ],
+  },
+  {
+    id: '80',
+    name: 'Тортница · Maria White',
+    brand: 'Rosenthal',
+    article: 'TRT-006',
+    diameter: '29 см',
+    category: 'Посуда',
+    subcategory: 'Тортницы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Maria White',
+    country: 'Германия',
+    description: 'Фарфоровая тортница Rosenthal из серии Maria White.',
+    images: [
+      rosenthalMariaWhiteCakeStandPrimaryPhoto,
+      rosenthalMariaWhiteCakeStandDetailPhoto,
+      rosenthalMariaWhiteCakeStandAdditionalPhoto,
     ],
   },
 ];
