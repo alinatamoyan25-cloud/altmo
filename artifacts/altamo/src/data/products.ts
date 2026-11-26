@@ -183,6 +183,9 @@ import rosenthalMariaWhiteButterDishPrimaryPhoto from '@assets/IMG_9619_17956670
 import rosenthalMariaWhiteButterDishDetailPhoto from '@assets/IMG_9621_1795667000783.jpeg';
 import rosenthalMariaWhiteButterDishAdditionalPhoto from '@assets/IMG_9622_1795667000783.jpeg';
 import rosenthalMariaWhitePlate20PrimaryPhoto from '@assets/IMG_9646_1795667598447.jpeg';
+import rosenthalMariaWhiteDish27PrimaryPhoto from '@assets/IMG_9616_1795667748669.jpeg';
+import rosenthalMariaWhiteSaladBowl26PrimaryPhoto from '@assets/IMG_9647_1795667871959.jpeg';
+import rosenthalMariaWhiteSaladBowl26DetailPhoto from '@assets/IMG_9648_1795667871959.jpeg';
 
 export type Product = {
   id: string;
@@ -1561,6 +1564,47 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровая тарелка Rosenthal из серии Maria White.',
     images: [rosenthalMariaWhitePlate20PrimaryPhoto],
+  },
+  {
+    id: '85',
+    name: 'Блюдо · Maria White',
+    brand: 'Rosenthal',
+    article: 'DS-043',
+    length: '27 см',
+    width: '17 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Maria White',
+    country: 'Германия',
+    description: 'Фарфоровое блюдо Rosenthal из серии Maria White.',
+    images: [
+      rosenthalMariaWhiteDish27PrimaryPhoto,
+      rosenthalMariaWhiteRouladeDetailPhoto,
+      rosenthalMariaWhiteRouladeAdditionalPhoto,
+    ],
+  },
+  {
+    id: '86',
+    name: 'Салатник · Maria White',
+    brand: 'Rosenthal',
+    article: 'SB-025',
+    length: '26 см',
+    width: '26 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Maria White',
+    country: 'Германия',
+    description: 'Фарфоровый салатник Rosenthal из серии Maria White.',
+    images: [
+      rosenthalMariaWhiteSaladBowl26PrimaryPhoto,
+      rosenthalMariaWhiteSaladBowl26DetailPhoto,
+    ],
   },
 ];
 
