@@ -182,6 +182,7 @@ import rosenthalMariaWhiteSugarBowlDetailPhoto from '@assets/IMG_9632_1795666516
 import rosenthalMariaWhiteButterDishPrimaryPhoto from '@assets/IMG_9619_1795667000783.jpeg';
 import rosenthalMariaWhiteButterDishDetailPhoto from '@assets/IMG_9621_1795667000783.jpeg';
 import rosenthalMariaWhiteButterDishAdditionalPhoto from '@assets/IMG_9622_1795667000783.jpeg';
+import rosenthalMariaWhitePlate20PrimaryPhoto from '@assets/IMG_9646_1795667598447.jpeg';
 
 export type Product = {
   id: string;
@@ -1544,6 +1545,22 @@ const products: Product[] = [
       rosenthalMariaWhiteButterDishDetailPhoto,
       rosenthalMariaWhiteButterDishAdditionalPhoto,
     ],
+  },
+  {
+    id: '84',
+    name: 'Тарелка · Maria White',
+    brand: 'Rosenthal',
+    article: 'PL-059',
+    diameter: '20 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Maria White',
+    country: 'Германия',
+    description: 'Фарфоровая тарелка Rosenthal из серии Maria White.',
+    images: [rosenthalMariaWhitePlate20PrimaryPhoto],
   },
 ];
 
