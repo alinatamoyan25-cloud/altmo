@@ -84,18 +84,18 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
       </div>
 
       <div className="flex flex-col gap-1 px-1">
-        <span className="text-[10px] uppercase tracking-[0.08em] opacity-60">
+        <span className={`text-[10px] uppercase tracking-[0.08em] ${product.collection === 'Maria White' ? 'opacity-75' : 'opacity-60'}`}>
           {cardBrand}
         </span>
         <Link href={`/product/${product.id}`}>
-          <h3 className="font-serif text-lg cursor-pointer hover:opacity-70 transition-opacity line-clamp-1 leading-snug">
+          <h3 className={`font-serif ${product.collection === 'Maria White' ? 'text-[16.2px]' : 'text-lg'} cursor-pointer hover:opacity-70 transition-opacity line-clamp-1 leading-snug`}>
             {cardName}
           </h3>
         </Link>
         {primaryMeasurement && product.collection !== 'Maria White' && (
           <span className="text-[10px] tracking-[0.03em] opacity-60">{primaryMeasurement}</span>
         )}
-        <span className="text-sm font-medium mt-1 tracking-wide opacity-90">
+        <span className={`text-sm font-medium ${product.collection === 'Maria White' ? 'mt-0' : 'mt-1'} tracking-wide opacity-90`}>
           {priceLabel}
         </span>
       </div>
