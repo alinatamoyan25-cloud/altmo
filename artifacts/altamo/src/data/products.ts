@@ -174,6 +174,9 @@ import rosenthalMariaWhiteTeaPotDetailPhoto from '@assets/IMG_9644_1795654104467
 import rosenthalMariaWhiteCakeStandPrimaryPhoto from '@assets/IMG_9651_1795654251710.jpeg';
 import rosenthalMariaWhiteCakeStandDetailPhoto from '@assets/IMG_9649_1795654251710.jpeg';
 import rosenthalMariaWhiteCakeStandAdditionalPhoto from '@assets/IMG_9650_1795654251710.jpeg';
+import rosenthalMariaWhiteTeaPairPrimaryPhoto from '@assets/IMG_9635_1795654417680.jpeg';
+import rosenthalMariaWhiteTeaPairDetailPhoto from '@assets/IMG_9636_1795654417680.jpeg';
+import rosenthalMariaWhiteTeaPairAdditionalPhoto from '@assets/IMG_9634_1795654437103.jpeg';
 
 export type Product = {
   id: string;
@@ -1472,6 +1475,27 @@ const products: Product[] = [
       rosenthalMariaWhiteCakeStandPrimaryPhoto,
       rosenthalMariaWhiteCakeStandDetailPhoto,
       rosenthalMariaWhiteCakeStandAdditionalPhoto,
+    ],
+  },
+  {
+    id: '81',
+    name: 'Чайная пара · Maria White',
+    brand: 'Rosenthal',
+    article: 'TP-030',
+    volume: '200 мл',
+    saucerDiameter: '14 см',
+    category: 'Посуда',
+    subcategory: 'Чайные пары',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Maria White',
+    country: 'Германия',
+    description: 'Фарфоровая чайная пара Rosenthal из серии Maria White.',
+    images: [
+      rosenthalMariaWhiteTeaPairPrimaryPhoto,
+      rosenthalMariaWhiteTeaPairDetailPhoto,
+      rosenthalMariaWhiteTeaPairAdditionalPhoto,
     ],
   },
 ];
