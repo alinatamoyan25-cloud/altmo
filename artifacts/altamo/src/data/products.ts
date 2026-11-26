@@ -169,6 +169,8 @@ import rosenthalMariaWhiteEggCupAdditionalPhoto from '@assets/IMG_9626_179565246
 import rosenthalMariaWhiteRouladePrimaryPhoto from '@assets/IMG_9615_1795653171378.jpeg';
 import rosenthalMariaWhiteRouladeDetailPhoto from '@assets/IMG_9614_1795653171378.jpeg';
 import rosenthalMariaWhiteRouladeAdditionalPhoto from '@assets/IMG_9613_1795653171378.jpeg';
+import rosenthalMariaWhiteTeaPotPrimaryPhoto from '@assets/IMG_9645_1795654104467.jpeg';
+import rosenthalMariaWhiteTeaPotDetailPhoto from '@assets/IMG_9644_1795654104467.jpeg';
 
 export type Product = {
   id: string;
@@ -1427,6 +1429,26 @@ const products: Product[] = [
       rosenthalMariaWhiteRouladePrimaryPhoto,
       rosenthalMariaWhiteRouladeDetailPhoto,
       rosenthalMariaWhiteRouladeAdditionalPhoto,
+    ],
+  },
+  {
+    id: '79',
+    name: 'Чайник · Maria White',
+    brand: 'Rosenthal',
+    article: 'TK-028',
+    volume: '850 мл',
+    height: '17 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Maria White',
+    country: 'Германия',
+    description: 'Фарфоровый чайник Rosenthal из серии Maria White.',
+    images: [
+      rosenthalMariaWhiteTeaPotPrimaryPhoto,
+      rosenthalMariaWhiteTeaPotDetailPhoto,
     ],
   },
 ];
