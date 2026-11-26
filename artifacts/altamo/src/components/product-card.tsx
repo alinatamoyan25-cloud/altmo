@@ -23,7 +23,9 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
     ? `${product.brand} · ${product.collection}`
     : product.brand;
   const cardName = product.collection === 'Maria White'
-    ? product.name.replace(' · Maria White', '')
+    ? primaryMeasurement
+      ? `${product.name.replace(' · Maria White', '')} · ${primaryMeasurement}`
+      : product.name.replace(' · Maria White', '')
     : product.name;
 
   const formatPrice = (price: number) =>
@@ -90,7 +92,7 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
             {cardName}
           </h3>
         </Link>
-        {primaryMeasurement && (
+        {primaryMeasurement && product.collection !== 'Maria White' && (
           <span className="text-[10px] tracking-[0.03em] opacity-60">{primaryMeasurement}</span>
         )}
         <span className="text-sm font-medium mt-1 tracking-wide opacity-90">
