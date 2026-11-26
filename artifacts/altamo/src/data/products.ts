@@ -164,7 +164,7 @@ import thomasIvoryTeaPotAdditionalPhoto from '@assets/2_IMG_9576_1795571213677.j
 import rosenthalMariaWhiteMilkJugPrimaryPhoto from '@assets/IMG_9623_1795647345333.jpeg';
 import rosenthalMariaWhiteMilkJugDetailPhoto from '@assets/IMG_9630_1795647345333.jpeg';
 import rosenthalMariaWhiteEggCupPrimaryPhoto from '@assets/IMG_9625_1795652463766.jpeg';
-import rosenthalMariaWhiteEggCupDetailPhoto from '@assets/IMG_9624_1795652463766.jpeg';
+import rosenthalMariaWhiteEggCupDetailPhoto from '@assets/IMG_9623_1795653977041.jpeg';
 import rosenthalMariaWhiteEggCupAdditionalPhoto from '@assets/IMG_9626_1795652463766.jpeg';
 import rosenthalMariaWhiteRouladePrimaryPhoto from '@assets/IMG_9615_1795653171378.jpeg';
 import rosenthalMariaWhiteRouladeDetailPhoto from '@assets/IMG_9614_1795653171378.jpeg';
