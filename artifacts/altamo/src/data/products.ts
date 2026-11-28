@@ -26,6 +26,20 @@ import hutschenreutherBlueOnionBowlPrimaryPhoto from '@assets/IMG_9800_179589002
 import hutschenreutherBlueOnionBowlDetailPhoto from '@assets/IMG_9783_1795890028906.jpeg';
 import hutschenreutherBlueOnionCandlestickPrimaryPhoto from '@assets/IMG_9781_1795890123495.jpeg';
 import hutschenreutherBlueOnionCandlestickDetailPhoto from '@assets/IMG_9778_1795890123495.jpeg';
+import hutschenreutherBlueOnionDishPrimaryPhoto from '@assets/IMG_9797_1795890494993.jpeg';
+import hutschenreutherBlueOnionDishDetailPhoto from '@assets/IMG_9784_1795890494993.jpeg';
+import hutschenreutherBlueOnionDishAdditionalPhoto from '@assets/IMG_9799_1795890494993.jpeg';
+import hutschenreutherBlueOnionEggCupPrimaryPhoto from '@assets/IMG_9776_1795890602898.jpeg';
+import hutschenreutherBlueOnionEggCupDetailPhoto from '@assets/IMG_9803_1795890602898.jpeg';
+import hutschenreutherBlueOnionEggCupAdditionalPhoto from '@assets/IMG_9774_1795890602898.jpeg';
+import hutschenreutherBlueOnionCakeStandPrimaryPhoto from '@assets/IMG_9793_1795890877360.jpeg';
+import hutschenreutherBlueOnionCakeStandDetailPhoto from '@assets/IMG_9777_1795890877360.jpeg';
+import hutschenreutherBlueOnionSaladBowl20PrimaryPhoto from '@assets/IMG_9772_1795891057631.jpeg';
+import hutschenreutherBlueOnionSaladBowl20DetailPhoto from '@assets/IMG_9802_1795891057631.jpeg';
+import hutschenreutherBlueOnionMilkJugPrimaryPhoto from '@assets/IMG_9771_1795891145602.jpeg';
+import hutschenreutherBlueOnionMilkJugDetailPhoto from '@assets/IMG_9774_1795891145602.jpeg';
+import hutschenreutherBlueOnionSauceboatPrimaryPhoto from '@assets/IMG_9847_1795891214570.jpeg';
+import hutschenreutherBlueOnionSauceboatDetailPhoto from '@assets/IMG_9795_1795891214570.jpeg';
 import ovalPlatterPhoto from '@assets/3_IMG_9110_1795266587131.jpeg';
 import sugarBowlPhoto from '@assets/6_IMG_9105_1795266587131.jpeg';
 import platePhoto from '@assets/4_IMG_9138_1795266587131.jpeg';
@@ -2215,6 +2229,118 @@ const products: Product[] = [
     images: [
       hutschenreutherBlueOnionCandlestickPrimaryPhoto,
       hutschenreutherBlueOnionCandlestickDetailPhoto,
+    ],
+  },
+  {
+    id: '115',
+    name: 'Блюдо · Blue Onion',
+    brand: 'Hutschenreuther',
+    length: '25 см',
+    width: '15 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: 'Blue Onion',
+    country: 'Германия',
+    description: 'Фарфоровое блюдо Hutschenreuther из серии Blue Onion.',
+    images: [
+      hutschenreutherBlueOnionDishPrimaryPhoto,
+      hutschenreutherBlueOnionDishDetailPhoto,
+      hutschenreutherBlueOnionDishAdditionalPhoto,
+    ],
+  },
+  {
+    id: '116',
+    name: 'Пашотница · Blue Onion',
+    brand: 'Hutschenreuther',
+    height: '7 см',
+    category: 'Посуда',
+    subcategory: 'Пашотница',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: 'Blue Onion',
+    country: 'Германия',
+    description: 'Фарфоровая пашотница Hutschenreuther из серии Blue Onion.',
+    images: [
+      hutschenreutherBlueOnionEggCupPrimaryPhoto,
+      hutschenreutherBlueOnionEggCupDetailPhoto,
+      hutschenreutherBlueOnionEggCupAdditionalPhoto,
+    ],
+  },
+  {
+    id: '117',
+    name: 'Тортница · Blue Onion',
+    brand: 'Hutschenreuther',
+    diameter: '33 см',
+    category: 'Посуда',
+    subcategory: 'Тортницы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: 'Blue Onion',
+    country: 'Германия',
+    description: 'Фарфоровая тортница Hutschenreuther из серии Blue Onion.',
+    images: [
+      hutschenreutherBlueOnionCakeStandPrimaryPhoto,
+      hutschenreutherBlueOnionCakeStandDetailPhoto,
+    ],
+  },
+  {
+    id: '118',
+    name: 'Салатник · Blue Onion',
+    brand: 'Hutschenreuther',
+    length: '20 см',
+    width: '20 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: 'Blue Onion',
+    country: 'Германия',
+    description: 'Фарфоровый салатник Hutschenreuther из серии Blue Onion.',
+    images: [
+      hutschenreutherBlueOnionSaladBowl20PrimaryPhoto,
+      hutschenreutherBlueOnionSaladBowl20DetailPhoto,
+    ],
+  },
+  {
+    id: '119',
+    name: 'Молочник · Blue Onion',
+    brand: 'Hutschenreuther',
+    volume: '160 мл',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: 'Blue Onion',
+    country: 'Германия',
+    description: 'Фарфоровый молочник Hutschenreuther из серии Blue Onion.',
+    images: [
+      hutschenreutherBlueOnionMilkJugPrimaryPhoto,
+      hutschenreutherBlueOnionMilkJugDetailPhoto,
+    ],
+  },
+  {
+    id: '120',
+    name: 'Соусник · Blue Onion',
+    brand: 'Hutschenreuther',
+    volume: '350 мл',
+    category: 'Посуда',
+    subcategory: 'Соусники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: 'Blue Onion',
+    country: 'Германия',
+    description: 'Фарфоровый соусник Hutschenreuther из серии Blue Onion.',
+    images: [
+      hutschenreutherBlueOnionSauceboatPrimaryPhoto,
+      hutschenreutherBlueOnionSauceboatDetailPhoto,
     ],
   },
 ];
