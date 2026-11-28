@@ -256,6 +256,12 @@ import karlskronaGotaTeaTrioDetailPhoto from '@assets/IMG_9688_1795852278218.jpe
 import karlskronaGotaTeaTrioAdditionalPhoto from '@assets/IMG_9689_1795852278218.jpeg';
 import burgenlandPlate25PrimaryPhoto from '@assets/IMG_9691_1795853760510.jpeg';
 import burgenlandPlate25DetailPhoto from '@assets/IMG_9692_1795853760510.jpeg';
+import burgenlandTeaPairPrimaryPhoto from '@assets/7955769B-6F5E-432A-8324-D362ADD19F27_1795900273381.jpeg';
+import burgenlandTeaPairDetailPhoto from '@assets/IMG_9999_1795900273381.jpeg';
+import burgenlandTeaPairAdditionalPhoto from '@assets/IMG_9981_1795900273381.jpeg';
+import burgenlandTeaPair350PrimaryPhoto from '@assets/IMG_9978_1795900455320.jpeg';
+import burgenlandTeaPair350DetailPhoto from '@assets/IMG_9980_1795900455320.jpeg';
+import burgenlandTeaPair350AdditionalPhoto from '@assets/IMG_9984_1795900455320.jpeg';
 import edelsteinMariaTheresiaCoffeeTrioPrimaryPhoto from '@assets/IMG_9686_1795856877921.jpeg';
 import edelsteinMariaTheresiaCoffeeTrioDetailPhoto from '@assets/IMG_9685_1795856877921.jpeg';
 import winterlingGoldRimHandledDishPrimaryPhoto from '@assets/IMG_9753_1795863094423.jpeg';
@@ -2384,6 +2390,46 @@ const products: Product[] = [
       hutschenreutherBlueOnionTeaPairPrimaryPhoto,
       hutschenreutherBlueOnionTeaPairDetailPhoto,
       hutschenreutherBlueOnionTeaPairAdditionalPhoto,
+    ],
+  },
+  {
+    id: '122',
+    name: 'Чайная пара · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    volume: '150 мл',
+    saucerDiameter: '14 см',
+    category: 'Посуда',
+    subcategory: 'Чайные пары',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажная фарфоровая чайная пара Villeroy & Boch из серии Burgenland.',
+    images: [
+      burgenlandTeaPairPrimaryPhoto,
+      burgenlandTeaPairDetailPhoto,
+      burgenlandTeaPairAdditionalPhoto,
+    ],
+  },
+  {
+    id: '123',
+    name: 'Чайная пара · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    volume: '350 мл',
+    saucerDiameter: '14 см',
+    category: 'Посуда',
+    subcategory: 'Чайные пары',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажная фарфоровая чайная пара Villeroy & Boch из серии Burgenland.',
+    images: [
+      burgenlandTeaPair350PrimaryPhoto,
+      burgenlandTeaPair350DetailPhoto,
+      burgenlandTeaPair350AdditionalPhoto,
     ],
   },
 ];
