@@ -49,17 +49,6 @@ const catalogCategories: CatalogCategory[] = [
 
 const catalogViewStorageKey = 'altamo-catalog-view-preference';
 
-function getProductSeries(product: Product) {
-  const collection = product.collection.trim();
-  if (collection && collection !== 'Винтажная коллекция') return collection;
-
-  const separator = ' · ';
-  const separatorIndex = product.name.lastIndexOf(separator);
-  return separatorIndex >= 0
-    ? product.name.slice(separatorIndex + separator.length).trim()
-    : '';
-}
-
 function matchesCatalogCategory(product: Product, category: CatalogCategory) {
   const matchesSubcategory = category.subcategories.some(
     subcategory => subcategory.toLowerCase() === product.subcategory.toLowerCase(),
@@ -205,16 +194,6 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
       return sort === 'price-asc' ? a.price - b.price : b.price - a.price;
     });
   }
-  const featuredProductIds = new Set<string>();
-  const seenCollections = new Set<string>();
-  filteredProducts.forEach(product => {
-    const series = getProductSeries(product);
-    if (series && !seenCollections.has(series)) {
-      seenCollections.add(series);
-      featuredProductIds.add(product.id);
-    }
-  });
-
   return (
     <Layout>
       <div
@@ -526,8 +505,6 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                     <ProductCard
                       key={product.id}
                       product={product}
-                      view={catalogView}
-                      featured={catalogView === 'compact' && featuredProductIds.has(product.id)}
                     />
                   ))}
                 </div>

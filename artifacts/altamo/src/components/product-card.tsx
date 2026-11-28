@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'wouter';
-import { ChevronLeft, ChevronRight, Heart } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useShop } from '@/hooks/use-shop';
 import { useInventory } from '@/hooks/use-inventory';
@@ -9,11 +9,9 @@ import { getPrimaryProductMeasurement, type Product } from '@/data/products';
 
 type ProductCardProps = {
   product: Product;
-  view?: 'large' | 'compact';
-  featured?: boolean;
 };
 
-export function ProductCard({ product, view = 'compact', featured = false }: ProductCardProps) {
+export function ProductCard({ product }: ProductCardProps) {
   const { wishlist, toggleWishlist, addToCart } = useShop();
   const { soldOutIds } = useInventory();
   const [imageIndex, setImageIndex] = React.useState(0);
@@ -43,11 +41,7 @@ export function ProductCard({ product, view = 'compact', featured = false }: Pro
 
   return (
     <motion.div
-      className={`group flex flex-col gap-4 ${
-        featured && view === 'compact'
-          ? 'col-span-2 w-full max-w-2xl justify-self-center lg:col-span-4'
-          : ''
-      }`}
+      className="group flex flex-col gap-4"
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
@@ -124,44 +118,6 @@ export function ProductCard({ product, view = 'compact', featured = false }: Pro
           </div>
         </div>
 
-        {product.images.length > 1 && (
-          <>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              aria-label="Предыдущее фото"
-              disabled={imageIndex === 0}
-              className="absolute left-2 top-1/2 z-20 h-9 w-9 -translate-y-1/2 rounded-full glass text-white disabled:opacity-30 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
-              onClick={event => {
-                event.preventDefault();
-                event.stopPropagation();
-                moveImage(-1);
-              }}
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              aria-label="Следующее фото"
-              disabled={imageIndex === product.images.length - 1}
-              className="absolute right-2 top-1/2 z-20 h-9 w-9 -translate-y-1/2 rounded-full glass text-white disabled:opacity-30 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
-              onClick={event => {
-                event.preventDefault();
-                event.stopPropagation();
-                moveImage(1);
-              }}
-            >
-              <ChevronRight className="h-5 w-5" />
-            </Button>
-            <span className="absolute bottom-3 left-1/2 z-20 -translate-x-1/2 rounded-full glass px-2.5 py-1 text-[10px] text-white pointer-events-none">
-              {imageIndex + 1} / {product.images.length}
-            </span>
-          </>
-        )}
-
         <Button
           variant="ghost"
           size="icon"
@@ -182,16 +138,33 @@ export function ProductCard({ product, view = 'compact', featured = false }: Pro
         </div>
       </div>
 
+      {product.images.length > 1 && (
+        <div className="flex items-center justify-center gap-1.5 -mt-2" role="group" aria-label="Фотографии товара">
+          {product.images.map((_, index) => (
+            <button
+              key={`${product.id}-dot-${index}`}
+              type="button"
+              aria-label={`Показать фото ${index + 1}`}
+              aria-pressed={imageIndex === index}
+              className={`h-1.5 w-1.5 rounded-full transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 ${
+                imageIndex === index ? 'bg-[#3B3833]' : 'bg-[#C9C5BE] hover:bg-[#88847D]'
+              }`}
+              onClick={() => setImageIndex(index)}
+            />
+          ))}
+        </div>
+      )}
+
       <div className="flex flex-col gap-1 px-1">
         <span className="text-[10px] uppercase tracking-[0.08em] opacity-60">
           {cardBrand}
         </span>
         <Link href={`/product/${product.id}`}>
-          <h3 className={`font-serif ${featured ? 'text-xl md:text-2xl' : 'text-lg'} cursor-pointer hover:opacity-70 transition-opacity line-clamp-2 leading-snug`}>
+          <h3 className="font-serif text-lg cursor-pointer hover:opacity-70 transition-opacity line-clamp-2 leading-snug">
             {cardName}{primaryMeasurement ? ` · ${primaryMeasurement}` : ''}
           </h3>
         </Link>
-        <span className={`${featured ? 'text-base' : 'text-sm'} font-medium mt-1 tracking-wide opacity-90`}>
+        <span className="text-sm font-medium mt-1 tracking-wide opacity-90">
           {priceLabel}
         </span>
       </div>
