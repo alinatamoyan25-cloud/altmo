@@ -139,19 +139,23 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
 
       {product.images.length > 1 && (
-        <div className="flex items-center justify-center gap-1.5 -mt-2" role="group" aria-label="Фотографии товара">
-          {product.images.map((_, index) => (
-            <button
-              key={`${product.id}-dot-${index}`}
-              type="button"
-              aria-label={`Показать фото ${index + 1}`}
-              aria-pressed={imageIndex === index}
-              className={`h-1.5 w-1.5 rounded-full transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 ${
-                imageIndex === index ? 'bg-[#3B3833]' : 'bg-[#C9C5BE] hover:bg-[#88847D]'
-              }`}
-              onClick={() => setImageIndex(index)}
-            />
-          ))}
+        <div
+          className="relative mx-auto -mt-2 h-px w-12"
+          role="progressbar"
+          aria-label="Текущее фото"
+          aria-valuemin={1}
+          aria-valuemax={product.images.length}
+          aria-valuenow={imageIndex + 1}
+        >
+          <span className="absolute inset-0 bg-current opacity-25" aria-hidden="true" />
+          <span
+            className="absolute inset-y-0 bg-current transition-[left] duration-300 ease-out"
+            style={{
+              left: `${(imageIndex / product.images.length) * 100}%`,
+              width: `${100 / product.images.length}%`,
+            }}
+            aria-hidden="true"
+          />
         </div>
       )}
 
