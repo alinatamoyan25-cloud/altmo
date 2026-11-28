@@ -2070,7 +2070,7 @@ const products: Product[] = [
   },
   {
     id: '108',
-    name: 'Конфитюрница',
+    name: 'Емкость для сахара и конфитюра',
     brand: 'Hutschenreuther',
     article: 'SG-016',
     volume: '200 мл',
