@@ -216,6 +216,13 @@ import winterlingGoldRimSauceboatPrimaryPhoto from '@assets/IMG_9752_17958631302
 import winterlingGoldRimSauceboatDetailPhoto from '@assets/IMG_9755_1795863130223.jpeg';
 import winterlingGoldRimDish32PrimaryPhoto from '@assets/IMG_9760_1795863433708.jpeg';
 import winterlingGoldRimDish32DetailPhoto from '@assets/IMG_9759_1795863433708.jpeg';
+import winterlingGoldRimPlate24Photo from '@assets/IMG_9763_1795863609221.jpeg';
+import winterlingGoldRimTeapotPrimaryPhoto from '@assets/IMG_9764_1795863704461.jpeg';
+import winterlingGoldRimTeapotDetailPhoto from '@assets/IMG_9758_1795863704461.jpeg';
+import winterlingGoldRimTeapotAdditionalPhoto from '@assets/IMG_9754_1795863704461.jpeg';
+import winterlingGoldRimSaladBowlPrimaryPhoto from '@assets/IMG_9756_1795863758744.jpeg';
+import winterlingGoldRimSaladBowlDetailPhoto from '@assets/IMG_9757_1795863758744.jpeg';
+import winterlingGoldRimDeepPlate24Photo from '@assets/IMG_9762_1795863951584.jpeg';
 
 export type Product = {
   id: string;
@@ -1862,6 +1869,7 @@ const products: Product[] = [
     id: '98',
     name: 'Блюдо с ушками · Gold Rim',
     brand: 'Winterling',
+    article: 'DS-020',
     diameter: '27 см',
     category: 'Посуда',
     subcategory: 'Блюда',
@@ -1880,6 +1888,7 @@ const products: Product[] = [
     id: '99',
     name: 'Соусник · Gold Rim',
     brand: 'Winterling',
+    article: 'SA-007',
     volume: '450 мл',
     category: 'Посуда',
     subcategory: 'Соусники',
@@ -1898,6 +1907,7 @@ const products: Product[] = [
     id: '100',
     name: 'Блюдо · Gold Rim',
     brand: 'Winterling',
+    article: 'DS-019',
     length: '32 см',
     width: '20 см',
     category: 'Посуда',
@@ -1912,6 +1922,78 @@ const products: Product[] = [
       winterlingGoldRimDish32PrimaryPhoto,
       winterlingGoldRimDish32DetailPhoto,
     ],
+  },
+  {
+    id: '101',
+    name: 'Тарелка · Gold Rim',
+    brand: 'Winterling',
+    article: 'PL-020',
+    diameter: '24 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Золотой'],
+    collection: 'Gold Rim',
+    country: 'Германия',
+    description: 'Фарфоровая тарелка Winterling из серии Gold Rim.',
+    images: [winterlingGoldRimPlate24Photo],
+  },
+  {
+    id: '102',
+    name: 'Чайник · Gold Rim',
+    brand: 'Winterling',
+    article: 'TK-013',
+    volume: '2 л',
+    height: '21 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Золотой'],
+    collection: 'Gold Rim',
+    country: 'Германия',
+    description: 'Фарфоровый чайник Winterling из серии Gold Rim.',
+    images: [
+      winterlingGoldRimTeapotPrimaryPhoto,
+      winterlingGoldRimTeapotDetailPhoto,
+      winterlingGoldRimTeapotAdditionalPhoto,
+    ],
+  },
+  {
+    id: '103',
+    name: 'Салатник · Gold Rim',
+    brand: 'Winterling',
+    article: 'SB-008',
+    diameter: '25 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Золотой'],
+    collection: 'Gold Rim',
+    country: 'Германия',
+    description: 'Фарфоровый салатник Winterling из серии Gold Rim.',
+    images: [
+      winterlingGoldRimSaladBowlPrimaryPhoto,
+      winterlingGoldRimSaladBowlDetailPhoto,
+    ],
+  },
+  {
+    id: '104',
+    name: 'Тарелка глубокая · Gold Rim',
+    brand: 'Winterling',
+    article: 'PL-019',
+    diameter: '24 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Золотой'],
+    collection: 'Gold Rim',
+    country: 'Германия',
+    description: 'Глубокая фарфоровая тарелка Winterling из серии Gold Rim.',
+    images: [winterlingGoldRimDeepPlate24Photo],
   },
 ];
 
