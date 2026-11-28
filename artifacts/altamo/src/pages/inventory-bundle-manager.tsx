@@ -32,6 +32,7 @@ async function readResponse<T>(response: Response): Promise<T> {
 export function InventoryBundleManager({ products, bundles, onSaved }: Props) {
   const [bundleProductId, setBundleProductId] = useState(products[0]?.id ?? "");
   const [components, setComponents] = useState<BundleComponent[]>([]);
+  const [newArticle, setNewArticle] = useState("");
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -55,6 +56,25 @@ export function InventoryBundleManager({ products, bundles, onSaved }: Props) {
       ...current,
       { componentProductId: nextProduct.id, quantityPerBundle: 1 },
     ]);
+  };
+
+  const addArticleComponent = () => {
+    const article = newArticle.trim().toUpperCase();
+    if (!/^[A-Z0-9][A-Z0-9-]{1,39}$/.test(article)) {
+      setMessage("Введите артикул: латинские буквы, цифры и дефис.");
+      return;
+    }
+
+    const matchedProduct = products.find((product) => product.article?.toUpperCase() === article);
+    const componentProductId = matchedProduct?.id ?? article;
+    if (components.some((component) => component.componentProductId === componentProductId)) {
+      setMessage("Этот артикул уже добавлен в состав.");
+      return;
+    }
+
+    setComponents((current) => [...current, { componentProductId, quantityPerBundle: 1 }]);
+    setNewArticle("");
+    setMessage("");
   };
 
   const saveComposition = async () => {
@@ -152,6 +172,11 @@ export function InventoryBundleManager({ products, bundles, onSaved }: Props) {
                     ))}
                     className="h-11 w-full border border-input bg-background px-3 text-sm"
                   >
+                    {!availableProducts.some((product) => product.id === component.componentProductId) && (
+                      <option value={component.componentProductId}>
+                        Артикул {component.componentProductId} · без карточки товара
+                      </option>
+                    )}
                     {availableProducts.map((product) => (
                       <option key={product.id} value={product.id}>{productLabel(product)}</option>
                     ))}
@@ -196,7 +221,12 @@ export function InventoryBundleManager({ products, bundles, onSaved }: Props) {
               data-testid="button-add-bundle-component"
               type="button"
               variant="outline"
-              disabled={components.length >= 30 || availableProducts.length <= components.length}
+              disabled={
+                components.length >= 30
+                || !availableProducts.some((product) =>
+                  !components.some((component) => component.componentProductId === product.id),
+                )
+              }
               onClick={addComponent}
               className="rounded-none"
             >
@@ -212,6 +242,27 @@ export function InventoryBundleManager({ products, bundles, onSaved }: Props) {
             >
               <Save className="mr-2 h-4 w-4" />
               {saving ? "Сохраняем…" : "Сохранить состав"}
+            </Button>
+          </div>
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-[1fr_auto]">
+            <Input
+              data-testid="input-unlisted-component-article"
+              value={newArticle}
+              onChange={(event) => setNewArticle(event.target.value)}
+              placeholder="Артикул без карточки товара"
+              maxLength={40}
+              className="rounded-none"
+            />
+            <Button
+              data-testid="button-add-unlisted-component"
+              type="button"
+              variant="outline"
+              disabled={components.length >= 30 || !newArticle.trim()}
+              onClick={addArticleComponent}
+              className="rounded-none"
+            >
+              Добавить без карточки
             </Button>
           </div>
         </div>

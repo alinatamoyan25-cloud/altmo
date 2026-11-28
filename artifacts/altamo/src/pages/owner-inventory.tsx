@@ -63,6 +63,12 @@ export default function OwnerInventory() {
     );
   }, [search]);
 
+  const unlistedComponentIds = useMemo(
+    () => [...new Set(bundles.flatMap(bundle => bundle.components.map(component => component.componentProductId)))]
+      .filter(productId => !products.some(product => product.id === productId)),
+    [bundles],
+  );
+
   const handleLogin = async (event: React.FormEvent) => {
     event.preventDefault();
     setLoggingIn(true);
@@ -267,6 +273,62 @@ export default function OwnerInventory() {
                   );
                 })}
               </div>
+              {unlistedComponentIds.length > 0 && (
+                <div className="mt-10">
+                  <h2 className="mb-2 font-serif text-2xl">Складские артикулы без карточки</h2>
+                  <p className="mb-4 text-sm text-muted-foreground">
+                    Остатки таких артикулов участвуют в расчёте и списании комплектов, даже если товар ещё не добавлен в каталог.
+                  </p>
+                  <div className="divide-y divide-border border-y border-border">
+                    {unlistedComponentIds.map(productId => {
+                      const quantity = quantities[productId];
+                      const status = quantity === undefined
+                        ? "Количество не задано"
+                        : quantity === "0"
+                          ? "Нет в наличии"
+                          : quantity === "1"
+                            ? "1 шт."
+                            : "В наличии";
+
+                      return (
+                        <div key={productId} data-testid={`row-inventory-unlisted-${productId}`} className="grid gap-4 py-5 sm:grid-cols-[1fr_11rem_9rem] sm:items-center">
+                          <div>
+                            <p className="text-[10px] uppercase tracking-widest text-muted-foreground">Складской артикул</p>
+                            <p className="font-serif text-lg">{productId}</p>
+                          </div>
+                          <div>
+                            <label htmlFor={`stock-${productId}`} className="block text-[10px] uppercase tracking-widest text-muted-foreground mb-2">
+                              Остаток · {status}
+                            </label>
+                            <Input
+                              id={`stock-${productId}`}
+                              data-testid={`input-stock-unlisted-${productId}`}
+                              type="number"
+                              min="0"
+                              max="10000"
+                              step="1"
+                              value={quantity ?? ""}
+                              placeholder="Не задан"
+                              onChange={event => setQuantities(prev => ({ ...prev, [productId]: event.target.value }))}
+                              className="rounded-none"
+                            />
+                          </div>
+                          <Button
+                            data-testid={`button-save-stock-unlisted-${productId}`}
+                            variant="outline"
+                            disabled={busyId === productId || quantity === undefined}
+                            onClick={() => void saveQuantity(productId)}
+                            className="rounded-none"
+                          >
+                            <Save className="mr-2 h-4 w-4" />
+                            {busyId === productId ? "Сохраняем…" : "Сохранить"}
+                          </Button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </TabsContent>
 
             <TabsContent value="bundles">
