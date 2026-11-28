@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'wouter';
-import { ChevronRight, Heart } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useShop } from '@/hooks/use-shop';
 import { useInventory } from '@/hooks/use-inventory';
@@ -118,19 +118,32 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
         </div>
 
-        {product.images.length > 1 && imageIndex < product.images.length - 1 && (
-          <button
-            type="button"
-            aria-label="Следующее фото"
-            className="absolute right-2 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center text-white/55 transition-colors hover:text-white/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/60"
-            onClick={event => {
-              event.preventDefault();
-              event.stopPropagation();
-              moveImage(1);
-            }}
+        {product.images.length > 1 && (
+          <div
+            className="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-0"
+            aria-label="Фотографии товара"
           >
-            <ChevronRight className="h-5 w-5 drop-shadow-[0_1px_3px_rgba(0,0,0,0.75)]" strokeWidth={1} />
-          </button>
+            {product.images.map((_, index) => (
+              <button
+                key={`${product.id}-photo-dot-${index}`}
+                type="button"
+                aria-label={`Фото ${index + 1} из ${product.images.length}`}
+                aria-current={imageIndex === index ? 'true' : undefined}
+                className="flex h-5 w-2 items-center justify-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/50"
+                onClick={event => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  setImageIndex(index);
+                }}
+              >
+                <span
+                  className={`h-[3px] w-[3px] rounded-full transition-opacity ${
+                    imageIndex === index ? 'bg-white/55 opacity-80' : 'bg-white/30 opacity-55'
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
         )}
 
         <Button
