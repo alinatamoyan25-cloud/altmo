@@ -180,9 +180,9 @@ import rosenthalMariaWhiteTeaPairAdditionalPhoto from '@assets/IMG_9634_17956544
 import rosenthalMariaWhiteSugarBowlPrimaryPhoto from '@assets/IMG_9634_1795845193349.jpeg';
 import rosenthalMariaWhiteSugarBowlDetailPhoto from '@assets/IMG_9631_1795845193349.jpeg';
 import rosenthalMariaWhiteSugarBowlAdditionalPhoto from '@assets/IMG_9632_1795845193349.jpeg';
-import rosenthalMariaWhiteButterDishPrimaryPhoto from '@assets/IMG_9617_1795845143715.jpeg';
-import rosenthalMariaWhiteButterDishDetailPhoto from '@assets/IMG_9621_1795667000783.jpeg';
-import rosenthalMariaWhiteButterDishAdditionalPhoto from '@assets/IMG_9622_1795667000783.jpeg';
+import rosenthalMariaWhiteButterDishReplacementPrimaryPhoto from '@assets/IMG_9619_1795847937090.jpeg';
+import rosenthalMariaWhiteButterDishReplacementDetailPhoto from '@assets/IMG_9621_1795847937090.jpeg';
+import rosenthalMariaWhiteButterDishReplacementAdditionalPhoto from '@assets/IMG_9617_1795847937090.jpeg';
 import rosenthalMariaWhitePlate20PrimaryPhoto from '@assets/IMG_9646_1795667598447.jpeg';
 import rosenthalMariaWhiteDish27PrimaryPhoto from '@assets/IMG_9616_1795667748669.jpeg';
 import rosenthalMariaWhiteSaladBowl26PrimaryPhoto from '@assets/IMG_9647_1795667871959.jpeg';
@@ -192,7 +192,7 @@ import rosenthalMariaWhiteBowl15DetailPhoto from '@assets/IMG_9639_1795844910870
 import rosenthalMariaWhiteBowl15LifestylePhoto from '@assets/IMG_9641_1795844910870.jpeg';
 import rosenthalMariaWhiteSaltCellarsPrimaryPhoto from '@assets/IMG_9627_1795845414015.jpeg';
 import rosenthalMariaWhiteSaltCellarsDetailPhoto from '@assets/IMG_9623_1795845414015.jpeg';
-import rosenthalMariaWhiteTrinketBoxPrimaryPhoto from '@assets/IMG_9620_1795845489711.jpeg';
+import rosenthalMariaWhiteTrinketBoxPrimaryPhoto from '@assets/IMG_9620_1795848085030.jpeg';
 import rosenthalMariaWhiteTrinketBoxDetailPhoto from '@assets/IMG_9619_1795845489711.jpeg';
 import rosenthalMariaWhiteRosettePrimaryPhoto from '@assets/IMG_9628_1795845755115.jpeg';
 import rosenthalMariaWhiteRosetteDetailPhoto from '@assets/IMG_9630_1795845755115.jpeg';
@@ -1415,9 +1415,9 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровая масленка Rosenthal из серии Maria White.',
     images: [
-      rosenthalMariaWhiteButterDishPrimaryPhoto,
-      rosenthalMariaWhiteButterDishDetailPhoto,
-      rosenthalMariaWhiteButterDishAdditionalPhoto,
+      rosenthalMariaWhiteButterDishReplacementPrimaryPhoto,
+      rosenthalMariaWhiteButterDishReplacementDetailPhoto,
+      rosenthalMariaWhiteButterDishReplacementAdditionalPhoto,
     ],
   },
   {
@@ -1538,8 +1538,8 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровая сахарница Rosenthal из серии Maria White.',
     images: [
-      rosenthalMariaWhiteSugarBowlPrimaryPhoto,
       rosenthalMariaWhiteSugarBowlDetailPhoto,
+      rosenthalMariaWhiteSugarBowlPrimaryPhoto,
       rosenthalMariaWhiteSugarBowlAdditionalPhoto,
     ],
   },
@@ -1580,24 +1580,22 @@ const products: Product[] = [
     images: [rosenthalMariaWhitePlate20PrimaryPhoto],
   },
   {
-    id: '85',
-    name: 'Блюдо · Maria White',
+    id: '90',
+    name: 'Шкатулка · Maria White',
     brand: 'Rosenthal',
-    article: 'DS-043',
-    length: '27 см',
-    width: '17 см',
+    article: 'BX-004',
+    height: '6 см',
     category: 'Посуда',
-    subcategory: 'Блюда',
-    price: null,
+    subcategory: 'Шкатулки',
+    price: 8500,
     material: 'Фарфор',
     color: ['Белый'],
     collection: 'Maria White',
     country: 'Германия',
-    description: 'Фарфоровое блюдо Rosenthal из серии Maria White.',
+    description: 'Фарфоровая шкатулка Rosenthal из серии Maria White. Фарфоровая ёмкость с крышкой для сахарозаменителя или хранения украшений.',
     images: [
-      rosenthalMariaWhiteDish27PrimaryPhoto,
-      rosenthalMariaWhiteRouladeDetailPhoto,
-      rosenthalMariaWhiteRouladeAdditionalPhoto,
+      rosenthalMariaWhiteTrinketBoxPrimaryPhoto,
+      rosenthalMariaWhiteTrinketBoxDetailPhoto,
     ],
   },
   {
@@ -1679,22 +1677,24 @@ const products: Product[] = [
     ],
   },
   {
-    id: '90',
-    name: 'Шкатулка · Maria White',
+    id: '85',
+    name: 'Блюдо · Maria White',
     brand: 'Rosenthal',
-    article: 'BX-004',
-    height: '6 см',
+    article: 'DS-043',
+    length: '27 см',
+    width: '17 см',
     category: 'Посуда',
-    subcategory: 'Шкатулки',
-    price: 8500,
+    subcategory: 'Блюда',
+    price: null,
     material: 'Фарфор',
     color: ['Белый'],
     collection: 'Maria White',
     country: 'Германия',
-    description: 'Фарфоровая шкатулка Rosenthal из серии Maria White. Фарфоровая ёмкость с крышкой для сахарозаменителя или хранения украшений.',
+    description: 'Фарфоровое блюдо Rosenthal из серии Maria White.',
     images: [
-      rosenthalMariaWhiteTrinketBoxPrimaryPhoto,
-      rosenthalMariaWhiteTrinketBoxDetailPhoto,
+      rosenthalMariaWhiteDish27PrimaryPhoto,
+      rosenthalMariaWhiteRouladeDetailPhoto,
+      rosenthalMariaWhiteRouladeAdditionalPhoto,
     ],
   },
   {
