@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'wouter';
-import { Heart } from 'lucide-react';
+import { ChevronRight, Heart } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useShop } from '@/hooks/use-shop';
 import { useInventory } from '@/hooks/use-inventory';
@@ -118,6 +118,21 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
         </div>
 
+        {product.images.length > 1 && imageIndex < product.images.length - 1 && (
+          <button
+            type="button"
+            aria-label="Следующее фото"
+            className="absolute right-2 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center text-white/55 transition-colors hover:text-white/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/60"
+            onClick={event => {
+              event.preventDefault();
+              event.stopPropagation();
+              moveImage(1);
+            }}
+          >
+            <ChevronRight className="h-5 w-5 drop-shadow-[0_1px_3px_rgba(0,0,0,0.75)]" strokeWidth={1} />
+          </button>
+        )}
+
         <Button
           variant="ghost"
           size="icon"
@@ -137,27 +152,6 @@ export function ProductCard({ product }: ProductCardProps) {
           </Button>
         </div>
       </div>
-
-      {product.images.length > 1 && (
-        <div
-          className="relative mx-auto -mt-2 h-px w-12"
-          role="progressbar"
-          aria-label="Текущее фото"
-          aria-valuemin={1}
-          aria-valuemax={product.images.length}
-          aria-valuenow={imageIndex + 1}
-        >
-          <span className="absolute inset-0 bg-current opacity-25" aria-hidden="true" />
-          <span
-            className="absolute inset-y-0 bg-current transition-[left] duration-300 ease-out"
-            style={{
-              left: `${(imageIndex / product.images.length) * 100}%`,
-              width: `${100 / product.images.length}%`,
-            }}
-            aria-hidden="true"
-          />
-        </div>
-      )}
 
       <div className="flex flex-col gap-1 px-1">
         <span className="text-[10px] uppercase tracking-[0.08em] opacity-60">
