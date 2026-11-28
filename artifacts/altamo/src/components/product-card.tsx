@@ -20,11 +20,8 @@ export function ProductCard({ product }: ProductCardProps) {
   const isWishlisted = wishlist.includes(product.id);
   const isSoldOut = soldOutIds.includes(product.id);
   const primaryMeasurement = getPrimaryProductMeasurement(product);
-  const seriesSeparator = ' · ';
-  const seriesIndex = product.name.lastIndexOf(seriesSeparator);
-  const series = seriesIndex >= 0 ? product.name.slice(seriesIndex + seriesSeparator.length) : '';
-  const cardName = seriesIndex >= 0 ? product.name.slice(0, seriesIndex) : product.name;
-  const cardBrand = series ? `${product.brand} · ${series}` : product.brand;
+  const cardName = product.name;
+  const cardBrand = product.brand;
 
   const formatPrice = (price: number) =>
     new Intl.NumberFormat('ru-RU', {
@@ -165,7 +162,7 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
 
       <div className="flex flex-col gap-1 px-1">
-        <span className="text-[10px] uppercase tracking-[0.08em] opacity-[0.42]">
+        <span className="text-[10px] uppercase tracking-[0.08em] opacity-50">
           {cardBrand}
         </span>
         <Link href={`/product/${product.id}`}>
@@ -174,7 +171,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </h3>
         </Link>
         {primaryMeasurement && (
-          <span className="text-[10px] font-light tracking-wide opacity-[0.35]">
+          <span className="text-[10px] font-light tracking-wide opacity-50">
             {primaryMeasurement}
           </span>
         )}
