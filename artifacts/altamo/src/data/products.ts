@@ -3,6 +3,11 @@ import darkFloralTeaPotPhoto from '@assets/IMG_9102_1795205280000_3x4.jpeg';
 import hutschenreutherBlueOnionTrioPrimaryPhoto from '@assets/IMG_9780_1795878050112.jpeg';
 import hutschenreutherBlueOnionTrioDetailPhoto from '@assets/IMG_9806_1795878050112.jpeg';
 import hutschenreutherBlueOnionTrioAdditionalPhoto from '@assets/IMG_9792_1795878050112.jpeg';
+import hutschenreutherBlueOnionCachepotPrimaryPhoto from '@assets/IMG_9779_1795885640406.jpeg';
+import hutschenreutherBlueOnionCachepotDetailPhoto from '@assets/IMG_9794_1795885640406.jpeg';
+import hutschenreutherBlueOnionCachepotAdditionalPhoto from '@assets/IMG_9846_1795885640406.jpeg';
+import hutschenreutherBlueOnionSaladBowlPrimaryPhoto from '@assets/IMG_9788_1795885780649.jpeg';
+import hutschenreutherBlueOnionSaladBowlDetailPhoto from '@assets/IMG_9770_1795885780649.jpeg';
 import ovalPlatterPhoto from '@assets/3_IMG_9110_1795266587131.jpeg';
 import sugarBowlPhoto from '@assets/6_IMG_9105_1795266587131.jpeg';
 import platePhoto from '@assets/4_IMG_9138_1795266587131.jpeg';
@@ -2017,6 +2022,45 @@ const products: Product[] = [
       hutschenreutherBlueOnionTrioPrimaryPhoto,
       hutschenreutherBlueOnionTrioDetailPhoto,
       hutschenreutherBlueOnionTrioAdditionalPhoto,
+    ],
+  },
+  {
+    id: '106',
+    name: 'Кашпо · Blue Onion',
+    brand: 'Hutschenreuther',
+    volume: '760 мл',
+    height: '11 см',
+    category: 'Декор',
+    subcategory: 'Декор',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: 'Blue Onion',
+    country: 'Германия',
+    description: 'Фарфоровое кашпо Hutschenreuther из серии Blue Onion.',
+    images: [
+      hutschenreutherBlueOnionCachepotPrimaryPhoto,
+      hutschenreutherBlueOnionCachepotDetailPhoto,
+      hutschenreutherBlueOnionCachepotAdditionalPhoto,
+    ],
+  },
+  {
+    id: '107',
+    name: 'Салатник · Blue Onion',
+    brand: 'Hutschenreuther',
+    length: '18 см',
+    width: '18 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: 'Blue Onion',
+    country: 'Германия',
+    description: 'Фарфоровый салатник Hutschenreuther из серии Blue Onion.',
+    images: [
+      hutschenreutherBlueOnionSaladBowlPrimaryPhoto,
+      hutschenreutherBlueOnionSaladBowlDetailPhoto,
     ],
   },
 ];
