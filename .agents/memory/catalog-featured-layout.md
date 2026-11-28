@@ -7,8 +7,8 @@ In the compact ALTAMO catalog, keep all product cards the same size with no full
 
 Use two columns on mobile and four columns on desktop. Keep the existing one-column large-card view unchanged. Let shoppers swipe images inside a catalog card without opening the product page. Show subtle, tappable photo dots at the bottom center of the image.
 
-Show the manufacturer and series on separate lines above the product name, and render the primary measurement on a small, muted line below the name.
+Show the manufacturer and series together on one line above the product name, and render the primary measurement on a small, muted line below the name.
 
 **Why:** The user asked for equal-sized catalog cards, swipe photo browsing, and then specifically requested subtle dots inside the photo instead of the arrow.
 
-**How to apply:** Keep the sequence based on the filtered/sorted catalog order without reordering products. Keep the dots inside the photo and make each one select its photo; swipes also change photos without navigating to the product page. Render the manufacturer, series, product name, and primary measurement as distinct lines in that order.
+**How to apply:** Keep the sequence based on the filtered/sorted catalog order without reordering products. Keep the dots inside the photo and make each one select its photo; swipes also change photos without navigating to the product page. Render the manufacturer and series together, then the product name and primary measurement on separate lines.

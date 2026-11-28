@@ -24,7 +24,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const seriesIndex = product.name.lastIndexOf(seriesSeparator);
   const series = seriesIndex >= 0 ? product.name.slice(seriesIndex + seriesSeparator.length) : '';
   const cardName = seriesIndex >= 0 ? product.name.slice(0, seriesIndex) : product.name;
-  const cardBrand = product.brand;
+  const cardBrand = series ? `${product.brand} · ${series}` : product.brand;
 
   const formatPrice = (price: number) =>
     new Intl.NumberFormat('ru-RU', {
@@ -168,11 +168,6 @@ export function ProductCard({ product }: ProductCardProps) {
         <span className="text-[10px] uppercase tracking-[0.08em] opacity-60">
           {cardBrand}
         </span>
-        {series && (
-          <span className="text-[10px] tracking-[0.06em] opacity-60">
-            {series}
-          </span>
-        )}
         <Link href={`/product/${product.id}`}>
           <h3 className="font-serif text-lg cursor-pointer hover:opacity-70 transition-opacity line-clamp-2 leading-snug">
             {cardName}
