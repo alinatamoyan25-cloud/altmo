@@ -11,6 +11,12 @@ Only assign article numbers and stock quantities from a table when the product n
 
 **How to apply:** Compare the product name/type and all supplied measurements. Treat even small differences (for example, 1.6 L versus 1650 ml) as a mismatch; do not alter the product’s existing data to force a match.
 
+Repeated names and measurements may represent distinct product variants, such as a deep plate and a flat plate with the same diameter. Keep their article rows separate; use the product form or other identifying details to match each article, and do not collapse them or assign the codes by guess.
+
+**Why:** the user explained that different products can share a name and size while having different shapes.
+
+**How to apply:** When multiple article rows share the same name and measurement, preserve each row independently. Match each one to the corresponding catalog item by its type/form, photos, or other distinguishing details; if the code-to-variant mapping is not clear, leave it pending.
+
 For products without a series name, use only the product type in the title; show the manufacturer separately, not after a middle dot. Apply this to existing and future products.
 
 **Why:** the user asked for this naming rule.
