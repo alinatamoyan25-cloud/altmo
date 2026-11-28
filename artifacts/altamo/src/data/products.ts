@@ -210,6 +210,10 @@ import burgenlandPlate25PrimaryPhoto from '@assets/IMG_9691_1795853760510.jpeg';
 import burgenlandPlate25DetailPhoto from '@assets/IMG_9692_1795853760510.jpeg';
 import edelsteinMariaTheresiaCoffeeTrioPrimaryPhoto from '@assets/IMG_9686_1795856877921.jpeg';
 import edelsteinMariaTheresiaCoffeeTrioDetailPhoto from '@assets/IMG_9685_1795856877921.jpeg';
+import winterlingGoldRimHandledDishPrimaryPhoto from '@assets/IMG_9753_1795863094423.jpeg';
+import winterlingGoldRimHandledDishDetailPhoto from '@assets/IMG_9762_1795863094423.jpeg';
+import winterlingGoldRimSauceboatPrimaryPhoto from '@assets/IMG_9752_1795863130223.jpeg';
+import winterlingGoldRimSauceboatDetailPhoto from '@assets/IMG_9755_1795863130223.jpeg';
 
 export type Product = {
   id: string;
@@ -1850,6 +1854,42 @@ const products: Product[] = [
     images: [
       edelsteinMariaTheresiaCoffeeTrioPrimaryPhoto,
       edelsteinMariaTheresiaCoffeeTrioDetailPhoto,
+    ],
+  },
+  {
+    id: '98',
+    name: 'Блюдо с ушками · Gold Rim',
+    brand: 'Winterling',
+    diameter: '27 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Золотой'],
+    collection: 'Gold Rim',
+    country: 'Германия',
+    description: 'Фарфоровое блюдо с ушками Winterling из серии Gold Rim.',
+    images: [
+      winterlingGoldRimHandledDishPrimaryPhoto,
+      winterlingGoldRimHandledDishDetailPhoto,
+    ],
+  },
+  {
+    id: '99',
+    name: 'Соусник · Gold Rim',
+    brand: 'Winterling',
+    volume: '450 мл',
+    category: 'Посуда',
+    subcategory: 'Соусники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Золотой'],
+    collection: 'Gold Rim',
+    country: 'Германия',
+    description: 'Фарфоровый соусник Winterling из серии Gold Rim.',
+    images: [
+      winterlingGoldRimSauceboatPrimaryPhoto,
+      winterlingGoldRimSauceboatDetailPhoto,
     ],
   },
 ];
