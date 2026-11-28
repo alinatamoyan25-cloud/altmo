@@ -24,6 +24,8 @@ import hutschenreutherBlueOnionTureenDetailPhoto from '@assets/IMG_9791_17958897
 import hutschenreutherBlueOnionTureenAdditionalPhoto from '@assets/IMG_9773_1795889773152.jpeg';
 import hutschenreutherBlueOnionBowlPrimaryPhoto from '@assets/IMG_9800_1795890028906.jpeg';
 import hutschenreutherBlueOnionBowlDetailPhoto from '@assets/IMG_9783_1795890028906.jpeg';
+import hutschenreutherBlueOnionCandlestickPrimaryPhoto from '@assets/IMG_9781_1795890123495.jpeg';
+import hutschenreutherBlueOnionCandlestickDetailPhoto from '@assets/IMG_9778_1795890123495.jpeg';
 import ovalPlatterPhoto from '@assets/3_IMG_9110_1795266587131.jpeg';
 import sugarBowlPhoto from '@assets/6_IMG_9105_1795266587131.jpeg';
 import platePhoto from '@assets/4_IMG_9138_1795266587131.jpeg';
@@ -2195,6 +2197,24 @@ const products: Product[] = [
     images: [
       hutschenreutherBlueOnionBowlPrimaryPhoto,
       hutschenreutherBlueOnionBowlDetailPhoto,
+    ],
+  },
+  {
+    id: '114',
+    name: 'Подсвечник · Blue Onion',
+    brand: 'Hutschenreuther',
+    height: '8 см',
+    category: 'Посуда',
+    subcategory: 'Подсвечники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: 'Blue Onion',
+    country: 'Германия',
+    description: 'Фарфоровый подсвечник Hutschenreuther из серии Blue Onion.',
+    images: [
+      hutschenreutherBlueOnionCandlestickPrimaryPhoto,
+      hutschenreutherBlueOnionCandlestickDetailPhoto,
     ],
   },
 ];
