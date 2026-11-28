@@ -2070,7 +2070,7 @@ const products: Product[] = [
   },
   {
     id: '108',
-    name: 'Конфетюрница',
+    name: 'Конфитюрница',
     brand: 'Hutschenreuther',
     article: 'SG-016',
     volume: '200 мл',
