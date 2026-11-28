@@ -214,6 +214,8 @@ import winterlingGoldRimHandledDishPrimaryPhoto from '@assets/IMG_9753_179586309
 import winterlingGoldRimHandledDishDetailPhoto from '@assets/IMG_9762_1795863094423.jpeg';
 import winterlingGoldRimSauceboatPrimaryPhoto from '@assets/IMG_9752_1795863130223.jpeg';
 import winterlingGoldRimSauceboatDetailPhoto from '@assets/IMG_9755_1795863130223.jpeg';
+import winterlingGoldRimDish32PrimaryPhoto from '@assets/IMG_9760_1795863433708.jpeg';
+import winterlingGoldRimDish32DetailPhoto from '@assets/IMG_9759_1795863433708.jpeg';
 
 export type Product = {
   id: string;
@@ -1890,6 +1892,25 @@ const products: Product[] = [
     images: [
       winterlingGoldRimSauceboatPrimaryPhoto,
       winterlingGoldRimSauceboatDetailPhoto,
+    ],
+  },
+  {
+    id: '100',
+    name: 'Блюдо · Gold Rim',
+    brand: 'Winterling',
+    length: '32 см',
+    width: '20 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Золотой'],
+    collection: 'Gold Rim',
+    country: 'Германия',
+    description: 'Фарфоровое блюдо Winterling из серии Gold Rim.',
+    images: [
+      winterlingGoldRimDish32PrimaryPhoto,
+      winterlingGoldRimDish32DetailPhoto,
     ],
   },
 ];
