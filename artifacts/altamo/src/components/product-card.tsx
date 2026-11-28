@@ -165,7 +165,7 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
 
       <div className="flex flex-col gap-1 px-1">
-        <span className="text-[10px] uppercase tracking-[0.08em] opacity-60">
+        <span className="text-[10px] uppercase tracking-[0.08em] opacity-[0.42]">
           {cardBrand}
         </span>
         <Link href={`/product/${product.id}`}>
@@ -174,7 +174,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </h3>
         </Link>
         {primaryMeasurement && (
-          <span className="text-[11px] font-light tracking-wide opacity-50">
+          <span className="text-[10px] font-light tracking-wide opacity-[0.35]">
             {primaryMeasurement}
           </span>
         )}
