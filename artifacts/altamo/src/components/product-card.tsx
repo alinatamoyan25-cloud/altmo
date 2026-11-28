@@ -10,9 +10,10 @@ import { getPrimaryProductMeasurement, type Product } from '@/data/products';
 type ProductCardProps = {
   product: Product;
   view?: 'large' | 'compact';
+  featured?: boolean;
 };
 
-export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
+export function ProductCard({ product, view = 'compact', featured = false }: ProductCardProps) {
   const { wishlist, toggleWishlist, addToCart } = useShop();
   const { soldOutIds } = useInventory();
   const isWishlisted = wishlist.includes(product.id);
@@ -37,7 +38,11 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
 
   return (
     <motion.div
-      className="group flex flex-col gap-4"
+      className={`group flex flex-col gap-4 ${
+        featured && view === 'compact'
+          ? 'col-span-2 w-full max-w-2xl justify-self-center lg:col-span-3'
+          : ''
+      }`}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
@@ -87,11 +92,11 @@ export function ProductCard({ product, view = 'compact' }: ProductCardProps) {
           {cardBrand}
         </span>
         <Link href={`/product/${product.id}`}>
-          <h3 className="font-serif text-lg cursor-pointer hover:opacity-70 transition-opacity line-clamp-2 leading-snug">
+          <h3 className={`font-serif ${featured ? 'text-xl md:text-2xl' : 'text-lg'} cursor-pointer hover:opacity-70 transition-opacity line-clamp-2 leading-snug`}>
             {cardName}{primaryMeasurement ? ` · ${primaryMeasurement}` : ''}
           </h3>
         </Link>
-        <span className="text-sm font-medium mt-1 tracking-wide opacity-90">
+        <span className={`${featured ? 'text-base' : 'text-sm'} font-medium mt-1 tracking-wide opacity-90`}>
           {priceLabel}
         </span>
       </div>

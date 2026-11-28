@@ -194,6 +194,14 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
       return sort === 'price-asc' ? a.price - b.price : b.price - a.price;
     });
   }
+  const collectionPositions = new Map<string, number>();
+  const featuredProductIds = new Set<string>();
+  for (const product of filteredProducts) {
+    const collectionKey = product.collection.trim() || '__without_collection__';
+    const position = collectionPositions.get(collectionKey) ?? 0;
+    if (position === 0 || position % 5 === 0) featuredProductIds.add(product.id);
+    collectionPositions.set(collectionKey, position + 1);
+  }
 
   return (
     <Layout>
@@ -502,7 +510,14 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                   ? 'grid grid-cols-1 gap-y-14'
                   : 'grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3'}
                 >
-                  {filteredProducts.map(p => <ProductCard key={p.id} product={p} view={catalogView} />)}
+                  {filteredProducts.map(p => (
+                    <ProductCard
+                      key={p.id}
+                      product={p}
+                      view={catalogView}
+                      featured={catalogView === 'compact' && featuredProductIds.has(p.id)}
+                    />
+                  ))}
                 </div>
               ) : (
                 <div className="py-24 text-center bg-secondary/50 border border-border rounded-2xl">
