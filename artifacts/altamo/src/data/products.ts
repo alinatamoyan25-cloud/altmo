@@ -8,6 +8,8 @@ import hutschenreutherBlueOnionCachepotDetailPhoto from '@assets/IMG_9794_179588
 import hutschenreutherBlueOnionCachepotAdditionalPhoto from '@assets/IMG_9846_1795885640406.jpeg';
 import hutschenreutherBlueOnionSaladBowlPrimaryPhoto from '@assets/IMG_9788_1795885780649.jpeg';
 import hutschenreutherBlueOnionSaladBowlDetailPhoto from '@assets/IMG_9770_1795885780649.jpeg';
+import hutschenreutherBlueOnionSaladBowlReplacementPrimaryPhoto from '@assets/IMG_9772_1795893559385.jpeg';
+import hutschenreutherBlueOnionSaladBowlReplacementDetailPhoto from '@assets/IMG_9770_1795893559385.jpeg';
 import hutschenreutherBlueOnionSugarBowlPrimaryPhoto from '@assets/IMG_9801_1795886103924.jpeg';
 import hutschenreutherBlueOnionSugarBowlDetailPhoto from '@assets/IMG_9786_1795886103924.jpeg';
 import hutschenreutherBlueOnionSugarBowlAdditionalPhoto from '@assets/IMG_9774_1795886103924.jpeg';
@@ -36,6 +38,9 @@ import hutschenreutherBlueOnionCakeStandPrimaryPhoto from '@assets/IMG_9793_1795
 import hutschenreutherBlueOnionCakeStandDetailPhoto from '@assets/IMG_9777_1795890877360.jpeg';
 import hutschenreutherBlueOnionSaladBowl20PrimaryPhoto from '@assets/IMG_9772_1795891057631.jpeg';
 import hutschenreutherBlueOnionSaladBowl20DetailPhoto from '@assets/IMG_9802_1795891057631.jpeg';
+import hutschenreutherBlueOnionSaladBowl20ReplacementPrimaryPhoto from '@assets/IMG_9770_1795893517321.jpeg';
+import hutschenreutherBlueOnionSaladBowl20ReplacementDetailPhoto from '@assets/IMG_9802_1795893517321.jpeg';
+import hutschenreutherBlueOnionSaladBowl20ReplacementAdditionalPhoto from '@assets/IMG_9788_1795893517321.jpeg';
 import hutschenreutherBlueOnionMilkJugPrimaryPhoto from '@assets/IMG_9771_1795891145602.jpeg';
 import hutschenreutherBlueOnionMilkJugDetailPhoto from '@assets/IMG_9774_1795891145602.jpeg';
 import hutschenreutherBlueOnionSauceboatPrimaryPhoto from '@assets/IMG_9847_1795891214570.jpeg';
@@ -2074,8 +2079,8 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровое кашпо Hutschenreuther из серии Blue Onion.',
     images: [
-      hutschenreutherBlueOnionCachepotPrimaryPhoto,
       hutschenreutherBlueOnionCachepotDetailPhoto,
+      hutschenreutherBlueOnionCachepotPrimaryPhoto,
       hutschenreutherBlueOnionCachepotAdditionalPhoto,
     ],
   },
@@ -2094,8 +2099,8 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровый салатник Hutschenreuther из серии Blue Onion.',
     images: [
-      hutschenreutherBlueOnionSaladBowlPrimaryPhoto,
-      hutschenreutherBlueOnionSaladBowlDetailPhoto,
+      hutschenreutherBlueOnionSaladBowlReplacementPrimaryPhoto,
+      hutschenreutherBlueOnionSaladBowlReplacementDetailPhoto,
     ],
   },
   {
@@ -2306,8 +2311,9 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровый салатник Hutschenreuther из серии Blue Onion.',
     images: [
-      hutschenreutherBlueOnionSaladBowl20PrimaryPhoto,
-      hutschenreutherBlueOnionSaladBowl20DetailPhoto,
+      hutschenreutherBlueOnionSaladBowl20ReplacementPrimaryPhoto,
+      hutschenreutherBlueOnionSaladBowl20ReplacementDetailPhoto,
+      hutschenreutherBlueOnionSaladBowl20ReplacementAdditionalPhoto,
     ],
   },
   {
