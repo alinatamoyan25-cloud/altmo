@@ -20,8 +20,11 @@ export function ProductCard({ product }: ProductCardProps) {
   const isWishlisted = wishlist.includes(product.id);
   const isSoldOut = soldOutIds.includes(product.id);
   const primaryMeasurement = getPrimaryProductMeasurement(product);
-  const cardName = product.name;
-  const cardBrand = product.brand;
+  const seriesSeparator = ' · ';
+  const seriesIndex = product.name.lastIndexOf(seriesSeparator);
+  const series = seriesIndex >= 0 ? product.name.slice(seriesIndex + seriesSeparator.length) : '';
+  const cardName = seriesIndex >= 0 ? product.name.slice(0, seriesIndex) : product.name;
+  const cardBrand = series ? `${product.brand} · ${series}` : product.brand;
 
   const formatPrice = (price: number) =>
     new Intl.NumberFormat('ru-RU', {
