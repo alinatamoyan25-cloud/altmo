@@ -40,6 +40,9 @@ import hutschenreutherBlueOnionMilkJugPrimaryPhoto from '@assets/IMG_9771_179589
 import hutschenreutherBlueOnionMilkJugDetailPhoto from '@assets/IMG_9774_1795891145602.jpeg';
 import hutschenreutherBlueOnionSauceboatPrimaryPhoto from '@assets/IMG_9847_1795891214570.jpeg';
 import hutschenreutherBlueOnionSauceboatDetailPhoto from '@assets/IMG_9795_1795891214570.jpeg';
+import hutschenreutherBlueOnionTeaPairPrimaryPhoto from '@assets/IMG_9798_1795891342218.jpeg';
+import hutschenreutherBlueOnionTeaPairDetailPhoto from '@assets/IMG_9785_1795891342218.jpeg';
+import hutschenreutherBlueOnionTeaPairAdditionalPhoto from '@assets/IMG_9792_1795891342218.jpeg';
 import ovalPlatterPhoto from '@assets/3_IMG_9110_1795266587131.jpeg';
 import sugarBowlPhoto from '@assets/6_IMG_9105_1795266587131.jpeg';
 import platePhoto from '@assets/4_IMG_9138_1795266587131.jpeg';
@@ -2051,9 +2054,9 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровое чайное трио Hutschenreuther из серии Blue Onion.',
     images: [
-      hutschenreutherBlueOnionTrioPrimaryPhoto,
-      hutschenreutherBlueOnionTrioDetailPhoto,
       hutschenreutherBlueOnionTrioAdditionalPhoto,
+      hutschenreutherBlueOnionTrioDetailPhoto,
+      hutschenreutherBlueOnionTrioPrimaryPhoto,
     ],
   },
   {
@@ -2171,9 +2174,9 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровый чайник Hutschenreuther из серии Blue Onion.',
     images: [
-      hutschenreutherBlueOnionTeapotPrimaryPhoto,
-      hutschenreutherBlueOnionTeapotDetailPhoto,
       hutschenreutherBlueOnionTeapotAdditionalPhoto,
+      hutschenreutherBlueOnionTeapotDetailPhoto,
+      hutschenreutherBlueOnionTeapotPrimaryPhoto,
     ],
   },
   {
@@ -2265,8 +2268,8 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровая пашотница Hutschenreuther из серии Blue Onion.',
     images: [
-      hutschenreutherBlueOnionEggCupPrimaryPhoto,
       hutschenreutherBlueOnionEggCupDetailPhoto,
+      hutschenreutherBlueOnionEggCupPrimaryPhoto,
       hutschenreutherBlueOnionEggCupAdditionalPhoto,
     ],
   },
@@ -2341,6 +2344,26 @@ const products: Product[] = [
     images: [
       hutschenreutherBlueOnionSauceboatPrimaryPhoto,
       hutschenreutherBlueOnionSauceboatDetailPhoto,
+    ],
+  },
+  {
+    id: '121',
+    name: 'Чайная пара · Blue Onion',
+    brand: 'Hutschenreuther',
+    volume: '180 мл',
+    saucerDiameter: '14 см',
+    category: 'Посуда',
+    subcategory: 'Чайные пары',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: 'Blue Onion',
+    country: 'Германия',
+    description: 'Фарфоровая чайная пара Hutschenreuther из серии Blue Onion.',
+    images: [
+      hutschenreutherBlueOnionTeaPairPrimaryPhoto,
+      hutschenreutherBlueOnionTeaPairDetailPhoto,
+      hutschenreutherBlueOnionTeaPairAdditionalPhoto,
     ],
   },
 ];
