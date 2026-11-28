@@ -203,6 +203,9 @@ import rosenthalMariaWhiteDeepDish33DetailPhoto from '@assets/IMG_9643_179584603
 import villeroyBochArtemisLiquorSetPrimaryPhoto from '@assets/IMG_9694_1795848192257.jpeg';
 import villeroyBochArtemisLiquorSetDetailPhoto from '@assets/IMG_9696_1795848192257.jpeg';
 import villeroyBochArtemisLiquorSetAdditionalPhoto from '@assets/IMG_9693_1795848192257.jpeg';
+import karlskronaGotaTeaTrioPrimaryPhoto from '@assets/IMG_9690_1795852278218.jpeg';
+import karlskronaGotaTeaTrioDetailPhoto from '@assets/IMG_9688_1795852278218.jpeg';
+import karlskronaGotaTeaTrioAdditionalPhoto from '@assets/IMG_9689_1795852278218.jpeg';
 
 export type Product = {
   id: string;
@@ -1786,6 +1789,27 @@ const products: Product[] = [
       villeroyBochArtemisLiquorSetPrimaryPhoto,
       villeroyBochArtemisLiquorSetDetailPhoto,
       villeroyBochArtemisLiquorSetAdditionalPhoto,
+    ],
+  },
+  {
+    id: '95',
+    name: 'Чайное трио · Göta',
+    brand: 'Karlskrona',
+    article: 'TT-009',
+    volume: '130 мл',
+    saucerDiameter: '15 / 18 см',
+    category: 'Посуда',
+    subcategory: 'Трио',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Золотой'],
+    collection: 'Göta',
+    country: 'Швеция',
+    description: 'Чайное трио Karlskrona из серии Göta.',
+    images: [
+      karlskronaGotaTeaTrioPrimaryPhoto,
+      karlskronaGotaTeaTrioDetailPhoto,
+      karlskronaGotaTeaTrioAdditionalPhoto,
     ],
   },
 ];
