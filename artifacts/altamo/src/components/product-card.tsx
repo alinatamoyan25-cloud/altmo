@@ -40,7 +40,7 @@ export function ProductCard({ product, view = 'compact', featured = false }: Pro
     <motion.div
       className={`group flex flex-col gap-4 ${
         featured && view === 'compact'
-          ? 'col-span-2 w-full max-w-2xl justify-self-center lg:col-span-3'
+          ? 'col-span-2 w-full max-w-2xl justify-self-center lg:col-span-4'
           : ''
       }`}
       initial={{ opacity: 0, y: 24 }}

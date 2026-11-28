@@ -4,4 +4,4 @@
 - [ALTAMO Product Colors](product-colors.md) — хранить и фильтровать каждый цвет отдельно; не объединять разные цвета в одну настройку
 - [ALTAMO Catalog Category Order](catalog-category-order.md) — сохранять порядок категорий в той последовательности, в которой пользователь перечислил их
 - [ALTAMO Inventory Visibility](inventory-visibility.md) — точные остатки доступны только владелице; покупателям показывать только заданные статусы наличия
-- [ALTAMO Catalog Featured Layout](catalog-featured-layout.md) — в компактном виде каждая серия начинается широкой карточкой; пустые ячейки заполняются текстом серии без перестановки товаров
+- [ALTAMO Catalog Featured Layout](catalog-featured-layout.md) — в компактном виде каждые четыре обычные карточки чередуются с одной широкой, независимо от серии

@@ -20,9 +20,6 @@ type CatalogCategory = {
   productCategories?: string[];
   productNameIncludes?: string[];
 };
-type CatalogGridEntry =
-  | { type: 'product'; key: string; product: Product; featured: boolean }
-  | { type: 'collection-copy'; key: string; product: Product; mobileSpan: number; desktopSpan: number };
 
 const catalogCategories: CatalogCategory[] = [
   { slug: 'tea-coffee-pairs-trios', label: 'Чайные пары / Кофейные пары / Трио', subcategories: ['Чайные пары', 'Кофейные пары', 'Трио'] },
@@ -197,63 +194,10 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
       return sort === 'price-asc' ? a.price - b.price : b.price - a.price;
     });
   }
-  const collectionPositions = new Map<string, number>();
   const featuredProductIds = new Set<string>();
-  for (const product of filteredProducts) {
-    const collectionKey = product.collection.trim() || '__without_collection__';
-    const position = collectionPositions.get(collectionKey) ?? 0;
-    if (position === 0 || position % 5 === 0) featuredProductIds.add(product.id);
-    collectionPositions.set(collectionKey, position + 1);
-  }
-  const catalogGridEntries: CatalogGridEntry[] = [];
-  let mobileColumnsUsed = 0;
-  let desktopColumnsUsed = 0;
-
-  const addCollectionCopy = (product: Product, key: string) => {
-    const mobileSpan = mobileColumnsUsed > 0 ? 2 - mobileColumnsUsed : 0;
-    const desktopSpan = desktopColumnsUsed > 0 ? 3 - desktopColumnsUsed : 0;
-    if (mobileSpan === 0 && desktopSpan === 0) return;
-
-    catalogGridEntries.push({
-      type: 'collection-copy',
-      key,
-      product,
-      mobileSpan,
-      desktopSpan,
-    });
-    mobileColumnsUsed = 0;
-    desktopColumnsUsed = 0;
-  };
-
-  for (const product of filteredProducts) {
-    const featured = featuredProductIds.has(product.id);
-    if (catalogView === 'compact' && featured && (mobileColumnsUsed > 0 || desktopColumnsUsed > 0)) {
-      addCollectionCopy(product, `collection-copy-before-${product.id}`);
-    }
-
-    catalogGridEntries.push({
-      type: 'product',
-      key: product.id,
-      product,
-      featured,
-    });
-
-    if (catalogView === 'compact' && !featured) {
-      mobileColumnsUsed = (mobileColumnsUsed + 1) % 2;
-      desktopColumnsUsed = (desktopColumnsUsed + 1) % 3;
-    } else {
-      mobileColumnsUsed = 0;
-      desktopColumnsUsed = 0;
-    }
-  }
-
-  if (
-    catalogView === 'compact'
-    && filteredProducts.length > 0
-    && (mobileColumnsUsed > 0 || desktopColumnsUsed > 0)
-  ) {
-    addCollectionCopy(filteredProducts[filteredProducts.length - 1], 'collection-copy-after-last-product');
-  }
+  filteredProducts.forEach((product, index) => {
+    if ((index + 1) % 5 === 0) featuredProductIds.add(product.id);
+  });
 
   return (
     <Layout>
@@ -560,56 +504,16 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
               {filteredProducts.length > 0 ? (
                 <div className={catalogView === 'large'
                   ? 'grid grid-cols-1 gap-y-14'
-                  : 'grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3'}
+                  : 'grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4'}
                 >
-                  {catalogGridEntries.map(entry => {
-                    if (entry.type === 'product') {
-                      return (
-                        <ProductCard
-                          key={entry.key}
-                          product={entry.product}
-                          view={catalogView}
-                          featured={catalogView === 'compact' && entry.featured}
-                        />
-                      );
-                    }
-
-                    const collection = entry.product.collection.trim();
-                    const manufacturer = formatManufacturerName(entry.product.brand);
-                    const title = collection || manufacturer;
-                    const description = collectionDescriptions[collection]
-                      ?? (collection
-                        ? `${manufacturer} · серия ${collection}.`
-                        : `Предметы без указанной серии от ${manufacturer}.`);
-                    const spanClasses = [
-                      entry.mobileSpan === 0 ? 'hidden' : '',
-                      entry.desktopSpan > 0
-                        ? entry.mobileSpan > 0
-                          ? entry.desktopSpan === 2 ? 'lg:col-span-2' : ''
-                          : entry.desktopSpan === 2 ? 'lg:block lg:col-span-2' : 'lg:block'
-                        : 'lg:hidden',
-                    ].join(' ');
-
-                    return (
-                      <section
-                        key={entry.key}
-                        className={spanClasses}
-                        aria-label={`Коллекция ${title}`}
-                      >
-                        <div className="flex h-full min-h-[240px] flex-col justify-center rounded-2xl border border-[#504532]/15 bg-[#ebe5db] px-5 py-6 md:px-8">
-                          <p className="text-[10px] uppercase tracking-[0.12em] text-[#504532]/60">
-                            {manufacturer}
-                          </p>
-                          <h3 className="mt-3 font-serif text-2xl leading-tight text-[#504532]">
-                            {title}
-                          </h3>
-                          <p className="mt-3 line-clamp-5 text-sm font-light leading-6 text-muted-foreground">
-                            {description}
-                          </p>
-                        </div>
-                      </section>
-                    );
-                  })}
+                  {filteredProducts.map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      view={catalogView}
+                      featured={catalogView === 'compact' && featuredProductIds.has(product.id)}
+                    />
+                  ))}
                 </div>
               ) : (
                 <div className="py-24 text-center bg-secondary/50 border border-border rounded-2xl">
