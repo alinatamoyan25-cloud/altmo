@@ -177,15 +177,29 @@ import rosenthalMariaWhiteCakeStandAdditionalPhoto from '@assets/IMG_9650_179565
 import rosenthalMariaWhiteTeaPairPrimaryPhoto from '@assets/IMG_9635_1795654417680.jpeg';
 import rosenthalMariaWhiteTeaPairDetailPhoto from '@assets/IMG_9636_1795654417680.jpeg';
 import rosenthalMariaWhiteTeaPairAdditionalPhoto from '@assets/IMG_9634_1795654437103.jpeg';
-import rosenthalMariaWhiteSugarBowlPrimaryPhoto from '@assets/IMG_9631_1795666516558.jpeg';
-import rosenthalMariaWhiteSugarBowlDetailPhoto from '@assets/IMG_9632_1795666516558.jpeg';
-import rosenthalMariaWhiteButterDishPrimaryPhoto from '@assets/IMG_9619_1795667000783.jpeg';
+import rosenthalMariaWhiteSugarBowlPrimaryPhoto from '@assets/IMG_9634_1795845193349.jpeg';
+import rosenthalMariaWhiteSugarBowlDetailPhoto from '@assets/IMG_9631_1795845193349.jpeg';
+import rosenthalMariaWhiteSugarBowlAdditionalPhoto from '@assets/IMG_9632_1795845193349.jpeg';
+import rosenthalMariaWhiteButterDishPrimaryPhoto from '@assets/IMG_9617_1795845143715.jpeg';
 import rosenthalMariaWhiteButterDishDetailPhoto from '@assets/IMG_9621_1795667000783.jpeg';
 import rosenthalMariaWhiteButterDishAdditionalPhoto from '@assets/IMG_9622_1795667000783.jpeg';
 import rosenthalMariaWhitePlate20PrimaryPhoto from '@assets/IMG_9646_1795667598447.jpeg';
 import rosenthalMariaWhiteDish27PrimaryPhoto from '@assets/IMG_9616_1795667748669.jpeg';
 import rosenthalMariaWhiteSaladBowl26PrimaryPhoto from '@assets/IMG_9647_1795667871959.jpeg';
 import rosenthalMariaWhiteSaladBowl26DetailPhoto from '@assets/IMG_9648_1795667871959.jpeg';
+import rosenthalMariaWhiteBowl15PrimaryPhoto from '@assets/IMG_9640_1795844910870.jpeg';
+import rosenthalMariaWhiteBowl15DetailPhoto from '@assets/IMG_9639_1795844910870.jpeg';
+import rosenthalMariaWhiteBowl15LifestylePhoto from '@assets/IMG_9641_1795844910870.jpeg';
+import rosenthalMariaWhiteSaltCellarsPrimaryPhoto from '@assets/IMG_9627_1795845414015.jpeg';
+import rosenthalMariaWhiteSaltCellarsDetailPhoto from '@assets/IMG_9623_1795845414015.jpeg';
+import rosenthalMariaWhiteTrinketBoxPrimaryPhoto from '@assets/IMG_9620_1795845489711.jpeg';
+import rosenthalMariaWhiteTrinketBoxDetailPhoto from '@assets/IMG_9619_1795845489711.jpeg';
+import rosenthalMariaWhiteRosettePrimaryPhoto from '@assets/IMG_9628_1795845755115.jpeg';
+import rosenthalMariaWhiteRosetteDetailPhoto from '@assets/IMG_9630_1795845755115.jpeg';
+import rosenthalMariaWhiteDeepDishPrimaryPhoto from '@assets/IMG_9637_1795845920433.jpeg';
+import rosenthalMariaWhiteDeepDishDetailPhoto from '@assets/IMG_9638_1795845920433.jpeg';
+import rosenthalMariaWhiteDeepDish33PrimaryPhoto from '@assets/IMG_9642_1795846035086.jpeg';
+import rosenthalMariaWhiteDeepDish33DetailPhoto from '@assets/IMG_9643_1795846035086.jpeg';
 
 export type Product = {
   id: string;
@@ -1386,23 +1400,24 @@ const products: Product[] = [
     images: [rosenthalPompadourPlatePrimaryPhoto],
   },
   {
-    id: '76',
-    name: 'Молочник · Maria White',
+    id: '83',
+    name: 'Масленка · Maria White',
     brand: 'Rosenthal',
-    article: 'MJ-026',
-    volume: '180 мл',
-    height: '10 см',
+    article: 'MS-003',
+    length: '21 см',
+    width: '15 см',
     category: 'Посуда',
-    subcategory: 'Молочники',
+    subcategory: 'Масленки',
     price: null,
     material: 'Фарфор',
     color: ['Белый'],
     collection: 'Maria White',
     country: 'Германия',
-    description: 'Фарфоровый молочник Rosenthal из серии Maria White.',
+    description: 'Фарфоровая масленка Rosenthal из серии Maria White.',
     images: [
-      rosenthalMariaWhiteMilkJugPrimaryPhoto,
-      rosenthalMariaWhiteMilkJugDetailPhoto,
+      rosenthalMariaWhiteButterDishPrimaryPhoto,
+      rosenthalMariaWhiteButterDishDetailPhoto,
+      rosenthalMariaWhiteButterDishAdditionalPhoto,
     ],
   },
   {
@@ -1525,28 +1540,27 @@ const products: Product[] = [
     images: [
       rosenthalMariaWhiteSugarBowlPrimaryPhoto,
       rosenthalMariaWhiteSugarBowlDetailPhoto,
-      rosenthalMariaWhiteTeaPairAdditionalPhoto,
+      rosenthalMariaWhiteSugarBowlAdditionalPhoto,
     ],
   },
   {
-    id: '83',
-    name: 'Масленка · Maria White',
+    id: '76',
+    name: 'Молочник · Maria White',
     brand: 'Rosenthal',
-    article: 'MS-003',
-    length: '21 см',
-    width: '15 см',
+    article: 'MJ-026',
+    volume: '180 мл',
+    height: '10 см',
     category: 'Посуда',
-    subcategory: 'Масленки',
+    subcategory: 'Молочники',
     price: null,
     material: 'Фарфор',
     color: ['Белый'],
     collection: 'Maria White',
     country: 'Германия',
-    description: 'Фарфоровая масленка Rosenthal из серии Maria White.',
+    description: 'Фарфоровый молочник Rosenthal из серии Maria White.',
     images: [
-      rosenthalMariaWhiteButterDishPrimaryPhoto,
-      rosenthalMariaWhiteButterDishDetailPhoto,
-      rosenthalMariaWhiteButterDishAdditionalPhoto,
+      rosenthalMariaWhiteMilkJugDetailPhoto,
+      rosenthalMariaWhiteMilkJugPrimaryPhoto,
     ],
   },
   {
@@ -1604,6 +1618,143 @@ const products: Product[] = [
     images: [
       rosenthalMariaWhiteSaladBowl26PrimaryPhoto,
       rosenthalMariaWhiteSaladBowl26DetailPhoto,
+    ],
+  },
+  {
+    id: '87',
+    name: 'Пиала · Maria White',
+    brand: 'Rosenthal',
+    article: 'BV-012',
+    diameter: '15 см',
+    category: 'Посуда',
+    subcategory: 'Пиалы',
+    price: 3000,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Maria White',
+    country: 'Германия',
+    description: 'Фарфоровая пиала Rosenthal из серии Maria White.',
+    images: [
+      rosenthalMariaWhiteBowl15PrimaryPhoto,
+      rosenthalMariaWhiteBowl15DetailPhoto,
+      rosenthalMariaWhiteBowl15LifestylePhoto,
+    ],
+  },
+  {
+    id: '88',
+    name: 'Пиала · Maria White',
+    brand: 'Rosenthal',
+    article: 'BV-011',
+    diameter: '14 см',
+    category: 'Посуда',
+    subcategory: 'Пиалы',
+    price: 3000,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Maria White',
+    country: 'Германия',
+    description: 'Фарфоровая пиала Rosenthal из серии Maria White.',
+    images: [
+      rosenthalMariaWhiteBowl15LifestylePhoto,
+      rosenthalMariaWhiteBowl15DetailPhoto,
+    ],
+  },
+  {
+    id: '89',
+    name: 'Солонки · Maria White',
+    brand: 'Rosenthal',
+    article: 'SP-006',
+    height: '5 см',
+    category: 'Посуда',
+    subcategory: 'Солонки',
+    price: 5500,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Maria White',
+    country: 'Германия',
+    description: 'Фарфоровые солонки Rosenthal из серии Maria White.',
+    images: [
+      rosenthalMariaWhiteSaltCellarsPrimaryPhoto,
+      rosenthalMariaWhiteSaltCellarsDetailPhoto,
+    ],
+  },
+  {
+    id: '90',
+    name: 'Шкатулка · Maria White',
+    brand: 'Rosenthal',
+    article: 'BX-004',
+    height: '6 см',
+    category: 'Посуда',
+    subcategory: 'Шкатулки',
+    price: 8500,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Maria White',
+    country: 'Германия',
+    description: 'Фарфоровая шкатулка Rosenthal из серии Maria White. Фарфоровая ёмкость с крышкой для сахарозаменителя или хранения украшений.',
+    images: [
+      rosenthalMariaWhiteTrinketBoxPrimaryPhoto,
+      rosenthalMariaWhiteTrinketBoxDetailPhoto,
+    ],
+  },
+  {
+    id: '91',
+    name: 'Розетка · Maria White',
+    brand: 'Rosenthal',
+    article: 'ROZ-007',
+    diameter: '9 см',
+    category: 'Посуда',
+    subcategory: 'Розетки',
+    price: 3000,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Maria White',
+    country: 'Германия',
+    description: 'Фарфоровая розетка Rosenthal из серии Maria White.',
+    images: [
+      rosenthalMariaWhiteRosettePrimaryPhoto,
+      rosenthalMariaWhiteRosetteDetailPhoto,
+      rosenthalMariaWhiteSaltCellarsPrimaryPhoto,
+    ],
+  },
+  {
+    id: '92',
+    name: 'Блюдо глубокое · Maria White',
+    brand: 'Rosenthal',
+    article: 'DS-044',
+    length: '29 см',
+    width: '18 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 9000,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Maria White',
+    country: 'Германия',
+    description: 'Глубокое фарфоровое блюдо Rosenthal из серии Maria White.',
+    images: [
+      rosenthalMariaWhiteDeepDishPrimaryPhoto,
+      rosenthalMariaWhiteDeepDishDetailPhoto,
+    ],
+  },
+  {
+    id: '93',
+    name: 'Блюдо глубокое · Maria White',
+    brand: 'Rosenthal',
+    article: 'DS-042',
+    length: '33 см',
+    width: '21 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 9000,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: 'Maria White',
+    country: 'Германия',
+    description: 'Глубокое фарфоровое блюдо Rosenthal из серии Maria White.',
+    images: [
+      rosenthalMariaWhiteDeepDish33PrimaryPhoto,
+      rosenthalMariaWhiteDeepDish33DetailPhoto,
     ],
   },
 ];
