@@ -170,14 +170,9 @@ export function ProductCard({ product }: ProductCardProps) {
         </span>
         <Link href={`/product/${product.id}`}>
           <h3 className="font-serif text-lg cursor-pointer hover:opacity-70 transition-opacity line-clamp-1 leading-snug">
-            {cardName}
+            {cardName}{primaryMeasurement ? ` · ${primaryMeasurement}` : ''}
           </h3>
         </Link>
-        {primaryMeasurement && (
-          <span className="text-[10px] tracking-[0.03em] opacity-60">
-            {primaryMeasurement}
-          </span>
-        )}
         <span className="text-sm font-medium mt-1 tracking-wide opacity-90">
           {priceLabel}
         </span>
