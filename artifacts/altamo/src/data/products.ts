@@ -2356,6 +2356,7 @@ const products: Product[] = [
     id: '121',
     name: 'Чайная пара · Blue Onion',
     brand: 'Hutschenreuther',
+    article: 'TP-018',
     volume: '180 мл',
     saucerDiameter: '14 см',
     category: 'Посуда',

@@ -23,6 +23,12 @@ For Maria White products, use the user's uploaded spreadsheet as the source for 
 
 **How to apply:** Compare the catalog entry with the matching Maria White row before writing either value, and request the user's review after applying both.
 
+For Blue Onion products, use the user's uploaded table as the source for articles and quantities. Apply exact matches to products already in the catalog; keep table rows for products not yet uploaded and assign their data when those products are added.
+
+**Why:** the user asked that unmatched Blue Onion rows be kept for later product uploads.
+
+**How to apply:** Match product type and all identifying characteristics against the table. Do not apply a row to an existing product unless it matches; retain unmatched rows for future Blue Onion product additions.
+
 Until the user says otherwise, set the country for every catalog product to “Германия”. Always list Villeroy & Boch, Rosenthal, and Hutschenreuther products as made in Germany.
 
 **Why:** the user asked for this catalog-wide rule.
