@@ -1,7 +1,15 @@
-import { createHmac, createHash, timingSafeEqual } from "node:crypto";
-import { and, eq, gte, sql } from "drizzle-orm";
+import { createHmac, createHash, randomUUID, timingSafeEqual } from "node:crypto";
+import { and, desc, eq, gte, inArray, sql } from "drizzle-orm";
 import { Router, type IRouter, type RequestHandler } from "express";
-import { db, productInventory } from "@workspace/db";
+import {
+  db,
+  inventoryOrderAllocations,
+  inventoryOrderItems,
+  inventoryOrders,
+  productBundleComponents,
+  productInventory,
+} from "@workspace/db";
+import { availableQuantity, bundleMapFromRows, expandOrderNeeds } from "../lib/stock";
 
 const router: IRouter = Router();
 const ownerCookieName = "altamo_owner_session";
@@ -61,14 +69,24 @@ function validQuantity(value: unknown): value is number {
 
 router.get("/inventory/status", async (_req, res, next) => {
   try {
-    const rows = await db
-      .select({ productId: productInventory.productId, quantity: productInventory.quantity })
-      .from(productInventory);
+    const [stockRows, componentRows] = await Promise.all([
+      db.select().from(productInventory),
+      db.select().from(productBundleComponents),
+    ]);
+    const stock = new Map(stockRows.map((row) => [row.productId, row.quantity]));
+    const bundles = bundleMapFromRows(componentRows);
+    const productIds = new Set([...stock.keys(), ...bundles.keys()]);
+    const soldOutIds: string[] = [];
+    const singleCopyIds: string[] = [];
 
-    res.set("Cache-Control", "no-store").json({
-      soldOutIds: rows.filter((row) => row.quantity === 0).map((row) => row.productId),
-      singleCopyIds: rows.filter((row) => row.quantity === 1).map((row) => row.productId),
-    });
+    for (const productId of productIds) {
+      const quantity = availableQuantity(productId, bundles, stock);
+      if (quantity === null) continue;
+      if (quantity === 0) soldOutIds.push(productId);
+      if (quantity === 1) singleCopyIds.push(productId);
+    }
+
+    res.set("Cache-Control", "no-store").json({ soldOutIds, singleCopyIds });
   } catch (error) {
     next(error);
   }
@@ -76,19 +94,28 @@ router.get("/inventory/status", async (_req, res, next) => {
 
 router.post("/inventory/check", async (req, res, next) => {
   const { productId, quantity } = req.body ?? {};
-  if (typeof productId !== "string" || !productId || !Number.isSafeInteger(quantity) || quantity < 1) {
+  if (
+    typeof productId !== "string"
+    || !productId
+    || !Number.isSafeInteger(quantity)
+    || quantity < 1
+    || quantity > 10000
+  ) {
     res.status(400).json({ error: "Укажите товар и корректное количество" });
     return;
   }
 
   try {
-    const [row] = await db
-      .select({ quantity: productInventory.quantity })
-      .from(productInventory)
-      .where(eq(productInventory.productId, productId))
-      .limit(1);
-
-    res.set("Cache-Control", "no-store").json({ allowed: !row || quantity <= row.quantity });
+    const [stockRows, componentRows] = await Promise.all([
+      db.select().from(productInventory),
+      db.select().from(productBundleComponents),
+    ]);
+    const stock = new Map(stockRows.map((row) => [row.productId, row.quantity]));
+    const bundles = bundleMapFromRows(componentRows);
+    const available = availableQuantity(productId, bundles, stock);
+    res.set("Cache-Control", "no-store").json({
+      allowed: available === null || quantity <= available,
+    });
   } catch (error) {
     next(error);
   }
@@ -141,8 +168,36 @@ router.post("/inventory/owner/logout", (_req, res) => {
 
 router.get("/inventory/owner", requireOwner, async (_req, res, next) => {
   try {
-    const rows = await db.select().from(productInventory);
-    res.set("Cache-Control", "no-store").json({ items: rows });
+    const [rows, componentRows] = await Promise.all([
+      db.select().from(productInventory),
+      db.select().from(productBundleComponents),
+    ]);
+    const stock = new Map(rows.map((row) => [row.productId, row.quantity]));
+    const bundles = bundleMapFromRows(componentRows);
+    const bundleAvailability = [...bundles].map(([bundleProductId, components]) => ({
+      bundleProductId,
+      components,
+      availableQuantity: availableQuantity(bundleProductId, bundles, stock),
+    }));
+    res.set("Cache-Control", "no-store").json({ items: rows, bundles: bundleAvailability });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.get("/inventory/owner/bundles", requireOwner, async (_req, res, next) => {
+  try {
+    const rows = await db.select().from(productBundleComponents);
+    const [stockRows] = await Promise.all([db.select().from(productInventory)]);
+    const bundles = bundleMapFromRows(rows);
+    const stock = new Map(stockRows.map((row) => [row.productId, row.quantity]));
+    res.set("Cache-Control", "no-store").json({
+      bundles: [...bundles].map(([bundleProductId, components]) => ({
+        bundleProductId,
+        components,
+        availableQuantity: availableQuantity(bundleProductId, bundles, stock),
+      })),
+    });
   } catch (error) {
     next(error);
   }
@@ -159,22 +214,236 @@ router.put("/inventory/owner/:productId", requireOwner, async (req, res, next) =
   }
 
   try {
-    const [item] = await db
-      .insert(productInventory)
-      .values({ productId, quantity })
-      .onConflictDoUpdate({
-        target: productInventory.productId,
-        set: { quantity, updatedAt: new Date() },
-      })
-      .returning();
+    const item = await db.transaction(async (tx) => {
+      await tx.execute(sql`SELECT pg_advisory_xact_lock(74192063)`);
+      const [bundle] = await tx
+        .select({ bundleProductId: productBundleComponents.bundleProductId })
+        .from(productBundleComponents)
+        .where(eq(productBundleComponents.bundleProductId, productId))
+        .limit(1);
+      if (bundle) throw new Error("BUNDLE_STOCK_IS_DERIVED");
+
+      const [saved] = await tx
+        .insert(productInventory)
+        .values({ productId, quantity })
+        .onConflictDoUpdate({
+          target: productInventory.productId,
+          set: { quantity, updatedAt: new Date() },
+        })
+        .returning();
+      return saved;
+    });
     res.set("Cache-Control", "no-store").json({ item });
+  } catch (error) {
+    if (error instanceof Error && error.message === "BUNDLE_STOCK_IS_DERIVED") {
+      res.status(409).json({ error: "Остаток комплекта рассчитывается по его составу" });
+      return;
+    }
+    next(error);
+  }
+});
+
+router.put("/inventory/owner/:bundleProductId/components", requireOwner, async (req, res, next) => {
+  const bundleProductId = Array.isArray(req.params.bundleProductId)
+    ? req.params.bundleProductId[0]
+    : req.params.bundleProductId;
+  const { components } = req.body ?? {};
+
+  if (
+    !bundleProductId
+    || !Array.isArray(components)
+    || components.length > 30
+    || components.some((component) =>
+      !component
+      || typeof component.componentProductId !== "string"
+      || !component.componentProductId
+      || component.componentProductId === bundleProductId
+      || !Number.isSafeInteger(component.quantityPerBundle)
+      || component.quantityPerBundle < 1
+      || component.quantityPerBundle > 10000
+    )
+  ) {
+    res.status(400).json({ error: "Проверьте состав комплекта и количество составляющих" });
+    return;
+  }
+
+  const componentIds = components.map((component: { componentProductId: string }) => component.componentProductId);
+  if (new Set(componentIds).size !== componentIds.length) {
+    res.status(400).json({ error: "Один артикул можно добавить в состав только один раз" });
+    return;
+  }
+
+  try {
+    const result = await db.transaction(async (tx) => {
+      await tx.execute(sql`SELECT pg_advisory_xact_lock(74192063)`);
+      const rows = await tx.select().from(productBundleComponents);
+      const proposedRows = [
+        ...rows.filter((row) => row.bundleProductId !== bundleProductId),
+        ...components.map((component: { componentProductId: string; quantityPerBundle: number }) => ({
+          bundleProductId,
+          componentProductId: component.componentProductId,
+          quantityPerBundle: component.quantityPerBundle,
+        })),
+      ];
+      const proposedBundles = bundleMapFromRows(proposedRows);
+      try {
+        for (const productId of proposedBundles.keys()) {
+          expandOrderNeeds([{ productId, quantity: 1 }], proposedBundles);
+        }
+      } catch (error) {
+        if (error instanceof Error && error.message === "BUNDLE_COMPOSITION_CYCLE") {
+          throw new Error("BUNDLE_COMPOSITION_CYCLE");
+        }
+        throw new Error("BUNDLE_QUANTITY_OVERFLOW");
+      }
+
+      await tx
+        .delete(productBundleComponents)
+        .where(eq(productBundleComponents.bundleProductId, bundleProductId));
+      if (components.length > 0) {
+        await tx.insert(productBundleComponents).values(
+          components.map((component: { componentProductId: string; quantityPerBundle: number }) => ({
+            bundleProductId,
+            componentProductId: component.componentProductId,
+            quantityPerBundle: component.quantityPerBundle,
+          })),
+        );
+      }
+
+      const stockRows = await tx.select().from(productInventory);
+      const stock = new Map(stockRows.map((row) => [row.productId, row.quantity]));
+      return {
+        bundleProductId,
+        components: proposedBundles.get(bundleProductId) ?? [],
+        availableQuantity: availableQuantity(bundleProductId, proposedBundles, stock),
+      };
+    });
+    res.set("Cache-Control", "no-store").json({ bundle: result });
+  } catch (error) {
+    if (error instanceof Error && error.message === "BUNDLE_COMPOSITION_CYCLE") {
+      res.status(400).json({ error: "Состав не может образовывать циклическую связь" });
+      return;
+    }
+    if (error instanceof Error && error.message === "BUNDLE_QUANTITY_OVERFLOW") {
+      res.status(400).json({ error: "Слишком большое суммарное количество составляющих" });
+      return;
+    }
+    next(error);
+  }
+});
+
+router.get("/inventory/owner/orders", requireOwner, async (_req, res, next) => {
+  try {
+    const orders = await db
+      .select()
+      .from(inventoryOrders)
+      .orderBy(desc(inventoryOrders.createdAt))
+      .limit(100);
+    const orderIds = orders.map((order) => order.id);
+    const items = orderIds.length
+      ? await db
+        .select()
+        .from(inventoryOrderItems)
+        .where(inArray(inventoryOrderItems.orderId, orderIds))
+      : [];
+    res.set("Cache-Control", "no-store").json({
+      orders: orders.map((order) => ({
+        ...order,
+        items: items.filter((item) => item.orderId === order.id),
+      })),
+    });
   } catch (error) {
     next(error);
   }
 });
 
+async function transitionInventoryOrder(orderId: string, nextStatus: "completed" | "cancelled") {
+  return db.transaction(async (tx) => {
+    await tx.execute(sql`SELECT pg_advisory_xact_lock(74192063)`);
+    const [order] = await tx
+      .select()
+      .from(inventoryOrders)
+      .where(eq(inventoryOrders.id, orderId))
+      .limit(1);
+    if (!order) throw new Error("ORDER_NOT_FOUND");
+    if (order.status !== "reserved") throw new Error("ORDER_NOT_RESERVED");
+
+    if (nextStatus === "cancelled") {
+      const allocations = await tx
+        .select()
+        .from(inventoryOrderAllocations)
+        .where(eq(inventoryOrderAllocations.orderId, orderId));
+      for (const allocation of allocations) {
+        await tx
+          .insert(productInventory)
+          .values({
+            productId: allocation.productId,
+            quantity: allocation.quantity,
+          })
+          .onConflictDoUpdate({
+            target: productInventory.productId,
+            set: {
+              quantity: sql`${productInventory.quantity} + ${allocation.quantity}`,
+              updatedAt: new Date(),
+            },
+          });
+      }
+    }
+
+    const now = new Date();
+    const [updated] = await tx
+      .update(inventoryOrders)
+      .set(nextStatus === "cancelled"
+        ? { status: nextStatus, cancelledAt: now }
+        : { status: nextStatus, completedAt: now })
+      .where(and(
+        eq(inventoryOrders.id, orderId),
+        eq(inventoryOrders.status, "reserved"),
+      ))
+      .returning();
+    if (!updated) throw new Error("ORDER_NOT_RESERVED");
+    return updated;
+  });
+}
+
+router.post("/inventory/owner/orders/:orderId/cancel", requireOwner, async (req, res, next) => {
+  const orderId = Array.isArray(req.params.orderId) ? req.params.orderId[0] : req.params.orderId;
+  try {
+    const order = await transitionInventoryOrder(orderId, "cancelled");
+    res.set("Cache-Control", "no-store").json({ order });
+  } catch (error) {
+    if (error instanceof Error && error.message === "ORDER_NOT_FOUND") {
+      res.status(404).json({ error: "Заказ не найден" });
+      return;
+    }
+    if (error instanceof Error && error.message === "ORDER_NOT_RESERVED") {
+      res.status(409).json({ error: "Этот заказ уже завершён или отменён" });
+      return;
+    }
+    next(error);
+  }
+});
+
+router.post("/inventory/owner/orders/:orderId/complete", requireOwner, async (req, res, next) => {
+  const orderId = Array.isArray(req.params.orderId) ? req.params.orderId[0] : req.params.orderId;
+  try {
+    const order = await transitionInventoryOrder(orderId, "completed");
+    res.set("Cache-Control", "no-store").json({ order });
+  } catch (error) {
+    if (error instanceof Error && error.message === "ORDER_NOT_FOUND") {
+      res.status(404).json({ error: "Заказ не найден" });
+      return;
+    }
+    if (error instanceof Error && error.message === "ORDER_NOT_RESERVED") {
+      res.status(409).json({ error: "Этот заказ уже завершён или отменён" });
+      return;
+    }
+    next(error);
+  }
+});
+
 router.post("/inventory/checkout", async (req, res, next) => {
-  const { items } = req.body ?? {};
+  const { items, idempotencyKey } = req.body ?? {};
   if (
     !Array.isArray(items)
     || items.length === 0
@@ -192,6 +461,16 @@ router.post("/inventory/checkout", async (req, res, next) => {
     return;
   }
 
+  const requestKey = idempotencyKey ?? randomUUID();
+  if (
+    typeof requestKey !== "string"
+    || requestKey.length > 80
+    || !/^[0-9a-f-]{36}$/i.test(requestKey)
+  ) {
+    res.status(400).json({ error: "Идентификатор оформления заказа некорректен" });
+    return;
+  }
+
   const requestedIds = items.map((item: { productId: string }) => item.productId);
   if (new Set(requestedIds).size !== requestedIds.length) {
     res.status(400).json({ error: "В заказе обнаружены повторяющиеся товары" });
@@ -199,36 +478,103 @@ router.post("/inventory/checkout", async (req, res, next) => {
   }
 
   try {
-    await db.transaction(async (tx) => {
-      for (const item of items as { productId: string; quantity: number }[]) {
-        const [stored] = await tx
-          .select({ quantity: productInventory.quantity })
-          .from(productInventory)
-          .where(eq(productInventory.productId, item.productId))
-          .limit(1);
+    const orderId = await db.transaction(async (tx) => {
+      await tx.execute(sql`SELECT pg_advisory_xact_lock(74192063)`);
+      const [existingOrder] = await tx
+        .select()
+        .from(inventoryOrders)
+        .where(eq(inventoryOrders.idempotencyKey, requestKey))
+        .limit(1);
+      if (existingOrder) {
+        const existingItems = await tx
+          .select()
+          .from(inventoryOrderItems)
+          .where(eq(inventoryOrderItems.orderId, existingOrder.id));
+        const sameItems = existingItems.length === items.length
+          && items.every((item: { productId: string; quantity: number }) =>
+            existingItems.some((existing) =>
+              existing.productId === item.productId && existing.quantity === item.quantity,
+            ),
+          );
+        if (!sameItems) throw new Error("IDEMPOTENCY_KEY_REUSED");
+        return existingOrder.id;
+      }
 
-        if (!stored) continue;
-        if (stored.quantity < item.quantity) throw new Error("INVENTORY_STOCK_CHANGED");
+      const [bundleRows, stockRows] = await Promise.all([
+        tx.select().from(productBundleComponents),
+        tx.select().from(productInventory),
+      ]);
+      const bundles = bundleMapFromRows(bundleRows);
+      const stock = new Map(stockRows.map((row) => [row.productId, row.quantity]));
+      const requestedItems = items as { productId: string; quantity: number }[];
+      for (const item of requestedItems) {
+        const available = availableQuantity(item.productId, bundles, stock);
+        if (available !== null && item.quantity > available) {
+          throw new Error("INVENTORY_STOCK_CHANGED");
+        }
+      }
 
+      const needs = expandOrderNeeds(requestedItems, bundles);
+      const allocations: { productId: string; quantity: number }[] = [];
+      for (const [productId, quantity] of [...needs].sort(([a], [b]) => a.localeCompare(b))) {
+        if (!stock.has(productId)) continue;
+        if ((stock.get(productId) ?? 0) < quantity) throw new Error("INVENTORY_STOCK_CHANGED");
         const updated = await tx
           .update(productInventory)
           .set({
-            quantity: sql`${productInventory.quantity} - ${item.quantity}`,
+            quantity: sql`${productInventory.quantity} - ${quantity}`,
             updatedAt: new Date(),
           })
           .where(and(
-            eq(productInventory.productId, item.productId),
-            gte(productInventory.quantity, item.quantity),
+            eq(productInventory.productId, productId),
+            gte(productInventory.quantity, quantity),
           ))
           .returning({ productId: productInventory.productId });
-
         if (updated.length === 0) throw new Error("INVENTORY_STOCK_CHANGED");
+        allocations.push({ productId, quantity });
       }
+
+      const [order] = await tx
+        .insert(inventoryOrders)
+        .values({
+          id: randomUUID(),
+          idempotencyKey: requestKey,
+          status: "reserved",
+        })
+        .returning({ id: inventoryOrders.id });
+      await tx.insert(inventoryOrderItems).values(
+        requestedItems.map((item) => ({
+          orderId: order.id,
+          productId: item.productId,
+          quantity: item.quantity,
+        })),
+      );
+      if (allocations.length > 0) {
+        await tx.insert(inventoryOrderAllocations).values(
+          allocations.map((allocation) => ({
+            orderId: order.id,
+            productId: allocation.productId,
+            quantity: allocation.quantity,
+          })),
+        );
+      }
+      return order.id;
     });
-    res.set("Cache-Control", "no-store").json({ ordered: true });
+    res.set("Cache-Control", "no-store").json({ ordered: true, orderId });
   } catch (error) {
     if (error instanceof Error && error.message === "INVENTORY_STOCK_CHANGED") {
       res.status(409).json({ error: "Остаток изменился. Обновите количество в корзине." });
+      return;
+    }
+    if (error instanceof Error && error.message === "IDEMPOTENCY_KEY_REUSED") {
+      res.status(409).json({ error: "Этот запрос оформления уже использован для другого состава заказа" });
+      return;
+    }
+    if (
+      error instanceof Error
+      && (error.message === "BUNDLE_COMPOSITION_CYCLE" || error.message === "BUNDLE_QUANTITY_OVERFLOW")
+    ) {
+      res.status(409).json({ error: "Не удалось рассчитать состав комплекта. Проверьте его настройку." });
       return;
     }
     next(error);

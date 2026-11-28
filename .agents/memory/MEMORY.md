@@ -5,3 +5,4 @@
 - [ALTAMO Catalog Category Order](catalog-category-order.md) — сохранять порядок категорий в той последовательности, в которой пользователь перечислил их
 - [ALTAMO Inventory Visibility](inventory-visibility.md) — точные остатки доступны только владелице; покупателям показывать только заданные статусы наличия
 - [ALTAMO Catalog Featured Layout](catalog-featured-layout.md) — в компактном виде каждые четыре обычные карточки чередуются с одной широкой, независимо от серии
+- [Связанные остатки и резервы](linked-inventory-reservations.md) — комплект доступен только при заданных остатках; отмена возвращает сохранённые составляющие

@@ -18,3 +18,4 @@
 //   export type Post = typeof postsTable.$inferSelect;
 
 export * from "./product-inventory";
+export * from "./inventory-bundles";

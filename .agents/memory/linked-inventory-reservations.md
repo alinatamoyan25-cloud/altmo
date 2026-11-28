@@ -1,0 +1,12 @@
+---
+name: Linked inventory and reservations
+description: Business rules for calculated kit stock and restoring canceled order reservations.
+---
+
+A configured kit is sellable only when every physical component has a known stock count. Its available quantity is the minimum whole number of kits supported by all component counts and the required quantity per kit. The kit's own inventory row does not add to that calculated quantity.
+
+Checkout reserves components atomically and reduces their available counts. Cancellation restores the exact component allocations saved with that order, rather than recalculating from the current kit recipe.
+
+**Why:** Missing component counts must not create unlimited kit availability, and a recipe can change after checkout without changing which items that order reserved.
+
+**How to apply:** Keep kit availability and checkout validation server-side. Preserve order allocation records for the full reservation lifecycle.

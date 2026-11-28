@@ -2,9 +2,12 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Layout } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import products from "@/data/products";
 import { useInventory } from "@/hooks/use-inventory";
 import { LogOut, Save } from "lucide-react";
+import { InventoryBundleManager, type BundleConfig } from "./inventory-bundle-manager";
+import { InventoryOrdersManager } from "./inventory-orders-manager";
 
 type InventoryRow = {
   productId: string;
@@ -22,6 +25,7 @@ export default function OwnerInventory() {
   const [authenticated, setAuthenticated] = useState<boolean | null>(null);
   const [password, setPassword] = useState("");
   const [quantities, setQuantities] = useState<Record<string, string>>({});
+  const [bundles, setBundles] = useState<BundleConfig[]>([]);
   const [search, setSearch] = useState("");
   const [message, setMessage] = useState("");
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -36,8 +40,9 @@ export default function OwnerInventory() {
       setAuthenticated(false);
       return;
     }
-    const data = await readResponse<{ items: InventoryRow[] }>(response);
+    const data = await readResponse<{ items: InventoryRow[]; bundles: BundleConfig[] }>(response);
     setQuantities(Object.fromEntries(data.items.map(item => [item.productId, String(item.quantity)])));
+    setBundles(data.bundles ?? []);
     setAuthenticated(true);
   }, []);
 
@@ -80,6 +85,10 @@ export default function OwnerInventory() {
   };
 
   const saveQuantity = async (productId: string) => {
+    if (bundles.some(bundle => bundle.bundleProductId === productId)) {
+      setMessage("Остаток комплекта рассчитывается по составу.");
+      return;
+    }
     const raw = quantities[productId] ?? "";
     const quantity = Number(raw);
     if (!/^\d+$/.test(raw) || !Number.isSafeInteger(quantity) || quantity > 10000) {
@@ -114,8 +123,14 @@ export default function OwnerInventory() {
     }).catch(() => undefined);
     setAuthenticated(false);
     setQuantities({});
+    setBundles([]);
     setMessage("");
   };
+
+  const refreshInventoryData = useCallback(async () => {
+    await loadInventory();
+    await refreshPublicStatus();
+  }, [loadInventory, refreshPublicStatus]);
 
   return (
     <Layout>
@@ -150,66 +165,118 @@ export default function OwnerInventory() {
             </Button>
           </form>
         ) : (
-          <section>
-            <div className="mb-6 max-w-md">
-              <Input
-                value={search}
-                onChange={event => setSearch(event.target.value)}
-                placeholder="Найти товар по названию, бренду или артикулу"
-                className="rounded-none"
-              />
-            </div>
-            <div className="divide-y divide-border border-y border-border">
-              {visibleProducts.map(product => {
-                const quantity = quantities[product.id];
-                const status = quantity === undefined
-                  ? "Количество не задано"
-                  : quantity === "0"
-                    ? "Нет в наличии"
-                    : quantity === "1"
-                      ? "1 шт."
-                      : "В наличии";
+          <Tabs defaultValue="stock" className="space-y-8">
+            <TabsList className="h-auto flex-wrap justify-start rounded-none bg-transparent p-0 gap-2">
+              <TabsTrigger data-testid="tab-inventory-stock" value="stock" className="rounded-none border border-border data-[state=active]:bg-secondary">
+                Остатки
+              </TabsTrigger>
+              <TabsTrigger data-testid="tab-inventory-bundles" value="bundles" className="rounded-none border border-border data-[state=active]:bg-secondary">
+                Состав комплектов
+              </TabsTrigger>
+              <TabsTrigger data-testid="tab-inventory-orders" value="orders" className="rounded-none border border-border data-[state=active]:bg-secondary">
+                Заказы
+              </TabsTrigger>
+            </TabsList>
 
-                return (
-                  <div key={product.id} className="grid gap-4 py-5 md:grid-cols-[1fr_11rem_9rem] md:items-center">
-                    <div className="flex items-center gap-4 min-w-0">
-                      <img src={product.images[0]} alt="" className="h-20 w-16 object-contain bg-muted shrink-0" />
-                      <div className="min-w-0">
-                        <p className="text-[10px] uppercase tracking-widest text-muted-foreground">{product.brand}</p>
-                        <p className="font-serif text-lg">{product.name}</p>
-                        {product.article && <p className="text-xs text-muted-foreground">Артикул: {product.article}</p>}
+            <TabsContent value="stock">
+              <p className="mb-6 max-w-3xl text-sm text-muted-foreground">
+                Введённое количество — доступный для продажи остаток. Зарезервированные при оформлении заказа товары уже вычтены.
+              </p>
+              <div className="mb-6 max-w-md">
+                <Input
+                  data-testid="input-inventory-search"
+                  value={search}
+                  onChange={event => setSearch(event.target.value)}
+                  placeholder="Найти товар по названию, бренду или артикулу"
+                  className="rounded-none"
+                />
+              </div>
+              <div className="divide-y divide-border border-y border-border">
+                {visibleProducts.map(product => {
+                  const quantity = quantities[product.id];
+                  const bundle = bundles.find(item => item.bundleProductId === product.id);
+                  const status = bundle
+                    ? bundle.availableQuantity === null
+                      ? "Остаток компонентов не задан"
+                      : bundle.availableQuantity === 0
+                        ? "Нет в наличии"
+                        : bundle.availableQuantity === 1
+                          ? "1 комплект"
+                          : `${bundle.availableQuantity} комплектов`
+                    : quantity === undefined
+                      ? "Количество не задано"
+                      : quantity === "0"
+                        ? "Нет в наличии"
+                        : quantity === "1"
+                          ? "1 шт."
+                          : "В наличии";
+
+                  return (
+                    <div key={product.id} data-testid={`row-inventory-product-${product.id}`} className="grid gap-4 py-5 md:grid-cols-[1fr_11rem_9rem] md:items-center">
+                      <div className="flex items-center gap-4 min-w-0">
+                        <img src={product.images[0]} alt="" className="h-20 w-16 object-contain bg-muted shrink-0" />
+                        <div className="min-w-0">
+                          <p className="text-[10px] uppercase tracking-widest text-muted-foreground">{product.brand}</p>
+                          <p className="font-serif text-lg">{product.name}</p>
+                          {product.article && <p className="text-xs text-muted-foreground">Артикул: {product.article}</p>}
+                        </div>
                       </div>
+                      <div>
+                        {bundle ? (
+                          <p data-testid={`text-derived-stock-${product.id}`} className="text-sm">
+                            <span className="block text-[10px] uppercase tracking-widest text-muted-foreground mb-2">
+                              Расчётный остаток · {status}
+                            </span>
+                            {bundle.availableQuantity === null ? "Не задан" : `${bundle.availableQuantity} комплектов`}
+                          </p>
+                        ) : (
+                          <>
+                            <label htmlFor={`stock-${product.id}`} className="block text-[10px] uppercase tracking-widest text-muted-foreground mb-2">
+                              Остаток · {status}
+                            </label>
+                            <Input
+                              id={`stock-${product.id}`}
+                              data-testid={`input-stock-${product.id}`}
+                              type="number"
+                              min="0"
+                              max="10000"
+                              step="1"
+                              value={quantity ?? ""}
+                              placeholder="Не задан"
+                              onChange={event => setQuantities(prev => ({ ...prev, [product.id]: event.target.value }))}
+                              className="rounded-none"
+                            />
+                          </>
+                        )}
+                      </div>
+                      {bundle ? (
+                        <p className="text-xs text-muted-foreground">Задаётся во вкладке «Состав комплектов»</p>
+                      ) : (
+                        <Button
+                          data-testid={`button-save-stock-${product.id}`}
+                          variant="outline"
+                          disabled={busyId === product.id || quantity === undefined}
+                          onClick={() => void saveQuantity(product.id)}
+                          className="rounded-none"
+                        >
+                          <Save className="mr-2 h-4 w-4" />
+                          {busyId === product.id ? "Сохраняем…" : "Сохранить"}
+                        </Button>
+                      )}
                     </div>
-                    <div>
-                      <label htmlFor={`stock-${product.id}`} className="block text-[10px] uppercase tracking-widest text-muted-foreground mb-2">
-                        Остаток · {status}
-                      </label>
-                      <Input
-                        id={`stock-${product.id}`}
-                        type="number"
-                        min="0"
-                        max="10000"
-                        step="1"
-                        value={quantity ?? ""}
-                        placeholder="Не задан"
-                        onChange={event => setQuantities(prev => ({ ...prev, [product.id]: event.target.value }))}
-                        className="rounded-none"
-                      />
-                    </div>
-                    <Button
-                      variant="outline"
-                      disabled={busyId === product.id || quantity === undefined}
-                      onClick={() => void saveQuantity(product.id)}
-                      className="rounded-none"
-                    >
-                      <Save className="mr-2 h-4 w-4" />
-                      {busyId === product.id ? "Сохраняем…" : "Сохранить"}
-                    </Button>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
+                  );
+                })}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="bundles">
+              <InventoryBundleManager products={products} bundles={bundles} onSaved={refreshInventoryData} />
+            </TabsContent>
+
+            <TabsContent value="orders">
+              <InventoryOrdersManager products={products} onInventoryChanged={refreshInventoryData} />
+            </TabsContent>
+          </Tabs>
         )}
 
         {message && <p role="status" className="mt-6 text-sm text-muted-foreground">{message}</p>}

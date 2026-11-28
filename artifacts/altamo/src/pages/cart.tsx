@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Layout } from '@/components/layout';
 import { useShop } from '@/hooks/use-shop';
 import products from '@/data/products';
@@ -15,6 +15,12 @@ export default function Cart() {
   const [step, setStep] = useState<'cart' | 'checkout' | 'success'>('cart');
   const [checkoutError, setCheckoutError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [orderId, setOrderId] = useState('');
+  const idempotencyKey = useRef<string | null>(null);
+
+  useEffect(() => {
+    idempotencyKey.current = null;
+  }, [cart]);
 
   const cartItems = cart.map(item => {
     const product = products.find(p => p.id === item.id);
@@ -36,17 +42,20 @@ export default function Cart() {
     setSubmitting(true);
     setCheckoutError('');
     try {
+      idempotencyKey.current ??= crypto.randomUUID();
       const response = await fetch('/api/inventory/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           items: cartItems.map(item => ({ productId: item.id, quantity: item.quantity })),
+          idempotencyKey: idempotencyKey.current,
         }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
         throw new Error(typeof result.error === 'string' ? result.error : 'Не удалось подтвердить наличие товара.');
       }
+      setOrderId(typeof result.orderId === 'string' ? result.orderId : '');
       clearCart();
       await refreshInventory();
       setStep('success');
@@ -68,8 +77,13 @@ export default function Cart() {
           </div>
           <h1 className="font-serif text-4xl mb-6">Заказ оформлен</h1>
           <p className="text-muted-foreground font-light mb-12 text-lg">
-            Благодарим за доверие к ALTAMO. Наш куратор свяжется с вами в ближайшее время для подтверждения деталей доставки.
+            Благодарим за доверие к ALTAMO. Товары зарезервированы за вашим заказом.
           </p>
+          {orderId && (
+            <p data-testid="text-order-reference" className="mb-8 text-sm text-muted-foreground">
+              Номер заказа: {orderId.slice(0, 8).toUpperCase()}
+            </p>
+          )}
           <Link href="/catalog">
             <Button className="rounded-none uppercase tracking-widest text-xs h-14 px-12 bg-primary text-primary-foreground">
               Вернуться в каталог
