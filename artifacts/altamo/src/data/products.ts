@@ -200,6 +200,9 @@ import rosenthalMariaWhiteDeepDishPrimaryPhoto from '@assets/IMG_9637_1795845920
 import rosenthalMariaWhiteDeepDishDetailPhoto from '@assets/IMG_9638_1795845920433.jpeg';
 import rosenthalMariaWhiteDeepDish33PrimaryPhoto from '@assets/IMG_9642_1795846035086.jpeg';
 import rosenthalMariaWhiteDeepDish33DetailPhoto from '@assets/IMG_9643_1795846035086.jpeg';
+import villeroyBochArtemisLiquorSetPrimaryPhoto from '@assets/IMG_9694_1795848192257.jpeg';
+import villeroyBochArtemisLiquorSetDetailPhoto from '@assets/IMG_9696_1795848192257.jpeg';
+import villeroyBochArtemisLiquorSetAdditionalPhoto from '@assets/IMG_9693_1795848192257.jpeg';
 
 export type Product = {
   id: string;
@@ -1757,6 +1760,34 @@ const products: Product[] = [
       rosenthalMariaWhiteMilkJugDetailPhoto,
     ],
   },
+  {
+    id: '94',
+    name: 'Набор для крепких напитков · Artemis',
+    brand: 'VILLEROY & BOCH',
+    article: 'SH-003',
+    catalogHighlight: '7 предметов',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Черный'],
+    collection: 'Artemis',
+    country: 'Германия',
+    description: 'Набор для крепких напитков Villeroy & Boch из серии Artemis, 7 предметов.',
+    customMeasurements: [
+      { label: 'Состав набора', value: '7 предметов' },
+      { label: 'Объём штофа', value: '800 мл' },
+      { label: 'Объём стопки', value: '50 мл' },
+      { label: 'Высота штофа', value: '25 см' },
+      { label: 'Высота стопки', value: '6 см' },
+      { label: 'Диаметр стопки', value: '4 см' },
+    ],
+    images: [
+      villeroyBochArtemisLiquorSetPrimaryPhoto,
+      villeroyBochArtemisLiquorSetDetailPhoto,
+      villeroyBochArtemisLiquorSetAdditionalPhoto,
+    ],
+  },
 ];
 
 // Temporary estimates requested for items that had no usable price.
@@ -1831,6 +1862,7 @@ const temporaryEstimatedPrices: Record<string, number> = {
   '84': 12000,
   '85': 6500,
   '86': 19500,
+  '94': 15000,
 };
 
 for (const product of products) {
