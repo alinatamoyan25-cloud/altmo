@@ -171,7 +171,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </h3>
         </Link>
         {primaryMeasurement && (
-          <span className="text-[10px] font-light tracking-wide opacity-50">
+          <span className="text-[11px] font-light tracking-wide opacity-[0.58]">
             {primaryMeasurement}
           </span>
         )}
