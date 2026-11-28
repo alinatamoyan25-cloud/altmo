@@ -8,6 +8,9 @@ import hutschenreutherBlueOnionCachepotDetailPhoto from '@assets/IMG_9794_179588
 import hutschenreutherBlueOnionCachepotAdditionalPhoto from '@assets/IMG_9846_1795885640406.jpeg';
 import hutschenreutherBlueOnionSaladBowlPrimaryPhoto from '@assets/IMG_9788_1795885780649.jpeg';
 import hutschenreutherBlueOnionSaladBowlDetailPhoto from '@assets/IMG_9770_1795885780649.jpeg';
+import hutschenreutherBlueOnionSugarBowlPrimaryPhoto from '@assets/IMG_9786_1795885937707.jpeg';
+import hutschenreutherBlueOnionSugarBowlDetailPhoto from '@assets/IMG_9775_1795885937707.jpeg';
+import hutschenreutherBlueOnionSugarBowlAdditionalPhoto from '@assets/IMG_9774_1795885937707.jpeg';
 import ovalPlatterPhoto from '@assets/3_IMG_9110_1795266587131.jpeg';
 import sugarBowlPhoto from '@assets/6_IMG_9105_1795266587131.jpeg';
 import platePhoto from '@assets/4_IMG_9138_1795266587131.jpeg';
@@ -2061,6 +2064,27 @@ const products: Product[] = [
     images: [
       hutschenreutherBlueOnionSaladBowlPrimaryPhoto,
       hutschenreutherBlueOnionSaladBowlDetailPhoto,
+    ],
+  },
+  {
+    id: '108',
+    name: 'Сахарница · Blue Onion',
+    brand: 'Hutschenreuther',
+    article: 'SG-016',
+    volume: '200 мл',
+    height: '11 см',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: 'Blue Onion',
+    country: 'Германия',
+    description: 'Фарфоровая сахарница Hutschenreuther из серии Blue Onion.',
+    images: [
+      hutschenreutherBlueOnionSugarBowlPrimaryPhoto,
+      hutschenreutherBlueOnionSugarBowlDetailPhoto,
+      hutschenreutherBlueOnionSugarBowlAdditionalPhoto,
     ],
   },
 ];
