@@ -3,8 +3,8 @@ name: ALTAMO Product Colors
 description: Rules for product color values and independent catalog filters.
 ---
 
-Represent each product color as its own value, not as a combined phrase. Render each value separately in product characteristics and expose a separate filter option for each color.
+Represent each product color as its own value, not as a combined phrase. Render each value separately in product characteristics and expose a separate filter option for each color. For Winterling's Gold Rim collection, the porcelain color is “Молочный,” with “Золотой” as a separate trim color; do not label the porcelain “Белый.”
 
-**Why:** The user clarified that colors such as “Молочный” and “Зелёный” are separate values, not a combined color name.
+**Why:** The user clarified that colors such as “Молочный” and “Зелёный” are separate values, not a combined color name, and that Gold Rim is milk-colored rather than white.
 
-**How to apply:** Store colors as an array of independent labels; don't join color names with “и” into one value.
+**How to apply:** Store colors as an array of independent labels; don't join color names with “и” into one value. Apply the Gold Rim color labels consistently across that collection.
