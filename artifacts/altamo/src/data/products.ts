@@ -1,5 +1,8 @@
 import darkFloralTeaSetPhoto from '@assets/IMG_9057_1795204633081_3x4.jpeg';
 import darkFloralTeaPotPhoto from '@assets/IMG_9102_1795205280000_3x4.jpeg';
+import hutschenreutherBlueOnionTrioPrimaryPhoto from '@assets/IMG_9780_1795878050112.jpeg';
+import hutschenreutherBlueOnionTrioDetailPhoto from '@assets/IMG_9806_1795878050112.jpeg';
+import hutschenreutherBlueOnionTrioAdditionalPhoto from '@assets/IMG_9792_1795878050112.jpeg';
 import ovalPlatterPhoto from '@assets/3_IMG_9110_1795266587131.jpeg';
 import sugarBowlPhoto from '@assets/6_IMG_9105_1795266587131.jpeg';
 import platePhoto from '@assets/4_IMG_9138_1795266587131.jpeg';
@@ -1994,6 +1997,25 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Глубокая фарфоровая тарелка Winterling из серии Gold Rim.',
     images: [winterlingGoldRimDeepPlate24Photo],
+  },
+  {
+    id: '105',
+    name: 'Чайное трио · Blue Onion',
+    brand: 'Hutschenreuther',
+    volume: '180 мл',
+    category: 'Посуда',
+    subcategory: 'Трио',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: 'Blue Onion',
+    country: 'Германия',
+    description: 'Фарфоровое чайное трио Hutschenreuther из серии Blue Onion.',
+    images: [
+      hutschenreutherBlueOnionTrioPrimaryPhoto,
+      hutschenreutherBlueOnionTrioDetailPhoto,
+      hutschenreutherBlueOnionTrioAdditionalPhoto,
+    ],
   },
 ];
 
