@@ -49,6 +49,17 @@ const catalogCategories: CatalogCategory[] = [
 
 const catalogViewStorageKey = 'altamo-catalog-view-preference';
 
+function getProductSeries(product: Product) {
+  const collection = product.collection.trim();
+  if (collection && collection !== 'Винтажная коллекция') return collection;
+
+  const separator = ' · ';
+  const separatorIndex = product.name.lastIndexOf(separator);
+  return separatorIndex >= 0
+    ? product.name.slice(separatorIndex + separator.length).trim()
+    : '';
+}
+
 function matchesCatalogCategory(product: Product, category: CatalogCategory) {
   const matchesSubcategory = category.subcategories.some(
     subcategory => subcategory.toLowerCase() === product.subcategory.toLowerCase(),
@@ -195,8 +206,13 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     });
   }
   const featuredProductIds = new Set<string>();
-  filteredProducts.forEach((product, index) => {
-    if ((index + 1) % 5 === 0) featuredProductIds.add(product.id);
+  const seenCollections = new Set<string>();
+  filteredProducts.forEach(product => {
+    const series = getProductSeries(product);
+    if (series && !seenCollections.has(series)) {
+      seenCollections.add(series);
+      featuredProductIds.add(product.id);
+    }
   });
 
   return (
