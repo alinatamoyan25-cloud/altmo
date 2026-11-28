@@ -13,6 +13,15 @@ import hutschenreutherBlueOnionSugarBowlDetailPhoto from '@assets/IMG_9786_17958
 import hutschenreutherBlueOnionSugarBowlAdditionalPhoto from '@assets/IMG_9774_1795886103924.jpeg';
 import hutschenreutherBlueOnionSugarBowlJarPrimaryPhoto from '@assets/IMG_9789_1795886375524.jpeg';
 import hutschenreutherBlueOnionSugarBowlJarDetailPhoto from '@assets/IMG_9787_1795886375524.jpeg';
+import hutschenreutherBlueOnionRouladePrimaryPhoto from '@assets/IMG_9778_1795889603701.jpeg';
+import hutschenreutherBlueOnionRouladeDetailPhoto from '@assets/IMG_9790_1795889603701.jpeg';
+import hutschenreutherBlueOnionRouladeAdditionalPhoto from '@assets/IMG_9843_1795889603701.jpeg';
+import hutschenreutherBlueOnionTeapotPrimaryPhoto from '@assets/IMG_9848_1795889712829.jpeg';
+import hutschenreutherBlueOnionTeapotDetailPhoto from '@assets/IMG_9796_1795889712829.jpeg';
+import hutschenreutherBlueOnionTeapotAdditionalPhoto from '@assets/IMG_9782_1795889712829.jpeg';
+import hutschenreutherBlueOnionTureenPrimaryPhoto from '@assets/IMG_9804_1795889773152.jpeg';
+import hutschenreutherBlueOnionTureenDetailPhoto from '@assets/IMG_9791_1795889773152.jpeg';
+import hutschenreutherBlueOnionTureenAdditionalPhoto from '@assets/IMG_9773_1795889773152.jpeg';
 import ovalPlatterPhoto from '@assets/3_IMG_9110_1795266587131.jpeg';
 import sugarBowlPhoto from '@assets/6_IMG_9105_1795266587131.jpeg';
 import platePhoto from '@assets/4_IMG_9138_1795266587131.jpeg';
@@ -2107,6 +2116,65 @@ const products: Product[] = [
     images: [
       hutschenreutherBlueOnionSugarBowlJarPrimaryPhoto,
       hutschenreutherBlueOnionSugarBowlJarDetailPhoto,
+    ],
+  },
+  {
+    id: '110',
+    name: 'Рулетница · Blue Onion',
+    brand: 'Hutschenreuther',
+    length: '33 см',
+    width: '16 см',
+    category: 'Посуда',
+    subcategory: 'Рулетницы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: 'Blue Onion',
+    country: 'Германия',
+    description: 'Фарфоровая рулетница Hutschenreuther из серии Blue Onion.',
+    images: [
+      hutschenreutherBlueOnionRouladePrimaryPhoto,
+      hutschenreutherBlueOnionRouladeDetailPhoto,
+      hutschenreutherBlueOnionRouladeAdditionalPhoto,
+    ],
+  },
+  {
+    id: '111',
+    name: 'Чайник · Blue Onion',
+    brand: 'Hutschenreuther',
+    volume: '1,5 л',
+    height: '23 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: 'Blue Onion',
+    country: 'Германия',
+    description: 'Фарфоровый чайник Hutschenreuther из серии Blue Onion.',
+    images: [
+      hutschenreutherBlueOnionTeapotPrimaryPhoto,
+      hutschenreutherBlueOnionTeapotDetailPhoto,
+      hutschenreutherBlueOnionTeapotAdditionalPhoto,
+    ],
+  },
+  {
+    id: '112',
+    name: 'Террина · Blue Onion',
+    brand: 'Hutschenreuther',
+    volume: '800 мл',
+    category: 'Посуда',
+    subcategory: 'Супницы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: 'Blue Onion',
+    country: 'Германия',
+    description: 'Фарфоровая террина Hutschenreuther из серии Blue Onion.',
+    images: [
+      hutschenreutherBlueOnionTureenPrimaryPhoto,
+      hutschenreutherBlueOnionTureenDetailPhoto,
+      hutschenreutherBlueOnionTureenAdditionalPhoto,
     ],
   },
 ];
