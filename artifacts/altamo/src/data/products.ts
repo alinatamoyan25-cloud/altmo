@@ -22,6 +22,8 @@ import hutschenreutherBlueOnionTeapotAdditionalPhoto from '@assets/IMG_9782_1795
 import hutschenreutherBlueOnionTureenPrimaryPhoto from '@assets/IMG_9804_1795889773152.jpeg';
 import hutschenreutherBlueOnionTureenDetailPhoto from '@assets/IMG_9791_1795889773152.jpeg';
 import hutschenreutherBlueOnionTureenAdditionalPhoto from '@assets/IMG_9773_1795889773152.jpeg';
+import hutschenreutherBlueOnionBowlPrimaryPhoto from '@assets/IMG_9800_1795890028906.jpeg';
+import hutschenreutherBlueOnionBowlDetailPhoto from '@assets/IMG_9783_1795890028906.jpeg';
 import ovalPlatterPhoto from '@assets/3_IMG_9110_1795266587131.jpeg';
 import sugarBowlPhoto from '@assets/6_IMG_9105_1795266587131.jpeg';
 import platePhoto from '@assets/4_IMG_9138_1795266587131.jpeg';
@@ -2175,6 +2177,24 @@ const products: Product[] = [
       hutschenreutherBlueOnionTureenPrimaryPhoto,
       hutschenreutherBlueOnionTureenDetailPhoto,
       hutschenreutherBlueOnionTureenAdditionalPhoto,
+    ],
+  },
+  {
+    id: '113',
+    name: 'Пиала · Blue Onion',
+    brand: 'Hutschenreuther',
+    diameter: '14 см',
+    category: 'Посуда',
+    subcategory: 'Пиалы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: 'Blue Onion',
+    country: 'Германия',
+    description: 'Фарфоровая пиала Hutschenreuther из серии Blue Onion.',
+    images: [
+      hutschenreutherBlueOnionBowlPrimaryPhoto,
+      hutschenreutherBlueOnionBowlDetailPhoto,
     ],
   },
 ];
