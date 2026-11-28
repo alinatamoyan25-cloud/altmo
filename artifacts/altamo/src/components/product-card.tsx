@@ -162,16 +162,16 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
 
       <div className="flex flex-col gap-1 px-1">
-        <span className="text-[10px] uppercase tracking-[0.08em] opacity-50">
+        <span className="text-[10px] uppercase tracking-[0.08em] opacity-60">
           {cardBrand}
         </span>
         <Link href={`/product/${product.id}`}>
-          <h3 className="font-serif text-lg cursor-pointer hover:opacity-70 transition-opacity line-clamp-2 leading-snug">
+          <h3 className="font-serif text-lg cursor-pointer hover:opacity-70 transition-opacity line-clamp-1 leading-snug">
             {cardName}
           </h3>
         </Link>
         {primaryMeasurement && (
-          <span className="text-[11px] font-light tracking-wide opacity-[0.58]">
+          <span className="text-[10px] tracking-[0.03em] opacity-60">
             {primaryMeasurement}
           </span>
         )}
