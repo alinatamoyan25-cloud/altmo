@@ -23,7 +23,7 @@ For Maria White products, use the user's uploaded spreadsheet as the source for 
 
 **How to apply:** Compare the catalog entry with the matching Maria White row before writing either value, and request the user's review after applying both.
 
-Until the user says otherwise, set the country for every catalog product to “Германия”.
+Until the user says otherwise, set the country for every catalog product to “Германия”. Always list Villeroy & Boch, Rosenthal, and Hutschenreuther products as made in Germany.
 
 **Why:** the user asked for this catalog-wide rule.
 

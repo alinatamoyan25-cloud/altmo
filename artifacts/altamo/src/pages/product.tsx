@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useLocation } from 'wouter';
 import { Layout } from '@/components/layout';
-import products, { getProductMeasurementSummary, getProductMeasurements } from '@/data/products';
+import { getProductMeasurementSummary, getProductMeasurements, publicProducts } from '@/data/products';
 import { collectionDescriptions } from '@/data/collections';
 import { Button } from '@/components/ui/button';
 import { useShop } from '@/hooks/use-shop';
@@ -12,7 +12,7 @@ import { Heart } from 'lucide-react';
 
 export default function ProductDetail({ params }: { params: { id: string } }) {
   const [, setLocation] = useLocation();
-  const product = products.find(p => p.id === params.id);
+  const product = publicProducts.find(p => p.id === params.id);
   const { addToCart, toggleWishlist, wishlist } = useShop();
   const { singleCopyIds, soldOutIds } = useInventory();
 

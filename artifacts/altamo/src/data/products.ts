@@ -206,6 +206,8 @@ import villeroyBochArtemisLiquorSetAdditionalPhoto from '@assets/IMG_9693_179584
 import karlskronaGotaTeaTrioPrimaryPhoto from '@assets/IMG_9690_1795852278218.jpeg';
 import karlskronaGotaTeaTrioDetailPhoto from '@assets/IMG_9688_1795852278218.jpeg';
 import karlskronaGotaTeaTrioAdditionalPhoto from '@assets/IMG_9689_1795852278218.jpeg';
+import burgenlandPlate25PrimaryPhoto from '@assets/IMG_9691_1795853760510.jpeg';
+import burgenlandPlate25DetailPhoto from '@assets/IMG_9692_1795853760510.jpeg';
 
 export type Product = {
   id: string;
@@ -431,22 +433,6 @@ const products: Product[] = [
     images: [eggCupPhoto],
   },
   {
-    id: '19',
-    name: 'Кофейная пара · Fasan',
-    brand: 'VILLEROY & BOCH',
-    volume: '150 мл',
-    saucerDiameter: '14 см',
-    category: 'Посуда',
-    subcategory: 'Кофейные пары',
-    price: null,
-    material: 'Фарфор',
-    color: ['Молочный', 'Зелёный'],
-    collection: 'Fasan',
-    country: 'Германия',
-    description: 'Винтажная фарфоровая кофейная пара с декором Fasan.',
-    images: [fasanCoffeePairDetailPhoto, fasanCoffeePairPhoto, fasanCoffeePairLifestylePhoto],
-  },
-  {
     id: '20',
     name: 'Этажерка · Fasan',
     brand: 'VILLEROY & BOCH',
@@ -461,6 +447,22 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Винтажная фарфоровая этажерка на металлической стойке с декором Fasan.',
     images: [fasanTieredStandPrimaryPhoto, fasanTieredStandDetailPhoto, fasanTieredStandAlternatePhoto],
+  },
+  {
+    id: '19',
+    name: 'Кофейная пара · Fasan',
+    brand: 'VILLEROY & BOCH',
+    volume: '150 мл',
+    saucerDiameter: '14 см',
+    category: 'Посуда',
+    subcategory: 'Кофейные пары',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Германия',
+    description: 'Винтажная фарфоровая кофейная пара с декором Fasan.',
+    images: [fasanCoffeePairDetailPhoto, fasanCoffeePairPhoto, fasanCoffeePairLifestylePhoto],
   },
   {
     id: '21',
@@ -588,19 +590,20 @@ const products: Product[] = [
     images: [fasanButterDishPrimaryPhoto, fasanButterDishDetailPhoto, fasanButterDishLifestylePhoto],
   },
   {
-    id: '29',
-    name: 'Пиала · Fasan',
+    id: '36',
+    name: 'Салатник · Fasan',
     brand: 'VILLEROY & BOCH',
-    diameter: '15 см',
+    length: '18 см',
+    width: '18 см',
     category: 'Посуда',
-    subcategory: 'Пиалы',
+    subcategory: 'Салатники',
     price: null,
     material: 'Фарфор',
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажная фарфоровая пиала с декором Fasan.',
-    images: [fasanBowlPrimaryPhoto, fasanBowlDetailPhoto, fasanBowlLifestylePhoto],
+    description: 'Винтажный фарфоровый салатник с декором Fasan.',
+    images: [fasanSaladBowl18PrimaryPhoto, fasanSaladBowl18DetailPhoto],
   },
   {
     id: '30',
@@ -695,20 +698,19 @@ const products: Product[] = [
     images: [fasanMilkJugPrimaryPhoto, fasanMilkJugDetailPhoto, fasanMilkJugLifestylePhoto],
   },
   {
-    id: '36',
-    name: 'Салатник · Fasan',
+    id: '29',
+    name: 'Пиала · Fasan',
     brand: 'VILLEROY & BOCH',
-    length: '18 см',
-    width: '18 см',
+    diameter: '15 см',
     category: 'Посуда',
-    subcategory: 'Салатники',
+    subcategory: 'Пиалы',
     price: null,
     material: 'Фарфор',
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажный фарфоровый салатник с декором Fasan.',
-    images: [fasanSaladBowl18PrimaryPhoto, fasanSaladBowl18DetailPhoto],
+    description: 'Винтажная фарфоровая пиала с декором Fasan.',
+    images: [fasanBowlPrimaryPhoto, fasanBowlDetailPhoto, fasanBowlLifestylePhoto],
   },
   {
     id: '37',
@@ -1812,6 +1814,22 @@ const products: Product[] = [
       karlskronaGotaTeaTrioAdditionalPhoto,
     ],
   },
+  {
+    id: '96',
+    name: 'Тарелка · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    article: 'PL-060',
+    diameter: '25 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Коричневый', 'Белый'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажная фарфоровая тарелка Villeroy & Boch из серии Burgenland.',
+    images: [burgenlandPlate25PrimaryPhoto, burgenlandPlate25DetailPhoto],
+  },
 ];
 
 // Temporary estimates requested for items that had no usable price.
@@ -1893,5 +1911,11 @@ for (const product of products) {
   const estimate = temporaryEstimatedPrices[product.id];
   if (estimate !== undefined) product.price = estimate;
 }
+
+// Keep Romance out of public listings until the user gives its placement.
+const temporarilyHiddenCollections = new Set(['Romance']);
+export const publicProducts = products.filter(
+  product => !temporarilyHiddenCollections.has(product.collection),
+);
 
 export default products;

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
 import { Layout } from '@/components/layout';
 import { ProductCard } from '@/components/product-card';
-import products, { type Product } from '@/data/products';
+import { publicProducts, type Product } from '@/data/products';
 import { collectionDescriptions } from '@/data/collections';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -117,13 +117,13 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     if (b) setSelectedBrands([decodeURIComponent(b)]);
   }, []);
 
-  const allBrands    = [...new Set(products.map(p => p.brand))];
-  const allCollections = [...new Set(products.map(p => p.collection))]
+  const allBrands    = [...new Set(publicProducts.map(p => p.brand))];
+  const allCollections = [...new Set(publicProducts.map(p => p.collection))]
     .filter(collection => Boolean(collection) && collection !== 'Винтажная коллекция');
-  const allMaterials = [...new Set(products.flatMap(p => p.material))]
+  const allMaterials = [...new Set(publicProducts.flatMap(p => p.material))]
     .filter(material => material !== 'Фарфор и металл');
-  const allColors = [...new Set(products.flatMap(p => p.color.map(formatColorName)))];
-  const allCountries = [...new Set(products.map(p => p.country))];
+  const allColors = [...new Set(publicProducts.flatMap(p => p.color.map(formatColorName)))];
+  const allCountries = [...new Set(publicProducts.map(p => p.country))];
   const selectedCollectionDescription = selectedCollections.length === 1
     ? collectionDescriptions[selectedCollections[0]]
     : undefined;
@@ -160,7 +160,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     toggleFilter(slug, selectedCategories, setSelectedCategories);
   }
 
-  const filteredProducts = products.filter(p => {
+  const filteredProducts = publicProducts.filter(p => {
     if (soldOutIds.includes(p.id)) return false;
     if (selectedCategories.length > 0) {
       const matchesAnySelectedCategory = selectedCategories.some(slug => {
