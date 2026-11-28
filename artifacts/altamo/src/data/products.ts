@@ -2003,6 +2003,7 @@ const products: Product[] = [
     name: 'Чайное трио · Blue Onion',
     brand: 'Hutschenreuther',
     volume: '180 мл',
+    saucerDiameter: '14 / 19 см',
     category: 'Посуда',
     subcategory: 'Трио',
     price: null,
