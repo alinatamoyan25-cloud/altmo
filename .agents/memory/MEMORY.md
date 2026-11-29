@@ -10,3 +10,4 @@
 - [Связанные остатки и резервы](linked-inventory-reservations.md) — комплект доступен только при заданных остатках; отмена возвращает сохранённые составляющие
 - [Состав комплекта Blue Onion](pending-blue-onion-kit.md) — TT-015 уже связан с TP-018 и складским артикулом PL-033; при добавлении карточки сохранить общий остаток
 - [Будущие товары Blue Onion](pending-blue-onion-items.md) — хранить отдельные артикулы и остатки для ещё не добавленных позиций, не угадывать совпадения
+- [Blue Burgenland Set Inventory](blue-burgenland-inventory.md) — SET-002 uses 6 × PL-025; SET-003 uses 6 × BV-006; 12 of each supports two sets.
