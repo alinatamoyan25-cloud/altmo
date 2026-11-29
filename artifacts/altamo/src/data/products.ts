@@ -259,6 +259,7 @@ import burgenlandPlate25DetailPhoto from '@assets/IMG_9692_1795853760510.jpeg';
 import burgenlandPlate16PrimaryPhoto from '@assets/IMG_0112_1795915585919.png';
 import burgenlandPlate16DetailPhoto from '@assets/IMG_0116_1795915585919.png';
 import burgenlandPlate16AdditionalPhoto from '@assets/IMG_0113_1795915585919.png';
+import burgenlandDinnerPlate27Photo from '@assets/IMG_0123_1795919976706.png';
 import burgenlandSaladBowl23PrimaryPhoto from '@assets/IMG_0096_1795915951105.png';
 import burgenlandSaladBowl23DetailPhoto from '@assets/IMG_0095_1795915951105.png';
 import burgenlandSoupTureenPrimaryPhoto from '@assets/IMG_0098_1795916607233.png';
@@ -2564,6 +2565,21 @@ const products: Product[] = [
       burgenlandSoupTureenPrimaryPhoto,
       burgenlandSoupTureenDetailPhoto,
     ],
+  },
+  {
+    id: '130',
+    name: 'Обеденная тарелка · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    diameter: '27 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажная фарфоровая обеденная тарелка Villeroy & Boch из серии Burgenland.',
+    images: [burgenlandDinnerPlate27Photo],
   },
 ];
 
