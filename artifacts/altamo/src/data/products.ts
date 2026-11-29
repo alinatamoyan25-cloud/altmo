@@ -537,7 +537,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажное круглое фарфоровое блюдо с декором Burgenland.',
+    description: 'Сервировочное блюдо с фигурным краем и двумя изящными ручками для подачи закусок, десертов и выпечки.',
     images: [roundDishPhoto, dishDetailPhoto],
   },
   {
