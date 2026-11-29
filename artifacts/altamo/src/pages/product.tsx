@@ -38,6 +38,8 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
   const measurementSummary = getProductMeasurementSummary(product);
   const productSeries = getProductSeries(product);
   const productTitle = getProductDisplayName(product);
+  const collectionName = product.collection === 'Винтажная коллекция' ? productSeries : product.collection;
+  const collectionDescription = collectionDescriptions[collectionName];
   const productMeasurements = getProductMeasurements(product);
   const setComposition = productMeasurements.filter(measurement => measurement.label === 'Состав набора');
   const otherMeasurements = productMeasurements.filter(measurement => measurement.label !== 'Состав набора');
@@ -119,13 +121,13 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 </Button>
               </div>
             </div>
-            {collectionDescriptions[product.collection] && (
+            {collectionDescription && (
               <section className="mb-10" aria-labelledby="product-collection-description-title">
                 <h2 id="product-collection-description-title" className="font-serif text-2xl mb-3">
                   О коллекции
                 </h2>
                 <p className="text-sm leading-7 font-light text-muted-foreground">
-                  {product.collection} - {collectionDescriptions[product.collection]}
+                  {collectionName} - {collectionDescription}
                 </p>
               </section>
             )}

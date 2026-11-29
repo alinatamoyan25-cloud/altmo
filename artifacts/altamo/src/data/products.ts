@@ -427,7 +427,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Винтажная коллекция',
     country: 'Германия',
-    description: 'Винтажная фарфоровая чайная пара с контрастным чёрным цветочным орнаментом и пейзажным медальоном.',
+    description: 'Фарфоровая чайная пара с цветочным орнаментом и скрытым сюжетом на дне чашки.',
     images: [darkFloralTeaSetPhoto, teaPairDetailPhoto],
   },
   {
