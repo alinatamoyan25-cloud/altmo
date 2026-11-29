@@ -2513,7 +2513,6 @@ const products: Product[] = [
     id: '127',
     name: 'Набор из 6 пиал · Burgenland',
     brand: 'VILLEROY & BOCH',
-    catalogHighlight: '6 предметов',
     diameter: '13 см',
     category: 'Посуда',
     subcategory: 'Наборы',
@@ -2571,7 +2570,7 @@ const products: Product[] = [
   },
   {
     id: '130',
-    name: 'Обеденная тарелка · Burgenland',
+    name: 'Тарелка · Burgenland',
     brand: 'VILLEROY & BOCH',
     diameter: '27 см',
     category: 'Посуда',
