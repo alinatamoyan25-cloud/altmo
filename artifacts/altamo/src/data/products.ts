@@ -271,6 +271,14 @@ import burgenlandSnackDish23x14PrimaryPhoto from '@assets/IMG_0120_1795921106381
 import burgenlandSnackDish23x14DetailPhoto from '@assets/IMG_0005_1795921106381.jpeg';
 import burgenlandServingDish34x22PrimaryPhoto from '@assets/IMG_0119_1795921348880.png';
 import burgenlandServingDish34x22DetailPhoto from '@assets/IMG_0120_1795921348880.png';
+import burgenlandTeapot11L19PrimaryPhoto from '@assets/IMG_0099_1795921805681.png';
+import burgenlandTeapot11L19DetailPhoto from '@assets/IMG_0106_1795921805681.png';
+import burgenlandSaladBowl19x19PrimaryPhoto from '@assets/IMG_0010_1795921890653.jpeg';
+import burgenlandSaladBowl19x19DetailPhoto from '@assets/IMG_0007_1795921890654.jpeg';
+import burgenlandDessertPlate19Photo from '@assets/IMG_0124_1795922059585.png';
+import burgenlandSugarBowl150PrimaryPhoto from '@assets/IMG_0008_1795922186099.jpeg';
+import burgenlandSugarBowl150OverheadPhoto from '@assets/IMG_0004_1795922186099.jpeg';
+import burgenlandSugarBowl150DetailPhoto from '@assets/IMG_0006_1795922186099.jpeg';
 import burgenlandMilkJug200PrimaryPhoto from '@assets/IMG_9987_1795916481803.jpeg';
 import burgenlandMilkJug200DetailPhoto from '@assets/IMG_9985_1795916481803.jpeg';
 import burgenlandMilkJug200AdditionalPhoto from '@assets/IMG_9990_1795916481803.jpeg';
@@ -2642,6 +2650,78 @@ const products: Product[] = [
     images: [
       burgenlandServingDish34x22PrimaryPhoto,
       burgenlandServingDish34x22DetailPhoto,
+    ],
+  },
+  {
+    id: '134',
+    name: 'Чайник · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    volume: '1,1 л',
+    height: '19 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажный фарфоровый чайник Villeroy & Boch из серии Burgenland.',
+    images: [
+      burgenlandTeapot11L19PrimaryPhoto,
+      burgenlandTeapot11L19DetailPhoto,
+    ],
+  },
+  {
+    id: '135',
+    name: 'Салатник · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    length: '19 см',
+    width: '19 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажный фарфоровый салатник Villeroy & Boch из серии Burgenland.',
+    images: [
+      burgenlandSaladBowl19x19PrimaryPhoto,
+      burgenlandSaladBowl19x19DetailPhoto,
+    ],
+  },
+  {
+    id: '136',
+    name: 'Десертная тарелка · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    diameter: '19 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажная фарфоровая десертная тарелка Villeroy & Boch из серии Burgenland.',
+    images: [burgenlandDessertPlate19Photo],
+  },
+  {
+    id: '137',
+    name: 'Сахарница · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    volume: '150 мл',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажная фарфоровая сахарница с крышкой Villeroy & Boch из серии Burgenland.',
+    images: [
+      burgenlandSugarBowl150PrimaryPhoto,
+      burgenlandSugarBowl150OverheadPhoto,
+      burgenlandSugarBowl150DetailPhoto,
     ],
   },
 ];
