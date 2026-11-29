@@ -267,6 +267,10 @@ import burgenlandSoupTureenDetailPhoto from '@assets/IMG_0078_1795916607233.jpeg
 import burgenlandSauceboat420PrimaryPhoto from '@assets/IMG_0107_1795920208306.png';
 import burgenlandSauceboat420OverheadPhoto from '@assets/IMG_0110_1795920208306.png';
 import burgenlandSauceboat420DetailPhoto from '@assets/IMG_0109_1795920208306.png';
+import burgenlandSnackDish23x14PrimaryPhoto from '@assets/IMG_0120_1795921106381.png';
+import burgenlandSnackDish23x14DetailPhoto from '@assets/IMG_0005_1795921106381.jpeg';
+import burgenlandServingDish34x22PrimaryPhoto from '@assets/IMG_0119_1795921348880.png';
+import burgenlandServingDish34x22DetailPhoto from '@assets/IMG_0120_1795921348880.png';
 import burgenlandMilkJug200PrimaryPhoto from '@assets/IMG_9987_1795916481803.jpeg';
 import burgenlandMilkJug200DetailPhoto from '@assets/IMG_9985_1795916481803.jpeg';
 import burgenlandMilkJug200AdditionalPhoto from '@assets/IMG_9990_1795916481803.jpeg';
@@ -2600,6 +2604,44 @@ const products: Product[] = [
       burgenlandSauceboat420PrimaryPhoto,
       burgenlandSauceboat420OverheadPhoto,
       burgenlandSauceboat420DetailPhoto,
+    ],
+  },
+  {
+    id: '132',
+    name: 'Закусочное блюдо · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    length: '23 см',
+    width: '14 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажное фарфоровое закусочное блюдо Villeroy & Boch из серии Burgenland.',
+    images: [
+      burgenlandSnackDish23x14PrimaryPhoto,
+      burgenlandSnackDish23x14DetailPhoto,
+    ],
+  },
+  {
+    id: '133',
+    name: 'Сервировочное блюдо · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    length: '34 см',
+    width: '22 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажное фарфоровое сервировочное блюдо Villeroy & Boch из серии Burgenland.',
+    images: [
+      burgenlandServingDish34x22PrimaryPhoto,
+      burgenlandServingDish34x22DetailPhoto,
     ],
   },
 ];
