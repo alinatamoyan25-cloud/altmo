@@ -258,18 +258,17 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
 
           {/* Header */}
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-4 mb-6 pb-4 border-b border-border md:flex md:justify-between md:items-end md:mb-12 md:gap-6 md:pb-6">
-            <div className="col-start-1 row-start-1 min-w-0 md:block">
-              <h1 className="font-serif text-[clamp(1.75rem,9vw,2.25rem)] md:text-5xl">
+            <div className="col-span-2 row-start-1 flex min-w-0 items-center gap-3 md:col-span-1 md:block">
+              <h1 className="min-w-0 font-serif text-[clamp(1.75rem,9vw,2.25rem)] md:text-5xl">
                 {selectedCategories.length === 1
                   ? catalogCategories.find(category => category.slug === selectedCategories[0])?.label
                   : selectedCategories.length > 1
                     ? 'Выбранные категории'
                     : selectedCatalogCategory?.label ?? (categoryFilter ? categoryFilter.charAt(0).toUpperCase() + categoryFilter.slice(1) : 'Все предметы')}
               </h1>
-            </div>
-
-            <div className="col-start-2 row-start-1 justify-self-end md:hidden">
-              {renderCatalogViewToggle()}
+              <div className="shrink-0 md:hidden">
+                {renderCatalogViewToggle()}
+              </div>
             </div>
 
             <div className="col-span-2 row-start-2 w-full md:hidden">
