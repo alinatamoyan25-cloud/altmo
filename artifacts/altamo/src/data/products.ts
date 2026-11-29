@@ -284,6 +284,9 @@ import burgenlandMilkJug120DetailPhoto from '@assets/IMG_9989_1795922726560.jpeg
 import burgenlandMilkJug120CloseupPhoto from '@assets/IMG_9988_1795922726560.jpeg';
 import burgenlandMilkJug120ContextPhoto from '@assets/IMG_9985_1795922726560.jpeg';
 import burgenlandSnackPlate21Photo from '@assets/IMG_0121_1795922891307.png';
+import burgenlandMediumSaladBowl20PrimaryPhoto from '@assets/IMG_0093_1795923060205.png';
+import burgenlandMediumSaladBowl20GroupPhoto from '@assets/IMG_0096_1795923060205.png';
+import burgenlandMediumSaladBowl20DetailPhoto from '@assets/IMG_0094_1795923060205.png';
 import burgenlandMilkJug200PrimaryPhoto from '@assets/IMG_9987_1795916481803.jpeg';
 import burgenlandMilkJug200DetailPhoto from '@assets/IMG_9985_1795916481803.jpeg';
 import burgenlandMilkJug200AdditionalPhoto from '@assets/IMG_9990_1795916481803.jpeg';
@@ -2764,6 +2767,25 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Винтажная фарфоровая закусочная тарелка Villeroy & Boch из серии Burgenland.',
     images: [burgenlandSnackPlate21Photo],
+  },
+  {
+    id: '140',
+    name: 'Средний салатник · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    diameter: '20 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажный фарфоровый салатник среднего размера Villeroy & Boch из серии Burgenland.',
+    images: [
+      burgenlandMediumSaladBowl20PrimaryPhoto,
+      burgenlandMediumSaladBowl20GroupPhoto,
+      burgenlandMediumSaladBowl20DetailPhoto,
+    ],
   },
 ];
 
