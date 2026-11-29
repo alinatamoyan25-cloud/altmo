@@ -279,6 +279,11 @@ import burgenlandDessertPlate19Photo from '@assets/IMG_0124_1795922059585.png';
 import burgenlandSugarBowl150PrimaryPhoto from '@assets/IMG_0008_1795922186099.jpeg';
 import burgenlandSugarBowl150OverheadPhoto from '@assets/IMG_0004_1795922186099.jpeg';
 import burgenlandSugarBowl150DetailPhoto from '@assets/IMG_0006_1795922186099.jpeg';
+import burgenlandMilkJug120PrimaryPhoto from '@assets/IMG_9986_1795922726560.jpeg';
+import burgenlandMilkJug120DetailPhoto from '@assets/IMG_9989_1795922726560.jpeg';
+import burgenlandMilkJug120CloseupPhoto from '@assets/IMG_9988_1795922726560.jpeg';
+import burgenlandMilkJug120ContextPhoto from '@assets/IMG_9985_1795922726560.jpeg';
+import burgenlandSnackPlate21Photo from '@assets/IMG_0121_1795922891307.png';
 import burgenlandMilkJug200PrimaryPhoto from '@assets/IMG_9987_1795916481803.jpeg';
 import burgenlandMilkJug200DetailPhoto from '@assets/IMG_9985_1795916481803.jpeg';
 import burgenlandMilkJug200AdditionalPhoto from '@assets/IMG_9990_1795916481803.jpeg';
@@ -2723,6 +2728,42 @@ const products: Product[] = [
       burgenlandSugarBowl150OverheadPhoto,
       burgenlandSugarBowl150DetailPhoto,
     ],
+  },
+  {
+    id: '138',
+    name: 'Молочник · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    volume: '120 мл',
+    height: '6 см',
+    category: 'Посуда',
+    subcategory: 'Кувшины',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажный фарфоровый молочник Villeroy & Boch из серии Burgenland.',
+    images: [
+      burgenlandMilkJug120PrimaryPhoto,
+      burgenlandMilkJug120DetailPhoto,
+      burgenlandMilkJug120CloseupPhoto,
+      burgenlandMilkJug120ContextPhoto,
+    ],
+  },
+  {
+    id: '139',
+    name: 'Закусочная тарелка · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    diameter: '21 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажная фарфоровая закусочная тарелка Villeroy & Boch из серии Burgenland.',
+    images: [burgenlandSnackPlate21Photo],
   },
 ];
 
