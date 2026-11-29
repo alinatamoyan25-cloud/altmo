@@ -95,17 +95,6 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
             <p className="text-foreground/80 leading-relaxed font-light mb-10">
               {product.description}
             </p>
-            {collectionDescriptions[product.collection] && (
-              <section className="mb-10" aria-labelledby="product-collection-description-title">
-                <h2 id="product-collection-description-title" className="font-serif text-2xl mb-3">
-                  Коллекция {product.collection}
-                </h2>
-                <p className="text-sm leading-7 font-light text-muted-foreground">
-                  {collectionDescriptions[product.collection]}
-                </p>
-              </section>
-            )}
-
             <div className="mb-12">
               {isSingleCopy && !isSoldOut && (
                 <p className="mb-3 text-xs font-light tracking-[0.12em] text-muted-foreground">
@@ -130,6 +119,16 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 </Button>
               </div>
             </div>
+            {collectionDescriptions[product.collection] && (
+              <section className="mb-10" aria-labelledby="product-collection-description-title">
+                <h2 id="product-collection-description-title" className="font-serif text-2xl mb-3">
+                  Коллекция {product.collection}
+                </h2>
+                <p className="text-sm leading-7 font-light text-muted-foreground">
+                  {collectionDescriptions[product.collection]}
+                </p>
+              </section>
+            )}
 
             <Tabs defaultValue="attributes" className="w-full">
               <TabsList className="w-full justify-start rounded-none border-b border-border h-auto p-0 bg-transparent mb-8">
