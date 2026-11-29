@@ -443,7 +443,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Винтажная коллекция',
     country: 'Германия',
-    description: 'Винтажный фарфоровый чайник с декором Burgenland.',
+    description: 'Центральный акцент чайной сервировки — с щедрым объёмом для заваривания и подачи любимого сорта чая.',
     images: [darkFloralTeaPotPhoto, teapotDetailPhoto],
   },
   {
