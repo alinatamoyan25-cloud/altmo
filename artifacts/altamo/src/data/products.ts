@@ -2814,7 +2814,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажная фарфоровая обеденная тарелка Villeroy & Boch из серии Burgenland.',
+    description: 'Винтажная фарфоровая тарелка для основных блюд, украшенная характерным для коллекции пейзажным декором.',
     images: [burgenlandDinnerPlate25BluePhoto],
   },
   {

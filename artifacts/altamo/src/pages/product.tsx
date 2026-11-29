@@ -122,7 +122,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
             {collectionDescriptions[product.collection] && (
               <section className="mb-10" aria-labelledby="product-collection-description-title">
                 <h2 id="product-collection-description-title" className="font-serif text-2xl mb-3">
-                  Коллекция {product.collection}
+                  О коллекции {product.collection}
                 </h2>
                 <p className="text-sm leading-7 font-light text-muted-foreground">
                   {collectionDescriptions[product.collection]}
