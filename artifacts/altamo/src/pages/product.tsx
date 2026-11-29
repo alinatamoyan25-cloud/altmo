@@ -36,6 +36,13 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
   const mainImage = product.images[0];
   const thumbImages = product.images;
   const measurementSummary = getProductMeasurementSummary(product);
+  const seriesSeparator = ' · ';
+  const seriesIndex = product.name.lastIndexOf(seriesSeparator);
+  const productSeries = seriesIndex >= 0 ? product.name.slice(seriesIndex + seriesSeparator.length) : '';
+  const productTitle = seriesIndex >= 0 ? product.name.slice(0, seriesIndex) : product.name;
+  const productMeasurements = getProductMeasurements(product);
+  const setComposition = productMeasurements.filter(measurement => measurement.label === 'Состав набора');
+  const otherMeasurements = productMeasurements.filter(measurement => measurement.label !== 'Состав набора');
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(price);
@@ -76,8 +83,10 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
 
           {/* Details */}
           <div className="flex flex-col pt-8">
-            <span className="uppercase tracking-[0.2em] text-xs text-muted-foreground mb-4">{product.brand}</span>
-            <h1 className="font-serif text-3xl md:text-5xl mb-6 leading-tight">{product.name}</h1>
+            <span className="uppercase tracking-[0.08em] text-xs text-muted-foreground mb-4">
+              {product.brand}{productSeries ? ` · ${productSeries}` : ''}
+            </span>
+            <h1 className="font-serif text-3xl md:text-5xl mb-6 leading-tight">{productTitle}</h1>
             {measurementSummary && (
               <span className="text-xs tracking-[0.15em] text-muted-foreground mb-4">{measurementSummary}</span>
             )}
@@ -140,7 +149,13 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                     <span>{product.collection}</span>
                   </div>
                 )}
-                {getProductMeasurements(product).map(measurement => (
+                {setComposition.map(measurement => (
+                  <div key={measurement.label} className="flex justify-between border-b border-border/50 pb-2">
+                    <span className="text-muted-foreground">{measurement.label}</span>
+                    <span>{measurement.value}</span>
+                  </div>
+                ))}
+                {otherMeasurements.map(measurement => (
                   <div key={measurement.label} className="flex justify-between border-b border-border/50 pb-2">
                     <span className="text-muted-foreground">{measurement.label}</span>
                     <span>{measurement.value}</span>
