@@ -1903,12 +1903,9 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Набор для крепких напитков Villeroy & Boch из серии Artemis, 7 предметов.',
     customMeasurements: [
-      { label: 'Состав набора', value: '7 предметов' },
-      { label: 'Объём штофа', value: '800 мл' },
-      { label: 'Объём стопки', value: '50 мл' },
-      { label: 'Высота штофа', value: '25 см' },
-      { label: 'Высота стопки', value: '6 см' },
-      { label: 'Диаметр стопки', value: '4 см' },
+      { label: 'Состав набора', value: 'Штоф и 6 стопок' },
+      { label: 'Штоф', value: '800 мл · 25 см' },
+      { label: 'Стопки', value: '50 мл · 6 см · Ø 4 см' },
     ],
     images: [
       villeroyBochArtemisLiquorSetPrimaryPhoto,
