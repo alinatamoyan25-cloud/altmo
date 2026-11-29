@@ -194,6 +194,51 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
       return sort === 'price-asc' ? a.price - b.price : b.price - a.price;
     });
   }
+
+  const renderCatalogViewToggle = () => (
+    <div className="flex items-center gap-2" role="group" aria-label="Вид каталога">
+      <span className="text-[10px] uppercase tracking-widest text-muted-foreground hidden xl:inline">Вид</span>
+      <button
+        type="button"
+        aria-label="Показывать крупные карточки"
+        aria-pressed={catalogView === 'large'}
+        onClick={() => chooseCatalogView('large')}
+        className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
+          catalogView === 'large'
+            ? 'border-[#504532] bg-[#504532] text-[#F3EEE5]'
+            : 'border-[#504532]/30 text-[#504532]/40 hover:text-[#504532]'
+        }`}
+      >
+        <Rows3 className="h-4 w-4" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        aria-label="Показывать компактную сетку"
+        aria-pressed={catalogView === 'compact'}
+        onClick={() => chooseCatalogView('compact')}
+        className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
+          catalogView === 'compact'
+            ? 'border-[#504532] bg-[#504532] text-[#F3EEE5]'
+            : 'border-[#504532]/30 text-[#504532]/40 hover:text-[#504532]'
+        }`}
+      >
+        <Grid2X2 className="h-4 w-4" aria-hidden="true" />
+      </button>
+    </div>
+  );
+
+  const renderSortSelect = (className: string) => (
+    <select
+      value={sort}
+      onChange={event => setSort(event.target.value)}
+      className={className}
+    >
+      <option value="newest">Новые поступления</option>
+      <option value="price-asc">Сначала дешевле</option>
+      <option value="price-desc">Сначала дороже</option>
+    </select>
+  );
+
   return (
     <Layout>
       <div
@@ -212,9 +257,9 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
         <div className="container mx-auto px-4 py-12">
 
           {/* Header */}
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 md:mb-12 gap-6 pb-4 md:pb-6 border-b border-border">
-            <div>
-              <h1 className="font-serif text-5xl">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-4 mb-6 pb-4 border-b border-border md:flex md:justify-between md:items-end md:mb-12 md:gap-6 md:pb-6">
+            <div className="col-start-1 row-start-1 min-w-0 md:block">
+              <h1 className="font-serif text-[clamp(1.75rem,9vw,2.25rem)] md:text-5xl">
                 {selectedCategories.length === 1
                   ? catalogCategories.find(category => category.slug === selectedCategories[0])?.label
                   : selectedCategories.length > 1
@@ -223,65 +268,18 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
               </h1>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto items-stretch sm:items-end">
-              <div className="flex items-center justify-between sm:justify-start gap-4">
-                {hasActiveFilters && (
-                  <p className="text-xs uppercase tracking-widest text-muted-foreground md:mr-2">
-                    {formatProductCount(filteredProducts.length)}
-                  </p>
-                )}
-                <div className="flex items-center gap-2" role="group" aria-label="Вид каталога">
-                  <span className="text-[10px] uppercase tracking-widest text-muted-foreground hidden xl:inline">Вид</span>
-                  <button
-                    type="button"
-                    aria-label="Показывать крупные карточки"
-                    aria-pressed={catalogView === 'large'}
-                    onClick={() => chooseCatalogView('large')}
-                    className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
-                      catalogView === 'large'
-                        ? 'border-[#504532] bg-[#504532] text-[#F3EEE5]'
-                        : 'border-[#504532]/30 text-[#504532]/40 hover:text-[#504532]'
-                    }`}
-                  >
-                    <Rows3 className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Показывать компактную сетку"
-                    aria-pressed={catalogView === 'compact'}
-                    onClick={() => chooseCatalogView('compact')}
-                    className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
-                      catalogView === 'compact'
-                        ? 'border-[#504532] bg-[#504532] text-[#F3EEE5]'
-                        : 'border-[#504532]/30 text-[#504532]/40 hover:text-[#504532]'
-                    }`}
-                  >
-                    <Grid2X2 className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-              {isSearchOpen && (
-                <Input
-                  autoFocus
-                  placeholder="Поиск..."
-                  value={search}
-                  onChange={e => setSearch(e.target.value)}
-                  onKeyDown={event => {
-                    if (event.key === 'Escape') {
-                      setSearch('');
-                      setIsSearchOpen(false);
-                    }
-                  }}
-                  className="md:hidden rounded-xl border-border bg-transparent w-full sm:w-64 h-10"
-                />
+            <div className="col-start-2 row-start-1 justify-self-end md:hidden">
+              {renderCatalogViewToggle()}
+            </div>
+
+            <div className="col-span-2 row-start-2 w-full md:hidden">
+              {hasActiveFilters && (
+                <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">
+                  {formatProductCount(filteredProducts.length)}
+                </p>
               )}
-              <Input
-                placeholder="Поиск..."
-                value={search}
-                onChange={e => setSearch(e.target.value)}
-                className="hidden md:block rounded-xl border-border bg-transparent w-full sm:w-64 h-10"
-              />
-              <div className="flex items-center gap-2 w-full sm:w-auto">
+              <div className="flex items-center gap-2">
+                {renderSortSelect('h-10 min-w-0 flex-1 px-4 py-2 border border-border bg-transparent rounded-xl text-sm focus:outline-none focus:ring-1 focus:ring-primary uppercase tracking-widest text-xs')}
                 <button
                   type="button"
                   aria-label={isSearchOpen ? 'Закрыть поиск' : 'Открыть поиск'}
@@ -290,7 +288,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                     if (isSearchOpen) setSearch('');
                     setIsSearchOpen(open => !open);
                   }}
-                  className={`md:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                  className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
                     isSearchOpen
                       ? 'bg-[#504532]/10 text-[#504532]'
                       : 'text-[#504532]/55 hover:bg-[#504532]/8 hover:text-[#504532]'
@@ -298,16 +296,40 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                 >
                   {isSearchOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
                 </button>
-                <select
-                  value={sort}
-                  onChange={e => setSort(e.target.value)}
-                  className="flex-1 sm:flex-none h-10 px-4 py-2 border border-border bg-transparent rounded-xl text-sm focus:outline-none focus:ring-1 focus:ring-primary uppercase tracking-widest text-xs min-w-[200px]"
-                >
-                  <option value="newest">Новые поступления</option>
-                  <option value="price-asc">Сначала дешевле</option>
-                  <option value="price-desc">Сначала дороже</option>
-                </select>
               </div>
+              {isSearchOpen && (
+                <Input
+                  autoFocus
+                  placeholder="Поиск..."
+                  value={search}
+                  onChange={event => setSearch(event.target.value)}
+                  onKeyDown={event => {
+                    if (event.key === 'Escape') {
+                      setSearch('');
+                      setIsSearchOpen(false);
+                    }
+                  }}
+                  className="mt-3 w-full rounded-xl border-border bg-transparent h-10"
+                />
+              )}
+            </div>
+
+            <div className="hidden md:flex flex-col sm:flex-row gap-4 w-full md:w-auto items-stretch sm:items-end">
+              <div className="flex items-center justify-between sm:justify-start gap-4">
+                {hasActiveFilters && (
+                  <p className="text-xs uppercase tracking-widest text-muted-foreground md:mr-2">
+                    {formatProductCount(filteredProducts.length)}
+                  </p>
+                )}
+                {renderCatalogViewToggle()}
+              </div>
+              <Input
+                placeholder="Поиск..."
+                value={search}
+                onChange={e => setSearch(e.target.value)}
+                className="hidden md:block rounded-xl border-border bg-transparent w-full sm:w-64 h-10"
+              />
+              {renderSortSelect('h-10 px-4 py-2 border border-border bg-transparent rounded-xl text-sm focus:outline-none focus:ring-1 focus:ring-primary uppercase tracking-widest text-xs min-w-[200px]')}
             </div>
           </div>
 

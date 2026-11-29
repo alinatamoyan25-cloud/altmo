@@ -173,7 +173,8 @@ export function ProductCard({ product }: ProductCardProps) {
             data-testid={`product-name-${product.id}`}
             className="font-serif text-lg cursor-pointer hover:opacity-70 transition-opacity leading-snug break-words"
           >
-            {cardName}{primaryMeasurement ? ` · ${primaryMeasurement}` : ''}
+            <span className="block">{cardName}</span>
+            {primaryMeasurement && <span className="block">{primaryMeasurement}</span>}
           </h3>
         </Link>
         <span className="text-sm font-medium mt-1 tracking-wide opacity-90">
