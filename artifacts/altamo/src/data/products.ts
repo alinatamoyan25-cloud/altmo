@@ -261,6 +261,16 @@ import burgenlandPlate16DetailPhoto from '@assets/IMG_0116_1795915585919.png';
 import burgenlandPlate16AdditionalPhoto from '@assets/IMG_0113_1795915585919.png';
 import burgenlandSaladBowl23PrimaryPhoto from '@assets/IMG_0096_1795915951105.png';
 import burgenlandSaladBowl23DetailPhoto from '@assets/IMG_0095_1795915951105.png';
+import burgenlandSoupTureenPrimaryPhoto from '@assets/IMG_0098_1795916607233.png';
+import burgenlandSoupTureenDetailPhoto from '@assets/IMG_0078_1795916607233.jpeg';
+import burgenlandMilkJug200PrimaryPhoto from '@assets/IMG_9987_1795916481803.jpeg';
+import burgenlandMilkJug200DetailPhoto from '@assets/IMG_9985_1795916481803.jpeg';
+import burgenlandMilkJug200AdditionalPhoto from '@assets/IMG_9990_1795916481803.jpeg';
+import burgenlandBowlSetPrimaryPhoto from '@assets/IMG_0117_1795916318682.png';
+import burgenlandBowlSetDetailPhoto from '@assets/IMG_0111_1795916318682.png';
+import burgenlandTeapot1LPrimaryPhoto from '@assets/IMG_0106_1795916170153.png';
+import burgenlandTeapot1LDetailPhoto from '@assets/IMG_0102_1795916240546.png';
+import burgenlandTeapot1LAdditionalPhoto from '@assets/IMG_0105_1795916240546.png';
 import burgenlandTeaPairPrimaryPhoto from '@assets/7955769B-6F5E-432A-8324-D362ADD19F27_1795900273381.jpeg';
 import burgenlandTeaPairDetailPhoto from '@assets/IMG_9999_1795900273381.jpeg';
 import burgenlandTeaPairAdditionalPhoto from '@assets/IMG_9981_1795900273381.jpeg';
@@ -2473,6 +2483,86 @@ const products: Product[] = [
     images: [
       burgenlandSaladBowl23PrimaryPhoto,
       burgenlandSaladBowl23DetailPhoto,
+    ],
+  },
+  {
+    id: '126',
+    name: 'Чайник · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    volume: '1 л',
+    height: '14 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажный фарфоровый чайник Villeroy & Boch из серии Burgenland.',
+    images: [
+      burgenlandTeapot1LPrimaryPhoto,
+      burgenlandTeapot1LDetailPhoto,
+      burgenlandTeapot1LAdditionalPhoto,
+    ],
+  },
+  {
+    id: '127',
+    name: 'Набор из 6 пиал · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    catalogHighlight: '6 предметов',
+    diameter: '13 см',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажный набор из шести фарфоровых пиал Villeroy & Boch из серии Burgenland.',
+    customMeasurements: [
+      { label: 'Состав набора', value: '6 пиал' },
+    ],
+    images: [
+      burgenlandBowlSetPrimaryPhoto,
+      burgenlandBowlSetDetailPhoto,
+    ],
+  },
+  {
+    id: '128',
+    name: 'Молочник · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    volume: '200 мл',
+    height: '7 см',
+    category: 'Посуда',
+    subcategory: 'Кувшины',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажный фарфоровый молочник Villeroy & Boch из серии Burgenland.',
+    images: [
+      burgenlandMilkJug200PrimaryPhoto,
+      burgenlandMilkJug200DetailPhoto,
+      burgenlandMilkJug200AdditionalPhoto,
+    ],
+  },
+  {
+    id: '129',
+    name: 'Супница · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    volume: '1,6 л',
+    category: 'Посуда',
+    subcategory: 'Супницы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажная фарфоровая супница Villeroy & Boch из серии Burgenland.',
+    images: [
+      burgenlandSoupTureenPrimaryPhoto,
+      burgenlandSoupTureenDetailPhoto,
     ],
   },
 ];
