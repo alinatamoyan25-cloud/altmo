@@ -264,6 +264,9 @@ import burgenlandSaladBowl23PrimaryPhoto from '@assets/IMG_0096_1795915951105.pn
 import burgenlandSaladBowl23DetailPhoto from '@assets/IMG_0095_1795915951105.png';
 import burgenlandSoupTureenPrimaryPhoto from '@assets/IMG_0098_1795916607233.png';
 import burgenlandSoupTureenDetailPhoto from '@assets/IMG_0078_1795916607233.jpeg';
+import burgenlandSauceboat420PrimaryPhoto from '@assets/IMG_0107_1795920208306.png';
+import burgenlandSauceboat420OverheadPhoto from '@assets/IMG_0110_1795920208306.png';
+import burgenlandSauceboat420DetailPhoto from '@assets/IMG_0109_1795920208306.png';
 import burgenlandMilkJug200PrimaryPhoto from '@assets/IMG_9987_1795916481803.jpeg';
 import burgenlandMilkJug200DetailPhoto from '@assets/IMG_9985_1795916481803.jpeg';
 import burgenlandMilkJug200AdditionalPhoto from '@assets/IMG_9990_1795916481803.jpeg';
@@ -2580,6 +2583,25 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Винтажная фарфоровая обеденная тарелка Villeroy & Boch из серии Burgenland.',
     images: [burgenlandDinnerPlate27Photo],
+  },
+  {
+    id: '131',
+    name: 'Соусник · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    volume: '420 мл',
+    category: 'Посуда',
+    subcategory: 'Соусники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажный фарфоровый соусник Villeroy & Boch из серии Burgenland.',
+    images: [
+      burgenlandSauceboat420PrimaryPhoto,
+      burgenlandSauceboat420OverheadPhoto,
+      burgenlandSauceboat420DetailPhoto,
+    ],
   },
 ];
 
