@@ -259,6 +259,8 @@ import burgenlandPlate25DetailPhoto from '@assets/IMG_9692_1795853760510.jpeg';
 import burgenlandPlate16PrimaryPhoto from '@assets/IMG_0112_1795915585919.png';
 import burgenlandPlate16DetailPhoto from '@assets/IMG_0116_1795915585919.png';
 import burgenlandPlate16AdditionalPhoto from '@assets/IMG_0113_1795915585919.png';
+import burgenlandSaladBowl23PrimaryPhoto from '@assets/IMG_0096_1795915951105.png';
+import burgenlandSaladBowl23DetailPhoto from '@assets/IMG_0095_1795915951105.png';
 import burgenlandTeaPairPrimaryPhoto from '@assets/7955769B-6F5E-432A-8324-D362ADD19F27_1795900273381.jpeg';
 import burgenlandTeaPairDetailPhoto from '@assets/IMG_9999_1795900273381.jpeg';
 import burgenlandTeaPairAdditionalPhoto from '@assets/IMG_9981_1795900273381.jpeg';
@@ -2453,6 +2455,24 @@ const products: Product[] = [
       burgenlandPlate16PrimaryPhoto,
       burgenlandPlate16DetailPhoto,
       burgenlandPlate16AdditionalPhoto,
+    ],
+  },
+  {
+    id: '125',
+    name: 'Салатник · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    diameter: '23 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажный фарфоровый салатник Villeroy & Boch из серии Burgenland.',
+    images: [
+      burgenlandSaladBowl23PrimaryPhoto,
+      burgenlandSaladBowl23DetailPhoto,
     ],
   },
 ];
