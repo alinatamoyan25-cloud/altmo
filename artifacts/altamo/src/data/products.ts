@@ -568,7 +568,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажная фарфоровая кофейная пара с декором Fasan.',
+    description: 'Фарфоровая кофейная пара с чашкой объёмом 150 мл — для подачи кофе к столу.',
     images: [fasanCoffeePairDetailPhoto, fasanCoffeePairPhoto, fasanCoffeePairLifestylePhoto],
   },
   {
@@ -584,7 +584,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажная фарфоровая этажерка на металлической стойке с декором Fasan.',
+    description: 'Трёхъярусная этажерка из фарфора и металла с уровнями 16, 21 и 25 см для изящной подачи десертов, фруктов и выпечки.',
     images: [fasanTieredStandPrimaryPhoto, fasanTieredStandDetailPhoto, fasanTieredStandAlternatePhoto],
   },
   {
@@ -600,7 +600,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажный фарфоровый чайник с декором Fasan.',
+    description: 'Фарфоровый чайник объёмом 1,1 л — вместительный формат для подачи чая за общим столом.',
     images: [fasanTeapotDetailPhoto, fasanTeapotPrimaryPhoto],
   },
   {
@@ -616,7 +616,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажная фарфоровая бульонная пара с декором Fasan.',
+    description: 'Фарфоровая бульонная пара объёмом 330 мл с чашкой и блюдцем для подачи бульона и горячих супов.',
     images: [fasanBouillonPairPrimaryPhoto, fasanBouillonPairDetailPhoto, fasanBouillonPairAdditionalPhoto],
   },
   {
@@ -631,7 +631,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажный фарфоровый подсвечник с декором Fasan.',
+    description: 'Фарфоровый подсвечник высотой 11 см — изящная деталь сервировки для свечи.',
     images: [fasanCandlestickPrimaryPhoto, fasanCandlestickDetailPhoto, fasanCandlestickAdditionalPhoto],
   },
   {
@@ -646,7 +646,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажные фарфоровые солонки с декором Fasan.',
+    description: 'Фарфоровые солонки высотой 8 см — для подачи соли и аккуратной сервировки стола.',
     images: [fasanSaltCellarsPrimaryPhoto, fasanSaltCellarsDetailPhoto, fasanSaltCellarsLifestylePhoto],
   },
   {
@@ -661,7 +661,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажная фарфоровая тарелка с декором Fasan.',
+    description: 'Фарфоровая обеденная тарелка диаметром 24 см для подачи основных блюд и гарниров.',
     images: [fasanPlatePrimaryPhoto, fasanPlateDetailPhoto, fasanPlateLifestylePhoto],
   },
   {
@@ -677,7 +677,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажный фарфоровый салатник с декором Fasan.',
+    description: 'Компактный фарфоровый салатник 15 × 15 см для небольшой порции салата, гарнира или закуски.',
     images: [fasanSmallSaladBowlPrimaryPhoto, fasanSmallSaladBowlDetailPhoto],
   },
   {
@@ -692,7 +692,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажная фарфоровая сахарница с декором Fasan.',
+    description: 'Фарфоровая сахарница объёмом 100 мл — компактная ёмкость для сахара к чаю и кофе.',
     images: [fasanSugarBowlPrimaryPhoto, fasanSugarBowlDetailPhoto, fasanSugarBowlAdditionalPhoto],
   },
   {
@@ -709,7 +709,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажная фарфоровая маслёнка с декором Fasan.',
+    description: 'Фарфоровая маслёнка 15 × 12 см и высотой 7 см для аккуратной подачи сливочного масла к завтраку.',
     images: [fasanButterDishPrimaryPhoto, fasanButterDishDetailPhoto, fasanButterDishLifestylePhoto],
   },
   {
@@ -724,7 +724,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажная фарфоровая пиала с декором Fasan.',
+    description: 'Фарфоровая пиала диаметром 15 см для десертов, закусок или порционной подачи гарнира.',
     images: [fasanBowlPrimaryPhoto, fasanBowlDetailPhoto, fasanBowlLifestylePhoto],
   },
   {
@@ -739,7 +739,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажная фарфоровая пиала с декором Fasan.',
+    description: 'Небольшая фарфоровая пиала диаметром 12 см для варенья, соусов и десертов.',
     images: [fasanSmallBowl12PrimaryPhoto, fasanSmallBowl12DetailPhoto, fasanSmallBowl12LifestylePhoto],
   },
   {
@@ -755,7 +755,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажный фарфоровый чайник с декором Fasan.',
+    description: 'Фарфоровый чайник высотой 15 см и объёмом 1,1 л для подачи чая за общим столом.',
     images: [fasanSmallTeapotPrimaryPhoto, fasanSmallTeapotDetailPhoto],
   },
   {
@@ -770,7 +770,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажная фарфоровая пашотница с декором Fasan.',
+    description: 'Фарфоровая пашотница высотой 5 см для аккуратной подачи яйца пашот к завтраку.',
     images: [fasanPoachedEggCupPrimaryPhoto, fasanPoachedEggCupDetailPhoto, fasanPoachedEggCupLifestylePhoto],
   },
   {
@@ -786,7 +786,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажное фарфоровое блюдо с декором Fasan.',
+    description: 'Фарфоровое сервировочное блюдо 28 × 18 см для подачи выпечки, десертов и закусок.',
     images: [fasanPlatterPrimaryPhoto, fasanPlatterDetailPhoto],
   },
   {
@@ -801,7 +801,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажный фарфоровый молочник с декором Fasan.',
+    description: 'Фарфоровый молочник объёмом 150 мл для подачи молока или сливок к чаю и кофе.',
     images: [fasanMilkJug150PrimaryPhoto, fasanMilkJug150DetailPhoto, fasanMilkJug150LifestylePhoto],
   },
   {
@@ -816,7 +816,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажный фарфоровый молочник с декором Fasan.',
+    description: 'Небольшой фарфоровый молочник объёмом 100 мл для подачи молока или сливок.',
     images: [fasanMilkJugPrimaryPhoto, fasanMilkJugDetailPhoto, fasanMilkJugLifestylePhoto],
   },
   {
@@ -832,7 +832,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажный фарфоровый салатник с декором Fasan.',
+    description: 'Фарфоровый салатник 18 × 18 см для салатов, гарниров и закусок на общий стол.',
     images: [fasanSaladBowl18PrimaryPhoto, fasanSaladBowl18DetailPhoto],
   },
   {
@@ -847,7 +847,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажная фарфоровая солонка с декором Fasan.',
+    description: 'Фарфоровая солонка высотой 8 см — изящная деталь сервировки для подачи соли.',
     images: [fasanSaltCellar37PrimaryPhoto, fasanSaltCellar37DetailPhoto],
   },
   {
@@ -863,7 +863,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажное фарфоровое блюдо с декором Fasan.',
+    description: 'Просторное фарфоровое сервировочное блюдо 36 × 24 см для общей подачи закусок, выпечки и десертов.',
     images: [fasanPlatter36LifestylePhoto, fasanPlatter36DetailPhoto, fasanPlatter36PrimaryPhoto],
   },
   {
@@ -879,7 +879,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажный фарфоровый кофейник с декором Fasan.',
+    description: 'Фарфоровый кофейник высотой 10 см и объёмом 320 мл для подачи кофе к столу.',
     images: [fasanCoffeePotPrimaryPhoto, fasanCoffeePotDetailPhoto],
   },
   {
@@ -894,7 +894,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажная фарфоровая сахарница с декором Fasan.',
+    description: 'Фарфоровая сахарница объёмом 100 мл — компактный предмет для подачи сахара к чаю и кофе.',
     images: [fasanSugarBowl100LifestylePhoto, fasanSugarBowl100DetailPhoto, fasanSugarBowl100PrimaryPhoto],
   },
   {
@@ -909,7 +909,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажное фарфоровое блюдо с декором Fasan.',
+    description: 'Фарфоровая обеденная тарелка диаметром 27 см с просторным полем для подачи основных блюд.',
     images: [fasanPlatter27PrimaryPhoto, fasanPlatter27DetailPhoto, fasanPlatter27LifestylePhoto],
   },
   {
@@ -924,7 +924,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажный фарфоровый соусник с декором Fasan.',
+    description: 'Фарфоровый соусник объёмом 300 мл для отдельной подачи соусов и подлив к основным блюдам.',
     images: [fasanSauceboatLifestylePhoto, fasanSauceboatDetailPhoto, fasanSauceboatPrimaryPhoto],
   },
   {
@@ -940,7 +940,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажный фарфоровый салатник с декором Fasan.',
+    description: 'Просторный фарфоровый салатник 22 × 22 см для салатов и гарниров на общий стол.',
     images: [fasanSaladBowl22PrimaryPhoto, fasanSaladBowl22DetailPhoto, fasanSaladBowl22LifestylePhoto],
   },
   {
@@ -956,7 +956,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Винтажное фарфоровое блюдо для масла с декором Fasan.',
+    description: 'Фарфоровое блюдо для масла 20 × 16 см для подачи сливочного масла к завтраку и сервировки стола.',
     images: [fasanButterDish20DetailPhoto, fasanButterDish20PrimaryPhoto, fasanButterDish20LifestylePhoto],
   },
   {
