@@ -256,6 +256,9 @@ import karlskronaGotaTeaTrioDetailPhoto from '@assets/IMG_9688_1795852278218.jpe
 import karlskronaGotaTeaTrioAdditionalPhoto from '@assets/IMG_9689_1795852278218.jpeg';
 import burgenlandPlate25PrimaryPhoto from '@assets/IMG_9691_1795853760510.jpeg';
 import burgenlandPlate25DetailPhoto from '@assets/IMG_9692_1795853760510.jpeg';
+import burgenlandPlate16PrimaryPhoto from '@assets/IMG_0112_1795915585919.png';
+import burgenlandPlate16DetailPhoto from '@assets/IMG_0116_1795915585919.png';
+import burgenlandPlate16AdditionalPhoto from '@assets/IMG_0113_1795915585919.png';
 import burgenlandTeaPairPrimaryPhoto from '@assets/7955769B-6F5E-432A-8324-D362ADD19F27_1795900273381.jpeg';
 import burgenlandTeaPairDetailPhoto from '@assets/IMG_9999_1795900273381.jpeg';
 import burgenlandTeaPairAdditionalPhoto from '@assets/IMG_9981_1795900273381.jpeg';
@@ -2430,6 +2433,26 @@ const products: Product[] = [
       burgenlandTeaPair350PrimaryPhoto,
       burgenlandTeaPair350DetailPhoto,
       burgenlandTeaPair350AdditionalPhoto,
+    ],
+  },
+  {
+    id: '124',
+    name: 'Тарелка · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    article: 'PL-025',
+    diameter: '16 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажная фарфоровая тарелка Villeroy & Boch из серии Burgenland.',
+    images: [
+      burgenlandPlate16PrimaryPhoto,
+      burgenlandPlate16DetailPhoto,
+      burgenlandPlate16AdditionalPhoto,
     ],
   },
 ];
