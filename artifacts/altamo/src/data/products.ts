@@ -287,6 +287,8 @@ import burgenlandSnackPlate21Photo from '@assets/IMG_0121_1795922891307.png';
 import burgenlandMediumSaladBowl20PrimaryPhoto from '@assets/IMG_0093_1795923060205.png';
 import burgenlandMediumSaladBowl20GroupPhoto from '@assets/IMG_0096_1795923060205.png';
 import burgenlandMediumSaladBowl20DetailPhoto from '@assets/IMG_0094_1795923060205.png';
+import burgenlandDinnerPlate25BluePhoto from '@assets/IMG_0122_1795923322647.png';
+import burgenlandSetOf6PastryPlates16Photo from '@assets/IMG_0116_1795923418762.png';
 import burgenlandMilkJug200PrimaryPhoto from '@assets/IMG_9987_1795916481803.jpeg';
 import burgenlandMilkJug200DetailPhoto from '@assets/IMG_9985_1795916481803.jpeg';
 import burgenlandMilkJug200AdditionalPhoto from '@assets/IMG_9990_1795916481803.jpeg';
@@ -2786,6 +2788,39 @@ const products: Product[] = [
       burgenlandMediumSaladBowl20GroupPhoto,
       burgenlandMediumSaladBowl20DetailPhoto,
     ],
+  },
+  {
+    id: '141',
+    name: 'Обеденная тарелка · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    diameter: '25 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажная фарфоровая обеденная тарелка Villeroy & Boch из серии Burgenland.',
+    images: [burgenlandDinnerPlate25BluePhoto],
+  },
+  {
+    id: '142',
+    name: 'Набор из 6 пирожковых тарелок · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    diameter: '16 см',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: null,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажный набор из шести фарфоровых пирожковых тарелок Villeroy & Boch из серии Burgenland.',
+    customMeasurements: [
+      { label: 'Состав набора', value: '6 пирожковых тарелок' },
+    ],
+    images: [burgenlandSetOf6PastryPlates16Photo],
   },
 ];
 
