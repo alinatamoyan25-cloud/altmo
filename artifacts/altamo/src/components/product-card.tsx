@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { useShop } from '@/hooks/use-shop';
 import { useInventory } from '@/hooks/use-inventory';
 import { Button } from './ui/button';
-import { getPrimaryProductMeasurement, type Product } from '@/data/products';
+import { getPrimaryProductMeasurement, getProductDisplayName, getProductSeries, type Product } from '@/data/products';
 
 type ProductCardProps = {
   product: Product;
@@ -20,10 +20,8 @@ export function ProductCard({ product }: ProductCardProps) {
   const isWishlisted = wishlist.includes(product.id);
   const isSoldOut = soldOutIds.includes(product.id);
   const primaryMeasurement = getPrimaryProductMeasurement(product);
-  const seriesSeparator = ' · ';
-  const seriesIndex = product.name.lastIndexOf(seriesSeparator);
-  const series = seriesIndex >= 0 ? product.name.slice(seriesIndex + seriesSeparator.length) : '';
-  const cardName = seriesIndex >= 0 ? product.name.slice(0, seriesIndex) : product.name;
+  const series = getProductSeries(product);
+  const cardName = getProductDisplayName(product);
   const cardBrand = series ? `${product.brand} · ${series}` : product.brand;
 
   const formatPrice = (price: number) =>

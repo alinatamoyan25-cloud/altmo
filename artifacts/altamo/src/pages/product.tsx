@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useLocation } from 'wouter';
 import { Layout } from '@/components/layout';
-import { getProductMeasurementSummary, getProductMeasurements, publicProducts } from '@/data/products';
+import { getProductDisplayName, getProductMeasurementSummary, getProductMeasurements, getProductSeries, publicProducts } from '@/data/products';
 import { collectionDescriptions } from '@/data/collections';
 import { Button } from '@/components/ui/button';
 import { useShop } from '@/hooks/use-shop';
@@ -36,10 +36,8 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
   const mainImage = product.images[0];
   const thumbImages = product.images;
   const measurementSummary = getProductMeasurementSummary(product);
-  const seriesSeparator = ' · ';
-  const seriesIndex = product.name.lastIndexOf(seriesSeparator);
-  const productSeries = seriesIndex >= 0 ? product.name.slice(seriesIndex + seriesSeparator.length) : '';
-  const productTitle = seriesIndex >= 0 ? product.name.slice(0, seriesIndex) : product.name;
+  const productSeries = getProductSeries(product);
+  const productTitle = getProductDisplayName(product);
   const productMeasurements = getProductMeasurements(product);
   const setComposition = productMeasurements.filter(measurement => measurement.label === 'Состав набора');
   const otherMeasurements = productMeasurements.filter(measurement => measurement.label !== 'Состав набора');

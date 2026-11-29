@@ -344,6 +344,19 @@ export type Product = {
   images: string[];
 };
 
+export function getProductSeries(product: Product) {
+  const seriesSeparator = ' · ';
+  const seriesIndex = product.name.lastIndexOf(seriesSeparator);
+  if (seriesIndex >= 0) return product.name.slice(seriesIndex + seriesSeparator.length);
+  return product.collection && product.collection !== 'Винтажная коллекция' ? product.collection : '';
+}
+
+export function getProductDisplayName(product: Product) {
+  const seriesSeparator = ' · ';
+  const seriesIndex = product.name.lastIndexOf(seriesSeparator);
+  return seriesIndex >= 0 ? product.name.slice(0, seriesIndex) : product.name;
+}
+
 const cupVolumeSubcategories = new Set([
   'Чайные пары',
   'Кофейные пары',
@@ -467,7 +480,7 @@ const products: Product[] = [
   },
   {
     id: '14',
-    name: 'Тарелка · Burgenland',
+    name: 'Десертная тарелка',
     brand: 'VILLEROY & BOCH',
     diameter: '19 см',
     category: 'Посуда',
@@ -514,7 +527,7 @@ const products: Product[] = [
   },
   {
     id: '17',
-    name: 'Блюдо · Burgenland',
+    name: 'Блюдо с ушками',
     brand: 'VILLEROY & BOCH',
     diameter: '28 см',
     category: 'Посуда',
@@ -638,7 +651,7 @@ const products: Product[] = [
   },
   {
     id: '24',
-    name: 'Тарелка · Fasan',
+    name: 'Обеденная тарелка',
     brand: 'VILLEROY & BOCH',
     diameter: '24 см',
     category: 'Посуда',
@@ -762,7 +775,7 @@ const products: Product[] = [
   },
   {
     id: '33',
-    name: 'Блюдо · Fasan',
+    name: 'Сервировочное блюдо',
     brand: 'VILLEROY & BOCH',
     length: '28 см',
     width: '18 см',
@@ -839,7 +852,7 @@ const products: Product[] = [
   },
   {
     id: '38',
-    name: 'Блюдо · Fasan',
+    name: 'Сервировочное блюдо',
     brand: 'VILLEROY & BOCH',
     length: '36 см',
     width: '24 см',
@@ -886,7 +899,7 @@ const products: Product[] = [
   },
   {
     id: '41',
-    name: 'Блюдо · Fasan',
+    name: 'Обеденная тарелка',
     brand: 'VILLEROY & BOCH',
     diameter: '27 см',
     category: 'Посуда',
@@ -948,7 +961,7 @@ const products: Product[] = [
   },
   {
     id: '45',
-    name: 'Трио',
+    name: 'Чайное трио',
     brand: 'Hutschenreuther',
     volume: '180 мл',
     saucerDiameter: '14 / 19 см',
@@ -992,7 +1005,7 @@ const products: Product[] = [
   },
   {
     id: '47',
-    name: 'Тарелка',
+    name: 'Десертная тарелка',
     brand: 'Hutschenreuther',
     diameter: '19 см',
     category: 'Посуда',
@@ -1071,7 +1084,7 @@ const products: Product[] = [
   },
   {
     id: '51',
-    name: 'Блюдо',
+    name: 'Сервировочное блюдо',
     brand: 'Hutschenreuther',
     length: '26 см',
     width: '16 см',
@@ -1334,7 +1347,7 @@ const products: Product[] = [
   },
   {
     id: '66',
-    name: 'Тарелка · Parzival',
+    name: 'Закусочная тарелка',
     brand: 'Rosenthal',
     article: 'PL-063',
     diameter: '20 см',
@@ -1411,7 +1424,7 @@ const products: Product[] = [
   },
   {
     id: '70',
-    name: 'Блюдо · Pompadour',
+    name: 'Сервировочное блюдо',
     brand: 'Rosenthal',
     diameter: '33 см',
     category: 'Посуда',
@@ -1446,7 +1459,7 @@ const products: Product[] = [
   },
   {
     id: '72',
-    name: 'Тарелка · Pompadour',
+    name: 'Обеденная тарелка',
     brand: 'Rosenthal',
     article: 'PL-018',
     diameter: '25 см',
@@ -1503,7 +1516,7 @@ const products: Product[] = [
   },
   {
     id: '71',
-    name: 'Тарелка · Pompadour',
+    name: 'Глубокая обеденная тарелка',
     brand: 'Rosenthal',
     article: 'PL-017',
     diameter: '25 см',
@@ -1660,7 +1673,7 @@ const products: Product[] = [
   },
   {
     id: '93',
-    name: 'Блюдо глубокое · Maria White',
+    name: 'Глубокое сервировочное блюдо',
     brand: 'Rosenthal',
     article: 'DS-042',
     length: '33 см',
@@ -1680,7 +1693,7 @@ const products: Product[] = [
   },
   {
     id: '84',
-    name: 'Тарелка · Maria White',
+    name: 'Закусочная тарелка',
     brand: 'Rosenthal',
     article: 'PL-059',
     diameter: '20 см',
@@ -1795,7 +1808,7 @@ const products: Product[] = [
   },
   {
     id: '85',
-    name: 'Блюдо · Maria White',
+    name: 'Сервировочное блюдо',
     brand: 'Rosenthal',
     article: 'DS-043',
     length: '27 см',
@@ -1816,7 +1829,7 @@ const products: Product[] = [
   },
   {
     id: '92',
-    name: 'Блюдо глубокое · Maria White',
+    name: 'Глубокое сервировочное блюдо',
     brand: 'Rosenthal',
     article: 'DS-044',
     length: '29 см',
@@ -2000,7 +2013,7 @@ const products: Product[] = [
   },
   {
     id: '100',
-    name: 'Блюдо · Gold Rim',
+    name: 'Сервировочное блюдо',
     brand: 'Winterling',
     article: 'DS-019',
     length: '32 см',
@@ -2020,7 +2033,7 @@ const products: Product[] = [
   },
   {
     id: '101',
-    name: 'Тарелка · Gold Rim',
+    name: 'Обеденная тарелка',
     brand: 'Winterling',
     article: 'PL-020',
     diameter: '24 см',
@@ -2076,7 +2089,7 @@ const products: Product[] = [
   },
   {
     id: '104',
-    name: 'Тарелка глубокая · Gold Rim',
+    name: 'Глубокая обеденная тарелка',
     brand: 'Winterling',
     article: 'PL-019',
     diameter: '24 см',
@@ -2295,7 +2308,7 @@ const products: Product[] = [
   },
   {
     id: '115',
-    name: 'Блюдо · Blue Onion',
+    name: 'Сервировочное блюдо',
     brand: 'Hutschenreuther',
     article: 'DS-029',
     length: '25 см',
@@ -2475,7 +2488,7 @@ const products: Product[] = [
   },
   {
     id: '124',
-    name: 'Тарелка · Burgenland',
+    name: 'Десертная тарелка',
     brand: 'VILLEROY & BOCH',
     article: 'PL-025',
     diameter: '16 см',
@@ -2592,7 +2605,7 @@ const products: Product[] = [
   },
   {
     id: '130',
-    name: 'Тарелка · Burgenland',
+    name: 'Обеденная тарелка',
     brand: 'VILLEROY & BOCH',
     diameter: '27 см',
     category: 'Посуда',
@@ -2806,7 +2819,7 @@ const products: Product[] = [
   },
   {
     id: '142',
-    name: 'Набор из 6 пирожковых тарелок · Burgenland',
+    name: 'Набор из 6 тарелок',
     brand: 'VILLEROY & BOCH',
     diameter: '16 см',
     category: 'Посуда',

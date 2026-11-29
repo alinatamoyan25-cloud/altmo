@@ -63,3 +63,9 @@ Catalog ordering follows the user's upload sequence. Manufacturer and other filt
 **Why:** The user explicitly asked that new products appear in the order they are uploaded and that manufacturer filters not change the catalog position order.
 
 **How to apply:** Keep products in upload order. If the user explicitly specifies a relative placement, honor it while preserving upload order for the other products. Filtering must only remove non-matching products, not reorder matches.
+
+When the user provides an ordered list of replacement product names and uploads product screenshots in batches, map each name to the corresponding uploaded product in upload order. Do not apply the names to the first products in the catalog array.
+
+**Why:** The user clarified that they upload the products in the sequence that should determine which replacement name each product receives.
+
+**How to apply:** Preserve order across batches and use the product's visible details and images to verify identity before changing its name.
