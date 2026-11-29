@@ -993,10 +993,10 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровый чайный набор Hutschenreuther.',
     customMeasurements: [
-      { label: 'Состав набора', value: '3 предмета' },
-      { label: 'Сахарница · объём', value: '220 мл' },
-      { label: 'Молочник · объём', value: '120 мл' },
-      { label: 'Поднос · размер', value: '26 × 16 см' },
+      { label: 'Состав набора', value: 'Молочник, сахарница, блюдо' },
+      { label: 'Молочник', value: '120 мл' },
+      { label: 'Сахарница', value: '220 мл' },
+      { label: 'Блюдо', value: '26 × 16 см' },
     ],
     images: [
       hutschenreutherTeaSetPrimaryPhoto,
