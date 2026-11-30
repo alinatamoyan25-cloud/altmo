@@ -850,7 +850,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Редкая пара для соли и перца, которую хочется оставлять на столе даже после обеда.',
+    description: 'Щепотка морской соли к спелым томатам — иногда для прекрасного обеда нужно совсем немного.',
     images: [fasanSaltCellar37PrimaryPhoto, fasanSaltCellar37DetailPhoto],
   },
   {
