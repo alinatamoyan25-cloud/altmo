@@ -912,7 +912,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Для щедрой порции горячего с гарниром, приготовленного по рецепту, который хочется сохранить в семье.',
+    description: 'Благодаря своему размеру может служить как обеденной тарелкой, так и небольшим сервировочным блюдом.',
     images: [fasanPlatter27PrimaryPhoto, fasanPlatter27DetailPhoto, fasanPlatter27LifestylePhoto],
   },
   {
