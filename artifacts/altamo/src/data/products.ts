@@ -927,7 +927,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Фарфоровый соусник объёмом 300 мл для отдельной подачи соусов и подлив к основным блюдам.',
+    description: 'Подавать соусы отдельно — ресторанная традиция, которую приятно перенести на собственный обеденный стол.',
     images: [fasanSauceboatLifestylePhoto, fasanSauceboatDetailPhoto, fasanSauceboatPrimaryPhoto],
   },
   {
