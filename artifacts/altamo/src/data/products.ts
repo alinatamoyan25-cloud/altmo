@@ -555,7 +555,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажная фарфоровая пашотница на ножке с декором Burgenland.',
+    description: 'Для неспешных завтраков с яйцом всмятку и хрустящими тостами со сливочным маслом.',
     images: [eggCupPhoto],
   },
   {
@@ -773,7 +773,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Фарфоровая пашотница высотой 5 см для аккуратной подачи яйца пашот к завтраку.',
+    description: 'Для неспешных завтраков с яйцом всмятку и хрустящими тостами со сливочным маслом.',
     images: [fasanPoachedEggCupPrimaryPhoto, fasanPoachedEggCupDetailPhoto, fasanPoachedEggCupLifestylePhoto],
   },
   {
@@ -1566,7 +1566,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Maria White',
     country: 'Германия',
-    description: 'Фарфоровая пашотница Rosenthal из серии Maria White.',
+    description: 'Для неспешных завтраков с яйцом всмятку и хрустящими тостами со сливочным маслом.',
     images: [
       rosenthalMariaWhiteEggCupAdditionalPhoto,
       rosenthalMariaWhiteEggCupDetailPhoto,
@@ -2340,7 +2340,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: 'Blue Onion',
     country: 'Германия',
-    description: 'Фарфоровая пашотница Hutschenreuther из серии Blue Onion.',
+    description: 'Для неспешных завтраков с яйцом всмятку и хрустящими тостами со сливочным маслом.',
     images: [
       hutschenreutherBlueOnionEggCupDetailPhoto,
       hutschenreutherBlueOnionEggCupPrimaryPhoto,
