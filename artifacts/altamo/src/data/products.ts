@@ -727,7 +727,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Фарфоровая пиала диаметром 15 см для десертов, закусок или порционной подачи гарнира.',
+    description: 'Идеальная форма для порционных десертов, особенно для клубники со свежими сливками.',
     images: [fasanBowlPrimaryPhoto, fasanBowlDetailPhoto, fasanBowlLifestylePhoto],
   },
   {
@@ -742,7 +742,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Небольшая фарфоровая пиала диаметром 12 см для варенья, соусов и десертов.',
+    description: 'Идеальная форма для порционных десертов, особенно для клубники со свежими сливками.',
     images: [fasanSmallBowl12PrimaryPhoto, fasanSmallBowl12DetailPhoto, fasanSmallBowl12LifestylePhoto],
   },
   {
@@ -1607,7 +1607,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Maria White',
     country: 'Германия',
-    description: 'Фарфоровая пиала Rosenthal из серии Maria White.',
+    description: 'Идеальная форма для порционных десертов, особенно для клубники со свежими сливками.',
     images: [
       rosenthalMariaWhiteBowl15LifestylePhoto,
       rosenthalMariaWhiteBowl15DetailPhoto,
@@ -1762,7 +1762,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Maria White',
     country: 'Германия',
-    description: 'Фарфоровая пиала Rosenthal из серии Maria White.',
+    description: 'Идеальная форма для порционных десертов, особенно для клубники со свежими сливками.',
     images: [
       rosenthalMariaWhiteBowl15PrimaryPhoto,
       rosenthalMariaWhiteBowl15DetailPhoto,
@@ -2281,7 +2281,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: 'Blue Onion',
     country: 'Германия',
-    description: 'Фарфоровая пиала Hutschenreuther из серии Blue Onion.',
+    description: 'Идеальная форма для порционных десертов, особенно для клубники со свежими сливками.',
     images: [
       hutschenreutherBlueOnionBowlPrimaryPhoto,
       hutschenreutherBlueOnionBowlDetailPhoto,
@@ -2868,7 +2868,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажная фарфоровая пиала Villeroy & Boch из серии Burgenland.',
+    description: 'Идеальная форма для порционных десертов, особенно для клубники со свежими сливками.',
     images: [
       burgenlandBowl13PrimaryPhoto,
       burgenlandBowl13DetailPhoto,
