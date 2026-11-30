@@ -325,6 +325,7 @@ import thomasIvoryArtDecoVasePrimaryPhoto from '@assets/посуда_151521_1796
 import thomasIvoryArtDecoVaseDetailPhoto from '@assets/посуда_151523_1796015975782.jpeg';
 import randolffPhotoFramesPrimaryPhoto from '@assets/посуда_151525_1796016569360.jpeg';
 import randolffPhotoFramesDetailPhoto from '@assets/посуда_151524_1796016569360.jpeg';
+import randolffPhotoFramesAdditionalPhoto from '@assets/посуда_151521_1796016569360.jpeg';
 
 export type Product = {
   id: string;
@@ -2920,6 +2921,7 @@ const products: Product[] = [
     images: [
       randolffPhotoFramesPrimaryPhoto,
       randolffPhotoFramesDetailPhoto,
+      randolffPhotoFramesAdditionalPhoto,
     ],
   },
 ];
