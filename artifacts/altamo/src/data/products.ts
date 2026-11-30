@@ -478,7 +478,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Для подачи сахара и небольших сладостей к чаю. Один из тех предметов, с которыми даже утренний кофе становится маленькой традицией.',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
     images: [sugarBowlPhoto, sugarBowlDetailPhoto],
   },
   {
@@ -695,7 +695,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Фарфоровая сахарница объёмом 100 мл — компактная ёмкость для сахара к чаю и кофе.',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
     images: [fasanSugarBowlPrimaryPhoto, fasanSugarBowlDetailPhoto, fasanSugarBowlAdditionalPhoto],
   },
   {
@@ -897,7 +897,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Фарфоровая сахарница объёмом 100 мл — компактный предмет для подачи сахара к чаю и кофе.',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
     images: [fasanSugarBowl100LifestylePhoto, fasanSugarBowl100DetailPhoto, fasanSugarBowl100PrimaryPhoto],
   },
   {
@@ -1018,7 +1018,7 @@ const products: Product[] = [
     color: ['Белый', 'Зеленый'],
     collection: '',
     country: 'Германия',
-    description: 'Фарфоровая тарелка Hutschenreuther.',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
     images: [
       hutschenreutherPlatePrimaryPhoto,
       hutschenreutherPlateDetailPhoto,
@@ -1078,7 +1078,7 @@ const products: Product[] = [
     color: ['Белый', 'Зеленый'],
     collection: '',
     country: 'Германия',
-    description: 'Фарфоровая сахарница Hutschenreuther.',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
     images: [
       hutschenreutherSugarBowlPrimaryPhoto,
       hutschenreutherSugarBowlSetPhoto,
@@ -1189,7 +1189,7 @@ const products: Product[] = [
     color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
     collection: 'Romance',
     country: 'Германия',
-    description: 'Фарфоровая сахарница Rosenthal из серии Romance.',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
     images: [
       rosenthalSugarBowlPrimaryPhoto,
       rosenthalSugarBowlLifestylePhoto,
@@ -1320,7 +1320,7 @@ const products: Product[] = [
     color: ['Молочный', 'Золотой'],
     collection: 'Parzival',
     country: 'Германия',
-    description: 'Фарфоровая сахарница Rosenthal из серии Parzival.',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
     images: [
       rosenthalParzivalSugarBowlPrimaryPhoto,
       rosenthalParzivalSugarBowlDetailPhoto,
@@ -1667,7 +1667,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Maria White',
     country: 'Германия',
-    description: 'Фарфоровая сахарница Rosenthal из серии Maria White.',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
     images: [
       rosenthalMariaWhiteSugarBowlDetailPhoto,
       rosenthalMariaWhiteSugarBowlPrimaryPhoto,
@@ -1950,7 +1950,7 @@ const products: Product[] = [
     color: ['Коричневый', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажная фарфоровая тарелка Villeroy & Boch из серии Burgenland.',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
     images: [burgenlandPlate25PrimaryPhoto, burgenlandPlate25DetailPhoto],
   },
   {
@@ -2179,7 +2179,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: 'Blue Onion',
     country: 'Германия',
-    description: 'Фарфоровая сахарница Hutschenreuther из серии Blue Onion.',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
     images: [
       hutschenreutherBlueOnionSugarBowlPrimaryPhoto,
       hutschenreutherBlueOnionSugarBowlDetailPhoto,
@@ -2200,7 +2200,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: 'Blue Onion',
     country: 'Германия',
-    description: 'Фарфоровая сахарница Hutschenreuther из серии Blue Onion.',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
     images: [
       hutschenreutherBlueOnionSugarBowlJarPrimaryPhoto,
       hutschenreutherBlueOnionSugarBowlJarDetailPhoto,
@@ -2739,7 +2739,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажная фарфоровая десертная тарелка Villeroy & Boch из серии Burgenland.',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
     images: [burgenlandDessertPlate19Photo],
   },
   {
@@ -2755,7 +2755,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажная фарфоровая сахарница с крышкой Villeroy & Boch из серии Burgenland.',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
     images: [
       burgenlandSugarBowl150PrimaryPhoto,
       burgenlandSugarBowl150OverheadPhoto,

@@ -9,6 +9,18 @@ For ALTAMO catalog updates, change only fields the user provides or explicitly a
 
 **How to apply:** When adding a new product with no explicit price, select a random amount within the inclusive range. If the user supplied a price, use it instead; never retroactively change an existing product's price under this default.
 
+Until the user provides updated copy, use this exact description for every sugar bowl product, existing or new: “Для подачи сахара и маленьких сладостей к утреннему кофе или чаю”.
+
+**Why:** the user asked to apply this description automatically to all sugar bowls.
+
+**How to apply:** Set the description on all catalog entries in the sugar-bowl category and future sugar bowl entries. Do not change the description of a tea set just because it contains a sugar bowl.
+
+Until the user provides updated copy, use this exact description for every dessert plate, existing or new: “Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая”.
+
+**Why:** the user asked to apply their earlier dessert-plate description to all dessert plates.
+
+**How to apply:** Set the description on every catalog entry named as a dessert plate and on future dessert plate entries. Do not apply it to other plate types.
+
 Only assign article numbers and stock quantities from a table when the product name/type and every listed identifying characteristic match an existing catalog item exactly. If a name or measurement differs, leave the item unassigned and ask the user; do not infer a match from approximate measurements or partial similarity.
 
 **Why:** the user explicitly requires exact matches before assigning catalog articles and quantities.
