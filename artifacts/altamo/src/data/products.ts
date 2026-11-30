@@ -866,7 +866,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Просторное фарфоровое сервировочное блюдо 36 × 24 см для общей подачи закусок, выпечки и десертов.',
+    description: 'Большое овальное блюдо, на котором можно подать к столу запечённую рыбу целиком.',
     images: [fasanPlatter36LifestylePhoto, fasanPlatter36DetailPhoto, fasanPlatter36PrimaryPhoto],
   },
   {
