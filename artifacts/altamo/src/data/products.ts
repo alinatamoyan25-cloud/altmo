@@ -321,6 +321,8 @@ import winterlingGoldRimTeapotAdditionalPhoto from '@assets/IMG_9754_17958637044
 import winterlingGoldRimSaladBowlPrimaryPhoto from '@assets/IMG_9756_1795863758744.jpeg';
 import winterlingGoldRimSaladBowlDetailPhoto from '@assets/IMG_9757_1795863758744.jpeg';
 import winterlingGoldRimDeepPlate24Photo from '@assets/IMG_9762_1795863951584.jpeg';
+import thomasIvoryArtDecoVasePrimaryPhoto from '@assets/посуда_151521_1796015975782.jpeg';
+import thomasIvoryArtDecoVaseDetailPhoto from '@assets/посуда_151523_1796015975782.jpeg';
 
 export type Product = {
   id: string;
@@ -2873,6 +2875,25 @@ const products: Product[] = [
       burgenlandBowl13PrimaryPhoto,
       burgenlandBowl13DetailPhoto,
       burgenlandBowl13AdditionalPhoto,
+    ],
+  },
+  {
+    id: '144',
+    name: 'Интерьерная ваза',
+    brand: 'Thomas Ivory',
+    article: 'VZ-007',
+    height: '32 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 35400,
+    material: 'Фарфор',
+    color: ['Молочный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: 'Редкая интерьерная ваза с крышкой в эстетике Art déco, напоминающая о роскошных интерьерах эпохи «Великого Гэтсби».',
+    images: [
+      thomasIvoryArtDecoVasePrimaryPhoto,
+      thomasIvoryArtDecoVaseDetailPhoto,
     ],
   },
 ];
