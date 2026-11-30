@@ -587,7 +587,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Трёхъярусная этажерка для подачи изысканных десертов и миниатюрных закусок в традициях английского чаепития.',
+    description: 'Один из редчайших предметов коллекции Fasan. Трёхъярусная этажерка для подачи десертов и миниатюрных закусок в традициях английского чаепития.',
     images: [fasanTieredStandPrimaryPhoto, fasanTieredStandDetailPhoto, fasanTieredStandAlternatePhoto],
   },
   {
