@@ -619,7 +619,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Фарфоровая бульонная пара объёмом 330 мл с чашкой и блюдцем для подачи бульона и горячих супов.',
+    description: 'Чаша с блюдцем для горячего бульона и ломтика свежего хлеба.',
     images: [fasanBouillonPairPrimaryPhoto, fasanBouillonPairDetailPhoto, fasanBouillonPairAdditionalPhoto],
   },
   {
