@@ -835,7 +835,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Фарфоровый салатник 18 × 18 см для салатов, гарниров и закусок на общий стол.',
+    description: 'Салатник среднего размера с мягкими изгибами квадратной формы для салатов по собственным рецептам и домашних гарниров.',
     images: [fasanSaladBowl18PrimaryPhoto, fasanSaladBowl18DetailPhoto],
   },
   {
