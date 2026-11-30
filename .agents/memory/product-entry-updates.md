@@ -21,6 +21,12 @@ Until the user provides updated copy, use this exact description for every desse
 
 **How to apply:** Set the description on every catalog entry named as a dessert plate and on future dessert plate entries. Do not apply it to other plate types.
 
+For milk jugs with a 400 ml volume, use this exact description unless the user provides updated copy: “Вместительный молочник для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу.”
+
+**Why:** the user specified this description for all 400 ml milk jugs.
+
+**How to apply:** Apply the description only to milk jugs whose volume is 400 ml, including future catalog entries. Keep the standard milk-jug copy for other volumes.
+
 Only assign article numbers and stock quantities from a table when the product name/type and every listed identifying characteristic match an existing catalog item exactly. If a name or measurement differs, leave the item unassigned and ask the user; do not infer a match from approximate measurements or partial similarity.
 
 **Why:** the user explicitly requires exact matches before assigning catalog articles and quantities.

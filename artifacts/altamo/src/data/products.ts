@@ -509,7 +509,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу.',
+    description: 'Вместительный молочник для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу.',
     images: [jugPhoto, milkJugDetailPhoto],
   },
   {
@@ -525,7 +525,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажное прямоугольное фарфоровое блюдо с декором Burgenland.',
+    description: 'Небольшое блюдо с фигурными краями для сливочного масла к свежему хлебу, любимых сыров и лёгких закусок.',
     images: [rectangularDishPhoto, butterDishDetailPhoto],
   },
   {
@@ -959,7 +959,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Фарфоровое блюдо для масла 20 × 16 см для подачи сливочного масла к завтраку и сервировки стола.',
+    description: 'Небольшое блюдо с фигурными краями для сливочного масла к свежему хлебу, любимых сыров и лёгких закусок.',
     images: [fasanButterDish20DetailPhoto, fasanButterDish20PrimaryPhoto, fasanButterDish20LifestylePhoto],
   },
   {
