@@ -664,7 +664,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Фарфоровая обеденная тарелка диаметром 24 см для подачи основных блюд и гарниров.',
+    description: 'Для щедрой порции горячего с гарниром, приготовленного по рецепту, который хочется сохранить в семье.',
     images: [fasanPlatePrimaryPhoto, fasanPlateDetailPhoto, fasanPlateLifestylePhoto],
   },
   {
@@ -912,7 +912,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Фарфоровая обеденная тарелка диаметром 27 см с просторным полем для подачи основных блюд.',
+    description: 'Для щедрой порции горячего с гарниром, приготовленного по рецепту, который хочется сохранить в семье.',
     images: [fasanPlatter27PrimaryPhoto, fasanPlatter27DetailPhoto, fasanPlatter27LifestylePhoto],
   },
   {
@@ -1473,7 +1473,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Pompadour',
     country: 'Германия',
-    description: 'Фарфоровая тарелка Rosenthal из серии Pompadour.',
+    description: 'Для щедрой порции горячего с гарниром, приготовленного по рецепту, который хочется сохранить в семье.',
     images: [rosenthalPompadourPlate18PrimaryPhoto],
   },
   {
@@ -1530,7 +1530,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Pompadour',
     country: 'Германия',
-    description: 'Фарфоровая тарелка Rosenthal из серии Pompadour.',
+    description: 'Для щедрой порции горячего с гарниром, приготовленного по рецепту, который хочется сохранить в семье.',
     images: [rosenthalPompadourPlatePrimaryPhoto],
   },
   {
@@ -2044,7 +2044,7 @@ const products: Product[] = [
     color: ['Молочный', 'Золотой'],
     collection: 'Gold Rim',
     country: 'Германия',
-    description: 'Фарфоровая тарелка Winterling из серии Gold Rim.',
+    description: 'Для щедрой порции горячего с гарниром, приготовленного по рецепту, который хочется сохранить в семье.',
     images: [winterlingGoldRimPlate24Photo],
   },
   {
@@ -2100,7 +2100,7 @@ const products: Product[] = [
     color: ['Молочный', 'Золотой'],
     collection: 'Gold Rim',
     country: 'Германия',
-    description: 'Глубокая фарфоровая тарелка Winterling из серии Gold Rim.',
+    description: 'Для щедрой порции горячего с гарниром, приготовленного по рецепту, который хочется сохранить в семье.',
     images: [winterlingGoldRimDeepPlate24Photo],
   },
   {
@@ -2623,7 +2623,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажная фарфоровая обеденная тарелка Villeroy & Boch из серии Burgenland.',
+    description: 'Для щедрой порции горячего с гарниром, приготовленного по рецепту, который хочется сохранить в семье.',
     images: [burgenlandDinnerPlate27Photo],
   },
   {
@@ -2833,7 +2833,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажная фарфоровая тарелка для основных блюд, украшенная характерным для коллекции пейзажным декором.',
+    description: 'Для щедрой порции горячего с гарниром, приготовленного по рецепту, который хочется сохранить в семье.',
     images: [burgenlandDinnerPlate25BluePhoto],
   },
   {
