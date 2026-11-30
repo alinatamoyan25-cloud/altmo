@@ -680,7 +680,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Компактный фарфоровый салатник 15 × 15 см для небольшой порции салата, гарнира или закуски.',
+    description: 'Самый миниатюрный салатник коллекции — от свежих овощей к обеду до маринованных артишоков к вечернему аперитиву.',
     images: [fasanSmallSaladBowlPrimaryPhoto, fasanSmallSaladBowlDetailPhoto],
   },
   {
