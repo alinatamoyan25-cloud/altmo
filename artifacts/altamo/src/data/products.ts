@@ -649,7 +649,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Фарфоровые солонки высотой 8 см — для подачи соли и аккуратной сервировки стола.',
+    description: 'Редкая пара для соли и перца, которую хочется оставлять на столе даже после обеда.',
     images: [fasanSaltCellarsPrimaryPhoto, fasanSaltCellarsDetailPhoto, fasanSaltCellarsLifestylePhoto],
   },
   {
@@ -850,7 +850,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Фарфоровая солонка высотой 8 см — изящная деталь сервировки для подачи соли.',
+    description: 'Редкая пара для соли и перца, которую хочется оставлять на столе даже после обеда.',
     images: [fasanSaltCellar37PrimaryPhoto, fasanSaltCellar37DetailPhoto],
   },
   {
@@ -1803,7 +1803,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Maria White',
     country: 'Германия',
-    description: 'Фарфоровые солонки Rosenthal из серии Maria White.',
+    description: 'Редкая пара для соли и перца, которую хочется оставлять на столе даже после обеда.',
     images: [
       rosenthalMariaWhiteSaltCellarsPrimaryPhoto,
       rosenthalMariaWhiteSaltCellarsDetailPhoto,
