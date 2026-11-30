@@ -2904,6 +2904,7 @@ const products: Product[] = [
     name: 'Набор рамок для фото',
     brand: 'Randolff',
     article: 'DEC-003',
+    catalogHighlight: '3 предмета',
     category: 'Декор',
     subcategory: 'Декор',
     price: 9600,
