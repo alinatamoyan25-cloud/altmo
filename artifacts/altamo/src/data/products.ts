@@ -603,7 +603,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Для чая с домашним пирогом и разговоров, которые не хочется заканчивать.',
+    description: 'Для тех случаев, когда гости уже собираются уходить, но чай заваривают снова.',
     images: [fasanTeapotDetailPhoto, fasanTeapotPrimaryPhoto],
   },
   {
