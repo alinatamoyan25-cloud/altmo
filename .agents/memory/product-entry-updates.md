@@ -3,7 +3,11 @@ name: ALTAMO Product Entry Updates
 description: User's rules for product names, measurements, and prices.
 ---
 
-For ALTAMO catalog updates, change only the product type/name and the measurements the user provides. Do not invent missing measurements or modify prices; preserve other product fields unless the user explicitly requests a correction. Keep product descriptions as consistent prose and show measurements as separately named values in the characteristics.
+For ALTAMO catalog updates, change only fields the user provides or explicitly asks to correct. Do not invent missing measurements. For each newly added catalog item without a user-specified price, choose a random price from 3,000 to 50,000 ₽ inclusive. Use an explicitly provided price when available, and do not change prices on existing products unless the user asks. Keep product descriptions as consistent prose and show measurements as separately named values in the characteristics.
+
+**Why:** the user asked for random prices in this range for new catalog positions, while existing prices remain unchanged unless requested.
+
+**How to apply:** When adding a new product with no explicit price, select a random amount within the inclusive range. If the user supplied a price, use it instead; never retroactively change an existing product's price under this default.
 
 Only assign article numbers and stock quantities from a table when the product name/type and every listed identifying characteristic match an existing catalog item exactly. If a name or measurement differs, leave the item unassigned and ask the user; do not infer a match from approximate measurements or partial similarity.
 
@@ -56,7 +60,7 @@ Measurement fields by product type:
 
 **Why:** The user wants consistent, category-specific measurements in product characteristics and has said not to invent values they have not provided.
 
-**How to apply:** Add each available measurement as its own labeled characteristic with units (for example, “Диаметр блюдца — 14 см”). For tea pairs, coffee pairs, and trios, label the cup volume “Объём чашки” in product characteristics, but show only its bare value in the product-page summary line. In the short summary, show saucer diameter with the “Ø” symbol and no words; keep the full “Диаметр блюдец” or “Диаметр блюдца” label in characteristics. On catalog cards, show only the primary measurement value without its label. Keep descriptions in the existing collection/product prose style. If a required measurement is missing, leave it unset until the user provides it. Do not invent or modify prices.
+**How to apply:** Add each available measurement as its own labeled characteristic with units (for example, “Диаметр блюдца — 14 см”). For tea pairs, coffee pairs, and trios, label the cup volume “Объём чашки” in product characteristics, but show only its bare value in the product-page summary line. In the short summary, show saucer diameter with the “Ø” symbol and no words; keep the full “Диаметр блюдец” or “Диаметр блюдца” label in characteristics. On catalog cards, show only the primary measurement value without its label. Keep descriptions in the existing collection/product prose style. If a required measurement is missing, leave it unset until the user provides it. Apply the new-item price rule above; do not change existing prices unless asked.
 
 Catalog ordering follows the user's upload sequence. Manufacturer and other filters must preserve the relative order of the remaining products; only an explicitly selected price sort may reorder them.
 

@@ -294,6 +294,9 @@ import burgenlandMilkJug200DetailPhoto from '@assets/IMG_9985_1795916481803.jpeg
 import burgenlandMilkJug200AdditionalPhoto from '@assets/IMG_9990_1795916481803.jpeg';
 import burgenlandBowlSetPrimaryPhoto from '@assets/IMG_0117_1795916318682.png';
 import burgenlandBowlSetDetailPhoto from '@assets/IMG_0111_1795916318682.png';
+import burgenlandBowl13PrimaryPhoto from '@assets/IMG_0113_1795999329047.png';
+import burgenlandBowl13DetailPhoto from '@assets/IMG_0111_1795999329047.png';
+import burgenlandBowl13AdditionalPhoto from '@assets/IMG_0117_1795999329047.png';
 import burgenlandTeapot1LPrimaryPhoto from '@assets/IMG_0106_1795916170153.png';
 import burgenlandTeapot1LDetailPhoto from '@assets/IMG_0102_1795916240546.png';
 import burgenlandTeapot1LAdditionalPhoto from '@assets/IMG_0105_1795916240546.png';
@@ -459,7 +462,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажная фарфоровая рулетница с декором Burgenland.',
+    description: 'Изящное блюдо вытянутой формы, на котором особенно красиво смотрятся рулеты, миниатюрные десерты и лёгкие закуски.',
     images: [ovalPlatterPhoto, rouladeTrayDetailPhoto],
   },
   {
@@ -2851,6 +2854,26 @@ const products: Product[] = [
       { label: 'Состав набора', value: '6 пирожковых тарелок' },
     ],
     images: [burgenlandSetOf6PastryPlates16Photo],
+  },
+  {
+    id: '143',
+    name: 'Пиала · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    article: 'BV-006',
+    diameter: '13 см',
+    category: 'Посуда',
+    subcategory: 'Пиалы',
+    price: 3000,
+    material: 'Фарфор',
+    color: ['Синий', 'Молочный'],
+    collection: 'Burgenland',
+    country: 'Германия',
+    description: 'Винтажная фарфоровая пиала Villeroy & Boch из серии Burgenland.',
+    images: [
+      burgenlandBowl13PrimaryPhoto,
+      burgenlandBowl13DetailPhoto,
+      burgenlandBowl13AdditionalPhoto,
+    ],
   },
 ];
 
