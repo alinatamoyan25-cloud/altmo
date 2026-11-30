@@ -332,6 +332,9 @@ import villeroyBochAltMettlachLampShadePhoto from '@assets/посуда_151505_1
 import eggTrinketBoxPrimaryPhoto from '@assets/посуда_151573_1796019498927.jpeg';
 import eggTrinketBoxDetailPhoto from '@assets/посуда_151570_1796019498927.jpeg';
 import eggTrinketBoxOpenPhoto from '@assets/посуда_151576_1796020406393.jpeg';
+import enochWoodsEnglishSceneryTeaPairPrimaryPhoto from '@assets/посуда_151566_1796020580748.jpeg';
+import enochWoodsEnglishSceneryTeaPairDetailPhoto from '@assets/посуда_151563_1796020580748.jpeg';
+import enochWoodsEnglishSceneryTeaPairAdditionalPhoto from '@assets/посуда_151567_1796020580748.jpeg';
 
 export type Product = {
   id: string;
@@ -2971,6 +2974,27 @@ const products: Product[] = [
       eggTrinketBoxPrimaryPhoto,
       eggTrinketBoxDetailPhoto,
       eggTrinketBoxOpenPhoto,
+    ],
+  },
+  {
+    id: '148',
+    name: 'Чайная пара · English Scenery',
+    brand: 'Enoch Woods',
+    article: 'TP-020',
+    volume: '180 мл',
+    saucerDiameter: '15 см',
+    category: 'Посуда',
+    subcategory: 'Чайные пары',
+    price: 12400,
+    material: '',
+    color: [],
+    collection: 'English Scenery',
+    country: 'Англия',
+    description: 'Английская классика с живописным пейзажем в насыщенных кобальтовых оттенках. Маленький фрагмент старой Англии, который хочется оставить себе, а со временем — передать по наследству.',
+    images: [
+      enochWoodsEnglishSceneryTeaPairPrimaryPhoto,
+      enochWoodsEnglishSceneryTeaPairDetailPhoto,
+      enochWoodsEnglishSceneryTeaPairAdditionalPhoto,
     ],
   },
 ];
