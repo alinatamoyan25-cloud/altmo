@@ -323,6 +323,8 @@ import winterlingGoldRimSaladBowlDetailPhoto from '@assets/IMG_9757_179586375874
 import winterlingGoldRimDeepPlate24Photo from '@assets/IMG_9762_1795863951584.jpeg';
 import thomasIvoryArtDecoVasePrimaryPhoto from '@assets/посуда_151521_1796015975782.jpeg';
 import thomasIvoryArtDecoVaseDetailPhoto from '@assets/посуда_151523_1796015975782.jpeg';
+import randolffPhotoFramesPrimaryPhoto from '@assets/посуда_151525_1796016569360.jpeg';
+import randolffPhotoFramesDetailPhoto from '@assets/посуда_151524_1796016569360.jpeg';
 
 export type Product = {
   id: string;
@@ -2894,6 +2896,30 @@ const products: Product[] = [
     images: [
       thomasIvoryArtDecoVasePrimaryPhoto,
       thomasIvoryArtDecoVaseDetailPhoto,
+    ],
+  },
+  {
+    id: '145',
+    name: 'Набор рамок для фото',
+    brand: 'Randolff',
+    article: 'DEC-003',
+    category: 'Декор',
+    subcategory: 'Декор',
+    price: 9600,
+    material: 'Дерево',
+    color: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: 'Три овальные рамки в оттенке старого золота, напоминающий о традиции украшать дом портретами нескольких поколений семьи.',
+    customMeasurements: [
+      { label: 'Состав набора', value: '3 овальные рамки' },
+      { label: 'Маленькая рамка', value: '10 × 13 см' },
+      { label: 'Средняя рамка', value: '15 × 19 см' },
+      { label: 'Большая рамка', value: '16 × 21 см' },
+    ],
+    images: [
+      randolffPhotoFramesPrimaryPhoto,
+      randolffPhotoFramesDetailPhoto,
     ],
   },
 ];
