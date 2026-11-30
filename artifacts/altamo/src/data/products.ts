@@ -571,7 +571,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Фарфоровая кофейная пара с чашкой объёмом 150 мл — для подачи кофе к столу.',
+    description: 'Для первого кофе ещё в тишине дома или послеобеденной паузы с любимым десертом.',
     images: [fasanCoffeePairDetailPhoto, fasanCoffeePairPhoto, fasanCoffeePairLifestylePhoto],
   },
   {
@@ -1038,7 +1038,7 @@ const products: Product[] = [
     color: ['Белый', 'Зеленый'],
     collection: '',
     country: 'Германия',
-    description: 'Фарфоровая кофейная пара Hutschenreuther.',
+    description: 'Для первого кофе ещё в тишине дома или послеобеденной паузы с любимым десертом.',
     images: [
       hutschenreutherCoffeePairPrimaryPhoto,
       hutschenreutherCoffeePairDetailPhoto,
@@ -1135,7 +1135,7 @@ const products: Product[] = [
     color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
     collection: 'Romance',
     country: 'Германия',
-    description: 'Фарфоровая кофейная пара Rosenthal из серии Romance.',
+    description: 'Для первого кофе ещё в тишине дома или послеобеденной паузы с любимым десертом.',
     images: [rosenthalCoffeePairPhoto],
   },
   {
