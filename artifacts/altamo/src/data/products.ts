@@ -587,7 +587,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Трёхъярусная этажерка из фарфора и металла с уровнями 16, 21 и 25 см для изящной подачи десертов, фруктов и выпечки.',
+    description: 'Трёхъярусная этажерка для подачи изысканных десертов и миниатюрных закусок в традициях английского чаепития.',
     images: [fasanTieredStandPrimaryPhoto, fasanTieredStandDetailPhoto, fasanTieredStandAlternatePhoto],
   },
   {
