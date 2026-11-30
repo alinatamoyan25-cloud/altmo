@@ -509,7 +509,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажный фарфоровый кувшин с декором Burgenland.',
+    description: 'Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу.',
     images: [jugPhoto, milkJugDetailPhoto],
   },
   {
@@ -804,7 +804,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Фарфоровый молочник объёмом 150 мл для подачи молока или сливок к чаю и кофе.',
+    description: 'Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу.',
     images: [fasanMilkJug150PrimaryPhoto, fasanMilkJug150DetailPhoto, fasanMilkJug150LifestylePhoto],
   },
   {
@@ -819,7 +819,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Небольшой фарфоровый молочник объёмом 100 мл для подачи молока или сливок.',
+    description: 'Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу.',
     images: [fasanMilkJugPrimaryPhoto, fasanMilkJugDetailPhoto, fasanMilkJugLifestylePhoto],
   },
   {
@@ -1058,7 +1058,7 @@ const products: Product[] = [
     color: ['Белый', 'Зеленый'],
     collection: '',
     country: 'Германия',
-    description: 'Фарфоровый молочник Hutschenreuther.',
+    description: 'Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу.',
     images: [
       hutschenreutherMilkJugPrimaryPhoto,
       hutschenreutherMilkJugSetPhoto,
@@ -1255,7 +1255,7 @@ const products: Product[] = [
     color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
     collection: 'Romance',
     country: 'Германия',
-    description: 'Фарфоровый молочник Rosenthal из серии Romance.',
+    description: 'Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу.',
     images: [rosenthalMilkJugPrimaryPhoto, rosenthalMilkJugLifestylePhoto],
   },
   {
@@ -1382,7 +1382,7 @@ const products: Product[] = [
     color: ['Молочный', 'Золотой'],
     collection: 'Parzival',
     country: 'Германия',
-    description: 'Фарфоровый молочник Rosenthal из серии Parzival.',
+    description: 'Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу.',
     images: [
       rosenthalParzivalMilkJugPrimaryPhoto,
       rosenthalParzivalMilkJugDetailPhoto,
@@ -1547,7 +1547,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Maria White',
     country: 'Германия',
-    description: 'Фарфоровый молочник Rosenthal из серии Maria White.',
+    description: 'Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу.',
     images: [
       rosenthalMariaWhiteMilkJugPrimaryPhoto,
       rosenthalMariaWhiteMilkJugDetailPhoto,
@@ -2400,7 +2400,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: 'Blue Onion',
     country: 'Германия',
-    description: 'Фарфоровый молочник Hutschenreuther из серии Blue Onion.',
+    description: 'Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу.',
     images: [
       hutschenreutherBlueOnionMilkJugPrimaryPhoto,
       hutschenreutherBlueOnionMilkJugDetailPhoto,
@@ -2584,7 +2584,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажный фарфоровый молочник Villeroy & Boch из серии Burgenland.',
+    description: 'Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу.',
     images: [
       burgenlandMilkJug200PrimaryPhoto,
       burgenlandMilkJug200DetailPhoto,
@@ -2776,7 +2776,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажный фарфоровый молочник Villeroy & Boch из серии Burgenland.',
+    description: 'Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу.',
     images: [
       burgenlandMilkJug120PrimaryPhoto,
       burgenlandMilkJug120DetailPhoto,
