@@ -27,6 +27,12 @@ For milk jugs with a 400 ml volume, use this exact description unless the user p
 
 **How to apply:** Apply the description only to milk jugs whose volume is 400 ml, including future catalog entries. Keep the standard milk-jug copy for other volumes.
 
+For candlesticks, use one of these descriptions: “Фарфоровый подсвечник, одинаково уместный на накрытом к ужину столе и на комоде среди любимых вещей.” or “Фарфоровый подсвечник, которому найдётся место и на обеденном столе, и рядом с любимыми книгами.” Alternate them in catalog upload order unless the user specifies a particular one.
+
+**Why:** the user asked to use one of these two descriptions for candlesticks.
+
+**How to apply:** Use only these alternatives for products in the candlestick category; alternate for new listings unless the user asks for a specific phrase.
+
 Only assign article numbers and stock quantities from a table when the product name/type and every listed identifying characteristic match an existing catalog item exactly. If a name or measurement differs, leave the item unassigned and ask the user; do not infer a match from approximate measurements or partial similarity.
 
 **Why:** the user explicitly requires exact matches before assigning catalog articles and quantities.

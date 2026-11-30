@@ -634,7 +634,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Фарфоровый подсвечник высотой 11 см — изящная деталь сервировки для свечи.',
+    description: 'Фарфоровый подсвечник, одинаково уместный на накрытом к ужину столе и на комоде среди любимых вещей.',
     images: [fasanCandlestickPrimaryPhoto, fasanCandlestickDetailPhoto, fasanCandlestickAdditionalPhoto],
   },
   {
@@ -2300,7 +2300,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: 'Blue Onion',
     country: 'Германия',
-    description: 'Фарфоровый подсвечник Hutschenreuther из серии Blue Onion.',
+    description: 'Фарфоровый подсвечник, которому найдётся место и на обеденном столе, и рядом с любимыми книгами.',
     images: [
       hutschenreutherBlueOnionCandlestickPrimaryPhoto,
       hutschenreutherBlueOnionCandlestickDetailPhoto,
