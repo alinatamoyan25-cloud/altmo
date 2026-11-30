@@ -727,7 +727,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Идеальная форма для порционных десертов, особенно для клубники со свежими сливками.',
+    description: 'В такой пиале хочется подавать даже самые простые десерты — например, садовые ягоды со сливками.',
     images: [fasanBowlPrimaryPhoto, fasanBowlDetailPhoto, fasanBowlLifestylePhoto],
   },
   {
@@ -742,7 +742,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Идеальная форма для порционных десертов, особенно для клубники со свежими сливками.',
+    description: 'В такой пиале хочется подавать даже самые простые десерты — например, садовые ягоды со сливками.',
     images: [fasanSmallBowl12PrimaryPhoto, fasanSmallBowl12DetailPhoto, fasanSmallBowl12LifestylePhoto],
   },
   {
@@ -1607,7 +1607,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Maria White',
     country: 'Германия',
-    description: 'Идеальная форма для порционных десертов, особенно для клубники со свежими сливками.',
+    description: 'В такой пиале хочется подавать даже самые простые десерты — например, садовые ягоды со сливками.',
     images: [
       rosenthalMariaWhiteBowl15LifestylePhoto,
       rosenthalMariaWhiteBowl15DetailPhoto,
@@ -1762,7 +1762,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Maria White',
     country: 'Германия',
-    description: 'Идеальная форма для порционных десертов, особенно для клубники со свежими сливками.',
+    description: 'В такой пиале хочется подавать даже самые простые десерты — например, садовые ягоды со сливками.',
     images: [
       rosenthalMariaWhiteBowl15PrimaryPhoto,
       rosenthalMariaWhiteBowl15DetailPhoto,
@@ -2281,7 +2281,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: 'Blue Onion',
     country: 'Германия',
-    description: 'Идеальная форма для порционных десертов, особенно для клубники со свежими сливками.',
+    description: 'В такой пиале хочется подавать даже самые простые десерты — например, садовые ягоды со сливками.',
     images: [
       hutschenreutherBlueOnionBowlPrimaryPhoto,
       hutschenreutherBlueOnionBowlDetailPhoto,
@@ -2868,7 +2868,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Идеальная форма для порционных десертов, особенно для клубники со свежими сливками.',
+    description: 'В такой пиале хочется подавать даже самые простые десерты — например, садовые ягоды со сливками.',
     images: [
       burgenlandBowl13PrimaryPhoto,
       burgenlandBowl13DetailPhoto,
