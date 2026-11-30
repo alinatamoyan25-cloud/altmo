@@ -117,11 +117,11 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     if (b) setSelectedBrands([decodeURIComponent(b)]);
   }, []);
 
-  const allBrands    = [...new Set(publicProducts.map(p => p.brand))];
+  const allBrands    = [...new Set(publicProducts.map(p => p.brand))].filter(brand => Boolean(brand));
   const allCollections = [...new Set(publicProducts.map(p => p.collection))]
     .filter(collection => Boolean(collection) && collection !== 'Винтажная коллекция');
   const allMaterials = [...new Set(publicProducts.flatMap(p => p.material))]
-    .filter(material => material !== 'Фарфор и металл');
+    .filter(material => Boolean(material) && material !== 'Фарфор и металл');
   const allColors = [...new Set(publicProducts.flatMap(p => p.color.map(formatColorName)))];
   const allCountries = [...new Set(publicProducts.map(p => p.country))];
   const selectedCollectionDescription = selectedCollections.length === 1

@@ -329,6 +329,9 @@ import randolffPhotoFramesAdditionalPhoto from '@assets/посуда_151521_1796
 import villeroyBochAltMettlachLampPrimaryPhoto from '@assets/посуда_151507_1796018266948.jpeg';
 import villeroyBochAltMettlachLampDetailPhoto from '@assets/посуда_151504_1796018266949.jpeg';
 import villeroyBochAltMettlachLampShadePhoto from '@assets/посуда_151505_1796018266949.jpeg';
+import eggTrinketBoxPrimaryPhoto from '@assets/посуда_151573_1796019498927.jpeg';
+import eggTrinketBoxDetailPhoto from '@assets/посуда_151570_1796019498927.jpeg';
+import eggTrinketBoxOpenPhoto from '@assets/посуда_151576_1796020406393.jpeg';
 
 export type Product = {
   id: string;
@@ -2948,6 +2951,26 @@ const products: Product[] = [
       villeroyBochAltMettlachLampPrimaryPhoto,
       villeroyBochAltMettlachLampDetailPhoto,
       villeroyBochAltMettlachLampShadePhoto,
+    ],
+  },
+  {
+    id: '147',
+    name: 'Шкатулка',
+    brand: '',
+    article: 'BX-003',
+    height: '7 см',
+    category: 'Посуда',
+    subcategory: 'Шкатулки',
+    price: 10200,
+    material: '',
+    color: [],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      eggTrinketBoxPrimaryPhoto,
+      eggTrinketBoxDetailPhoto,
+      eggTrinketBoxOpenPhoto,
     ],
   },
 ];

@@ -163,9 +163,11 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
 
       <div className="flex flex-col gap-1 px-1">
-        <span className="text-[10px] uppercase tracking-[0.08em] opacity-70">
-          {cardBrand}
-        </span>
+        {cardBrand && (
+          <span className="text-[10px] uppercase tracking-[0.08em] opacity-70">
+            {cardBrand}
+          </span>
+        )}
         <Link href={`/product/${product.id}`}>
           <h3
             data-testid={`product-name-${product.id}`}
