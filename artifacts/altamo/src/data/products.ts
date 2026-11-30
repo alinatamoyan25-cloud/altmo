@@ -819,7 +819,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу.',
+    description: 'Миниатюрный молочник для тех, кто любит сам определять пропорции молока и кофе, не доверяя их даже бариста.',
     images: [fasanMilkJugPrimaryPhoto, fasanMilkJugDetailPhoto, fasanMilkJugLifestylePhoto],
   },
   {
