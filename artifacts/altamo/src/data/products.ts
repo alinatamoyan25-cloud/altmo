@@ -882,7 +882,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Фарфоровый кофейник высотой 10 см и объёмом 320 мл для подачи кофе к столу.',
+    description: 'Небольшой кофейник для утреннего кофе, за которым успеваешь прочитать несколько страниц вчера начатой книги.',
     images: [fasanCoffeePotPrimaryPhoto, fasanCoffeePotDetailPhoto],
   },
   {
