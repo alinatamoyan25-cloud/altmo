@@ -335,6 +335,9 @@ import eggTrinketBoxOpenPhoto from '@assets/посуда_151576_1796020406393.jp
 import enochWoodsEnglishSceneryTeaPairPrimaryPhoto from '@assets/посуда_151566_1796020580748.jpeg';
 import enochWoodsEnglishSceneryTeaPairDetailPhoto from '@assets/посуда_151563_1796020580748.jpeg';
 import enochWoodsEnglishSceneryTeaPairAdditionalPhoto from '@assets/посуда_151567_1796020580748.jpeg';
+import nachtmannCrystalBowlPrimaryPhoto from '@assets/посуда_151593_1796050886116.jpeg';
+import nachtmannCrystalBowlSetPhoto from '@assets/посуда_151595_1796050886116.jpeg';
+import nachtmannCrystalBowlDetailPhoto from '@assets/посуда_151598_1796050886116.jpeg';
 
 export type Product = {
   id: string;
@@ -344,6 +347,7 @@ export type Product = {
   volume?: string;
   height?: string;
   diameter?: string;
+  diameterLabel?: string;
   saucerDiameter?: string;
   length?: string;
   width?: string;
@@ -392,7 +396,7 @@ export function getProductMeasurements(product: Product) {
   const measurements = [
     { label: getVolumeLabel(product), value: product.volume },
     { label: 'Высота', value: product.height },
-    { label: 'Диаметр', value: product.diameter },
+    { label: product.diameterLabel ?? 'Диаметр', value: product.diameter },
     { label: product.subcategory === 'Трио' ? 'Диаметр блюдец' : 'Диаметр блюдца', value: product.saucerDiameter },
     { label: 'Длина', value: product.length },
     { label: 'Ширина', value: product.width },
@@ -2995,6 +2999,30 @@ const products: Product[] = [
       enochWoodsEnglishSceneryTeaPairPrimaryPhoto,
       enochWoodsEnglishSceneryTeaPairDetailPhoto,
       enochWoodsEnglishSceneryTeaPairAdditionalPhoto,
+    ],
+  },
+  {
+    id: '149',
+    name: 'Хрустальная чаша с подносом',
+    brand: 'Nachtmann',
+    article: 'SB-026',
+    diameter: '19 см',
+    diameterLabel: 'Диаметр чаши',
+    category: 'Посуда',
+    subcategory: 'Чаши',
+    price: 15500,
+    material: 'Хрусталь, посеребрение',
+    color: ['Прозрачный', 'Серебристый'],
+    collection: '',
+    country: 'Германия',
+    description: 'Гранёный хрусталь в обрамлении серебра — для красивой подачи блюд к званому ужину и свежих фруктов на каждый день.',
+    customMeasurements: [
+      { label: 'Диаметр подноса', value: '25 см' },
+    ],
+    images: [
+      nachtmannCrystalBowlPrimaryPhoto,
+      nachtmannCrystalBowlSetPhoto,
+      nachtmannCrystalBowlDetailPhoto,
     ],
   },
 ];
