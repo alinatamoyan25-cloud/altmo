@@ -326,6 +326,9 @@ import thomasIvoryArtDecoVaseDetailPhoto from '@assets/посуда_151523_17960
 import randolffPhotoFramesPrimaryPhoto from '@assets/посуда_151525_1796016569360.jpeg';
 import randolffPhotoFramesDetailPhoto from '@assets/посуда_151524_1796016569360.jpeg';
 import randolffPhotoFramesAdditionalPhoto from '@assets/посуда_151521_1796016569360.jpeg';
+import villeroyBochAltMettlachLampPrimaryPhoto from '@assets/посуда_151507_1796018266948.jpeg';
+import villeroyBochAltMettlachLampDetailPhoto from '@assets/посуда_151504_1796018266949.jpeg';
+import villeroyBochAltMettlachLampShadePhoto from '@assets/посуда_151505_1796018266949.jpeg';
 
 export type Product = {
   id: string;
@@ -2923,6 +2926,28 @@ const products: Product[] = [
       randolffPhotoFramesPrimaryPhoto,
       randolffPhotoFramesDetailPhoto,
       randolffPhotoFramesAdditionalPhoto,
+    ],
+  },
+  {
+    id: '146',
+    name: 'Настольная лампа · Alt-Mettlach',
+    brand: 'VILLEROY & BOCH',
+    article: 'DEC-010',
+    category: 'Декор',
+    subcategory: 'Декор',
+    price: 40300,
+    material: 'Глазурованная керамика, текстиль',
+    color: ['Молочный', 'Чёрный'],
+    collection: 'Alt-Mettlach',
+    country: 'Германия',
+    description: 'Исключительно редкий экземпляр коллекции Alt-Mettlach, который сегодня практически невозможно встретить в продаже. Керамическое основание украшено пейзажем в стилистике старинной гравюры, а текстильный абажур — изящной кружевной отделкой. Предмет для дома, в котором любят приглушённый свет и ценят красоту вещей с историей.',
+    customMeasurements: [
+      { label: 'Датировка основания', value: 'Предположительно 1950–1960-е годы' },
+    ],
+    images: [
+      villeroyBochAltMettlachLampPrimaryPhoto,
+      villeroyBochAltMettlachLampDetailPhoto,
+      villeroyBochAltMettlachLampShadePhoto,
     ],
   },
 ];
