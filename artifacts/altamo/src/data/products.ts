@@ -478,7 +478,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажная фарфоровая сахарница с крышкой и декором Burgenland.',
+    description: 'Для подачи сахара и небольших сладостей к чаю. Один из тех предметов, с которыми даже утренний кофе становится маленькой традицией.',
     images: [sugarBowlPhoto, sugarBowlDetailPhoto],
   },
   {
