@@ -789,7 +789,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Фарфоровое сервировочное блюдо 28 × 18 см для подачи выпечки, десертов и закусок.',
+    description: 'Классическая овальная форма для блюд, которые принято ставить в центр стола.',
     images: [fasanPlatterPrimaryPhoto, fasanPlatterDetailPhoto],
   },
   {
