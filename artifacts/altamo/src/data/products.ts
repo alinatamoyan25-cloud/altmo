@@ -695,7 +695,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Самая маленькая сахарница коллекции — для нескольких кусочков тростникового сахара к утреннему кофе.',
     images: [fasanSugarBowlPrimaryPhoto, fasanSugarBowlDetailPhoto, fasanSugarBowlAdditionalPhoto],
   },
   {
