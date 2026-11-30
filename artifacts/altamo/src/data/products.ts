@@ -758,7 +758,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Фарфоровый чайник высотой 15 см и объёмом 1,1 л для подачи чая за общим столом.',
+    description: 'Вместительный чайник округлой формы, в котором можно заварить любимый чай на весь вечер.',
     images: [fasanSmallTeapotPrimaryPhoto, fasanSmallTeapotDetailPhoto],
   },
   {
