@@ -712,7 +712,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Фарфоровая маслёнка 15 × 12 см и высотой 7 см для аккуратной подачи сливочного масла к завтраку.',
+    description: 'Редкий предмет коллекции Fasan, в котором сливочное масло подают к ещё тёплому хлебу.',
     images: [fasanButterDishPrimaryPhoto, fasanButterDishDetailPhoto, fasanButterDishLifestylePhoto],
   },
   {
