@@ -943,7 +943,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Просторный фарфоровый салатник 22 × 22 см для салатов и гарниров на общий стол.',
+    description: 'Большой квадратный салатник для семейных застолий, к которым начинают готовиться с самого утра.',
     images: [fasanSaladBowl22PrimaryPhoto, fasanSaladBowl22DetailPhoto, fasanSaladBowl22LifestylePhoto],
   },
   {
@@ -1743,7 +1743,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Maria White',
     country: 'Германия',
-    description: 'Фарфоровый салатник Rosenthal из серии Maria White.',
+    description: 'Большой квадратный салатник для семейных застолий, к которым начинают готовиться с самого утра.',
     images: [
       rosenthalMariaWhiteSaladBowl26PrimaryPhoto,
       rosenthalMariaWhiteSaladBowl26DetailPhoto,
