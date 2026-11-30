@@ -493,7 +493,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажная фарфоровая тарелка с декором Burgenland.',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
     images: [platePhoto, plateDetailPhoto, plateCloseupPhoto],
   },
   {
