@@ -897,7 +897,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Исключительно редкий предмет коллекции. Миниатюрная форма с выемкой для ложечки позволяет использовать её и как конфитюрницу.',
     images: [fasanSugarBowl100LifestylePhoto, fasanSugarBowl100DetailPhoto, fasanSugarBowl100PrimaryPhoto],
   },
   {
