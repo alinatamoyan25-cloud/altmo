@@ -118,3 +118,13 @@ test("order data stays escaped", () => {
   assert.ok(!html.includes("<script>"));
   assert.ok(html.includes("&lt;script&gt;"));
 });
+
+test("inline mail images accept safe Content-IDs, not arbitrary URI schemes", () => {
+  const data = { ...order, lines: [{ ...order.lines[0], imageUrl: "cid:product-1@altamo.test" }] };
+  const html = renderOrderEmailHtml("paid", data, "cid:logo@altamo.test");
+  assert.ok(html.includes('src="cid:logo@altamo.test"'));
+  assert.ok(html.includes('src="cid:product-1@altamo.test"'));
+  const unsafe = renderOrderEmailHtml("paid", { ...data, lines: [{ ...data.lines[0], imageUrl: "javascript:alert(1)" }] }, 'cid:logo"onerror="alert(1)');
+  assert.ok(!unsafe.includes('src="javascript:'));
+  assert.ok(!unsafe.includes('onerror='));
+});

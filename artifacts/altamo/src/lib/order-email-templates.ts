@@ -86,6 +86,8 @@ export function escapeEmailText(value: string): string {
 }
 
 function safeImageUrl(value: string): string {
+  // Mail transports may attach images inline instead of exposing a Preview URL.
+  if (/^cid:[a-z0-9][a-z0-9._@+-]*$/i.test(value.trim())) return escapeEmailText(value.trim());
   const escaped = escapeEmailText(value.trim());
   return /^(https?:\/\/|\/|data:image\/)/i.test(value.trim()) ? escaped : "";
 }
