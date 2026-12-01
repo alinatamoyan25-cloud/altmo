@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import products from "@/data/products";
 import logoBlack from "@assets/logo_black_nobg_1783694481163.webp";
+import { OrderEmailFrame } from "./order-email-frame";
 import {
   createPreviewOrderData,
   ORDER_EMAIL_TEMPLATES,
@@ -17,9 +18,18 @@ export function OrderEmailPreview() {
   const [viewport, setViewport] = useState<PreviewWidth>(() =>
     window.matchMedia("(max-width: 639px)").matches ? "mobile" : "desktop",
   );
-  const sampleOrder = useMemo(() => createPreviewOrderData(products), []);
+  const sampleOrder = useMemo(() => {
+    const order = createPreviewOrderData(products);
+    return {
+      ...order,
+      lines: order.lines.map(line => ({
+        ...line,
+        imageUrl: new URL(line.imageUrl, window.location.href).href,
+      })),
+    };
+  }, []);
   const html = useMemo(
-    () => renderOrderEmailHtml(selected, sampleOrder, logoBlack),
+    () => renderOrderEmailHtml(selected, sampleOrder, new URL(logoBlack, window.location.href).href),
     [selected, sampleOrder],
   );
   const template = ORDER_EMAIL_TEMPLATES[selected];
@@ -80,7 +90,14 @@ export function OrderEmailPreview() {
             <p className="mb-2 text-[10px] uppercase tracking-[0.17em] text-[#817969]">Данные для примера</p>
             <p className="font-mono text-xs text-[#504532]">№ {sampleOrder.orderNumber}</p>
             <p className="mt-1 text-xs text-[#817969]">Анна · {sampleOrder.lines.length} позиции</p>
-            <p className="mt-1 text-xs text-[#817969]">Сумма: {new Intl.NumberFormat("ru-RU").format(sampleOrder.totalPaid)} ₽</p>
+            <p className="mt-1 text-xs text-[#817969]">
+              Стоимость изделий: {new Intl.NumberFormat("ru-RU").format(
+                sampleOrder.lines.reduce((sum, line) => sum + line.unitPrice * line.quantity, 0),
+              )} ₽
+            </p>
+            <p className="mt-2 text-xs leading-5 text-[#817969]">
+              Доставка и оплаченная сумма в макете не заданы. В письме они подставляются из данных оформленного заказа.
+            </p>
           </div>
         </aside>
 
@@ -121,12 +138,9 @@ export function OrderEmailPreview() {
                   </span>
                   <span className="font-mono text-[9px] text-[#8a8274]">HTML email</span>
                 </div>
-                <iframe
+                <OrderEmailFrame
                   title={`Предпросмотр письма: ${template.label}`}
-                  data-testid="iframe-order-email"
-                  srcDoc={html}
-                  sandbox=""
-                  className="block h-[700px] w-full border-0 bg-[#eee9df]"
+                  html={html}
                 />
               </div>
             </div>
