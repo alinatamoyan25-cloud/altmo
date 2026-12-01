@@ -14,3 +14,4 @@
 - [Blue Burgenland Set Inventory](blue-burgenland-inventory.md) — SET-002 uses 6 × PL-025; SET-003 uses 6 × BV-006; 12 of each supports two sets.
 - [Дополнительные фото по запросу](photo-request-email.md) — отправлять заявку на info@altamo.store через SMTP Рег.ру после переноса; до настройки не показывать успешную отправку.
 - [Фото перед отправкой заказа](checkout-photo-request-option.md) — необязательный флажок по умолчанию выключен; сохранять выбор в заказе и показывать владелице.
+- [Preview routing](preview-routing.md) — проверять внешний mapping и артефакт вместе; локальный ответ не доказывает исправность мобильного Preview.
