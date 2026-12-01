@@ -369,6 +369,7 @@ import hildesheimerRoseDessertTongsPrimaryPhoto from '@assets/посуда_15162
 import hildesheimerRoseDessertTongsDetailPhoto from '@assets/посуда_151628_1796138914255.jpeg';
 import hildesheimerRoseDessertSpoonPrimaryPhoto from '@assets/посуда_151631_1796140536042.jpeg';
 import hildesheimerRoseDessertSpoonDetailPhoto from '@assets/посуда_151631_1_1796140536042.jpeg';
+import silverCakeServerPrimaryPhoto from '@assets/посуда_151625_1796140688872.jpeg';
 
 export type Product = {
   id: string;
@@ -3325,6 +3326,22 @@ const products: Product[] = [
       hildesheimerRoseDessertSpoonPrimaryPhoto,
       hildesheimerRoseDessertSpoonDetailPhoto,
     ],
+  },
+  {
+    id: '161',
+    name: 'Лопатка для торта',
+    brand: '',
+    article: 'VP-008',
+    length: '20 см',
+    category: 'Посуда',
+    subcategory: 'Лопатки',
+    price: 29892,
+    material: ['Посеребрение'],
+    color: [],
+    collection: '',
+    country: '',
+    description: 'Фигурная лопатка с декоративным орнаментом на ручке для тех случаев, когда десерт становится главным событием вечера.',
+    images: [silverCakeServerPrimaryPhoto],
   },
 ];
 
