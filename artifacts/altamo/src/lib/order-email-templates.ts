@@ -60,6 +60,14 @@ export const ORDER_EMAIL_TEMPLATES: Record<OrderEmailKind, OrderEmailTemplate> =
   },
 };
 
+/** Use this same subject in the SMTP header, HTML document and admin preview. */
+export function orderEmailSubject(kind: OrderEmailKind, orderNumber: string): string {
+  if (!orderNumber.trim() || /[\u0000-\u001f\u007f]/.test(orderNumber)) {
+    throw new Error("ORDER_EMAIL_INVALID_ORDER_NUMBER");
+  }
+  return `${ORDER_EMAIL_TEMPLATES[kind].subject} · № ${orderNumber.trim()}`;
+}
+
 const BODY_FONT = "'Forum','Palatino Linotype','Book Antiqua',Georgia,serif";
 const HEADING_FONT = "'Cormorant Garamond',Baskerville,'Palatino Linotype',Georgia,serif";
 // Forum has no lining-figure alternates. Use the branded Cormorant alternates
@@ -186,7 +194,7 @@ export function renderOrderEmailHtml(
   const paidDetails = kind === "paid"
     ? `<tr><td style="padding:0 0 18px;"><div class="email-secondary email-divider" style="padding:12px 0;border-bottom:1px solid #e4ded3;color:#6b6458;font-family:${BODY_FONT};font-size:14px;line-height:1.6;">Способ получения: <strong class="email-ink" style="color:#27241f;font-family:${HEADING_FONT};font-size:16px;font-weight:500;">${fulfilment}</strong></div></td></tr>
        <tr><td style="padding:0 0 14px;"><table class="email-copy" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="color:#625d53;font-family:${BODY_FONT};font-size:15px;line-height:1.5;">
-         <tr><td style="padding:0 8px 9px 0;">Стоимость изделий</td><td align="right" style="padding-bottom:9px;white-space:nowrap;">${money(itemsSubtotal)}</td></tr>
+         <tr><td style="padding:0 8px 9px 0;">Стоимость товаров</td><td align="right" style="padding-bottom:9px;white-space:nowrap;">${money(itemsSubtotal)}</td></tr>
          <tr><td style="padding:0 8px 16px 0;">Доставка</td><td align="right" style="padding-bottom:16px;">${deliveryLabel}</td></tr>
          <tr><td class="email-divider email-accent" style="padding:12px 8px 0 0;border-top:1px solid #e4ded3;color:#504532;font-weight:600;">Итого оплачено</td><td class="email-divider email-ink" align="right" style="padding-top:12px;border-top:1px solid #e4ded3;color:#27241f;font-family:${HEADING_FONT};font-size:28px;font-weight:500;white-space:nowrap;">${totalPaidLabel}</td></tr>
        </table></td></tr>`
@@ -200,9 +208,9 @@ export function renderOrderEmailHtml(
   <meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no" />
   <meta name="color-scheme" content="light dark" />
   <meta name="supported-color-schemes" content="light dark" />
-  <title>${escapeEmailText(template.subject)} · ALTAMO</title>
+  <title>${escapeEmailText(orderEmailSubject(kind, data.orderNumber))} · ALTAMO</title>
   <!--[if !mso]><!-->
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&amp;family=Forum&amp;display=swap&amp;subset=cyrillic,latin" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&amp;family=Forum&amp;display=swap&amp;subset=cyrillic,latin" rel="stylesheet" />
   <!--<![endif]-->
   <style>
     :root { color-scheme:light dark; supported-color-schemes:light dark; }
@@ -259,7 +267,7 @@ export function renderOrderEmailHtml(
             </td></tr>
           </table>
         </td></tr>
-        <tr><td class="email-slogan" align="center" style="padding:18px 24px;color:#746d60;font-family:${HEADING_FONT};font-size:16px;font-weight:500;line-height:1.5;">
+        <tr><td class="email-slogan" align="center" style="padding:14px 24px 18px;color:#746d60;font-family:${HEADING_FONT};font-size:13.6px;font-weight:300;font-style:italic;line-height:1.5;">
           Красота, пережившая время
         </td></tr>
       </table>

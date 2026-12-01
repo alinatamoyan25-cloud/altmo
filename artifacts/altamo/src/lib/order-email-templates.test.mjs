@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { createPreviewOrderData, renderOrderEmailHtml } from "./order-email-templates.ts";
+import { createPreviewOrderData, orderEmailSubject, renderOrderEmailHtml } from "./order-email-templates.ts";
 
 const order = {
   orderNumber: "ALT-240318",
@@ -100,8 +100,9 @@ test("all templates support transparent light/dark logos and an understated unbo
     assert.ok(html.includes('src="cid:logo-dark@altamo.test" width="128"'));
     const slogan = html.match(/<td class="email-slogan" align="center" style="([^"]*)">/);
     assert.ok(slogan);
-    assert.ok(slogan[1].includes("font-size:16px"));
-    assert.ok(slogan[1].includes("padding:18px 24px"));
+    assert.ok(slogan[1].includes("font-size:13.6px"));
+    assert.ok(slogan[1].includes("padding:14px 24px 18px"));
+    assert.ok(slogan[1].includes("font-weight:300;font-style:italic"));
     assert.ok(!slogan[1].includes("background"));
     assert.ok(slogan[1].includes("Cormorant Garamond"));
     assert.ok(html.includes('color:#d6c7af !important;'));
@@ -133,7 +134,7 @@ test("tracking is a real branded link and pickup mentions contacting the custome
 
 test("email HTML includes responsive sizing, branded font weights, fallbacks and uncropped images", () => {
   const html = renderOrderEmailHtml("paid", order, logo);
-  assert.ok(html.includes("fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500"));
+  assert.ok(html.includes("fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300"));
   assert.ok(html.includes("family=Forum"));
   assert.ok(html.includes("subset=cyrillic,latin"));
   assert.ok(html.includes("Palatino Linotype"));
@@ -143,6 +144,25 @@ test("email HTML includes responsive sizing, branded font weights, fallbacks and
   assert.match(html, /class="email-title"[^>]*font-weight:300/);
   assert.match(html, /src="\/photo.jpg" width="76"[^>]*height:auto/);
   assert.ok(html.includes("Красота, пережившая время"));
+});
+
+test("each subject includes the order number and rejects header-injection characters", () => {
+  for (const kind of ["paid", "shipped", "pickup"]) {
+    assert.ok(orderEmailSubject(kind, "ALT-240318").endsWith(" · № ALT-240318"));
+    assert.ok(renderOrderEmailHtml(kind, order, logo).includes(` · № ALT-240318 · ALTAMO</title>`));
+    for (const invalid of ["", "   ", "ALT-123\r\nBcc: another@example.test", "ALT-\u0000"]) {
+      assert.throws(() => orderEmailSubject(kind, invalid), /ORDER_EMAIL_INVALID_ORDER_NUMBER/);
+    }
+  }
+});
+
+test("the approved wording changes only the requested goods subtotal label", () => {
+  const paid = renderOrderEmailHtml("paid", order, logo);
+  assert.ok(paid.includes("Стоимость товаров"));
+  assert.ok(!paid.includes("Стоимость изделий"));
+  const shipped = renderOrderEmailHtml("shipped", order, logo);
+  assert.ok(shipped.includes("Выбранные вами редкости отправились к вам. Отследить их путешествие можно по номеру отправления ниже."));
+  assert.match(shipped, /<a[^>]+href="https:\/\/www.cdek.ru\/ru\/tracking\?order_id=145078126394"[^>]*>1450 7812 6394<\/a>/);
 });
 
 test("order data stays escaped", () => {

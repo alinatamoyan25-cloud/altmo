@@ -4,6 +4,7 @@ import { OrderEmailFrame } from "./order-email-frame";
 import {
   createPreviewOrderData,
   ORDER_EMAIL_TEMPLATES,
+  orderEmailSubject,
   renderOrderEmailHtml,
   type OrderEmailKind,
 } from "@/lib/order-email-templates";
@@ -40,6 +41,7 @@ export function OrderEmailPreview() {
     [selected, sampleOrder],
   );
   const template = ORDER_EMAIL_TEMPLATES[selected];
+  const subject = orderEmailSubject(selected, sampleOrder.orderNumber);
 
   return (
     <section data-testid="order-email-preview" className="-mx-4 min-w-0 overflow-hidden bg-[#f5f1e8] text-[#27241f] sm:mx-0">
@@ -98,7 +100,7 @@ export function OrderEmailPreview() {
             <p className="font-mono text-xs text-[#504532]">№ {sampleOrder.orderNumber}</p>
             <p className="mt-1 text-xs text-[#817969]">Анна · {sampleOrder.lines.length} позиции</p>
             <p className="mt-1 text-xs text-[#817969]">
-              Стоимость изделий: {new Intl.NumberFormat("ru-RU").format(
+              Стоимость товаров: {new Intl.NumberFormat("ru-RU").format(
                 sampleOrder.lines.reduce((sum, line) => sum + line.unitPrice * line.quantity, 0),
               )} ₽
             </p>
@@ -112,7 +114,7 @@ export function OrderEmailPreview() {
           <div className="mb-4 flex flex-col gap-3 px-4 pt-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:pt-6 lg:px-7 lg:pt-7">
             <div className="min-w-0">
               <p className="text-[10px] uppercase tracking-[0.17em] text-[#817969]">Тема письма</p>
-              <p data-testid="text-email-subject" className="mt-1 truncate text-sm text-[#403b33]">{template.subject}</p>
+              <p data-testid="text-email-subject" className="mt-1 truncate text-sm text-[#403b33]">{subject}</p>
             </div>
             <div className="flex shrink-0 border border-[#d5cdbf] bg-[#eee9df] p-1" role="group" aria-label="Ширина предпросмотра">
               <button

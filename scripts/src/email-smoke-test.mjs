@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { ORDER_EMAIL_TEMPLATES, renderOrderEmailHtml } from "../../artifacts/altamo/src/lib/order-email-templates.ts";
+import { ORDER_EMAIL_TEMPLATES, orderEmailSubject, renderOrderEmailHtml } from "../../artifacts/altamo/src/lib/order-email-templates.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const output = path.join(root, ".local/email-smoke-tests");
@@ -49,7 +49,7 @@ if (action !== "--verify") {
     const html = renderOrderEmailHtml(kind, data, "cid:logo@altamo.test", { darkLogoUrl: "cid:logo-dark@altamo.test" });
     writeFileSync(path.join(output, `${kind}.html`), html);
     return {
-      kind, subject: `[ТЕСТ ALTAMO — без реального заказа] ${template.subject}`,
+      kind, subject: `[ТЕСТ ALTAMO — без реального заказа] ${orderEmailSubject(kind, data.orderNumber)}`,
       html, text: [
         "Тест оформления ALTAMO. Реального заказа и платежа нет.",
         `№ ${data.orderNumber}`, template.heading, template.intro,
