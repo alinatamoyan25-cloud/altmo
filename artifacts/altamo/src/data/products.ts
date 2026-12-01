@@ -370,6 +370,7 @@ import hildesheimerRoseDessertTongsDetailPhoto from '@assets/посуда_151628
 import hildesheimerRoseDessertSpoonPrimaryPhoto from '@assets/посуда_151631_1796140536042.jpeg';
 import hildesheimerRoseDessertSpoonDetailPhoto from '@assets/посуда_151631_1_1796140536042.jpeg';
 import silverCakeServerPrimaryPhoto from '@assets/посуда_151625_1796140688872.jpeg';
+import hildesheimerRoseCakeServerPhoto from '@assets/посуда_151623_1796141385559.jpeg';
 
 export type Product = {
   id: string;
@@ -3342,6 +3343,23 @@ const products: Product[] = [
     country: '',
     description: 'Фигурная лопатка с декоративным орнаментом на ручке для тех случаев, когда десерт становится главным событием вечера.',
     images: [silverCakeServerPrimaryPhoto],
+  },
+  {
+    id: '162',
+    name: 'Лопатка для торта',
+    brand: '',
+    series: 'Hildesheimer Rose',
+    article: 'VP-002',
+    length: '21 см',
+    category: 'Посуда',
+    subcategory: 'Лопатки',
+    price: 10062,
+    material: ['Посеребрение 100'],
+    color: [],
+    collection: '',
+    country: '',
+    description: 'Украшенная знаменитыми хильдесхаймскими розами, эта посеребрённая лопатка создана для красивой подачи домашних тортов и пирогов.',
+    images: [hildesheimerRoseCakeServerPhoto],
   },
 ];
 
