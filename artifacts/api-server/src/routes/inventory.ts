@@ -443,7 +443,11 @@ router.post("/inventory/owner/orders/:orderId/complete", requireOwner, async (re
 });
 
 router.post("/inventory/checkout", async (req, res, next) => {
-  const { items, idempotencyKey } = req.body ?? {};
+  const { items, idempotencyKey, additionalPhotosRequested } = req.body ?? {};
+  if (additionalPhotosRequested !== undefined && typeof additionalPhotosRequested !== "boolean") {
+    res.status(400).json({ error: "Выбор дополнительных фотографий некорректен" });
+    return;
+  }
   if (
     !Array.isArray(items)
     || items.length === 0
@@ -460,6 +464,7 @@ router.post("/inventory/checkout", async (req, res, next) => {
     res.status(400).json({ error: "Состав заказа некорректен" });
     return;
   }
+  const includeAdditionalPhotos = additionalPhotosRequested === true;
 
   const requestKey = idempotencyKey ?? randomUUID();
   if (
@@ -491,6 +496,7 @@ router.post("/inventory/checkout", async (req, res, next) => {
           .from(inventoryOrderItems)
           .where(eq(inventoryOrderItems.orderId, existingOrder.id));
         const sameItems = existingItems.length === items.length
+          && existingOrder.additionalPhotosRequested === includeAdditionalPhotos
           && items.every((item: { productId: string; quantity: number }) =>
             existingItems.some((existing) =>
               existing.productId === item.productId && existing.quantity === item.quantity,
@@ -540,6 +546,7 @@ router.post("/inventory/checkout", async (req, res, next) => {
           id: randomUUID(),
           idempotencyKey: requestKey,
           status: "reserved",
+          additionalPhotosRequested: includeAdditionalPhotos,
         })
         .returning({ id: inventoryOrders.id });
       await tx.insert(inventoryOrderItems).values(

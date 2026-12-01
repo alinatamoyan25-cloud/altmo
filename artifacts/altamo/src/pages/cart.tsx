@@ -5,6 +5,7 @@ import products from '@/data/products';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Link } from 'wouter';
 import { Trash2, Plus, Minus, ArrowRight } from 'lucide-react';
 import { useInventory } from '@/hooks/use-inventory';
@@ -16,6 +17,7 @@ export default function Cart() {
   const [checkoutError, setCheckoutError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [orderId, setOrderId] = useState('');
+  const [additionalPhotosRequested, setAdditionalPhotosRequested] = useState(false);
   const idempotencyKey = useRef<string | null>(null);
 
   useEffect(() => {
@@ -49,6 +51,7 @@ export default function Cart() {
         body: JSON.stringify({
           items: cartItems.map(item => ({ productId: item.id, quantity: item.quantity })),
           idempotencyKey: idempotencyKey.current,
+          additionalPhotosRequested,
         }),
       });
       const result = await response.json().catch(() => ({}));
@@ -57,6 +60,7 @@ export default function Cart() {
       }
       setOrderId(typeof result.orderId === 'string' ? result.orderId : '');
       clearCart();
+      setAdditionalPhotosRequested(false);
       await refreshInventory();
       setStep('success');
     } catch (error) {
@@ -264,6 +268,30 @@ export default function Cart() {
                     <span>{formatPrice(total)}</span>
                   </div>
                 </div>
+
+                {step === 'checkout' && (
+                  <label
+                    htmlFor="additional-photos-requested"
+                    data-testid="label-additional-photos-request"
+                    className="mb-6 flex cursor-pointer items-start gap-3 border-t border-border pt-5"
+                  >
+                    <Checkbox
+                      id="additional-photos-requested"
+                      checked={additionalPhotosRequested}
+                      onCheckedChange={(checked) => setAdditionalPhotosRequested(checked === true)}
+                      data-testid="checkbox-additional-photos-request"
+                      className="mt-0.5"
+                    />
+                    <span className="space-y-1">
+                      <span className="block text-sm font-medium leading-snug">
+                        Получить дополнительные фотографии перед отправкой
+                      </span>
+                      <span className="block text-xs leading-relaxed text-muted-foreground">
+                        Мы свяжемся с вами после оформления заказа и направим подробные фотографии приобретённых изделий.
+                      </span>
+                    </span>
+                  </label>
+                )}
 
                 {step === 'cart' ? (
                   <Button 

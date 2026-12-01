@@ -12,6 +12,7 @@ type OrderItem = {
 type InventoryOrder = {
   id: string;
   status: "reserved" | "completed" | "cancelled";
+  additionalPhotosRequested: boolean;
   createdAt: string;
   items: OrderItem[];
 };
@@ -120,6 +121,14 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
                   </li>
                 ))}
               </ul>
+
+              <div
+                data-testid={`text-additional-photos-request-${order.id}`}
+                className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-border pt-3 text-sm"
+              >
+                <span className="text-muted-foreground">Дополнительные фотографии перед отправкой</span>
+                <span className="font-medium">{order.additionalPhotosRequested ? "Да" : "Нет"}</span>
+              </div>
 
               {order.status === "reserved" && (
                 <div className="mt-4 flex flex-wrap gap-2">

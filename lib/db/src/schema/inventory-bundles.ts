@@ -1,4 +1,4 @@
-import { check, index, integer, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import { boolean, check, index, integer, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 
 export const productBundleComponents = pgTable(
@@ -30,6 +30,7 @@ export const inventoryOrders = pgTable(
     id: uuid("id").primaryKey(),
     idempotencyKey: text("idempotency_key").notNull(),
     status: text("status").notNull().default("reserved"),
+    additionalPhotosRequested: boolean("additional_photos_requested").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     cancelledAt: timestamp("cancelled_at", { withTimezone: true }),
     completedAt: timestamp("completed_at", { withTimezone: true }),
