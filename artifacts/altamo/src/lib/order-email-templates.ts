@@ -70,7 +70,29 @@ const CLOSING_TEXT = "Если у вас возникнут вопросы, пр
 export type OrderEmailRenderOptions = {
   /** Only the administrative preview may display missing amounts as placeholders. */
   mode?: "customer" | "preview";
+  /** Matching transparent logo for clients supporting dark-mode CSS. */
+  darkLogoUrl?: string;
 };
+
+// Geometry and typography stay identical; only colors change in dark mode.
+const DARK_EMAIL_RULES: [string, string][] = [
+  [".email-page,.email-background", "background-color:#1d1c19 !important;"],
+  [".email-shell", "background-color:#272622 !important;"],
+  [".email-title,.email-number,.email-product-details,.email-product-price,.email-ink", "color:#f0ebe2 !important;"],
+  [".email-copy", "color:#d2cabe !important;"],
+  [".email-secondary,.email-status,.email-slogan,.email-preview-note", "color:#bdb5a6 !important;"],
+  [".email-accent,.email-tracking-link", "color:#d6c7af !important;"],
+  [".email-divider,.email-product-photo,.email-product-details,.email-product-price", "border-color:#4b473f !important;"],
+  [".email-tracking-panel", "background-color:#332f29 !important;border-color:#b9aa91 !important;"],
+  [".email-logo-light", "display:none !important;"],
+  [".email-logo-dark", "display:block !important;max-height:none !important;overflow:visible !important;"],
+];
+
+function darkEmailStyles(prefix = ""): string {
+  return DARK_EMAIL_RULES.map(([selectors, declarations]) =>
+    `${selectors.split(",").map(selector => `${prefix}${selector}`).join(",")} { ${declarations} }`,
+  ).join("\n");
+}
 
 export function escapeEmailText(value: string): string {
   return value.replace(/[&<>"']/g, character => {
@@ -113,7 +135,7 @@ function productRows(lines: OrderEmailLine[]): string {
         </td>
         <td class="email-product-details" style="padding:13px 10px;border-bottom:1px solid #e4ded3;vertical-align:top;color:#27241f;font-family:${BODY_FONT};font-size:16px;line-height:1.45;overflow-wrap:anywhere;">
           <strong class="email-product-name" style="font-family:${HEADING_FONT};font-size:18px;font-weight:500;">${name}</strong><br />
-          <span style="color:#6b6458;font-size:14px;">${money(line.unitPrice)} × ${qty}</span>
+          <span class="email-secondary" style="color:#6b6458;font-size:14px;">${money(line.unitPrice)} × ${qty}</span>
         </td>
         <td class="email-product-price" align="right" style="padding:13px 0;border-bottom:1px solid #e4ded3;vertical-align:top;white-space:nowrap;color:#27241f;font-family:${BODY_FONT};font-size:15px;line-height:1.5;">${money(lineTotal)}</td>
       </tr>`;
@@ -144,6 +166,12 @@ export function renderOrderEmailHtml(
   const customerName = escapeEmailText(data.customerName);
   const fulfilment = escapeEmailText(data.fulfilmentMethod);
   const logo = safeImageUrl(logoUrl);
+  const darkLogo = safeImageUrl(options.darkLogoUrl ?? "");
+  const logoImageStyle = "display:block;width:128px;height:auto;max-height:58px;object-fit:contain;border:0;";
+  const logoImages = logo
+    ? `<img${darkLogo ? ' class="email-logo-light"' : ""} src="${logo}" width="128" alt="ALTAMO" style="${logoImageStyle}" />
+       ${darkLogo ? `<!--[if !mso]><!--><div class="email-logo-dark" style="display:none;max-height:0;overflow:hidden;mso-hide:all;"><img src="${darkLogo}" width="128" alt="ALTAMO" style="${logoImageStyle}" /></div><!--<![endif]-->` : ""}`
+    : `<div class="email-ink" style="color:#27241f;font-family:Georgia,serif;font-size:24px;letter-spacing:5px;">ALTAMO</div>`;
   const itemsSubtotal = data.lines.reduce((sum, line) => sum + line.unitPrice * Math.max(0, Math.floor(line.quantity)), 0);
   const deliveryLabel = data.deliveryPayment === "separately"
     ? "Оплачивается отдельно"
@@ -153,14 +181,14 @@ export function renderOrderEmailHtml(
   const totalPaidLabel = data.totalPaid == null ? "—" : money(data.totalPaid);
   const trackingUrl = `https://www.cdek.ru/ru/tracking?order_id=${encodeURIComponent(data.trackingNumber?.replace(/\s+/g, "") ?? "")}`;
   const tracking = kind === "shipped" && data.trackingNumber?.trim()
-    ? `<tr><td style="padding:0 0 18px;"><div style="padding:13px 18px;background-color:#f3eee5;border-left:2px solid #504532;"><div style="margin-bottom:7px;color:#6b6458;font-family:${BODY_FONT};font-size:12px;letter-spacing:1.2px;text-transform:uppercase;">Номер отправления СДЭК</div><a class="email-figures" href="${escapeEmailText(trackingUrl)}" target="_blank" rel="noopener noreferrer" style="color:#504532 !important;text-decoration:none;${FIGURES_STYLE}font-size:20px;font-weight:500;letter-spacing:.4px;overflow-wrap:anywhere;">${escapeEmailText(data.trackingNumber.trim())}</a></div></td></tr>`
+    ? `<tr><td style="padding:0 0 18px;"><div class="email-tracking-panel" style="padding:13px 18px;background-color:#f3eee5;border-left:2px solid #504532;"><div class="email-secondary" style="margin-bottom:7px;color:#6b6458;font-family:${BODY_FONT};font-size:12px;letter-spacing:1.2px;text-transform:uppercase;">Номер отправления СДЭК</div><a class="email-figures email-tracking-link" href="${escapeEmailText(trackingUrl)}" target="_blank" rel="noopener noreferrer" style="color:#504532;text-decoration:none;${FIGURES_STYLE}font-size:20px;font-weight:500;letter-spacing:.4px;overflow-wrap:anywhere;">${escapeEmailText(data.trackingNumber.trim())}</a></div></td></tr>`
     : "";
   const paidDetails = kind === "paid"
-    ? `<tr><td style="padding:0 0 18px;"><div style="padding:12px 0;border-bottom:1px solid #e4ded3;color:#6b6458;font-family:${BODY_FONT};font-size:14px;line-height:1.6;">Способ получения: <strong style="color:#27241f;font-family:${HEADING_FONT};font-size:16px;font-weight:500;">${fulfilment}</strong></div></td></tr>
-       <tr><td style="padding:0 0 14px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="color:#625d53;font-family:${BODY_FONT};font-size:15px;line-height:1.5;">
+    ? `<tr><td style="padding:0 0 18px;"><div class="email-secondary email-divider" style="padding:12px 0;border-bottom:1px solid #e4ded3;color:#6b6458;font-family:${BODY_FONT};font-size:14px;line-height:1.6;">Способ получения: <strong class="email-ink" style="color:#27241f;font-family:${HEADING_FONT};font-size:16px;font-weight:500;">${fulfilment}</strong></div></td></tr>
+       <tr><td style="padding:0 0 14px;"><table class="email-copy" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="color:#625d53;font-family:${BODY_FONT};font-size:15px;line-height:1.5;">
          <tr><td style="padding:0 8px 9px 0;">Стоимость изделий</td><td align="right" style="padding-bottom:9px;white-space:nowrap;">${money(itemsSubtotal)}</td></tr>
          <tr><td style="padding:0 8px 16px 0;">Доставка</td><td align="right" style="padding-bottom:16px;">${deliveryLabel}</td></tr>
-         <tr><td style="padding:12px 8px 0 0;border-top:1px solid #e4ded3;color:#504532;font-weight:600;">Итого оплачено</td><td align="right" style="padding-top:12px;border-top:1px solid #e4ded3;color:#27241f;font-family:${HEADING_FONT};font-size:28px;font-weight:500;white-space:nowrap;">${totalPaidLabel}</td></tr>
+         <tr><td class="email-divider email-accent" style="padding:12px 8px 0 0;border-top:1px solid #e4ded3;color:#504532;font-weight:600;">Итого оплачено</td><td class="email-divider email-ink" align="right" style="padding-top:12px;border-top:1px solid #e4ded3;color:#27241f;font-family:${HEADING_FONT};font-size:28px;font-weight:500;white-space:nowrap;">${totalPaidLabel}</td></tr>
        </table></td></tr>`
     : "";
   return `<!doctype html>
@@ -170,12 +198,20 @@ export function renderOrderEmailHtml(
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="x-apple-disable-message-reformatting" />
   <meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="supported-color-schemes" content="light dark" />
   <title>${escapeEmailText(template.subject)} · ALTAMO</title>
   <!--[if !mso]><!-->
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&amp;family=Forum&amp;display=swap&amp;subset=cyrillic,latin" rel="stylesheet" />
   <!--<![endif]-->
   <style>
-    a[x-apple-data-detectors], #MessageViewBody a, u + #body a { color:inherit !important; text-decoration:none !important; }
+    :root { color-scheme:light dark; supported-color-schemes:light dark; }
+    a[x-apple-data-detectors]:not(.email-tracking-link), #MessageViewBody a:not(.email-tracking-link), u + #body a:not(.email-tracking-link) { color:inherit !important; text-decoration:none !important; }
+    .email-tracking-link { color:#504532 !important; text-decoration:none !important; }
+    @media (prefers-color-scheme:dark) {
+      ${darkEmailStyles()}
+    }
+    ${darkEmailStyles("[data-ogsc] ")}
     @media only screen and (max-width:640px) {
       .email-outer { padding:16px 12px !important; }
       .email-shell { width:100% !important; }
@@ -195,13 +231,13 @@ export function renderOrderEmailHtml(
   </style>
   <!--[if mso]><style>body,table,td,div,p,a,span { font-family:Georgia,'Times New Roman',serif !important; } .email-figures { font-family:'Times New Roman',Times,serif !important; }</style><![endif]-->
 </head>
-<body id="body" style="margin:0;padding:0;background-color:#eee9df;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#eee9df;">
+<body id="body" class="email-page" style="margin:0;padding:0;background-color:#eee9df;">
+  <table class="email-background" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#eee9df;">
     <tr><td class="email-outer" align="center" style="padding:24px 16px;">
       <!--[if mso]><table role="presentation" width="640" align="center" cellspacing="0" cellpadding="0" border="0"><tr><td><![endif]-->
       <table role="presentation" class="email-shell" width="640" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:640px;background-color:#fbf9f4;">
-        <tr><td class="email-pad" align="center" style="padding:23px 48px 18px;border-bottom:1px solid #e4ded3;">
-          ${logo ? `<img src="${logo}" width="128" alt="ALTAMO" style="display:block;width:128px;height:auto;max-height:58px;object-fit:contain;border:0;" />` : `<div style="color:#27241f;font-family:Georgia,serif;font-size:24px;letter-spacing:5px;">ALTAMO</div>`}
+        <tr><td class="email-pad email-divider" align="center" style="padding:23px 48px 18px;border-bottom:1px solid #e4ded3;">
+          ${logoImages}
         </td></tr>
         <tr><td class="email-pad" style="padding:32px 48px 13px;">
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:12px;">
@@ -211,24 +247,24 @@ export function renderOrderEmailHtml(
             </tr>
           </table>
           <div class="email-title" style="margin:0 0 12px;color:#27241f;font-family:${HEADING_FONT};font-size:38px;font-weight:300;line-height:1.08;">${escapeEmailText(template.heading)}</div>
-          <div style="color:#625d53;font-family:${BODY_FONT};font-size:16px;font-weight:400;line-height:1.55;">Здравствуйте, ${customerName}.<br />${escapeEmailText(template.intro)}</div>
+          <div class="email-copy" style="color:#625d53;font-family:${BODY_FONT};font-size:16px;font-weight:400;line-height:1.55;">Здравствуйте, ${customerName}.<br />${escapeEmailText(template.intro)}</div>
         </td></tr>
-        ${kind === "paid" ? `<tr><td class="email-pad" style="padding:4px 48px 0;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td colspan="3" style="padding:13px 0 5px;color:#504532;font-family:${BODY_FONT};font-size:12px;letter-spacing:1.2px;text-transform:uppercase;">Состав заказа</td></tr>${productRows(data.lines)}</table></td></tr>` : ""}
+        ${kind === "paid" ? `<tr><td class="email-pad" style="padding:4px 48px 0;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td class="email-accent" colspan="3" style="padding:13px 0 5px;color:#504532;font-family:${BODY_FONT};font-size:12px;letter-spacing:1.2px;text-transform:uppercase;">Состав заказа</td></tr>${productRows(data.lines)}</table></td></tr>` : ""}
         ${kind === "paid" ? `<tr><td class="email-pad" style="padding:12px 48px 0;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">${paidDetails}</table></td></tr>` : ""}
         <tr><td class="email-pad" style="padding:19px 48px 0;">
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
             ${tracking}
-            <tr><td style="padding:12px 0 27px;border-top:1px solid #e4ded3;color:#6b6458;font-family:${BODY_FONT};font-size:14px;line-height:1.55;">
+            <tr><td class="email-divider email-secondary" style="padding:12px 0 27px;border-top:1px solid #e4ded3;color:#6b6458;font-family:${BODY_FONT};font-size:14px;line-height:1.55;">
               ${CLOSING_TEXT}
             </td></tr>
           </table>
         </td></tr>
-        <tr><td align="center" style="padding:18px 24px;background-color:#27241f;color:#e9e3d8;font-family:${HEADING_FONT};font-size:20px;font-weight:500;line-height:1.5;">
+        <tr><td class="email-slogan" align="center" style="padding:18px 24px;color:#746d60;font-family:${HEADING_FONT};font-size:16px;font-weight:500;line-height:1.5;">
           Красота, пережившая время
         </td></tr>
       </table>
       <!--[if mso]></td></tr></table><![endif]-->
-      ${isPreview ? `<div style="padding-top:12px;color:#746d60;font-family:${BODY_FONT};font-size:12px;">Это демонстрационный макет письма</div>` : ""}
+      ${isPreview ? `<div class="email-preview-note" style="padding-top:12px;color:#746d60;font-family:${BODY_FONT};font-size:12px;">Это демонстрационный макет письма</div>` : ""}
     </td></tr>
   </table>
 </body>

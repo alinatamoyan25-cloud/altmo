@@ -29,6 +29,11 @@ delivery tariff. Subject lines and plain-text parts explicitly identify it as a
 test. HTML comes from the same production template renderer used in admin.
 Logo and photos use CID image attachments, not development URLs. ImageMagick
 creates email-only image derivatives; the original catalog assets are not changed.
+The two email-specific transparent logo assets are attached together. Supported
+clients select the light/dark version through the template's theme styles; the
+light version includes a paper-colored edge for readability when an email client
+forces a dark background but ignores logo switching. Original store logos are
+not replaced.
 
 ## Results and retries
 

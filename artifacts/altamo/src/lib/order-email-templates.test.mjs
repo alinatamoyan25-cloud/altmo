@@ -63,19 +63,51 @@ test("numeric styles distinguish the order reference from money and CDEK trackin
     assert.match(html, /class="email-number"[^>]*font-variant-numeric:oldstyle-nums;font-feature-settings:'onum' 1/);
     assert.ok(html.includes(".email-figures { font-family:'Times New Roman',Times,serif !important; }"));
     if (kind !== "pickup") {
-      assert.match(html, /class="email-figures"[^>]*font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'lnum' 1,'tnum' 1/);
+      assert.match(html, /class="email-figures[^"]*"[^>]*font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'lnum' 1,'tnum' 1/);
     }
   }
 });
 
 test("the fulfilment block keeps spacing but does not repeat the product divider", () => {
   const html = renderOrderEmailHtml("paid", order, logo);
-  const fulfilment = html.match(/<div style="([^"]*)">Способ получения:/);
+  const fulfilment = html.match(/<div class="email-secondary email-divider" style="([^"]*)">Способ получения:/);
   assert.ok(fulfilment);
   assert.ok(fulfilment[1].includes("padding:12px 0"));
   assert.ok(fulfilment[1].includes("border-bottom:1px solid #e4ded3"));
   assert.ok(!fulfilment[1].includes("border-top"));
   assert.ok(renderOrderEmailHtml("shipped", order, logo).includes("Отследить их путешествие можно по номеру отправления ниже."));
+});
+
+test("separate delivery wording is shown only for an explicit order instruction", () => {
+  for (const deliveryCost of [0, 783.45]) {
+    for (const deliveryPayment of [undefined, "with_order"]) {
+      const html = renderOrderEmailHtml("paid", { ...order, deliveryCost, deliveryPayment }, logo);
+      assert.ok(!html.includes("Оплачивается отдельно"));
+    }
+  }
+  const unknown = renderOrderEmailHtml("paid", { ...order, deliveryCost: null }, logo, { mode: "preview" });
+  assert.ok(!unknown.includes("Оплачивается отдельно"));
+});
+
+test("all templates support transparent light/dark logos and an understated unboxed slogan", () => {
+  for (const kind of ["paid", "shipped", "pickup"]) {
+    const html = renderOrderEmailHtml(kind, order, "cid:logo@altamo.test", { darkLogoUrl: "cid:logo-dark@altamo.test" });
+    assert.ok(html.includes('<meta name="color-scheme" content="light dark"'));
+    assert.ok(html.includes("@media (prefers-color-scheme:dark)"));
+    assert.ok(html.includes('[data-ogsc] .email-shell'));
+    assert.match(html, /class="email-logo-light" src="cid:logo@altamo.test" width="128"/);
+    assert.match(html, /class="email-logo-dark" style="display:none;max-height:0;overflow:hidden;mso-hide:all;"/);
+    assert.ok(html.includes('src="cid:logo-dark@altamo.test" width="128"'));
+    const slogan = html.match(/<td class="email-slogan" align="center" style="([^"]*)">/);
+    assert.ok(slogan);
+    assert.ok(slogan[1].includes("font-size:16px"));
+    assert.ok(slogan[1].includes("padding:18px 24px"));
+    assert.ok(!slogan[1].includes("background"));
+    assert.ok(slogan[1].includes("Cormorant Garamond"));
+    assert.ok(html.includes('color:#d6c7af !important;'));
+    assert.ok(html.includes('border-color:#4b473f !important;'));
+    assert.ok(html.includes("редкости") || kind === "pickup");
+  }
 });
 
 test("preview mode alone permits missing amounts without inventing payments", () => {

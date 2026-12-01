@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import products from "@/data/products";
-import logoBlack from "@assets/logo_black_nobg_1783694481163.webp";
 import { OrderEmailFrame } from "./order-email-frame";
 import {
   createPreviewOrderData,
@@ -29,7 +28,15 @@ export function OrderEmailPreview() {
     };
   }, []);
   const html = useMemo(
-    () => renderOrderEmailHtml(selected, sampleOrder, new URL(logoBlack, window.location.href).href, { mode: "preview" }),
+    () => renderOrderEmailHtml(
+      selected,
+      sampleOrder,
+      new URL(`${import.meta.env.BASE_URL}email-assets/logo-light.png`, window.location.href).href,
+      {
+        mode: "preview",
+        darkLogoUrl: new URL(`${import.meta.env.BASE_URL}email-assets/logo-dark.png`, window.location.href).href,
+      },
+    ),
     [selected, sampleOrder],
   );
   const template = ORDER_EMAIL_TEMPLATES[selected];

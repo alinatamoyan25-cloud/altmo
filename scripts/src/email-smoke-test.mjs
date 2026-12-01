@@ -20,7 +20,8 @@ const transport = path.join(root, "scripts/src/email-smoke-test.py");
 
 if (action !== "--verify") {
   const assets = [
-    { filename: "logo.png", source: "logo_black_nobg_1783694481163.webp", cid: "logo@altamo.test", width: "512x", subtype: "png" },
+    { filename: "logo.png", source: "../artifacts/altamo/public/email-assets/logo-light.png", cid: "logo@altamo.test", width: "512x", subtype: "png" },
+    { filename: "logo-dark.png", source: "../artifacts/altamo/public/email-assets/logo-dark.png", cid: "logo-dark@altamo.test", width: "512x", subtype: "png" },
     { filename: "product-1.jpg", source: "IMG_9057_1795204633081_3x4.jpeg", cid: "product-1@altamo.test", width: "456x", subtype: "jpeg" },
     { filename: "product-2.jpg", source: "IMG_9102_1795205280000_3x4.jpeg", cid: "product-2@altamo.test", width: "456x", subtype: "jpeg" },
   ].map(asset => {
@@ -45,7 +46,7 @@ if (action !== "--verify") {
   const messages = ["paid", "shipped", "pickup"].map(kind => {
     const template = ORDER_EMAIL_TEMPLATES[kind];
     const data = kind === "pickup" ? { ...fixture, fulfilmentMethod: "Самовывоз" } : fixture;
-    const html = renderOrderEmailHtml(kind, data, "cid:logo@altamo.test");
+    const html = renderOrderEmailHtml(kind, data, "cid:logo@altamo.test", { darkLogoUrl: "cid:logo-dark@altamo.test" });
     writeFileSync(path.join(output, `${kind}.html`), html);
     return {
       kind, subject: `[ТЕСТ ALTAMO — без реального заказа] ${template.subject}`,
@@ -57,7 +58,7 @@ if (action !== "--verify") {
         "Если у вас возникнут вопросы, просто ответьте на это письмо. Мы всегда рады помочь.",
         "Красота, пережившая время",
       ].filter(Boolean).join("\n\n"),
-      assets: kind === "paid" ? assets : assets.slice(0, 1),
+      assets: kind === "paid" ? assets : assets.slice(0, 2),
     };
   });
   writeFileSync(payloadPath, JSON.stringify(messages));
