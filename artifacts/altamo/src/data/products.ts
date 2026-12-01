@@ -361,6 +361,9 @@ import punchSetAdditionalPhoto from '@assets/посуда_151600_1796134867408.j
 import punchSetDetailPhoto from '@assets/посуда_151602_1796134867408.jpeg';
 import baroquePhotoFramesPrimaryPhoto from '@assets/посуда_151537_1796135554569.jpeg';
 import baroquePhotoFramesSetPhoto from '@assets/посуда_151533_1796135554569.jpeg';
+import crystalGobletsPrimaryPhoto from '@assets/посуда_151577_1796137013746.jpeg';
+import crystalGobletsDetailPhoto from '@assets/посуда_151579_1796137013746.jpeg';
+import crystalGobletsAdditionalPhoto from '@assets/посуда_151584_1796137013746.jpeg';
 
 export type Product = {
   id: string;
@@ -3226,6 +3229,30 @@ const products: Product[] = [
     images: [
       baroquePhotoFramesPrimaryPhoto,
       baroquePhotoFramesSetPhoto,
+    ],
+  },
+  {
+    id: '157',
+    name: 'Набор из 6 бокалов',
+    brand: '',
+    article: 'GL-001',
+    volume: '160 мл',
+    catalogHighlight: '6 предметов',
+    category: 'Посуда',
+    subcategory: 'Бокалы',
+    price: 5644,
+    material: 'Хрусталь',
+    color: ['Прозрачный'],
+    collection: '',
+    country: '',
+    description: 'Массивные хрустальные бокалы для тех вечеров, когда гости уже собирались уходить, но разговор оказался интереснее планов на завтра.',
+    customMeasurements: [
+      { label: 'Состав набора', value: '6 бокалов' },
+    ],
+    images: [
+      crystalGobletsPrimaryPhoto,
+      crystalGobletsDetailPhoto,
+      crystalGobletsAdditionalPhoto,
     ],
   },
 ];
