@@ -338,6 +338,12 @@ import enochWoodsEnglishSceneryTeaPairAdditionalPhoto from '@assets/посуда
 import nachtmannCrystalBowlPrimaryPhoto from '@assets/посуда_151593_1796050886116.jpeg';
 import nachtmannCrystalBowlSetPhoto from '@assets/посуда_151595_1796050886116.jpeg';
 import nachtmannCrystalBowlDetailPhoto from '@assets/посуда_151598_1796050886116.jpeg';
+import medalionFramesPrimaryPhoto from '@assets/посуда_151538_1796051358306.jpeg';
+import medalionFramesDetailPhoto from '@assets/посуда_151544_1796051358306.jpeg';
+import medalionFrameBabyPhoto from '@assets/посуда_151546_1796051358306.jpeg';
+import medalionFrameGirlPhoto from '@assets/посуда_151539_1796051358306.jpeg';
+import medalionFrameOfficerPhoto from '@assets/посуда_151542_1796051358306.jpeg';
+import medalionFrameLadyPhoto from '@assets/посуда_151540_1796051358306.jpeg';
 
 export type Product = {
   id: string;
@@ -3023,6 +3029,36 @@ const products: Product[] = [
       nachtmannCrystalBowlPrimaryPhoto,
       nachtmannCrystalBowlSetPhoto,
       nachtmannCrystalBowlDetailPhoto,
+    ],
+  },
+  {
+    id: '150',
+    name: 'Набор рамок-медальонов',
+    brand: '',
+    article: 'DEC-015',
+    catalogHighlight: '4 предмета',
+    category: 'Декор',
+    subcategory: 'Декор',
+    price: 11600,
+    material: 'Металл, позолота',
+    color: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: '4 предмета' },
+      { label: 'Рамка «Малыш»', value: 'Ø 5 см' },
+      { label: 'Рамка «Девушка»', value: '6 × 8 см' },
+      { label: 'Рамка «Офицер»', value: '4 × 6 см' },
+      { label: 'Рамка «Дама»', value: '4 × 6 см' },
+    ],
+    images: [
+      medalionFramesPrimaryPhoto,
+      medalionFramesDetailPhoto,
+      medalionFrameBabyPhoto,
+      medalionFrameGirlPhoto,
+      medalionFrameOfficerPhoto,
+      medalionFrameLadyPhoto,
     ],
   },
 ];
