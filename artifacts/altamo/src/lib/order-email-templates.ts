@@ -145,7 +145,8 @@ export function renderOrderEmailHtml(
   <title>${escapeEmailText(template.subject)} · ALTAMO</title>
   <style>
     a[x-apple-data-detectors], #MessageViewBody a, u + #body a { color:inherit !important; text-decoration:none !important; }
-    @media only screen and (max-width:600px) {
+    @media only screen and (max-width:640px) {
+      .email-outer { padding:16px 12px !important; }
       .email-shell { width:100% !important; }
       .email-pad { padding-left:22px !important; padding-right:22px !important; }
       .email-title { font-size:32px !important; line-height:1.08 !important; }
@@ -154,8 +155,9 @@ export function renderOrderEmailHtml(
 </head>
 <body id="body" style="margin:0;padding:0;background-color:#eee9df;">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#eee9df;">
-    <tr><td align="center" style="padding:30px 12px;">
-      <table role="presentation" class="email-shell" width="600" cellspacing="0" cellpadding="0" border="0" style="width:600px;max-width:100%;background-color:#fbf9f4;">
+    <tr><td class="email-outer" align="center" style="padding:30px 16px;">
+      <!--[if mso]><table role="presentation" width="640" align="center" cellspacing="0" cellpadding="0" border="0"><tr><td><![endif]-->
+      <table role="presentation" class="email-shell" width="640" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:640px;background-color:#fbf9f4;">
         <tr><td class="email-pad" align="center" style="padding:29px 48px 22px;border-bottom:1px solid #e4ded3;">
           ${logo ? `<img src="${logo}" width="128" alt="ALTAMO" style="display:block;width:128px;height:auto;max-height:58px;object-fit:contain;border:0;" />` : `<div style="color:#27241f;font-family:Georgia,serif;font-size:24px;letter-spacing:5px;">ALTAMO</div>`}
         </td></tr>
@@ -182,6 +184,7 @@ export function renderOrderEmailHtml(
           Красота, пережившая время
         </td></tr>
       </table>
+      <!--[if mso]></td></tr></table><![endif]-->
       <div style="padding-top:15px;color:#8a8478;font-family:Arial,sans-serif;font-size:10px;">Это демонстрационный макет письма</div>
     </td></tr>
   </table>
