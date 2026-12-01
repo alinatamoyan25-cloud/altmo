@@ -150,6 +150,12 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                     <span>{product.brand}</span>
                   </div>
                 )}
+                {product.series && (
+                  <div className="flex justify-between border-b border-border/50 pb-2">
+                    <span className="text-muted-foreground">Серия</span>
+                    <span>{product.series}</span>
+                  </div>
+                )}
                 {product.collection && (
                   <div className="flex justify-between border-b border-border/50 pb-2">
                     <span className="text-muted-foreground">Коллекция</span>

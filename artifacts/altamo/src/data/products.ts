@@ -356,23 +356,25 @@ import sieglBabyMedallionFrameDetailPhoto from '@assets/посуда_151543_1796
 import sieglLadyMedallionFramePrimaryPhoto from '@assets/посуда_151540_1796134318330.jpeg';
 import sieglLadyMedallionFramesSetPhoto from '@assets/посуда_151538_1796134318330.jpeg';
 import sieglLadyMedallionFramesDetailPhoto from '@assets/посуда_151544_1796134318330.jpeg';
-import punchSetPrimaryPhoto from '@assets/посуда_151608_1796134867408.jpeg';
-import punchSetAdditionalPhoto from '@assets/посуда_151600_1796134867408.jpeg';
+import punchSetWidePhoto from '@assets/посуда_151608_1796134867408.jpeg';
+import punchSetPrimaryPhoto from '@assets/посуда_151600_1796134867408.jpeg';
 import punchSetDetailPhoto from '@assets/посуда_151602_1796134867408.jpeg';
 import baroquePhotoFramesPrimaryPhoto from '@assets/посуда_151537_1796135554569.jpeg';
 import baroquePhotoFramesSetPhoto from '@assets/посуда_151533_1796135554569.jpeg';
-import crystalGobletsPrimaryPhoto from '@assets/посуда_151577_1796137013746.jpeg';
+import crystalGobletsWidePhoto from '@assets/посуда_151577_1796137013746.jpeg';
 import crystalGobletsDetailPhoto from '@assets/посуда_151579_1796137013746.jpeg';
-import crystalGobletsAdditionalPhoto from '@assets/посуда_151584_1796137013746.jpeg';
-import thomasIvoryMiniVasePrimaryPhoto from '@assets/посуда_151555_1796138431417.jpeg';
-import thomasIvoryMiniVaseDetailPhoto from '@assets/посуда_151558_1796138431417.jpeg';
+import crystalGobletsPrimaryPhoto from '@assets/посуда_151584_1796137013746.jpeg';
+import thomasIvoryMiniVasePrimaryPhoto from '@assets/посуда_151558_1796140002720.jpeg';
 import hildesheimerRoseDessertTongsPrimaryPhoto from '@assets/посуда_151626_1796138914255.jpeg';
 import hildesheimerRoseDessertTongsDetailPhoto from '@assets/посуда_151628_1796138914255.jpeg';
+import hildesheimerRoseDessertSpoonPrimaryPhoto from '@assets/посуда_151631_1796140536042.jpeg';
+import hildesheimerRoseDessertSpoonDetailPhoto from '@assets/посуда_151631_1_1796140536042.jpeg';
 
 export type Product = {
   id: string;
   name: string;
   brand: string;
+  series?: string;
   article?: string;
   volume?: string;
   height?: string;
@@ -416,6 +418,7 @@ export function getProductColors(product: Product): string[] {
 }
 
 export function getProductSeries(product: Product) {
+  if (product.series) return product.series;
   const seriesSeparator = ' · ';
   const seriesIndex = product.name.lastIndexOf(seriesSeparator);
   if (seriesIndex >= 0) return product.name.slice(seriesIndex + seriesSeparator.length);
@@ -1511,7 +1514,8 @@ const products: Product[] = [
   {
     id: '75',
     name: 'Чайник',
-    brand: 'Thomas Ivory',
+    brand: 'Thomas',
+    series: 'Ivory',
     article: 'TK-012',
     volume: '1.3 л',
     category: 'Посуда',
@@ -1567,7 +1571,8 @@ const products: Product[] = [
   {
     id: '74',
     name: 'Чайное трио',
-    brand: 'Thomas Ivory',
+    brand: 'Thomas',
+    series: 'Ivory',
     article: 'TT-001',
     volume: '180 мл',
     saucerDiameter: '15 / 20 см',
@@ -2946,7 +2951,8 @@ const products: Product[] = [
   {
     id: '144',
     name: 'Интерьерная ваза',
-    brand: 'Thomas Ivory',
+    brand: 'Thomas',
+    series: 'Ivory',
     article: 'VZ-007',
     height: '32 см',
     category: 'Декор',
@@ -3148,7 +3154,7 @@ const products: Product[] = [
   },
   {
     id: '153',
-    name: 'Фоторамка-медальон «Малыш»',
+    name: 'Фоторамка-медальон',
     brand: 'Siegl',
     article: 'DEC-011',
     diameter: '5 см',
@@ -3169,7 +3175,7 @@ const products: Product[] = [
   },
   {
     id: '154',
-    name: 'Фоторамка-медальон «Дама»',
+    name: 'Фоторамка-медальон',
     brand: 'Siegl',
     article: 'DEC-008',
     height: '6 см',
@@ -3207,7 +3213,7 @@ const products: Product[] = [
     ],
     images: [
       punchSetPrimaryPhoto,
-      punchSetAdditionalPhoto,
+      punchSetWidePhoto,
       punchSetDetailPhoto,
     ],
   },
@@ -3254,14 +3260,15 @@ const products: Product[] = [
     ],
     images: [
       crystalGobletsPrimaryPhoto,
+      crystalGobletsWidePhoto,
       crystalGobletsDetailPhoto,
-      crystalGobletsAdditionalPhoto,
     ],
   },
   {
     id: '158',
     name: 'Ваза',
-    brand: 'Thomas Ivory',
+    brand: 'Thomas',
+    series: 'Ivory',
     article: 'VZ-020',
     height: '10 см',
     diameter: '5 см',
@@ -3277,13 +3284,13 @@ const products: Product[] = [
     description: 'Всего 10 см в высоту — очаровательная миниатюра легендарной мануфактуры Thomas Ivory для первого весеннего букета фиалок.',
     images: [
       thomasIvoryMiniVasePrimaryPhoto,
-      thomasIvoryMiniVaseDetailPhoto,
     ],
   },
   {
     id: '159',
     name: 'Щипцы для десертов',
     brand: '',
+    series: 'Hildesheimer Rose',
     article: 'VP-003',
     length: '16 см',
     category: 'Посуда',
@@ -3291,12 +3298,32 @@ const products: Product[] = [
     price: 14632,
     material: ['Посеребрение 100'],
     color: [],
-    collection: 'Hildesheimer Rose',
+    collection: '',
     country: 'Германия',
     description: 'Винтажные кондитерские щипцы с декоративными розами — для подачи миниатюрных пирожных в лучших традициях европейского чаепития.',
     images: [
       hildesheimerRoseDessertTongsPrimaryPhoto,
       hildesheimerRoseDessertTongsDetailPhoto,
+    ],
+  },
+  {
+    id: '160',
+    name: 'Десертная ложка',
+    brand: '',
+    series: 'Hildesheimer Rose',
+    article: 'VP-004',
+    length: '15 см',
+    category: 'Посуда',
+    subcategory: 'Ложки',
+    price: 43537,
+    material: ['Нержавеющая сталь 18/8'],
+    color: [],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      hildesheimerRoseDessertSpoonPrimaryPhoto,
+      hildesheimerRoseDessertSpoonDetailPhoto,
     ],
   },
 ];

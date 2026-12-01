@@ -103,3 +103,15 @@ When the user provides an ordered list of replacement product names and uploads 
 **Why:** The user clarified that they upload the products in the sequence that should determine which replacement name each product receives.
 
 **How to apply:** Preserve order across batches and use the product's visible details and images to verify identity before changing its name.
+
+For all Thomas Ivory items, store the manufacturer as “Thomas” and the series as “Ivory” separately.
+
+**Why:** the user asked to split Thomas Ivory into manufacturer Thomas and series Ivory for every matching product.
+
+**How to apply:** Update existing and future Thomas Ivory entries with `brand: Thomas` and `series: Ivory`; do not combine these values in the manufacturer field.
+
+Store a product's stated series separately from its collection, with the characteristic label “Серия”.
+
+**Why:** the user explicitly provides series names as distinct product attributes.
+
+**How to apply:** When the user gives a series, populate the `series` field and keep `collection` separate. Keep any manufacturer in `brand`.
