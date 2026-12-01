@@ -6,6 +6,7 @@ import { collectionDescriptions } from '@/data/collections';
 import { Button } from '@/components/ui/button';
 import { useShop } from '@/hooks/use-shop';
 import { useInventory } from '@/hooks/use-inventory';
+import { PhotoRequestDialog } from '@/components/photo-request-dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@/components/ui/tooltip';
 import { Heart } from 'lucide-react';
@@ -126,6 +127,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   <Heart className={`h-5 w-5 ${isWishlisted ? 'fill-primary text-primary' : ''}`} />
                 </Button>
               </div>
+              <PhotoRequestDialog product={product} productTitle={productTitle} />
             </div>
             {collectionDescription && (
               <section className="mb-10" aria-labelledby="product-collection-description-title">
