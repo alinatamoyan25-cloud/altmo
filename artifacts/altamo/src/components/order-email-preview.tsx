@@ -14,7 +14,9 @@ const templateOrder: OrderEmailKind[] = ["paid", "shipped", "pickup"];
 
 export function OrderEmailPreview() {
   const [selected, setSelected] = useState<OrderEmailKind>("paid");
-  const [viewport, setViewport] = useState<PreviewWidth>("desktop");
+  const [viewport, setViewport] = useState<PreviewWidth>(() =>
+    window.matchMedia("(max-width: 639px)").matches ? "mobile" : "desktop",
+  );
   const sampleOrder = useMemo(() => createPreviewOrderData(products), []);
   const html = useMemo(
     () => renderOrderEmailHtml(selected, sampleOrder, logoBlack),
@@ -23,7 +25,7 @@ export function OrderEmailPreview() {
   const template = ORDER_EMAIL_TEMPLATES[selected];
 
   return (
-    <section data-testid="order-email-preview" className="overflow-hidden border border-[#d5cdbf] bg-[#f5f1e8] text-[#27241f]">
+    <section data-testid="order-email-preview" className="min-w-0 max-w-full overflow-hidden border border-[#d5cdbf] bg-[#f5f1e8] text-[#27241f]">
       <div className="flex flex-col gap-5 border-b border-[#d5cdbf] px-5 py-5 sm:px-7 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-[#766e5f]">Коммуникация с покупателем</p>
@@ -38,8 +40,8 @@ export function OrderEmailPreview() {
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-[260px_minmax(0,1fr)]">
-        <aside className="border-b border-[#d5cdbf] p-4 sm:p-5 lg:border-b-0 lg:border-r">
+      <div className="grid min-w-0 grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)]">
+        <aside className="min-w-0 border-b border-[#d5cdbf] p-4 sm:p-5 lg:border-b-0 lg:border-r">
           <p className="mb-3 px-1 text-[10px] uppercase tracking-[0.17em] text-[#817969]">Сценарий письма</p>
           <div className="flex gap-2 overflow-x-auto pb-1 lg:flex-col">
             {templateOrder.map((kind, index) => {
@@ -110,12 +112,12 @@ export function OrderEmailPreview() {
             </div>
           </div>
 
-          <div className="overflow-auto border border-[#d5cdbf] bg-[#e9e4da] p-3 sm:p-5">
+          <div className="min-w-0 overflow-auto border border-[#d5cdbf] bg-[#e9e4da] p-3 sm:p-5">
             <div className={`mx-auto overflow-hidden bg-[#f7f4ed] shadow-[0_8px_28px_rgba(64,55,40,0.10)] transition-[width] duration-300 ${viewport === "mobile" ? "w-[375px] max-w-full" : "w-full max-w-[720px]"}`}>
               <div data-testid="email-preview-content" className="relative">
                 <div className="flex items-center justify-between border-b border-[#e3ddd2] bg-[#f1ede5] px-3 py-2">
                   <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#8a8274]">
-                    {viewport === "desktop" ? "600 px · desktop" : "375 px · mobile"}
+                    {viewport === "desktop" ? "Desktop" : "Mobile · до 375 px"}
                   </span>
                   <span className="font-mono text-[9px] text-[#8a8274]">HTML email</span>
                 </div>
@@ -125,7 +127,6 @@ export function OrderEmailPreview() {
                   srcDoc={html}
                   sandbox=""
                   className="block h-[700px] w-full border-0 bg-[#eee9df]"
-                  style={{ minWidth: viewport === "mobile" ? 320 : undefined }}
                 />
               </div>
             </div>
