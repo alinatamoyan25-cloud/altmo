@@ -115,7 +115,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     .filter(collection => Boolean(collection) && collection !== 'Винтажная коллекция');
   const allMaterials = [...new Set(publicProducts.flatMap(getProductMaterials))];
   const allColors = [...new Set(publicProducts.flatMap(getProductColors))];
-  const allCountries = [...new Set(publicProducts.map(p => p.country))];
+  const allCountries = [...new Set(publicProducts.map(p => p.country).filter(Boolean))];
   const selectedCollectionDescription = selectedCollections.length === 1
     ? collectionDescriptions[selectedCollections[0]]
     : undefined;

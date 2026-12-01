@@ -63,11 +63,17 @@ For Blue Onion products, use the user's uploaded table as the source for article
 
 **How to apply:** Match product type and all identifying characteristics against the table. Do not apply a row to an existing product unless it matches; retain unmatched rows for future Blue Onion product additions.
 
-Until the user says otherwise, set the country for every catalog product to “Германия”. Always list Villeroy & Boch, Rosenthal, and Hutschenreuther products as made in Germany.
+Unless the user explicitly provides a country, leave the product country unset. Do not infer Germany from the brand or previous catalog defaults. Keep existing country values unless the user asks to remove or change them.
 
-**Why:** the user asked for this catalog-wide rule.
+**Why:** the user asked not to include country information until she provides it.
 
-**How to apply:** Use “Германия” for all existing and future product country values, without an asterisk.
+**How to apply:** For new or updated products, set country only when the user provides it. When asked to omit it, leave the value blank and hide the country row and empty country filter option.
+
+For sets, show the item count the user provides on the catalog card before it is opened, using a value such as “8 предметов”. Keep that count consistent with the user's latest instruction.
+
+**Why:** the user asked for the stated number of set pieces to form the visible catalog characteristic.
+
+**How to apply:** Use the user's explicit set count as `catalogHighlight`; do not replace it with a count inferred from listed components.
 
 Measurement fields by product type:
 - Teapots: volume and height.

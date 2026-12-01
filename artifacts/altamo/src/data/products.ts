@@ -377,6 +377,7 @@ export type Product = {
   dimensions?: string;
   catalogHighlight?: string;
   customMeasurements?: { label: string; value: string }[];
+  materialDisplay?: string;
   category: string;
   subcategory: string;
   price: number | null;
@@ -3184,20 +3185,18 @@ const products: Product[] = [
     id: '155',
     name: 'Набор для пунша',
     brand: '',
-    catalogHighlight: '7 предметов',
+    catalogHighlight: '8 предметов',
     category: 'Посуда',
     subcategory: 'Наборы',
     price: 15500,
     material: ['Стекло', 'Акрил'],
+    materialDisplay: 'Стекло, акрил',
     color: ['Прозрачный'],
     collection: '',
-    country: 'Германия',
+    country: '',
     description: 'Крюшонница из гранёного стекла с шестью чашками и прозрачным половником из акрила — для домашних приёмов и особенных вечеров, когда хочется удивить гостей пуншем по собственному рецепту.',
     customMeasurements: [
-      { label: 'Состав набора', value: '7 предметов' },
-      { label: 'В комплекте', value: 'Крюшонница, 6 чашек и половник' },
-      { label: 'Крюшонница и 6 чашек', value: 'Стекло' },
-      { label: 'Половник', value: 'Акрил' },
+      { label: 'В комплекте', value: 'Крюкошница, 6 чашек, половник' },
     ],
     images: [
       punchSetPrimaryPhoto,

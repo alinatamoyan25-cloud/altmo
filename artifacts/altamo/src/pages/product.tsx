@@ -168,12 +168,19 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                     <span>{measurement.value}</span>
                   </div>
                 ))}
-                {getProductMaterials(product).map((material, index) => (
-                  <div key={`${material}-${index}`} className="flex justify-between border-b border-border/50 pb-2">
+                {product.materialDisplay ? (
+                  <div className="flex justify-between border-b border-border/50 pb-2">
                     <span className="text-muted-foreground">Материал</span>
-                    <span>{material}</span>
+                    <span>{product.materialDisplay}</span>
                   </div>
-                ))}
+                ) : (
+                  getProductMaterials(product).map((material, index) => (
+                    <div key={`${material}-${index}`} className="flex justify-between border-b border-border/50 pb-2">
+                      <span className="text-muted-foreground">Материал</span>
+                      <span>{material}</span>
+                    </div>
+                  ))
+                )}
                 {getProductColors(product).length > 0 && (
                   <div className="flex justify-between border-b border-border/50 pb-2">
                     <span className="text-muted-foreground">Цвет</span>
@@ -186,10 +193,12 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                     </div>
                   </div>
                 )}
-                <div className="flex justify-between border-b border-border/50 pb-2">
-                  <span className="text-muted-foreground">Страна</span>
-                  <span>{product.country}</span>
-                </div>
+                {product.country && (
+                  <div className="flex justify-between border-b border-border/50 pb-2">
+                    <span className="text-muted-foreground">Страна</span>
+                    <span>{product.country}</span>
+                  </div>
+                )}
                 {product.article && (
                   <div className="flex justify-between border-b border-border/50 pb-2">
                     <span className="text-muted-foreground">Артикул</span>
