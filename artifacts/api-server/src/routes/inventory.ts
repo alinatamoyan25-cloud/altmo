@@ -6,10 +6,17 @@ import {
   inventoryOrderAllocations,
   inventoryOrderItems,
   inventoryOrders,
+  orderEmailNotifications,
   productBundleComponents,
   productInventory,
 } from "@workspace/db";
 import { availableQuantity, bundleMapFromRows, expandOrderNeeds } from "../lib/stock";
+import {
+  notificationTypeForOrderStatus,
+  ownerOrderStatuses,
+  resolveOwnerOrderStatus,
+  type OwnerOrderStatus,
+} from "../lib/order-workflow";
 
 const router: IRouter = Router();
 const ownerCookieName = "altamo_owner_session";
@@ -348,7 +355,15 @@ router.get("/inventory/owner/orders", requireOwner, async (_req, res, next) => {
       : [];
     res.set("Cache-Control", "no-store").json({
       orders: orders.map((order) => ({
-        ...order,
+        id: order.id,
+        inventoryStatus: order.status,
+        orderStatus: resolveOwnerOrderStatus(
+          order.orderStatus as OwnerOrderStatus | null,
+          order.status as "reserved" | "completed" | "cancelled",
+        ),
+        trackingNumber: order.trackingNumber,
+        additionalPhotosRequested: order.additionalPhotosRequested,
+        createdAt: order.createdAt,
         items: items.filter((item) => item.orderId === order.id),
       })),
     });
@@ -357,7 +372,11 @@ router.get("/inventory/owner/orders", requireOwner, async (_req, res, next) => {
   }
 });
 
-async function transitionInventoryOrder(orderId: string, nextStatus: "completed" | "cancelled") {
+async function updateOwnerOrder(
+  orderId: string,
+  nextStatus: OwnerOrderStatus,
+  trackingNumber: string | null | undefined,
+) {
   return db.transaction(async (tx) => {
     await tx.execute(sql`SELECT pg_advisory_xact_lock(74192063)`);
     const [order] = await tx
@@ -366,9 +385,18 @@ async function transitionInventoryOrder(orderId: string, nextStatus: "completed"
       .where(eq(inventoryOrders.id, orderId))
       .limit(1);
     if (!order) throw new Error("ORDER_NOT_FOUND");
-    if (order.status !== "reserved") throw new Error("ORDER_NOT_RESERVED");
+    const currentStatus = resolveOwnerOrderStatus(
+      order.orderStatus as OwnerOrderStatus | null,
+      order.status as "reserved" | "completed" | "cancelled",
+    );
+    if (currentStatus === "cancelled" && nextStatus !== "cancelled") {
+      throw new Error("ORDER_CANCELLED_LOCKED");
+    }
 
-    if (nextStatus === "cancelled") {
+    let reservationStatus = order.status;
+    let cancelledAt = order.cancelledAt;
+    let completedAt = order.completedAt;
+    if (nextStatus === "cancelled" && order.status === "reserved") {
       const allocations = await tx
         .select()
         .from(inventoryOrderAllocations)
@@ -388,57 +416,129 @@ async function transitionInventoryOrder(orderId: string, nextStatus: "completed"
             },
           });
       }
+      reservationStatus = "cancelled";
+      cancelledAt = new Date();
+    } else if (nextStatus === "received" && order.status === "reserved") {
+      reservationStatus = "completed";
+      completedAt = new Date();
     }
 
-    const now = new Date();
     const [updated] = await tx
       .update(inventoryOrders)
-      .set(nextStatus === "cancelled"
-        ? { status: nextStatus, cancelledAt: now }
-        : { status: nextStatus, completedAt: now })
-      .where(and(
-        eq(inventoryOrders.id, orderId),
-        eq(inventoryOrders.status, "reserved"),
-      ))
+      .set({
+        orderStatus: nextStatus,
+        trackingNumber: trackingNumber === undefined ? order.trackingNumber : trackingNumber,
+        status: reservationStatus,
+        cancelledAt,
+        completedAt,
+      })
+      .where(eq(inventoryOrders.id, orderId))
       .returning();
-    if (!updated) throw new Error("ORDER_NOT_RESERVED");
+
+    if (currentStatus !== nextStatus) {
+      const notificationType = notificationTypeForOrderStatus(nextStatus);
+      if (notificationType) {
+        await tx
+          .insert(orderEmailNotifications)
+          .values({
+            id: randomUUID(),
+            orderId,
+            notificationType,
+            status: "prepared",
+          })
+          .onConflictDoNothing({
+            target: [orderEmailNotifications.orderId, orderEmailNotifications.notificationType],
+          });
+      }
+    }
+
+    if (!updated) throw new Error("ORDER_NOT_FOUND");
     return updated;
   });
 }
 
+function isOwnerOrderStatus(value: unknown): value is OwnerOrderStatus {
+  return typeof value === "string" && ownerOrderStatuses.includes(value as OwnerOrderStatus);
+}
+
+function writeOrderUpdateError(error: unknown, res: Parameters<RequestHandler>[1], next: Parameters<RequestHandler>[2]) {
+  if (error instanceof Error && error.message === "ORDER_NOT_FOUND") {
+    res.status(404).json({ error: "Заказ не найден" });
+    return;
+  }
+  if (error instanceof Error && error.message === "ORDER_CANCELLED_LOCKED") {
+    res.status(409).json({ error: "Отменённый заказ нельзя открыть повторно. Оформите новый заказ." });
+    return;
+  }
+  next(error);
+}
+
+router.patch("/inventory/owner/orders/:orderId", requireOwner, async (req, res, next) => {
+  const orderId = Array.isArray(req.params.orderId) ? req.params.orderId[0] : req.params.orderId;
+  const { orderStatus, trackingNumber } = req.body ?? {};
+  if (!isOwnerOrderStatus(orderStatus)) {
+    res.status(400).json({ error: "Выберите допустимый статус заказа" });
+    return;
+  }
+  if (
+    trackingNumber !== undefined
+    && trackingNumber !== null
+    && (
+      typeof trackingNumber !== "string"
+      || trackingNumber.trim().length > 80
+      || (trackingNumber.trim() !== "" && !/^[A-Za-z0-9 -]+$/.test(trackingNumber.trim()))
+    )
+  ) {
+    res.status(400).json({ error: "Трек-номер может содержать до 80 латинских букв, цифр, пробелов и дефисов" });
+    return;
+  }
+  const normalizedTrackingNumber = trackingNumber === undefined
+    ? undefined
+    : typeof trackingNumber === "string" && trackingNumber.trim()
+      ? trackingNumber.trim()
+      : null;
+  try {
+    const updated = await updateOwnerOrder(orderId, orderStatus, normalizedTrackingNumber);
+    const items = await db
+      .select()
+      .from(inventoryOrderItems)
+      .where(eq(inventoryOrderItems.orderId, orderId));
+    res.set("Cache-Control", "no-store").json({
+      order: {
+        id: updated.id,
+        inventoryStatus: updated.status,
+        orderStatus: resolveOwnerOrderStatus(
+          updated.orderStatus as OwnerOrderStatus | null,
+          updated.status as "reserved" | "completed" | "cancelled",
+        ),
+        trackingNumber: updated.trackingNumber,
+        additionalPhotosRequested: updated.additionalPhotosRequested,
+        createdAt: updated.createdAt,
+        items,
+      },
+    });
+  } catch (error) {
+    writeOrderUpdateError(error, res, next);
+  }
+});
+
 router.post("/inventory/owner/orders/:orderId/cancel", requireOwner, async (req, res, next) => {
   const orderId = Array.isArray(req.params.orderId) ? req.params.orderId[0] : req.params.orderId;
   try {
-    const order = await transitionInventoryOrder(orderId, "cancelled");
+    const order = await updateOwnerOrder(orderId, "cancelled", undefined);
     res.set("Cache-Control", "no-store").json({ order });
   } catch (error) {
-    if (error instanceof Error && error.message === "ORDER_NOT_FOUND") {
-      res.status(404).json({ error: "Заказ не найден" });
-      return;
-    }
-    if (error instanceof Error && error.message === "ORDER_NOT_RESERVED") {
-      res.status(409).json({ error: "Этот заказ уже завершён или отменён" });
-      return;
-    }
-    next(error);
+    writeOrderUpdateError(error, res, next);
   }
 });
 
 router.post("/inventory/owner/orders/:orderId/complete", requireOwner, async (req, res, next) => {
   const orderId = Array.isArray(req.params.orderId) ? req.params.orderId[0] : req.params.orderId;
   try {
-    const order = await transitionInventoryOrder(orderId, "completed");
+    const order = await updateOwnerOrder(orderId, "received", undefined);
     res.set("Cache-Control", "no-store").json({ order });
   } catch (error) {
-    if (error instanceof Error && error.message === "ORDER_NOT_FOUND") {
-      res.status(404).json({ error: "Заказ не найден" });
-      return;
-    }
-    if (error instanceof Error && error.message === "ORDER_NOT_RESERVED") {
-      res.status(409).json({ error: "Этот заказ уже завершён или отменён" });
-      return;
-    }
-    next(error);
+    writeOrderUpdateError(error, res, next);
   }
 });
 

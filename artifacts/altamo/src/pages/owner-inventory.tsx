@@ -8,6 +8,7 @@ import { useInventory } from "@/hooks/use-inventory";
 import { LogOut, Save } from "lucide-react";
 import { InventoryBundleManager, type BundleConfig } from "./inventory-bundle-manager";
 import { InventoryOrdersManager } from "./inventory-orders-manager";
+import { OrderEmailPreview } from "@/components/order-email-preview";
 
 type InventoryRow = {
   productId: string;
@@ -182,6 +183,9 @@ export default function OwnerInventory() {
               <TabsTrigger data-testid="tab-inventory-orders" value="orders" className="rounded-none border border-border data-[state=active]:bg-secondary">
                 Заказы
               </TabsTrigger>
+              <TabsTrigger data-testid="tab-inventory-email-templates" value="email-templates" className="rounded-none border border-border data-[state=active]:bg-secondary">
+                Письма
+              </TabsTrigger>
             </TabsList>
 
             <TabsContent value="stock">
@@ -337,6 +341,10 @@ export default function OwnerInventory() {
 
             <TabsContent value="orders">
               <InventoryOrdersManager products={products} onInventoryChanged={refreshInventoryData} />
+            </TabsContent>
+
+            <TabsContent value="email-templates">
+              <OrderEmailPreview />
             </TabsContent>
           </Tabs>
         )}

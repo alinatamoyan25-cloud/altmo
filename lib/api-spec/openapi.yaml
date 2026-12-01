@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: inventory
+    description: Owner inventory and order management
 paths:
   /healthz:
     get:
@@ -24,6 +26,53 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /inventory/owner/orders:
+    get:
+      operationId: getOwnerOrders
+      tags: [inventory]
+      summary: List owner orders
+      responses:
+        "200":
+          description: Orders for the authenticated owner
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OwnerOrdersResponse"
+        "401":
+          description: Owner authentication required
+  /inventory/owner/orders/{orderId}:
+    patch:
+      operationId: updateOwnerOrder
+      tags: [inventory]
+      summary: Update an order status and tracking number
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OwnerOrderUpdate"
+      responses:
+        "200":
+          description: Updated order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OwnerOrderResponse"
+        "400":
+          description: Invalid order status or tracking number
+        "401":
+          description: Owner authentication required
+        "404":
+          description: Order not found
+        "409":
+          description: Order cannot be moved from its current state
 components:
   schemas:
     HealthStatus:
@@ -33,4 +82,85 @@ components:
           type: string
       required:
         - status
+    OwnerOrderStatus:
+      type: string
+      enum:
+        - awaiting_payment
+        - paid
+        - preparing
+        - shipped
+        - ready_for_pickup
+        - received
+        - cancelled
+    OwnerOrderItem:
+      type: object
+      properties:
+        orderId:
+          type: string
+          format: uuid
+        productId:
+          type: string
+        quantity:
+          type: integer
+      required:
+        - orderId
+        - productId
+        - quantity
+    OwnerOrder:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        inventoryStatus:
+          type: string
+          enum: [reserved, completed, cancelled]
+        orderStatus:
+          $ref: "#/components/schemas/OwnerOrderStatus"
+        trackingNumber:
+          type: [string, "null"]
+        additionalPhotosRequested:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/OwnerOrderItem"
+      required:
+        - id
+        - inventoryStatus
+        - orderStatus
+        - trackingNumber
+        - additionalPhotosRequested
+        - createdAt
+        - items
+    OwnerOrdersResponse:
+      type: object
+      properties:
+        orders:
+          type: array
+          items:
+            $ref: "#/components/schemas/OwnerOrder"
+      required:
+        - orders
+    OwnerOrderUpdate:
+      type: object
+      properties:
+        orderStatus:
+          $ref: "#/components/schemas/OwnerOrderStatus"
+        trackingNumber:
+          type: [string, "null"]
+          maxLength: 80
+          pattern: "^[A-Za-z0-9 -]*$"
+      required:
+        - orderStatus
+    OwnerOrderResponse:
+      type: object
+      properties:
+        order:
+          $ref: "#/components/schemas/OwnerOrder"
+      required:
+        - order
 

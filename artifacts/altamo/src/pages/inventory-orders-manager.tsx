@@ -1,74 +1,93 @@
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import {
+  getGetOwnerOrdersQueryKey,
+  useGetOwnerOrders,
+  useUpdateOwnerOrder,
+  type OwnerOrder,
+  type OwnerOrderStatus,
+} from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import type { Product } from "@/data/products";
-import { Check, RotateCcw } from "lucide-react";
-
-type OrderItem = {
-  orderId: string;
-  productId: string;
-  quantity: number;
-};
-
-type InventoryOrder = {
-  id: string;
-  status: "reserved" | "completed" | "cancelled";
-  additionalPhotosRequested: boolean;
-  createdAt: string;
-  items: OrderItem[];
-};
 
 type Props = {
   products: Product[];
   onInventoryChanged: () => Promise<void>;
 };
 
-async function readResponse<T>(response: Response): Promise<T> {
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    throw new Error(typeof data.error === "string" ? data.error : "Не удалось выполнить запрос");
-  }
-  return data as T;
+const statusOptions: { value: OwnerOrderStatus; label: string }[] = [
+  { value: "awaiting_payment", label: "Ожидает оплаты" },
+  { value: "paid", label: "Оплачен" },
+  { value: "preparing", label: "В подготовке" },
+  { value: "shipped", label: "Отправлен" },
+  { value: "ready_for_pickup", label: "Готов к самовывозу" },
+  { value: "received", label: "Получен" },
+  { value: "cancelled", label: "Отменён" },
+];
+
+const notificationStatuses = new Set<OwnerOrderStatus>(["paid", "shipped", "ready_for_pickup"]);
+
+type OrderDraft = {
+  orderStatus: OwnerOrderStatus;
+  trackingNumber: string;
+};
+
+function readResponseError(error: unknown): string {
+  return error instanceof Error ? error.message : "Не удалось сохранить изменения заказа.";
 }
 
 export function InventoryOrdersManager({ products, onInventoryChanged }: Props) {
-  const [orders, setOrders] = useState<InventoryOrder[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [busyId, setBusyId] = useState<string | null>(null);
+  const queryClient = useQueryClient();
+  const ordersQuery = useGetOwnerOrders();
+  const updateOrder = useUpdateOwnerOrder();
+  const [drafts, setDrafts] = useState<Record<string, OrderDraft>>({});
   const [message, setMessage] = useState("");
 
-  const loadOrders = useCallback(async () => {
-    const data = await readResponse<{ orders: InventoryOrder[] }>(await fetch("/api/inventory/owner/orders", {
-      credentials: "same-origin",
-      cache: "no-store",
-    }));
-    setOrders(data.orders);
-  }, []);
+  const orders = ordersQuery.data?.orders ?? [];
+  const draftFor = (order: OwnerOrder): OrderDraft => drafts[order.id] ?? {
+    orderStatus: order.orderStatus,
+    trackingNumber: order.trackingNumber ?? "",
+  };
 
-  useEffect(() => {
-    void loadOrders()
-      .catch((error) => setMessage(error instanceof Error ? error.message : "Не удалось загрузить заказы"))
-      .finally(() => setLoading(false));
-  }, [loadOrders]);
-
-  const updateStatus = async (order: InventoryOrder, action: "cancel" | "complete") => {
-    setBusyId(order.id);
+  const saveOrder = async (order: OwnerOrder) => {
+    const draft = draftFor(order);
     setMessage("");
     try {
-      await readResponse<{ order: InventoryOrder }>(await fetch(
-        `/api/inventory/owner/orders/${encodeURIComponent(order.id)}/${action}`,
-        {
-          method: "POST",
-          credentials: "same-origin",
+      await updateOrder.mutateAsync({
+        orderId: order.id,
+        data: {
+          orderStatus: draft.orderStatus,
+          trackingNumber: draft.trackingNumber.trim() || null,
         },
-      ));
-      await Promise.all([loadOrders(), onInventoryChanged()]);
-      setMessage(action === "cancel"
-        ? "Заказ отменён, зарезервированные остатки восстановлены."
-        : "Заказ отмечен завершённым.");
+      });
+      await queryClient.invalidateQueries({ queryKey: getGetOwnerOrdersQueryKey() });
+
+      const inventoryChanged = order.inventoryStatus === "reserved"
+        && (draft.orderStatus === "cancelled" || draft.orderStatus === "received");
+      if (inventoryChanged) {
+        try {
+          await onInventoryChanged();
+        } catch {
+          setMessage("Статус сохранён, но обновить отображение остатков не удалось.");
+          return;
+        }
+      }
+
+      setDrafts((current) => {
+        const next = { ...current };
+        delete next[order.id];
+        return next;
+      });
+      if (draft.orderStatus === "cancelled" && order.inventoryStatus === "reserved") {
+        setMessage("Заказ отменён. Зарезервированные остатки возвращены.");
+      } else if (notificationStatuses.has(draft.orderStatus) && order.orderStatus !== draft.orderStatus) {
+        setMessage("Статус сохранён. Уведомление подготовлено, фактическая отправка пока не подключена.");
+      } else {
+        setMessage("Изменения заказа сохранены.");
+      }
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Не удалось изменить статус заказа.");
-    } finally {
-      setBusyId(null);
+      setMessage(readResponseError(error));
     }
   };
 
@@ -78,85 +97,132 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
     return `${product.article ? `${product.article} · ` : ""}${product.name}`;
   };
 
-  if (loading) {
+  if (ordersQuery.isLoading) {
     return <p className="text-sm text-muted-foreground">Загружаем заказы…</p>;
+  }
+
+  if (ordersQuery.isError) {
+    return (
+      <p role="status" data-testid="status-inventory-orders" className="text-sm text-destructive">
+        {readResponseError(ordersQuery.error)}
+      </p>
+    );
   }
 
   return (
     <section className="space-y-5">
-      <p className="text-sm text-muted-foreground">
-        При оформлении заказа остатки сразу резервируются. Отмена возвращает зарезервированные составляющие;
-        завершение оставляет списание.
+      <p className="max-w-3xl text-sm leading-6 text-muted-foreground">
+        Меняйте статус заказа вручную. При отмене зарезервированные товары возвращаются в остатки,
+        а для полученного заказа резерв фиксируется как списанный. Уведомления только подготавливаются —
+        почтовая отправка ещё не подключена.
       </p>
 
       {orders.length === 0 ? (
         <p className="border-y border-border py-8 text-sm text-muted-foreground">Заказов пока нет.</p>
       ) : (
         <div className="divide-y divide-border border-y border-border">
-          {orders.map((order) => (
-            <article key={order.id} data-testid={`card-inventory-order-${order.id}`} className="py-5">
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <p className="font-medium">Заказ {order.id.slice(0, 8).toUpperCase()}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {new Date(order.createdAt).toLocaleString("ru-RU")}
+          {orders.map((order) => {
+            const draft = draftFor(order);
+            const isSaving = updateOrder.isPending && updateOrder.variables?.orderId === order.id;
+            const isChanged = draft.orderStatus !== order.orderStatus
+              || draft.trackingNumber !== (order.trackingNumber ?? "");
+
+            return (
+              <article key={order.id} data-testid={`card-inventory-order-${order.id}`} className="py-5">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <p className="font-medium">Заказ {order.id.slice(0, 8).toUpperCase()}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {new Date(order.createdAt).toLocaleString("ru-RU")}
+                    </p>
+                  </div>
+                  <span
+                    data-testid={`status-inventory-order-${order.id}`}
+                    className="border border-border px-2 py-1 text-xs uppercase tracking-widest text-muted-foreground"
+                  >
+                    {statusOptions.find((item) => item.value === order.orderStatus)?.label}
+                  </span>
+                </div>
+
+                <ul className="mt-4 space-y-1 text-sm">
+                  {order.items.map((item) => (
+                    <li key={item.productId} data-testid={`text-inventory-order-item-${order.id}-${item.productId}`}>
+                      {productLabel(item.productId)} — {item.quantity} шт.
+                    </li>
+                  ))}
+                </ul>
+
+                <div
+                  data-testid={`text-additional-photos-request-${order.id}`}
+                  className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-border pt-3 text-sm"
+                >
+                  <span className="text-muted-foreground">Дополнительные фотографии перед отправкой</span>
+                  <span className="font-medium">{order.additionalPhotosRequested ? "Да" : "Нет"}</span>
+                </div>
+
+                <div className="mt-5 grid gap-4 border-t border-border pt-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end">
+                  <div>
+                    <label
+                      htmlFor={`order-status-${order.id}`}
+                      className="mb-2 block text-[10px] uppercase tracking-widest text-muted-foreground"
+                    >
+                      Статус заказа
+                    </label>
+                    <select
+                      id={`order-status-${order.id}`}
+                      data-testid={`select-order-status-${order.id}`}
+                      value={draft.orderStatus}
+                      disabled={order.orderStatus === "cancelled" || isSaving}
+                      onChange={(event) => setDrafts((current) => ({
+                        ...current,
+                        [order.id]: { ...draft, orderStatus: event.target.value as OwnerOrderStatus },
+                      }))}
+                      className="h-10 w-full rounded-none border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      {statusOptions.map((status) => (
+                        <option key={status.value} value={status.value}>{status.label}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor={`order-tracking-${order.id}`}
+                      className="mb-2 block text-[10px] uppercase tracking-widest text-muted-foreground"
+                    >
+                      Трек-номер СДЭК
+                    </label>
+                    <Input
+                      id={`order-tracking-${order.id}`}
+                      data-testid={`input-order-tracking-${order.id}`}
+                      value={draft.trackingNumber}
+                      maxLength={80}
+                      disabled={isSaving}
+                      onChange={(event) => setDrafts((current) => ({
+                        ...current,
+                        [order.id]: { ...draft, trackingNumber: event.target.value },
+                      }))}
+                      placeholder="Номер отправления"
+                      className="h-10 rounded-none"
+                    />
+                  </div>
+
+                  <Button
+                    data-testid={`button-save-order-${order.id}`}
+                    type="button"
+                    disabled={!isChanged || isSaving}
+                    onClick={() => void saveOrder(order)}
+                    className="h-10 rounded-none"
+                  >
+                    {isSaving ? "Сохраняем…" : "Сохранить"}
+                  </Button>
+                  <p className="text-xs leading-5 text-muted-foreground sm:col-span-2">
+                    Укажите номер только для отправлений СДЭК. Он будет включён в письмо об отправке, если заполнен.
                   </p>
                 </div>
-                <span
-                  data-testid={`status-inventory-order-${order.id}`}
-                  className="text-xs uppercase tracking-widest text-muted-foreground"
-                >
-                  {order.status === "reserved"
-                    ? "Зарезервирован"
-                    : order.status === "completed"
-                      ? "Завершён"
-                      : "Отменён"}
-                </span>
-              </div>
-
-              <ul className="mt-4 space-y-1 text-sm">
-                {order.items.map((item) => (
-                  <li key={item.productId} data-testid={`text-inventory-order-item-${order.id}-${item.productId}`}>
-                    {productLabel(item.productId)} — {item.quantity} шт.
-                  </li>
-                ))}
-              </ul>
-
-              <div
-                data-testid={`text-additional-photos-request-${order.id}`}
-                className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-border pt-3 text-sm"
-              >
-                <span className="text-muted-foreground">Дополнительные фотографии перед отправкой</span>
-                <span className="font-medium">{order.additionalPhotosRequested ? "Да" : "Нет"}</span>
-              </div>
-
-              {order.status === "reserved" && (
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <Button
-                    data-testid={`button-cancel-inventory-order-${order.id}`}
-                    type="button"
-                    variant="outline"
-                    disabled={busyId === order.id}
-                    onClick={() => void updateStatus(order, "cancel")}
-                    className="rounded-none"
-                  >
-                    <RotateCcw className="mr-2 h-4 w-4" />
-                    {busyId === order.id ? "Обновляем…" : "Отменить и вернуть остатки"}
-                  </Button>
-                  <Button
-                    data-testid={`button-complete-inventory-order-${order.id}`}
-                    type="button"
-                    disabled={busyId === order.id}
-                    onClick={() => void updateStatus(order, "complete")}
-                    className="rounded-none"
-                  >
-                    <Check className="mr-2 h-4 w-4" />
-                    Завершить
-                  </Button>
-                </div>
-              )}
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       )}
 

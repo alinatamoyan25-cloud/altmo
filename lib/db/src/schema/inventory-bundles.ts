@@ -30,6 +30,8 @@ export const inventoryOrders = pgTable(
     id: uuid("id").primaryKey(),
     idempotencyKey: text("idempotency_key").notNull(),
     status: text("status").notNull().default("reserved"),
+    orderStatus: text("order_status"),
+    trackingNumber: text("tracking_number"),
     additionalPhotosRequested: boolean("additional_photos_requested").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     cancelledAt: timestamp("cancelled_at", { withTimezone: true }),
@@ -58,6 +60,28 @@ export const inventoryOrderItems = pgTable(
       columns: [table.orderId, table.productId],
     }),
     check("inventory_order_items_quantity_positive", sql`${table.quantity} > 0`),
+  ],
+);
+
+export const orderEmailNotifications = pgTable(
+  "order_email_notifications",
+  {
+    id: uuid("id").primaryKey(),
+    orderId: uuid("order_id").notNull().references(() => inventoryOrders.id, { onDelete: "cascade" }),
+    notificationType: text("notification_type").notNull(),
+    status: text("status").notNull().default("prepared"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("order_email_notifications_order_type_uq").on(table.orderId, table.notificationType),
+    check(
+      "order_email_notifications_type_valid",
+      sql`${table.notificationType} IN ('paid_confirmation', 'shipped', 'pickup_ready')`,
+    ),
+    check(
+      "order_email_notifications_status_valid",
+      sql`${table.status} IN ('prepared', 'sent', 'failed')`,
+    ),
   ],
 );
 
