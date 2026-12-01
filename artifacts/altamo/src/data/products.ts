@@ -374,6 +374,8 @@ import hildesheimerRoseCakeServerPhoto from '@assets/посуда_151623_1796141
 import oilLampPrimaryPhoto from '@assets/посуда_151547_1796142035426.jpeg';
 import oilLampDetailPhoto from '@assets/посуда_151550_1796142035426.jpeg';
 import oilLampLifestylePhoto from '@assets/посуда_151548_1796142035426.jpeg';
+import photoFrameSetPrimaryPhoto from '@assets/посуда_151526_1796142405592.jpeg';
+import photoFrameSetDetailPhoto from '@assets/посуда_151527_1796142405592.jpeg';
 
 export type Product = {
   id: string;
@@ -3382,6 +3384,27 @@ const products: Product[] = [
       oilLampPrimaryPhoto,
       oilLampDetailPhoto,
       oilLampLifestylePhoto,
+    ],
+  },
+  {
+    id: '164',
+    name: 'Набор рамок для фото',
+    brand: '',
+    article: 'DEC-004',
+    catalogHighlight: '3 предмета',
+    height: '13 см',
+    width: '10 см',
+    category: 'Декор',
+    subcategory: 'Декор',
+    price: 46359,
+    material: 'Дерево',
+    color: ['Состаренное золото'],
+    collection: '',
+    country: 'Германия',
+    description: 'Тёплый оттенок состаренного золота и классическая овальная форма — красивое обрамление для личной истории в фотографиях.',
+    images: [
+      photoFrameSetPrimaryPhoto,
+      photoFrameSetDetailPhoto,
     ],
   },
 ];
