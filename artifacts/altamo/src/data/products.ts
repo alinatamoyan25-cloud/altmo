@@ -366,6 +366,8 @@ import crystalGobletsDetailPhoto from '@assets/посуда_151579_1796137013746
 import crystalGobletsAdditionalPhoto from '@assets/посуда_151584_1796137013746.jpeg';
 import thomasIvoryMiniVasePrimaryPhoto from '@assets/посуда_151555_1796138431417.jpeg';
 import thomasIvoryMiniVaseDetailPhoto from '@assets/посуда_151558_1796138431417.jpeg';
+import hildesheimerRoseDessertTongsPrimaryPhoto from '@assets/посуда_151626_1796138914255.jpeg';
+import hildesheimerRoseDessertTongsDetailPhoto from '@assets/посуда_151628_1796138914255.jpeg';
 
 export type Product = {
   id: string;
@@ -3276,6 +3278,25 @@ const products: Product[] = [
     images: [
       thomasIvoryMiniVasePrimaryPhoto,
       thomasIvoryMiniVaseDetailPhoto,
+    ],
+  },
+  {
+    id: '159',
+    name: 'Щипцы для десертов',
+    brand: '',
+    article: 'VP-003',
+    length: '16 см',
+    category: 'Посуда',
+    subcategory: 'Щипцы',
+    price: 14632,
+    material: ['Посеребрение 100'],
+    color: [],
+    collection: 'Hildesheimer Rose',
+    country: 'Германия',
+    description: 'Винтажные кондитерские щипцы с декоративными розами — для подачи миниатюрных пирожных в лучших традициях европейского чаепития.',
+    images: [
+      hildesheimerRoseDessertTongsPrimaryPhoto,
+      hildesheimerRoseDessertTongsDetailPhoto,
     ],
   },
 ];

@@ -22,7 +22,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const primaryMeasurement = getPrimaryProductMeasurement(product);
   const series = getProductSeries(product);
   const cardName = getProductDisplayName(product);
-  const cardBrand = series ? `${product.brand} · ${series}` : product.brand;
+  const cardBrand = series ? [product.brand, series].filter(Boolean).join(' · ') : product.brand;
 
   const formatPrice = (price: number) =>
     new Intl.NumberFormat('ru-RU', {

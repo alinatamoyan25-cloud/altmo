@@ -87,7 +87,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
           <div className="flex flex-col pt-8">
             {(product.brand || productSeries) && (
               <span className="uppercase tracking-[0.08em] text-xs text-muted-foreground mb-4">
-                {product.brand}{productSeries ? ` · ${productSeries}` : ''}
+                {[product.brand, productSeries].filter(Boolean).join(' · ')}
               </span>
             )}
             <h1 className="font-serif text-3xl md:text-5xl mb-6 leading-tight">{productTitle}</h1>
