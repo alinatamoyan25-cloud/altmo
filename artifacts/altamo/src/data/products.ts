@@ -344,6 +344,18 @@ import medalionFrameBabyPhoto from '@assets/посуда_151546_1796051358306.jp
 import medalionFrameGirlPhoto from '@assets/посуда_151539_1796051358306.jpeg';
 import medalionFrameOfficerPhoto from '@assets/посуда_151542_1796051358306.jpeg';
 import medalionFrameLadyPhoto from '@assets/посуда_151540_1796051358306.jpeg';
+import sieglMedallionFramePrimaryPhoto from '@assets/посуда_151539_1796133981012.jpeg';
+import sieglMedallionFrameDetailPhoto from '@assets/посуда_151544_1796133981012.jpeg';
+import sieglMedallionFrameSetPhoto from '@assets/посуда_151538_1796133981012.jpeg';
+import sieglSmallMedallionFrameOfficerPhoto from '@assets/посуда_151542_1796134056566.jpeg';
+import sieglSmallMedallionFrameSetPhoto from '@assets/посуда_151538_1796134056566.jpeg';
+import sieglBabyMedallionFramePackagedPhoto from '@assets/посуда_151546_1796134223559.jpeg';
+import sieglBabyMedallionFrameGroupPhoto from '@assets/посуда_151544_1796134223559.jpeg';
+import sieglBabyMedallionFramesSetPhoto from '@assets/посуда_151538_1796134223559.jpeg';
+import sieglBabyMedallionFrameDetailPhoto from '@assets/посуда_151543_1796134223559.jpeg';
+import sieglLadyMedallionFramePrimaryPhoto from '@assets/посуда_151540_1796134318330.jpeg';
+import sieglLadyMedallionFramesSetPhoto from '@assets/посуда_151538_1796134318330.jpeg';
+import sieglLadyMedallionFramesDetailPhoto from '@assets/посуда_151544_1796134318330.jpeg';
 
 export type Product = {
   id: string;
@@ -3078,6 +3090,89 @@ const products: Product[] = [
       medalionFrameGirlPhoto,
       medalionFrameOfficerPhoto,
       medalionFrameLadyPhoto,
+    ],
+  },
+  {
+    id: '151',
+    name: 'Фоторамка-медальон',
+    brand: 'Siegl',
+    article: 'DEC-006',
+    height: '8 см',
+    width: '6 см',
+    category: 'Декор',
+    subcategory: 'Декор',
+    price: 22500,
+    material: ['Металл', 'Позолота'],
+    color: ['Золотистый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      sieglMedallionFramePrimaryPhoto,
+      sieglMedallionFrameDetailPhoto,
+      sieglMedallionFrameSetPhoto,
+    ],
+  },
+  {
+    id: '152',
+    name: 'Фоторамка-медальон',
+    brand: 'Siegl',
+    article: 'DEC-009',
+    height: '5 см',
+    width: '4 см',
+    category: 'Декор',
+    subcategory: 'Декор',
+    price: 11100,
+    material: ['Металл', 'Позолота'],
+    color: ['Золотистый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      sieglSmallMedallionFrameOfficerPhoto,
+      sieglSmallMedallionFrameSetPhoto,
+    ],
+  },
+  {
+    id: '153',
+    name: 'Фоторамка-медальон «Малыш»',
+    brand: 'Siegl',
+    article: 'DEC-011',
+    diameter: '5 см',
+    category: 'Декор',
+    subcategory: 'Декор',
+    price: 13800,
+    material: ['Металл', 'Позолота'],
+    color: ['Золотистый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      sieglBabyMedallionFramePackagedPhoto,
+      sieglBabyMedallionFrameGroupPhoto,
+      sieglBabyMedallionFramesSetPhoto,
+      sieglBabyMedallionFrameDetailPhoto,
+    ],
+  },
+  {
+    id: '154',
+    name: 'Фоторамка-медальон «Дама»',
+    brand: 'Siegl',
+    article: 'DEC-008',
+    height: '6 см',
+    width: '4 см',
+    category: 'Декор',
+    subcategory: 'Декор',
+    price: 8800,
+    material: ['Металл', 'Позолота'],
+    color: ['Золотистый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      sieglLadyMedallionFramePrimaryPhoto,
+      sieglLadyMedallionFramesSetPhoto,
+      sieglLadyMedallionFramesDetailPhoto,
     ],
   },
 ];
