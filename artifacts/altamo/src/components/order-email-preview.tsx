@@ -29,7 +29,7 @@ export function OrderEmailPreview() {
     };
   }, []);
   const html = useMemo(
-    () => renderOrderEmailHtml(selected, sampleOrder, new URL(logoBlack, window.location.href).href),
+    () => renderOrderEmailHtml(selected, sampleOrder, new URL(logoBlack, window.location.href).href, { mode: "preview" }),
     [selected, sampleOrder],
   );
   const template = ORDER_EMAIL_TEMPLATES[selected];

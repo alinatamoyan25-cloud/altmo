@@ -1,0 +1,58 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "Ag3BdipGyUOmYmdmteth1"
+uri = "file://.local/email-mockups/purchase-mobile.jpg"
+type = "image"
+title = "ALTAMO — подтверждение покупки"
+description = "Обновлённый мобильный макет. Доставка и оплата отмечены тире: фактические данные заказа ещё не подключены."
+logical_id = "3c0daed5-fa83-4233-b14d-cbe97d4604bc"
+content_hash = "sha256:8fb9ba6437e6bc82c2346bb584364f759a850b99eea1101d7363ff47ea8053fb"
+size = 39338
+mtime_ms = 1796163657642
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/3c0daed5-fa83-4233-b14d-cbe97d4604bc/a85ed794-5916-4b7f-ad6d-f3118cbf5dd2"
+storage_version_token = "1796163849981401"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "yECLPowrmRJnFTBii2gYG"
+uri = "file://.local/email-mockups/shipped-mobile.jpg"
+type = "image"
+title = "ALTAMO — заказ отправлен"
+description = "Обновлённый мобильный макет с фирменными шрифтами и ссылкой отслеживания в HTML-письме."
+logical_id = "5d46e394-499a-4af1-ab17-17ea83a84fd6"
+content_hash = "sha256:7855c8f73f5cc3928e6a3c8dbf263b6693214d6e60bf369654207877ae984f07"
+size = 25536
+mtime_ms = 1796163658967
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/5d46e394-499a-4af1-ab17-17ea83a84fd6/5567d3dd-affa-4055-ad4d-1fcb9ac2efac"
+storage_version_token = "1796163851299088"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "99n_WMwsPR-pvNyllNksR"
+uri = "file://.local/email-mockups/pickup-mobile.jpg"
+type = "image"
+title = "ALTAMO — готов к выдаче"
+description = "Обновлённый мобильный макет без повторяющегося упоминания менеджера."
+logical_id = "925c7c3f-723d-4390-8494-b7cd5b4e5246"
+content_hash = "sha256:053b68d48263977fdb6120a7a4ffea2084f85efd21ac88826ec4954086d3f990"
+size = 21781
+mtime_ms = 1796163660426
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/925c7c3f-723d-4390-8494-b7cd5b4e5246/f3e08e8d-5c7c-4bfd-bf8b-1a670a117a30"
+storage_version_token = "1796163852633101"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "GabIKSAOLQ24GT2xfVNZb"
+uri = "file://.local/email-mockups/purchase-desktop.jpg"
+type = "image"
+title = "ALTAMO — письмо на компьютере"
+description = "Письмо ограничено шириной 640 px и центрировано."
+logical_id = "c4c09b50-5e22-4afd-9769-bbb9390a692e"
+content_hash = "sha256:8516f73e2c8814ca1dd3e4cd6fcbf692e36d061ef6308f5726c2874df6699584"
+size = 48803
+mtime_ms = 1796163756514
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/c4c09b50-5e22-4afd-9769-bbb9390a692e/69b99467-4f7d-4662-9614-eaee7a784fb7"
+storage_version_token = "1796163853972662"
+content_type = "image/jpeg"
