@@ -37,11 +37,45 @@ test("paid emails require real order amounts and never recalculate shipping", ()
   assert.ok(html.includes("783,45 ₽"));
   assert.ok(html.indexOf("Состав заказа") < html.indexOf("Способ получения"));
   assert.match(html, /font-weight:600;">Итого оплачено/);
-  assert.match(html, /font-size:28px;font-weight:500;white-space:nowrap;">6 783,45 ₽/);
+  assert.match(html, /font-size:28px;font-weight:500;white-space:nowrap;"><span class="email-figures"[^>]*>6 783,45 ₽/);
   assert.ok(renderOrderEmailHtml("paid", { ...order, deliveryCost: 0 }, logo).includes("Бесплатно"));
   const source = readFileSync(new URL("./order-email-templates.ts", import.meta.url), "utf8");
   assert.ok(!source.includes("1500"));
   assert.ok(!source.includes("50000"));
+});
+
+test("separate delivery payment is explicit and never added to the captured payment", () => {
+  const separate = { ...order, totalPaid: 5789.12, deliveryCost: null, deliveryPayment: "separately" };
+  const html = renderOrderEmailHtml("paid", separate, logo);
+  assert.ok(html.includes("Оплачивается отдельно"));
+  assert.ok(html.includes("5 789,12 ₽"));
+  assert.match(html, /Итого оплачено<\/td><td[^>]*><span[^>]*>5 789,12 ₽<\/span>/);
+  assert.ok(!html.includes("Бесплатно"));
+  assert.ok(!html.includes("—"));
+  assert.throws(() => renderOrderEmailHtml("paid", { ...separate, totalPaid: null }, logo), /ORDER_EMAIL_PAYMENT_DATA_REQUIRED/);
+  assert.throws(() => renderOrderEmailHtml("paid", { ...separate, deliveryPayment: "with_order" }, logo), /ORDER_EMAIL_PAYMENT_DATA_REQUIRED/);
+  assert.ok(createPreviewOrderData([], separate).deliveryPayment === "separately");
+});
+
+test("numeric styles distinguish the order reference from money and CDEK tracking", () => {
+  for (const kind of ["paid", "shipped", "pickup"]) {
+    const html = renderOrderEmailHtml(kind, order, logo);
+    assert.match(html, /class="email-number"[^>]*font-variant-numeric:oldstyle-nums;font-feature-settings:'onum' 1/);
+    assert.ok(html.includes(".email-figures { font-family:'Times New Roman',Times,serif !important; }"));
+    if (kind !== "pickup") {
+      assert.match(html, /class="email-figures"[^>]*font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'lnum' 1,'tnum' 1/);
+    }
+  }
+});
+
+test("the fulfilment block keeps spacing but does not repeat the product divider", () => {
+  const html = renderOrderEmailHtml("paid", order, logo);
+  const fulfilment = html.match(/<div style="([^"]*)">Способ получения:/);
+  assert.ok(fulfilment);
+  assert.ok(fulfilment[1].includes("padding:12px 0"));
+  assert.ok(fulfilment[1].includes("border-bottom:1px solid #e4ded3"));
+  assert.ok(!fulfilment[1].includes("border-top"));
+  assert.ok(renderOrderEmailHtml("shipped", order, logo).includes("Отследить их путешествие можно по номеру отправления ниже."));
 });
 
 test("preview mode alone permits missing amounts without inventing payments", () => {
