@@ -46,7 +46,7 @@ export const ORDER_EMAIL_TEMPLATES: Record<OrderEmailKind, OrderEmailTemplate> =
     subject: "Ваш заказ уже в пути",
     eyebrow: "Посылка отправлена",
     heading: "Ваш заказ уже в пути",
-    intro: "Ваши редкости уже в пути. Отследить их путешествие можно по номеру отправления ниже.",
+    intro: "Выбранные вами редкости отправились к вам. Отследить их путешествие можно по номеру отправления ниже.",
   },
   pickup: {
     kind: "pickup",
@@ -119,7 +119,7 @@ export function renderOrderEmailHtml(
     ? "Не указана в заказе"
     : data.deliveryCost === 0 ? "Бесплатно" : rubles(data.deliveryCost);
   const totalPaidLabel = data.totalPaid == null ? "Не указана в заказе" : rubles(data.totalPaid);
-  const trackingUrl = `https://www.cdek.ru/ru/tracking?order_id=${encodeURIComponent(data.trackingNumber?.trim() ?? "")}`;
+  const trackingUrl = `https://www.cdek.ru/ru/tracking?order_id=${encodeURIComponent(data.trackingNumber?.replace(/\s+/g, "") ?? "")}`;
   const tracking = kind === "shipped" && data.trackingNumber?.trim()
     ? `<tr><td style="padding:0 0 22px;"><div style="padding:16px 18px;background-color:#f3eee5;border-left:2px solid #504532;"><div style="margin-bottom:7px;color:#777064;font-family:Arial,sans-serif;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;">Номер отправления СДЭК</div><a href="${escapeEmailText(trackingUrl)}" target="_blank" rel="noopener noreferrer" style="color:#504532 !important;text-decoration:none;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;letter-spacing:.4px;overflow-wrap:anywhere;">${escapeEmailText(data.trackingNumber.trim())}</a></div></td></tr>`
     : "";
@@ -167,14 +167,14 @@ export function renderOrderEmailHtml(
           <div class="email-title" style="margin:0 0 14px;color:#27241f;font-family:Georgia,'Times New Roman',serif;font-size:38px;font-weight:normal;line-height:1.08;">${escapeEmailText(template.heading)}</div>
           <div style="color:#625d53;font-family:Arial,sans-serif;font-size:14px;line-height:1.8;">Здравствуйте, ${customerName}.<br />${escapeEmailText(template.intro)}</div>
         </td></tr>
-        ${kind === "paid" ? `<tr><td class="email-pad" style="padding:12px 48px 0;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">${paidDetails}</table></td></tr>` : ""}
         ${kind === "paid" ? `<tr><td class="email-pad" style="padding:4px 48px 0;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td colspan="3" style="padding:16px 0 5px;color:#504532;font-family:Arial,sans-serif;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;">Состав заказа</td></tr>${productRows(data.lines)}</table></td></tr>` : ""}
+        ${kind === "paid" ? `<tr><td class="email-pad" style="padding:12px 48px 0;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">${paidDetails}</table></td></tr>` : ""}
         <tr><td class="email-pad" style="padding:24px 48px 0;">
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
             ${tracking}
             ${pickupNote}
             <tr><td style="padding:14px 0 34px;border-top:1px solid #e4ded3;color:#777064;font-family:Arial,sans-serif;font-size:12px;line-height:1.7;">
-              По вопросам заказа ответьте на это письмо — мы будем рады помочь.
+              ${kind === "pickup" ? "По вопросам заказа ответьте на это письмо — мы будем рады помочь." : "Если у вас возникнут вопросы, просто ответьте на это письмо. Мы всегда рады помочь"}
             </td></tr>
           </table>
         </td></tr>

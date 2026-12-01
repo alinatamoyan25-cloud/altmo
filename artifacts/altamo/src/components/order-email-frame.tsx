@@ -24,8 +24,8 @@ export function OrderEmailFrame({ html, title }: { html: string; title: string }
       title={title}
       data-testid="iframe-order-email"
       srcDoc={html}
-      // No scripts, forms, popups or top navigation are permitted.
-      sandbox="allow-same-origin"
+      // Tracking links may open a new tab; scripts, forms and top navigation remain blocked.
+      sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"
       onLoad={event => fitContent(event.currentTarget)}
       className="block w-full border-0 bg-[#eee9df]"
       style={{ height }}
