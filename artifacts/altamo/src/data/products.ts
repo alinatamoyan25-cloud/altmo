@@ -359,6 +359,8 @@ import sieglLadyMedallionFramesDetailPhoto from '@assets/посуда_151544_179
 import punchSetPrimaryPhoto from '@assets/посуда_151608_1796134867408.jpeg';
 import punchSetAdditionalPhoto from '@assets/посуда_151600_1796134867408.jpeg';
 import punchSetDetailPhoto from '@assets/посуда_151602_1796134867408.jpeg';
+import baroquePhotoFramesPrimaryPhoto from '@assets/посуда_151537_1796135554569.jpeg';
+import baroquePhotoFramesSetPhoto from '@assets/посуда_151533_1796135554569.jpeg';
 
 export type Product = {
   id: string;
@@ -3201,6 +3203,30 @@ const products: Product[] = [
       punchSetPrimaryPhoto,
       punchSetAdditionalPhoto,
       punchSetDetailPhoto,
+    ],
+  },
+  {
+    id: '156',
+    name: 'Набор рамок для фото',
+    brand: '',
+    article: 'DEC-005',
+    width: '10 см',
+    height: '13 см',
+    catalogHighlight: '2 предмета',
+    category: 'Декор',
+    subcategory: 'Декор',
+    price: 44200,
+    material: ['Металл', 'Стекло'],
+    color: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: 'Две овальные рамки с рельефным орнаментом в эстетике барокко — для самых дорогих сердцу фотографий и интерьеров, вдохновлённых очарованием ушедших эпох.',
+    customMeasurements: [
+      { label: 'Состав набора', value: '2 овальные рамки' },
+    ],
+    images: [
+      baroquePhotoFramesPrimaryPhoto,
+      baroquePhotoFramesSetPhoto,
     ],
   },
 ];
