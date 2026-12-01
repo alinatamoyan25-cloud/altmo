@@ -3237,7 +3237,6 @@ const products: Product[] = [
     brand: '',
     article: 'GL-001',
     volume: '160 мл',
-    catalogHighlight: '6 предметов',
     category: 'Посуда',
     subcategory: 'Бокалы',
     price: 5644,
