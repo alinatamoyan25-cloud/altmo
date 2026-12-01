@@ -3053,7 +3053,7 @@ const products: Product[] = [
   {
     id: '150',
     name: 'Набор рамок-медальонов',
-    brand: '',
+    brand: 'Siegl',
     article: 'DEC-015',
     catalogHighlight: '4 предмета',
     category: 'Декор',
