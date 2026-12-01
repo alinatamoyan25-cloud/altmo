@@ -332,11 +332,11 @@ import villeroyBochAltMettlachLampShadePhoto from '@assets/посуда_151505_1
 import eggTrinketBoxPrimaryPhoto from '@assets/посуда_151573_1796019498927.jpeg';
 import eggTrinketBoxDetailPhoto from '@assets/посуда_151570_1796019498927.jpeg';
 import eggTrinketBoxOpenPhoto from '@assets/посуда_151576_1796020406393.jpeg';
-import enochWoodsEnglishSceneryTeaPairPrimaryPhoto from '@assets/посуда_151566_1796020580748.jpeg';
-import enochWoodsEnglishSceneryTeaPairDetailPhoto from '@assets/посуда_151563_1796020580748.jpeg';
+import enochWoodsEnglishSceneryTeaPairContextPhoto from '@assets/посуда_151566_1796020580748.jpeg';
+import enochWoodsEnglishSceneryTeaPairPrimaryPhoto from '@assets/посуда_151563_1796020580748.jpeg';
 import enochWoodsEnglishSceneryTeaPairAdditionalPhoto from '@assets/посуда_151567_1796020580748.jpeg';
-import nachtmannCrystalBowlPrimaryPhoto from '@assets/посуда_151593_1796050886116.jpeg';
-import nachtmannCrystalBowlSetPhoto from '@assets/посуда_151595_1796050886116.jpeg';
+import nachtmannCrystalBowlOnTrayPhoto from '@assets/посуда_151593_1796050886116.jpeg';
+import nachtmannCrystalBowlPrimaryPhoto from '@assets/посуда_151595_1796050886116.jpeg';
 import nachtmannCrystalBowlDetailPhoto from '@assets/посуда_151598_1796050886116.jpeg';
 import medalionFramesPrimaryPhoto from '@assets/посуда_151538_1796051358306.jpeg';
 import medalionFramesDetailPhoto from '@assets/посуда_151544_1796051358306.jpeg';
@@ -364,6 +364,8 @@ import baroquePhotoFramesSetPhoto from '@assets/посуда_151533_179613555456
 import crystalGobletsPrimaryPhoto from '@assets/посуда_151577_1796137013746.jpeg';
 import crystalGobletsDetailPhoto from '@assets/посуда_151579_1796137013746.jpeg';
 import crystalGobletsAdditionalPhoto from '@assets/посуда_151584_1796137013746.jpeg';
+import thomasIvoryMiniVasePrimaryPhoto from '@assets/посуда_151555_1796138431417.jpeg';
+import thomasIvoryMiniVaseDetailPhoto from '@assets/посуда_151558_1796138431417.jpeg';
 
 export type Product = {
   id: string;
@@ -3043,7 +3045,7 @@ const products: Product[] = [
     description: 'Английская классика с живописным пейзажем в насыщенных кобальтовых оттенках. Маленький фрагмент старой Англии, который хочется оставить себе, а со временем — передать по наследству.',
     images: [
       enochWoodsEnglishSceneryTeaPairPrimaryPhoto,
-      enochWoodsEnglishSceneryTeaPairDetailPhoto,
+      enochWoodsEnglishSceneryTeaPairContextPhoto,
       enochWoodsEnglishSceneryTeaPairAdditionalPhoto,
     ],
   },
@@ -3067,7 +3069,7 @@ const products: Product[] = [
     ],
     images: [
       nachtmannCrystalBowlPrimaryPhoto,
-      nachtmannCrystalBowlSetPhoto,
+      nachtmannCrystalBowlOnTrayPhoto,
       nachtmannCrystalBowlDetailPhoto,
     ],
   },
@@ -3252,6 +3254,28 @@ const products: Product[] = [
       crystalGobletsPrimaryPhoto,
       crystalGobletsDetailPhoto,
       crystalGobletsAdditionalPhoto,
+    ],
+  },
+  {
+    id: '158',
+    name: 'Ваза',
+    brand: 'Thomas Ivory',
+    article: 'VZ-020',
+    height: '10 см',
+    diameter: '5 см',
+    diameterLabel: 'Диаметр горла',
+    catalogHighlight: '10 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 5910,
+    material: [],
+    color: ['Синий', 'Молочный'],
+    collection: '',
+    country: '',
+    description: 'Всего 10 см в высоту — очаровательная миниатюра легендарной мануфактуры Thomas Ivory для первого весеннего букета фиалок.',
+    images: [
+      thomasIvoryMiniVasePrimaryPhoto,
+      thomasIvoryMiniVaseDetailPhoto,
     ],
   },
 ];
