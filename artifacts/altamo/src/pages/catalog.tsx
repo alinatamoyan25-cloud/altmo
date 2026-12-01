@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
 import { Layout } from '@/components/layout';
 import { ProductCard } from '@/components/product-card';
-import { publicProducts, type Product } from '@/data/products';
+import { getProductColors, getProductMaterials, publicProducts, type Product } from '@/data/products';
 import { collectionDescriptions } from '@/data/collections';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -63,13 +63,6 @@ function matchesCatalogCategory(product: Product, category: CatalogCategory) {
   return matchesSubcategory || matchesProductCategory || matchesProductName;
 }
 
-function formatColorName(color: string) {
-  const trimmedColor = color.trim();
-  return trimmedColor
-    ? `${trimmedColor.charAt(0).toLocaleUpperCase('ru-RU')}${trimmedColor.slice(1)}`
-    : trimmedColor;
-}
-
 function formatManufacturerName(brand: string) {
   return brand
     .toLocaleLowerCase('ru-RU')
@@ -120,9 +113,8 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   const allBrands    = [...new Set(publicProducts.map(p => p.brand))].filter(brand => Boolean(brand));
   const allCollections = [...new Set(publicProducts.map(p => p.collection))]
     .filter(collection => Boolean(collection) && collection !== 'Винтажная коллекция');
-  const allMaterials = [...new Set(publicProducts.flatMap(p => p.material))]
-    .filter(material => Boolean(material) && material !== 'Фарфор и металл');
-  const allColors = [...new Set(publicProducts.flatMap(p => p.color.map(formatColorName)))];
+  const allMaterials = [...new Set(publicProducts.flatMap(getProductMaterials))];
+  const allColors = [...new Set(publicProducts.flatMap(getProductColors))];
   const allCountries = [...new Set(publicProducts.map(p => p.country))];
   const selectedCollectionDescription = selectedCollections.length === 1
     ? collectionDescriptions[selectedCollections[0]]
@@ -176,9 +168,9 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     if (search && !p.name.toLowerCase().includes(search.toLowerCase()) && !p.brand.toLowerCase().includes(search.toLowerCase())) return false;
     if (selectedBrands.length > 0 && !selectedBrands.includes(p.brand)) return false;
     if (selectedCollections.length > 0 && !selectedCollections.includes(p.collection)) return false;
-    if (selectedMaterials.length > 0 && !selectedMaterials.some(m => p.material.includes(m))) return false;
+    if (selectedMaterials.length > 0 && !selectedMaterials.some(material => getProductMaterials(p).includes(material))) return false;
     if (selectedColors.length > 0) {
-      const productColors = p.color.map(formatColorName);
+      const productColors = getProductColors(p);
       if (!selectedColors.some(color => productColors.includes(color))) return false;
     }
     if (selectedCountries.length > 0 && !selectedCountries.includes(p.country)) return false;

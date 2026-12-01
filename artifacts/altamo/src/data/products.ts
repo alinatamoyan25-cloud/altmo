@@ -363,13 +363,32 @@ export type Product = {
   category: string;
   subcategory: string;
   price: number | null;
-  material: string;
+  material: string | string[];
   color: string[];
   collection: string;
   country: string;
   description: string;
   images: string[];
 };
+
+export function getProductMaterials(product: Product): string[] {
+  return Array.isArray(product.material) ? product.material : product.material ? [product.material] : [];
+}
+
+export function normalizeProductColor(color: string): string {
+  const trimmed = color.trim().normalize('NFC');
+  if (!trimmed) return '';
+
+  const displayColor = `${trimmed.charAt(0).toLocaleUpperCase('ru-RU')}${trimmed.slice(1)}`;
+  const normalizedKey = displayColor.toLocaleLowerCase('ru-RU').replace(/ё/gu, 'е');
+  if (normalizedKey === 'зеленый') return 'Зелёный';
+  if (normalizedKey === 'черный') return 'Чёрный';
+  return displayColor;
+}
+
+export function getProductColors(product: Product): string[] {
+  return [...new Set(product.color.map(normalizeProductColor).filter(Boolean))];
+}
 
 export function getProductSeries(product: Product) {
   const seriesSeparator = ' · ';
@@ -607,7 +626,7 @@ const products: Product[] = [
     category: 'Посуда',
     subcategory: 'Этажерки',
     price: null,
-    material: 'Фарфор и металл',
+    material: ['Фарфор', 'Металл'],
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
@@ -2952,7 +2971,7 @@ const products: Product[] = [
     category: 'Декор',
     subcategory: 'Декор',
     price: 40300,
-    material: 'Глазурованная керамика, текстиль',
+    material: ['Глазурованная керамика', 'Текстиль'],
     color: ['Молочный', 'Чёрный'],
     collection: 'Alt-Mettlach',
     country: 'Германия',
@@ -3017,7 +3036,7 @@ const products: Product[] = [
     category: 'Посуда',
     subcategory: 'Чаши',
     price: 15500,
-    material: 'Хрусталь, посеребрение',
+    material: ['Хрусталь', 'Посеребрение'],
     color: ['Прозрачный', 'Серебристый'],
     collection: '',
     country: 'Германия',
@@ -3040,7 +3059,7 @@ const products: Product[] = [
     category: 'Декор',
     subcategory: 'Декор',
     price: 11600,
-    material: 'Металл, позолота',
+    material: ['Металл', 'Позолота'],
     color: ['Золотой'],
     collection: '',
     country: 'Германия',

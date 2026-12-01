@@ -2,6 +2,7 @@
 - [ALTAMO Product Photo Fidelity](product-photo-fidelity.md) — сохранять исходное разрешение фото товаров при обрезке, не уменьшать без согласования
 - [ALTAMO Product Entry Updates](product-entry-updates.md) — менять только тип товара и сообщённую меру; не менять остальные поля или придумывать цены
 - [ALTAMO Product Colors](product-colors.md) — хранить и фильтровать каждый цвет отдельно; не объединять разные цвета в одну настройку
+- [ALTAMO Product Materials](product-materials.md) — хранить материалы изделия и покрытия отдельными значениями и фильтрами
 - [ALTAMO Catalog Category Order](catalog-category-order.md) — сохранять порядок категорий в той последовательности, в которой пользователь перечислил их
 - [ALTAMO Inventory Visibility](inventory-visibility.md) — точные остатки доступны только владелице; покупателям показывать только заданные статусы наличия
 - [ALTAMO Catalog Featured Layout](catalog-featured-layout.md) — в компактном виде каждые четыре обычные карточки чередуются с одной широкой, независимо от серии

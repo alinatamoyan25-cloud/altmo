@@ -7,4 +7,4 @@ Represent each product color as its own value, not as a combined phrase. Render 
 
 **Why:** The user clarified that colors such as “Молочный” and “Зелёный” are separate values, not a combined color name, and that Gold Rim is milk-colored rather than white.
 
-**How to apply:** Store colors as an array of independent labels; don't join color names with “и” into one value. Apply the Gold Rim color labels consistently across that collection.
+**How to apply:** Store colors as an array of independent labels; don't join color names with “и” into one value. Normalize spelling variants such as “Зеленый”/“Зелёный” and “Черный”/“Чёрный” to one displayed filter and characteristic value (“Зелёный” and “Чёрный”). Apply the Gold Rim color labels consistently across that collection.
