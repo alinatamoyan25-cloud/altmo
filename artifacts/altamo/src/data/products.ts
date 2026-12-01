@@ -356,6 +356,9 @@ import sieglBabyMedallionFrameDetailPhoto from '@assets/посуда_151543_1796
 import sieglLadyMedallionFramePrimaryPhoto from '@assets/посуда_151540_1796134318330.jpeg';
 import sieglLadyMedallionFramesSetPhoto from '@assets/посуда_151538_1796134318330.jpeg';
 import sieglLadyMedallionFramesDetailPhoto from '@assets/посуда_151544_1796134318330.jpeg';
+import punchSetPrimaryPhoto from '@assets/посуда_151608_1796134867408.jpeg';
+import punchSetAdditionalPhoto from '@assets/посуда_151600_1796134867408.jpeg';
+import punchSetDetailPhoto from '@assets/посуда_151602_1796134867408.jpeg';
 
 export type Product = {
   id: string;
@@ -3173,6 +3176,31 @@ const products: Product[] = [
       sieglLadyMedallionFramePrimaryPhoto,
       sieglLadyMedallionFramesSetPhoto,
       sieglLadyMedallionFramesDetailPhoto,
+    ],
+  },
+  {
+    id: '155',
+    name: 'Набор для пунша',
+    brand: '',
+    catalogHighlight: '7 предметов',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 15500,
+    material: ['Стекло', 'Акрил'],
+    color: ['Прозрачный'],
+    collection: '',
+    country: 'Германия',
+    description: 'Крюшонница из гранёного стекла с шестью чашками и прозрачным половником из акрила — для домашних приёмов и особенных вечеров, когда хочется удивить гостей пуншем по собственному рецепту.',
+    customMeasurements: [
+      { label: 'Состав набора', value: '7 предметов' },
+      { label: 'В комплекте', value: 'Крюшонница, 6 чашек и половник' },
+      { label: 'Крюшонница и 6 чашек', value: 'Стекло' },
+      { label: 'Половник', value: 'Акрил' },
+    ],
+    images: [
+      punchSetPrimaryPhoto,
+      punchSetAdditionalPhoto,
+      punchSetDetailPhoto,
     ],
   },
 ];
