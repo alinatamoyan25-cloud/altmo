@@ -371,6 +371,9 @@ import hildesheimerRoseDessertSpoonPrimaryPhoto from '@assets/посуда_15163
 import hildesheimerRoseDessertSpoonDetailPhoto from '@assets/посуда_151631_1_1796140536042.jpeg';
 import silverCakeServerPrimaryPhoto from '@assets/посуда_151625_1796140688872.jpeg';
 import hildesheimerRoseCakeServerPhoto from '@assets/посуда_151623_1796141385559.jpeg';
+import oilLampPrimaryPhoto from '@assets/посуда_151547_1796142035426.jpeg';
+import oilLampDetailPhoto from '@assets/посуда_151550_1796142035426.jpeg';
+import oilLampLifestylePhoto from '@assets/посуда_151548_1796142035426.jpeg';
 
 export type Product = {
   id: string;
@@ -3360,6 +3363,26 @@ const products: Product[] = [
     country: '',
     description: 'Украшенная знаменитыми хильдесхаймскими розами, эта посеребрённая лопатка создана для красивой подачи домашних тортов и пирогов.',
     images: [hildesheimerRoseCakeServerPhoto],
+  },
+  {
+    id: '163',
+    name: 'Масляная лампа',
+    brand: '',
+    article: 'LA-001',
+    height: '15 см',
+    category: 'Декор',
+    subcategory: 'Декор',
+    price: 27550,
+    material: [],
+    color: [],
+    collection: '',
+    country: '',
+    description: 'Мягкое пламя масляной лампы, скрытое за матовым стеклом, напоминает о временах, когда вечернее освещение было частью особой культуры домашней жизни.',
+    images: [
+      oilLampPrimaryPhoto,
+      oilLampDetailPhoto,
+      oilLampLifestylePhoto,
+    ],
   },
 ];
 
