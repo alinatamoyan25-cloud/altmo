@@ -56,3 +56,31 @@ mtime_ms = 1796163756514
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/c4c09b50-5e22-4afd-9769-bbb9390a692e/69b99467-4f7d-4662-9614-eaee7a784fb7"
 storage_version_token = "1796163853972662"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "5jk86jKsHTd0cQ8t-zvui"
+uri = "file://attached_assets/IMG_0644_1796197670385.jpeg"
+type = "image"
+title = "Сахарница — общий план"
+description = "Дополнительный вариант, пока не добавлен в галерею."
+logical_id = "ddc35cb6-1744-4c1e-8160-c99f4c5d2190"
+content_hash = "sha256:e5fa5e0382c708dcc82d04cb8617662292f3e2a62d15e6a8e3db866bd204ca52"
+size = 16434772
+mtime_ms = 1796197712733
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/ddc35cb6-1744-4c1e-8160-c99f4c5d2190/b35dedd1-ad29-4379-80b0-1012af4c87d7"
+storage_version_token = "1796199007007004"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "4-gRmyCo0D23qHnbtJNrp"
+uri = "file://attached_assets/IMG_0646_1796197670385.jpeg"
+type = "image"
+title = "Набор — вид сверху общим планом"
+description = "Дополнительный вариант, пока не добавлен в галерею."
+logical_id = "10d438e4-65f0-4751-9139-3d731ecd4190"
+content_hash = "sha256:43eda381a85e16b67c038d7b8632f5038819b50cfb36a5a17149722a3570dbf4"
+size = 15968201
+mtime_ms = 1796197712409
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/10d438e4-65f0-4751-9139-3d731ecd4190/9c6ed77e-e491-452f-9e4b-547ebd54b939"
+storage_version_token = "1796199008596119"
+content_type = "image/jpeg"
