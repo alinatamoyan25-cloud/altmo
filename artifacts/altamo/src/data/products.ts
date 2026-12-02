@@ -365,6 +365,7 @@ import crystalGobletsWidePhoto from '@assets/посуда_151577_1796137013746.j
 import crystalGobletsDetailPhoto from '@assets/посуда_151579_1796137013746.jpeg';
 import crystalGobletsPrimaryPhoto from '@assets/посуда_151584_1796137013746.jpeg';
 import thomasIvoryMiniVasePrimaryPhoto from '@assets/посуда_151558_1796140002720.jpeg';
+import thomasIvoryMiniVaseNewPrimaryPhoto from '@assets/посуда_151555_1796244188243.jpeg';
 import hildesheimerRoseDessertTongsPrimaryPhoto from '@assets/посуда_151626_1796138914255.jpeg';
 import hildesheimerRoseDessertTongsDetailPhoto from '@assets/посуда_151628_1796138914255.jpeg';
 import hildesheimerRoseDessertSpoonPrimaryPhoto from '@assets/посуда_151631_1796140536042.jpeg';
@@ -3290,6 +3291,7 @@ const products: Product[] = [
     country: '',
     description: 'Всего 10 см в высоту — очаровательная миниатюра легендарной мануфактуры Thomas Ivory для первого весеннего букета фиалок.',
     images: [
+      thomasIvoryMiniVaseNewPrimaryPhoto,
       thomasIvoryMiniVasePrimaryPhoto,
     ],
   },
@@ -3403,8 +3405,8 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Тёплый оттенок состаренного золота и классическая овальная форма — красивое обрамление для личной истории в фотографиях.',
     images: [
-      photoFrameSetPrimaryPhoto,
       photoFrameSetDetailPhoto,
+      photoFrameSetPrimaryPhoto,
     ],
   },
 ];

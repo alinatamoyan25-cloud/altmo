@@ -11,6 +11,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Grid2X2, Rows3, Search, X } from 'lucide-react';
 import { useInventory } from '@/hooks/use-inventory';
+import { getMaterialFilterOptions } from '@/lib/material-filter';
 
 type CatalogView = 'large' | 'compact';
 type CatalogCategory = {
@@ -113,7 +114,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   const allBrands    = [...new Set(publicProducts.map(p => p.brand))].filter(brand => Boolean(brand));
   const allCollections = [...new Set(publicProducts.map(getProductSeries))]
     .filter(Boolean);
-  const allMaterials = [...new Set(publicProducts.flatMap(getProductMaterials))];
+  const allMaterials = getMaterialFilterOptions(publicProducts.flatMap(getProductMaterials));
   const allColors = [...new Set(publicProducts.flatMap(getProductColors))];
   const allCountries = [...new Set(publicProducts.map(p => p.country).filter(Boolean))];
   const selectedCollectionDescription = selectedCollections.length === 1
@@ -168,7 +169,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     if (search && !p.name.toLowerCase().includes(search.toLowerCase()) && !p.brand.toLowerCase().includes(search.toLowerCase()) && !getProductSeries(p).toLowerCase().includes(search.toLowerCase())) return false;
     if (selectedBrands.length > 0 && !selectedBrands.includes(p.brand)) return false;
     if (selectedCollections.length > 0 && !selectedCollections.includes(getProductSeries(p))) return false;
-    if (selectedMaterials.length > 0 && !selectedMaterials.some(material => getProductMaterials(p).includes(material))) return false;
+    if (selectedMaterials.length > 0 && !selectedMaterials.some(material => getMaterialFilterOptions(getProductMaterials(p)).includes(material))) return false;
     if (selectedColors.length > 0) {
       const productColors = getProductColors(p);
       if (!selectedColors.some(color => productColors.includes(color))) return false;
