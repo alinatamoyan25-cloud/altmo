@@ -84,3 +84,311 @@ mtime_ms = 1796197712409
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/10d438e4-65f0-4751-9139-3d731ecd4190/9c6ed77e-e491-452f-9e4b-547ebd54b939"
 storage_version_token = "1796199008596119"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "rN_ncv_aRO0n-VIKAvl17"
+uri = "file://generated-artifacts/altamo-export/downloads/ALTAMO-01-code-and-data.zip"
+type = "unspecified"
+title = "ALTAMO — исходники, каталог и данные"
+description = "Часть 1 из 8: код сайта и административного раздела, 155 карточек, разовый SELECT-экспорт Development, инструкция и проверки. Не является проверенным дампом PostgreSQL."
+logical_id = "58610134-c151-42eb-8998-b9d3f3b62a96"
+content_hash = "sha256:90a7309852fc1901cd7c700bf308814f3b063f12a780e70ca92b43bceea13523"
+size = 23313019
+mtime_ms = 1796236984788
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/58610134-c151-42eb-8998-b9d3f3b62a96/8c9becf5-9d37-49f4-b3f6-dbb27afdba35"
+storage_version_token = "1796237030754473"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "77YPiLNTNlzsvnsQx_cE9"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-01-code-and-data.zip"
+type = "unspecified"
+title = "ALTAMO — итоговый комплект 1 из 19"
+description = "Исходники, административный раздел, 155 карточек и SELECT-экспорт Development. Заменяет ранее выданную первую часть. Скачайте также части 2–19."
+logical_id = "c9fab49c-35fc-498d-93fd-45201885df14"
+content_hash = "sha256:7a2e9652f58d8fae94c485379a7eaf37c4b7f41282cfd2d8606623b7812b6988"
+size = 23313545
+mtime_ms = 1796237367156
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/c9fab49c-35fc-498d-93fd-45201885df14/127375b4-b6aa-4627-890b-f21dfe55fb01"
+storage_version_token = "1796237515082762"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "iSm-9QIxl6t17jtsOFCio"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-02-photos.zip"
+type = "unspecified"
+title = "ALTAMO — итоговый комплект 2 из 19"
+description = "Оригинальные фотографии и ресурсы. Часть 2 из 19; скачайте весь итоговый комплект и распакуйте в одну новую папку."
+logical_id = "f1ac5ae1-c484-4eaf-b0d4-9aecf94e9569"
+content_hash = "sha256:cf3027b4665cea11d826c8b31806b734fc081e80ce754040fa33a281a621cdf4"
+size = 90422964
+mtime_ms = 1796237368840
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/f1ac5ae1-c484-4eaf-b0d4-9aecf94e9569/419e05f7-7045-4d0b-8808-830675ab3f55"
+storage_version_token = "1796237517389257"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "CHbLubsuXM0cuDrj0TIUH"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-03-photos.zip"
+type = "unspecified"
+title = "ALTAMO — итоговый комплект 3 из 19"
+description = "Оригинальные фотографии и ресурсы. Часть 3 из 19; скачайте весь итоговый комплект и распакуйте в одну новую папку."
+logical_id = "1e821722-a5f6-4646-89f3-be0667a81470"
+content_hash = "sha256:ad4de6ecddbbbb9c50ece0843b705dd25f6f13066762cd7a267413113702e875"
+size = 98207404
+mtime_ms = 1796237370652
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/1e821722-a5f6-4646-89f3-be0667a81470/0faff7c3-64e1-49fc-b32c-467f64d405c0"
+storage_version_token = "1796237519397750"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "6ZbJ6fYuHd7om3KI6TEoS"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-04-photos.zip"
+type = "unspecified"
+title = "ALTAMO — итоговый комплект 4 из 19"
+description = "Оригинальные фотографии и ресурсы. Часть 4 из 19; скачайте весь итоговый комплект и распакуйте в одну новую папку."
+logical_id = "eb503cb8-7164-45b8-9eaf-0783cdf6541b"
+content_hash = "sha256:1b016777384b96bb601facc8bb0153f0b9b2e261b97ddb1b625e3543c1273b9b"
+size = 92172385
+mtime_ms = 1796237372620
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/eb503cb8-7164-45b8-9eaf-0783cdf6541b/1d2b4f98-dcbc-46b0-86f0-b9ec75f652a9"
+storage_version_token = "1796237521480559"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "dhrAMCtlwwwgDN3DfRnJz"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-05-photos.zip"
+type = "unspecified"
+title = "ALTAMO — итоговый комплект 5 из 19"
+description = "Оригинальные фотографии и ресурсы. Часть 5 из 19; скачайте весь итоговый комплект и распакуйте в одну новую папку."
+logical_id = "24ef78c1-fcd6-4592-8b80-fc763121cb50"
+content_hash = "sha256:702d6a1b8aae65c44e21e9e9063a802f9a566dae4daaf6b5ee1fdaf116a02129"
+size = 95272579
+mtime_ms = 1796237374252
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/24ef78c1-fcd6-4592-8b80-fc763121cb50/063d724b-3428-4f6a-bb2d-037144a125b4"
+storage_version_token = "1796237523519133"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "F4Anb_Rk-vVKgfgnCANfy"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-06-photos.zip"
+type = "unspecified"
+title = "ALTAMO — итоговый комплект 6 из 19"
+description = "Оригинальные фотографии и ресурсы. Часть 6 из 19; скачайте весь итоговый комплект и распакуйте в одну новую папку."
+logical_id = "dd403f4e-b817-40b8-9ca0-e31d38c09256"
+content_hash = "sha256:32d62a8c0a76394a0c60e4b12bba395121525dcad17963a3d6508f2e83acaf7a"
+size = 91425878
+mtime_ms = 1796237375808
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/dd403f4e-b817-40b8-9ca0-e31d38c09256/ef841a1a-00e2-406b-aefe-befff40e3f3d"
+storage_version_token = "1796237525720659"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "lq3t5FiJeFgLIWB-ENv77"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-07-photos.zip"
+type = "unspecified"
+title = "ALTAMO — итоговый комплект 7 из 19"
+description = "Оригинальные фотографии и ресурсы. Часть 7 из 19; скачайте весь итоговый комплект и распакуйте в одну новую папку."
+logical_id = "d6072b49-23b3-4d7f-8c80-af90bcf9e4fe"
+content_hash = "sha256:0ef1cf56e9e5bbb9fbe8510f83a97440cbf07d26b76c884afc5f4f643bd49550"
+size = 94943642
+mtime_ms = 1796237377420
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/d6072b49-23b3-4d7f-8c80-af90bcf9e4fe/6abb8bee-96f9-4b6b-93db-dee741b6275d"
+storage_version_token = "1796237528043592"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "PiTvabE7elzGqDJKyzpmt"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-08-photos.zip"
+type = "unspecified"
+title = "ALTAMO — итоговый комплект 8 из 19"
+description = "Оригинальные фотографии и ресурсы. Часть 8 из 19; скачайте весь итоговый комплект и распакуйте в одну новую папку."
+logical_id = "da9d004b-d6d5-429f-ab7c-ce38d5e2cfad"
+content_hash = "sha256:e5828516df2e412046faf92a52136b3acef3ddf221e059c33d191f6cff018869"
+size = 97426035
+mtime_ms = 1796237379068
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/da9d004b-d6d5-429f-ab7c-ce38d5e2cfad/2c44a016-e523-4e65-b3c5-83e400042021"
+storage_version_token = "1796237530025014"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "OZisn2xcemk5-syx33SlL"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-09-photos.zip"
+type = "unspecified"
+title = "ALTAMO — итоговый комплект 9 из 19"
+description = "Оригинальные фотографии и ресурсы. Часть 9 из 19; скачайте весь итоговый комплект и распакуйте в одну новую папку."
+logical_id = "dc07d1d3-9b07-4967-9987-37741f613d00"
+content_hash = "sha256:77e1a28c95a2aa26cd109b9dbef866690bc76a0afa32223f101c0f18ba562587"
+size = 99066142
+mtime_ms = 1796237380816
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/dc07d1d3-9b07-4967-9987-37741f613d00/740dd7ff-6603-4d7e-b253-fa0069414c01"
+storage_version_token = "1796237532084189"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "riLaeb6fP7hfXcu-9I-1v"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-10-photos.zip"
+type = "unspecified"
+title = "ALTAMO — итоговый комплект 10 из 19"
+description = "Оригинальные фотографии и ресурсы. Часть 10 из 19; скачайте весь итоговый комплект и распакуйте в одну новую папку."
+logical_id = "99a084c3-1892-4d1c-ae08-f9bf4216b6e7"
+content_hash = "sha256:62129227dda54e22c35ca7964a620a6db9a1a2fe348e023af0978ecb97e099e0"
+size = 93976425
+mtime_ms = 1796237381844
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/99a084c3-1892-4d1c-ae08-f9bf4216b6e7/1580d97f-b9e8-4f43-93c0-115800ddf5bf"
+storage_version_token = "1796237534315384"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "R60AITG58SOWy_ABksVWU"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-11-photos.zip"
+type = "unspecified"
+title = "ALTAMO — итоговый комплект 11 из 19"
+description = "Оригинальные фотографии и ресурсы. Часть 11 из 19; скачайте весь итоговый комплект и распакуйте в одну новую папку."
+logical_id = "9e161d5e-6592-4555-b595-a0ff94c68890"
+content_hash = "sha256:7ab5ef6892f2b63a3f52f8ef6600e67e45f2fc25b5bee1e22daf470a800b8af0"
+size = 97075863
+mtime_ms = 1796237383452
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/9e161d5e-6592-4555-b595-a0ff94c68890/d40ed8ef-9cbc-47b9-aada-088e1738af36"
+storage_version_token = "1796237536493612"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "xUx0PlJyA7EmQ1ZDSuzv7"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-12-photos.zip"
+type = "unspecified"
+title = "ALTAMO — итоговый комплект 12 из 19"
+description = "Оригинальные фотографии и ресурсы. Часть 12 из 19; скачайте весь итоговый комплект и распакуйте в одну новую папку."
+logical_id = "2b9e0927-1a36-48f8-b9db-6fd4f19e7f41"
+content_hash = "sha256:f7a340db1cf19e9b08dd91d39d5e504569eb7db450576fb45f6f8ecd666867f4"
+size = 96025345
+mtime_ms = 1796237384760
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/2b9e0927-1a36-48f8-b9db-6fd4f19e7f41/4ea76401-9b4a-4a80-85a3-385bb4c38f99"
+storage_version_token = "1796237538485609"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "wBZqPE9raPMv3Se8J2pQs"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-13-photos.zip"
+type = "unspecified"
+title = "ALTAMO — итоговый комплект 13 из 19"
+description = "Оригинальные фотографии и ресурсы. Часть 13 из 19; скачайте весь итоговый комплект и распакуйте в одну новую папку."
+logical_id = "655aa8ca-eb1e-4f36-befa-8377c8acf7ae"
+content_hash = "sha256:24ef5546d1ef06e3f6562a39e95f75079444a17d69913deca6ff6d4e945e3c86"
+size = 96978082
+mtime_ms = 1796237386028
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/655aa8ca-eb1e-4f36-befa-8377c8acf7ae/8491967c-0125-4dca-9526-b6314e1ee116"
+storage_version_token = "1796237540511098"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "ZY-FBbdzdiXqliCqhLo4W"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-14-photos.zip"
+type = "unspecified"
+title = "ALTAMO — итоговый комплект 14 из 19"
+description = "Оригинальные фотографии и ресурсы. Часть 14 из 19; скачайте весь итоговый комплект и распакуйте в одну новую папку."
+logical_id = "93b63dab-ae91-4f0d-9953-f6e10b551c1d"
+content_hash = "sha256:f2a96c627eb48252e50229f121aab45eb0182764b04cd8ba0327bac70a163825"
+size = 97503083
+mtime_ms = 1796237387692
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/93b63dab-ae91-4f0d-9953-f6e10b551c1d/98a03395-aea0-4adb-9323-5abe40c632ef"
+storage_version_token = "1796237542732900"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "Un9bOJlYlV3d7Jdr0FmXY"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-15-photos.zip"
+type = "unspecified"
+title = "ALTAMO — итоговый комплект 15 из 19"
+description = "Оригинальные фотографии и ресурсы. Часть 15 из 19; скачайте весь итоговый комплект и распакуйте в одну новую папку."
+logical_id = "99ef7c9a-5ecd-4d3b-befe-1ec0ea38e7f5"
+content_hash = "sha256:f20c6c8da7ffffe2af7b0c1471791390f867b08eb896025e1f044f784656c5b6"
+size = 98351900
+mtime_ms = 1796237389500
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/99ef7c9a-5ecd-4d3b-befe-1ec0ea38e7f5/26ab44b8-424f-4992-a3b9-31f126b5bec0"
+storage_version_token = "1796237545196823"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "HOiBnVKTwJut2i-qG8NBi"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-16-photos.zip"
+type = "unspecified"
+title = "ALTAMO — итоговый комплект 16 из 19"
+description = "Оригинальные фотографии и ресурсы. Часть 16 из 19; скачайте весь итоговый комплект и распакуйте в одну новую папку."
+logical_id = "e4c1945b-e7f8-4180-bc03-c05571e59b50"
+content_hash = "sha256:5e7688bb4fbc45660d6d625006fe3b150b5e950a0bdc6fd93b9d9cd20f859a67"
+size = 96483918
+mtime_ms = 1796237391844
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/e4c1945b-e7f8-4180-bc03-c05571e59b50/890de0b1-4abb-4075-98cd-1eb719d11586"
+storage_version_token = "1796237547309769"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "y6akA1ynTwTwDauglOM5A"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-17-photos.zip"
+type = "unspecified"
+title = "ALTAMO — итоговый комплект 17 из 19"
+description = "Оригинальные фотографии и ресурсы. Часть 17 из 19; скачайте весь итоговый комплект и распакуйте в одну новую папку."
+logical_id = "787e23ae-1b3e-41d5-ad08-4426b4a3a2bc"
+content_hash = "sha256:8a4930e6ceb7397f933890eafecfef6ff3f376040efa104fbe266bd132f50908"
+size = 98694724
+mtime_ms = 1796237393884
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/787e23ae-1b3e-41d5-ad08-4426b4a3a2bc/f2ba1b58-e6cc-4d0a-b16e-7682917ee03c"
+storage_version_token = "1796237549652031"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "LSkjNr4OrQ5yxcywyIx-F"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-18-photos.zip"
+type = "unspecified"
+title = "ALTAMO — итоговый комплект 18 из 19"
+description = "Оригинальные фотографии и ресурсы. Часть 18 из 19; скачайте весь итоговый комплект и распакуйте в одну новую папку."
+logical_id = "4d750238-554b-4519-9e8c-c3f59a617912"
+content_hash = "sha256:7a837467f010614a91e18d158ed5116e3e47fe5cd465f1c89b75ad68839d7b5b"
+size = 96314357
+mtime_ms = 1796237395320
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/4d750238-554b-4519-9e8c-c3f59a617912/e4e3118a-4122-4b80-a3c3-92e4fe8bdd17"
+storage_version_token = "1796237551898078"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "lF0ZDccAYS34DltuCVShX"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-19-photos.zip"
+type = "unspecified"
+title = "ALTAMO — итоговый комплект 19 из 19"
+description = "Оригинальные фотографии и ресурсы. Часть 19 из 19; скачайте весь итоговый комплект и распакуйте в одну новую папку."
+logical_id = "7b228b73-7be8-474d-b379-998337b524e9"
+content_hash = "sha256:a751f498e04ad90ac7ef7849f3ce3546b442fbbf493a1a1a356fbc77c658edba"
+size = 76432954
+mtime_ms = 1796237396620
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/7b228b73-7be8-474d-b379-998337b524e9/1845e45e-e2c4-4e62-b867-002f8a64b403"
+storage_version_token = "1796237553736686"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "x-SnuJGijSt6TxV5QejZ7"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-instructions-and-report.html"
+type = "html"
+title = "ALTAMO — инструкция и результаты проверки"
+description = "Отчёт по всем 19 частям, контрольные суммы, ограничения восстановления и пошаговый план переноса в Production."
+logical_id = "f7a86585-10e6-4fc7-a808-027220d18741"
+content_hash = "sha256:e76d626dc1c966d4b1eba428ce103400406d6ac05e7885b0602052d63375fe04"
+size = 28483
+mtime_ms = 1796237470220
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/f7a86585-10e6-4fc7-a808-027220d18741/79044242-f0e6-43b7-8854-d5fdca795e9c"
+storage_version_token = "1796237555025850"
+content_type = "text/html"
+
+[[outputs]]
+id = "lsaW8yVKf2uzaoS3XVocy"
+uri = "file://generated-artifacts/altamo-export/downloads-small/ALTAMO-controls-and-instructions.zip"
+type = "unspecified"
+title = "ALTAMO — проверка целостности комплекта"
+description = "Сохраните вместе с частями 1–19: SHA256SUMS.txt, полный перечень файлов, отчёт проверки и инструкция."
+logical_id = "6818b095-7753-46f4-8820-b4f8173c5ef8"
+content_hash = "sha256:51b7f6f1d11436120573c8ffa1c0abd1d3c19314849f0284bd4f1341146d6538"
+size = 43144
+mtime_ms = 1796237493952
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/6818b095-7753-46f4-8820-b4f8173c5ef8/8212ec74-bf1e-4a7f-af04-df2f3e3d0657"
+storage_version_token = "1796237556346668"
+content_type = "application/octet-stream"

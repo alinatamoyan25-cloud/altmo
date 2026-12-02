@@ -47,3 +47,7 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+
+# Downloadable one-time exports; never checkpoint large generated assets.
+/generated-artifacts/
+/scripts/altamo-export/__pycache__/

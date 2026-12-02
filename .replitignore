@@ -3,3 +3,6 @@
 
 # No need to store the pnpm store twice.
 .local
+
+# Private downloadable exports must never enter the published application.
+generated-artifacts
