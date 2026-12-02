@@ -59,3 +59,7 @@ The Express server exposes a health check at `GET /api/healthz`. Additional rout
 
 - Keep the existing pnpm monorepo structure.
 - Do not migrate to a different package manager or restructure artifacts.
+
+## Project documentation
+
+- [Будущее размещение ALTAMO в России](docs/russian-hosting-requirements.md) — предварительно согласованный вариант, технические требования и границы дальнейших работ. Сверяться перед обсуждением или выполнением переноса.
