@@ -165,9 +165,9 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   </div>
                 )}
                 {setComposition.map(measurement => (
-                  <div key={measurement.label} className="flex justify-between border-b border-border/50 pb-2">
-                    <span className="text-muted-foreground">{measurement.label}</span>
-                    <span>{measurement.value}</span>
+                  <div key={measurement.label} className="flex justify-between gap-4 border-b border-border/50 pb-2">
+                    <span className="shrink-0 whitespace-nowrap text-muted-foreground">{measurement.label}</span>
+                    <span className="min-w-0 text-right">{measurement.value}</span>
                   </div>
                 ))}
                 {otherMeasurements.map(measurement => (
