@@ -383,6 +383,9 @@ import boudoirSetWashbasinPhoto from '@assets/IMG_0831_1796315600488.jpeg';
 import boudoirSetWaterJugPhoto from '@assets/IMG_0838_1796315600488.jpeg';
 import jaegerInteriorVasePrimaryPhoto from '@assets/IMG_0842_1796319138995.jpeg';
 import jaegerInteriorVaseDetailPhoto from '@assets/IMG_0839_1796319138995.jpeg';
+import thomasIvoryFloralVasePrimaryPhoto from '@assets/IMG_0802_1796320613197.jpeg';
+import thomasIvoryFloralVaseDetailPhoto from '@assets/IMG_0803_1796320613197.jpeg';
+import thomasIvoryFloralVaseLifestylePhoto from '@assets/IMG_0804_1796320613197.jpeg';
 
 export type Product = {
   id: string;
@@ -3462,6 +3465,26 @@ const products: Product[] = [
     images: [
       jaegerInteriorVasePrimaryPhoto,
       jaegerInteriorVaseDetailPhoto,
+    ],
+  },
+  {
+    id: '167',
+    name: 'Интерьерная ваза',
+    brand: 'Thomas',
+    series: 'Ivory',
+    height: '39 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 31700,
+    material: 'Фарфор',
+    color: ['Молочный', 'Мультиколор'],
+    collection: '',
+    country: 'Германия',
+    description: 'Внушительные 39 см, благородный кремовый оттенок и цветочный декор, напоминающий иллюстрации из старинных ботанических альбомов, — в лучших традициях немецкой мануфактуры Thomas. Ваза, которой хочется украсить консоль в прихожей, чтобы с первых минут пребывания в доме чувствовалась его индивидуальность. Её размер позволяет создавать роскошные композиции из высоких ветвей цветущих деревьев, словно приглашая весну в свой дом.',
+    images: [
+      thomasIvoryFloralVasePrimaryPhoto,
+      thomasIvoryFloralVaseDetailPhoto,
+      thomasIvoryFloralVaseLifestylePhoto,
     ],
   },
 ];
