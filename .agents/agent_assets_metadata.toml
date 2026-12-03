@@ -439,14 +439,14 @@ content_type = "image/jpeg"
 id = "MMilEDaBkWZ76VZ6WbV9z"
 uri = "file://generated-artifacts/altamo-crest-mockup/footer-mobile.jpg"
 type = "image"
-title = "Синий герб внизу сайта — телефон"
-description = "Отдельный макет на основе настоящего нижнего блока. Сайт не изменён."
+title = "Компактный герб — мобильный футер"
+description = "Синий герб уменьшен и выровнен слева внизу макета."
 logical_id = "709eeef8-a4c2-4372-a842-b77fbbd1f2f0"
 content_hash = "sha256:e90775ff1a2cba50e6d6d7527b3c01bd6681e687892e6f6c9c106dbb6142eef8"
 size = 25123
 mtime_ms = 1796313460358
-storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/709eeef8-a4c2-4372-a842-b77fbbd1f2f0/4166127a-8143-4249-88b8-5af3376eed4a"
-storage_version_token = "1796313486745668"
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/709eeef8-a4c2-4372-a842-b77fbbd1f2f0/c55161dd-6859-46f2-b446-074a490dc16a"
+storage_version_token = "1796314886881190"
 content_type = "image/jpeg"
 
 [[outputs]]

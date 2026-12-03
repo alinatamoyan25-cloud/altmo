@@ -16,16 +16,9 @@
   font-weight: 500;
 }
 .altamo-footer-study .footer-blue-crest {
-  width: 220px;
-  height: auto;
+  width: auto;
+  height: 96px;
+  max-width: 108px;
   object-fit: contain;
   margin-bottom: 32px;
-}
-@media (max-width: 767px) {
-  .altamo-footer-study .footer-blue-brand {
-    align-items: center;
-  }
-  .altamo-footer-study .footer-blue-crest {
-    width: 210px;
-  }
 }
