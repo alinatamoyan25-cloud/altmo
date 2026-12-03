@@ -14,3 +14,7 @@ export * from './ownerOrderResponse';
 export * from './ownerOrdersResponse';
 export * from './ownerOrderStatus';
 export * from './ownerOrderUpdate';
+export * from './ownerProductCopyResponse';
+export * from './ownerProductCopyUpdate';
+export * from './productCopiesResponse';
+export * from './productCopy';

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useLocation } from 'wouter';
 import { Layout } from '@/components/layout';
 import { getProductColors, getProductDisplayName, getProductMaterials, getProductMeasurementSummary, getProductMeasurements, getProductSeries, publicProducts } from '@/data/products';
-import { collectionDescriptions } from '@/data/collections';
+import { resolveProductCopy, splitDescriptionParagraphs } from '@/data/product-copy';
 import { Button } from '@/components/ui/button';
 import { useShop } from '@/hooks/use-shop';
 import { useInventory } from '@/hooks/use-inventory';
@@ -10,9 +10,12 @@ import { PhotoRequestDialog } from '@/components/photo-request-dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@/components/ui/tooltip';
 import { Heart } from 'lucide-react';
+import { useGetProductCopies } from '@workspace/api-client-react';
 
 export default function ProductDetail({ params }: { params: { id: string } }) {
   const [, setLocation] = useLocation();
+  const [activeImg, setActiveImg] = useState(0);
+  const productCopiesQuery = useGetProductCopies();
   const product = publicProducts.find(p => p.id === params.id);
   const { addToCart, toggleWishlist, wishlist } = useShop();
   const { singleCopyIds, soldOutIds } = useInventory();
@@ -30,7 +33,6 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
     );
   }
 
-  const [activeImg, setActiveImg] = useState(0);
   const isWishlisted = wishlist.includes(product.id);
   const isSingleCopy = singleCopyIds.includes(product.id);
   const isSoldOut = soldOutIds.includes(product.id);
@@ -42,10 +44,8 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
   const collectionName = product.collection && product.collection !== 'Винтажная коллекция'
     ? product.collection
     : productSeries;
-  const isInteriorCollectible = product.category === 'Декор' || product.subcategory === 'Вазы';
-  const shortDescription = product.shortDescription ?? (isInteriorCollectible ? '' : product.description);
-  const itemDescription = product.itemDescription ?? (isInteriorCollectible ? product.description : '');
-  const collectionDescription = product.collectionDescription ?? collectionDescriptions[collectionName] ?? '';
+  const savedCopy = productCopiesQuery.data?.items.find(item => item.productId === product.id);
+  const { shortDescription, itemDescription, collectionDescription } = resolveProductCopy(product, savedCopy);
   const productMeasurements = getProductMeasurements(product);
   const setComposition = productMeasurements.filter(measurement => measurement.label === 'Состав набора');
   const otherMeasurements = productMeasurements.filter(measurement => measurement.label !== 'Состав набора');
@@ -107,6 +107,11 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 {shortDescription}
               </p>
             )}
+            {productCopiesQuery.isError && (
+              <p role="status" className="mb-4 text-xs text-muted-foreground">
+                Не удалось загрузить сохранённые тексты. Показаны исходные описания карточки.
+              </p>
+            )}
             <div className="mb-12">
               {isSingleCopy && !isSoldOut && (
                 <p className="mb-3 text-xs font-light tracking-[0.12em] text-muted-foreground">
@@ -147,11 +152,13 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
             {collectionDescription && (
               <section className="mb-10" aria-labelledby="product-collection-description-title">
                 <h2 id="product-collection-description-title" className="font-serif text-2xl mb-3">
-                  О коллекции {collectionName}
+                  {collectionName ? `О коллекции ${collectionName}` : 'О коллекции'}
                 </h2>
-                <p className="text-sm leading-7 font-light text-muted-foreground">
-                  {collectionDescription}
-                </p>
+                <div className="space-y-4 text-sm leading-7 font-light text-muted-foreground">
+                  {splitDescriptionParagraphs(collectionDescription).map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                </div>
               </section>
             )}
 

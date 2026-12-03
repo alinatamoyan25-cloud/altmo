@@ -12,6 +12,8 @@ tags:
     description: Health operations
   - name: inventory
     description: Owner inventory and order management
+  - name: product-copy
+    description: Buyer-visible product description fields
 paths:
   /healthz:
     get:
@@ -73,6 +75,48 @@ paths:
           description: Order not found
         "409":
           description: Order cannot be moved from its current state
+  /product-copy:
+    get:
+      operationId: getProductCopies
+      tags: [product-copy]
+      summary: List saved product description fields
+      responses:
+        "200":
+          description: Saved copy fields for products
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductCopiesResponse"
+  /inventory/owner/product-copy/{productId}:
+    put:
+      operationId: upsertOwnerProductCopy
+      tags: [inventory]
+      summary: Save product description fields
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 80
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OwnerProductCopyUpdate"
+      responses:
+        "200":
+          description: Saved product description fields
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OwnerProductCopyResponse"
+        "400":
+          description: Invalid product or description fields
+        "401":
+          description: Owner authentication required
 components:
   schemas:
     HealthStatus:
@@ -163,4 +207,56 @@ components:
           $ref: "#/components/schemas/OwnerOrder"
       required:
         - order
+    ProductCopy:
+      type: object
+      properties:
+        productId:
+          type: string
+        shortDescription:
+          type: string
+        itemDescription:
+          type: string
+        collectionDescription:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - productId
+        - shortDescription
+        - itemDescription
+        - collectionDescription
+        - updatedAt
+    ProductCopiesResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProductCopy"
+      required:
+        - items
+    OwnerProductCopyUpdate:
+      type: object
+      properties:
+        shortDescription:
+          type: string
+          maxLength: 20000
+        itemDescription:
+          type: string
+          maxLength: 20000
+        collectionDescription:
+          type: string
+          maxLength: 20000
+      required:
+        - shortDescription
+        - itemDescription
+        - collectionDescription
+    OwnerProductCopyResponse:
+      type: object
+      properties:
+        item:
+          $ref: "#/components/schemas/ProductCopy"
+      required:
+        - item
 

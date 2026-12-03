@@ -70,3 +70,53 @@ export const UpdateOwnerOrderResponse = zod.object({
 }))
 })
 })
+
+
+/**
+ * @summary List saved product description fields
+ */
+export const GetProductCopiesResponse = zod.object({
+  "items": zod.array(zod.object({
+  "productId": zod.string(),
+  "shortDescription": zod.string(),
+  "itemDescription": zod.string(),
+  "collectionDescription": zod.string(),
+  "updatedAt": zod.coerce.date()
+}))
+})
+
+
+/**
+ * @summary Save product description fields
+ */
+export const upsertOwnerProductCopyPathProductIdMax = 80;
+
+
+
+export const UpsertOwnerProductCopyParams = zod.object({
+  "productId": zod.coerce.string().min(1).max(upsertOwnerProductCopyPathProductIdMax)
+})
+
+export const upsertOwnerProductCopyBodyShortDescriptionMax = 20000;
+
+export const upsertOwnerProductCopyBodyItemDescriptionMax = 20000;
+
+export const upsertOwnerProductCopyBodyCollectionDescriptionMax = 20000;
+
+
+
+export const UpsertOwnerProductCopyBody = zod.object({
+  "shortDescription": zod.string().max(upsertOwnerProductCopyBodyShortDescriptionMax),
+  "itemDescription": zod.string().max(upsertOwnerProductCopyBodyItemDescriptionMax),
+  "collectionDescription": zod.string().max(upsertOwnerProductCopyBodyCollectionDescriptionMax)
+})
+
+export const UpsertOwnerProductCopyResponse = zod.object({
+  "item": zod.object({
+  "productId": zod.string(),
+  "shortDescription": zod.string(),
+  "itemDescription": zod.string(),
+  "collectionDescription": zod.string(),
+  "updatedAt": zod.coerce.date()
+})
+})

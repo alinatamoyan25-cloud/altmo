@@ -23,7 +23,10 @@ import type {
   HealthStatus,
   OwnerOrderResponse,
   OwnerOrderUpdate,
-  OwnerOrdersResponse
+  OwnerOrdersResponse,
+  OwnerProductCopyResponse,
+  OwnerProductCopyUpdate,
+  ProductCopiesResponse
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -277,4 +280,152 @@ export const useUpdateOwnerOrder = <TError = ErrorType<void>,
         TContext
       > => {
       return useMutation(getUpdateOwnerOrderMutationOptions(options));
+    }
+
+export const getGetProductCopiesUrl = () => {
+
+
+
+
+  return `/api/product-copy`
+}
+
+/**
+ * @summary List saved product description fields
+ */
+export const getProductCopies = async ( options?: RequestInit): Promise<ProductCopiesResponse> => {
+
+  return customFetch<ProductCopiesResponse>(getGetProductCopiesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetProductCopiesQueryKey = () => {
+    return [
+    `/api/product-copy`
+    ] as const;
+    }
+
+
+export const getGetProductCopiesQueryOptions = <TData = Awaited<ReturnType<typeof getProductCopies>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getProductCopies>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetProductCopiesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getProductCopies>>> = ({ signal }) => getProductCopies({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getProductCopies>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetProductCopiesQueryResult = NonNullable<Awaited<ReturnType<typeof getProductCopies>>>
+export type GetProductCopiesQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List saved product description fields
+ */
+
+export function useGetProductCopies<TData = Awaited<ReturnType<typeof getProductCopies>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getProductCopies>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetProductCopiesQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getUpsertOwnerProductCopyUrl = (productId: string,) => {
+
+
+
+
+  return `/api/inventory/owner/product-copy/${productId}`
+}
+
+/**
+ * @summary Save product description fields
+ */
+export const upsertOwnerProductCopy = async (productId: string,
+    ownerProductCopyUpdate: OwnerProductCopyUpdate, options?: RequestInit): Promise<OwnerProductCopyResponse> => {
+
+  return customFetch<OwnerProductCopyResponse>(getUpsertOwnerProductCopyUrl(productId),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(ownerProductCopyUpdate)
+  }
+);}
+
+
+
+
+export const getUpsertOwnerProductCopyMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upsertOwnerProductCopy>>, TError,{productId: string;data: BodyType<OwnerProductCopyUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof upsertOwnerProductCopy>>, TError,{productId: string;data: BodyType<OwnerProductCopyUpdate>}, TContext> => {
+
+const mutationKey = ['upsertOwnerProductCopy'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof upsertOwnerProductCopy>>, {productId: string;data: BodyType<OwnerProductCopyUpdate>}> = (props) => {
+          const {productId,data} = props ?? {};
+
+          return  upsertOwnerProductCopy(productId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpsertOwnerProductCopyMutationResult = NonNullable<Awaited<ReturnType<typeof upsertOwnerProductCopy>>>
+    export type UpsertOwnerProductCopyMutationBody = BodyType<OwnerProductCopyUpdate>
+    export type UpsertOwnerProductCopyMutationError = ErrorType<void>
+
+    /**
+ * @summary Save product description fields
+ */
+export const useUpsertOwnerProductCopy = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upsertOwnerProductCopy>>, TError,{productId: string;data: BodyType<OwnerProductCopyUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof upsertOwnerProductCopy>>,
+        TError,
+        {productId: string;data: BodyType<OwnerProductCopyUpdate>},
+        TContext
+      > => {
+      return useMutation(getUpsertOwnerProductCopyMutationOptions(options));
     }

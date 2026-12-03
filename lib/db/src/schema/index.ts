@@ -19,3 +19,4 @@
 
 export * from "./product-inventory";
 export * from "./inventory-bundles";
+export * from "./product-copy";

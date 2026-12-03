@@ -49,11 +49,11 @@ PORT=8080 pnpm --dir artifacts/api-server run dev
 
 ## Database
 
-Replit's built-in PostgreSQL is pre-configured — `DATABASE_URL` is injected automatically. The schema lives in `lib/db/src/schema/index.ts` (currently empty; add tables there and run `drizzle-kit push` to apply).
+Replit's built-in PostgreSQL is pre-configured — `DATABASE_URL` is injected automatically. The schema lives in `lib/db/src/schema/`; use `pnpm --filter @workspace/db run push` to apply additive development-schema changes. Replit applies production schema changes during Publish.
 
 ## API
 
-The Express server exposes a health check at `GET /api/healthz`. Additional routes go in `artifacts/api-server/src/routes/`. The API client in `lib/api-client-react` is generated from the OpenAPI spec via Orval — run `pnpm --dir lib/api-spec run generate` after updating the spec.
+The Express server exposes health, inventory/order management, and product-copy routes in `artifacts/api-server/src/routes/`. The API client in `lib/api-client-react` is generated from the OpenAPI spec via Orval — run `pnpm --dir lib/api-spec run codegen` after updating the spec.
 
 ## User preferences
 

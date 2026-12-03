@@ -42,7 +42,7 @@ function isOwnerSessionValid(token: unknown): boolean {
   return expected.length === received.length && timingSafeEqual(expected, received);
 }
 
-const requireOwner: RequestHandler = (req, res, next) => {
+export const requireOwner: RequestHandler = (req, res, next) => {
   if (!isOwnerSessionValid(req.cookies?.[ownerCookieName])) {
     res.status(401).json({ error: "Требуется вход владельца" });
     return;

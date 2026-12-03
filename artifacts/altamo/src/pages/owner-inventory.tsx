@@ -9,6 +9,7 @@ import { LogOut, Save } from "lucide-react";
 import { InventoryBundleManager, type BundleConfig } from "./inventory-bundle-manager";
 import { InventoryOrdersManager } from "./inventory-orders-manager";
 import { OrderEmailPreview } from "@/components/order-email-preview";
+import { OwnerProductCopyManager } from "./owner-product-copy-manager";
 
 type InventoryRow = {
   productId: string;
@@ -186,6 +187,9 @@ export default function OwnerInventory() {
               <TabsTrigger data-testid="tab-inventory-email-templates" value="email-templates" className="rounded-none border border-border data-[state=active]:bg-secondary">
                 Письма
               </TabsTrigger>
+              <TabsTrigger data-testid="tab-inventory-product-copy" value="product-copy" className="rounded-none border border-border data-[state=active]:bg-secondary">
+                Описания товаров
+              </TabsTrigger>
             </TabsList>
 
             <TabsContent value="stock">
@@ -345,6 +349,10 @@ export default function OwnerInventory() {
 
             <TabsContent value="email-templates">
               <OrderEmailPreview />
+            </TabsContent>
+
+            <TabsContent value="product-copy">
+              <OwnerProductCopyManager products={products} />
             </TabsContent>
           </Tabs>
         )}

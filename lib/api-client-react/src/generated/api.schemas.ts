@@ -65,3 +65,28 @@ export interface OwnerOrderUpdate {
 export interface OwnerOrderResponse {
   order: OwnerOrder;
 }
+
+export interface ProductCopy {
+  productId: string;
+  shortDescription: string;
+  itemDescription: string;
+  collectionDescription: string;
+  updatedAt: string;
+}
+
+export interface ProductCopiesResponse {
+  items: ProductCopy[];
+}
+
+export interface OwnerProductCopyUpdate {
+  /** @maxLength 20000 */
+  shortDescription: string;
+  /** @maxLength 20000 */
+  itemDescription: string;
+  /** @maxLength 20000 */
+  collectionDescription: string;
+}
+
+export interface OwnerProductCopyResponse {
+  item: ProductCopy;
+}
