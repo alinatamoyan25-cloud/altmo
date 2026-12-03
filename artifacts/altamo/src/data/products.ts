@@ -377,6 +377,10 @@ import oilLampDetailPhoto from '@assets/посуда_151550_1796142035426.jpeg';
 import oilLampLifestylePhoto from '@assets/посуда_151548_1796142035426.jpeg';
 import photoFrameSetPrimaryPhoto from '@assets/посуда_151526_1796142405592.jpeg';
 import photoFrameSetDetailPhoto from '@assets/посуда_151527_1796142405592.jpeg';
+import boudoirSetPrimaryPhoto from '@assets/IMG_0836_1796315600488.jpeg';
+import boudoirSetCasePhoto from '@assets/IMG_0834_1796315600488.jpeg';
+import boudoirSetWashbasinPhoto from '@assets/IMG_0831_1796315600488.jpeg';
+import boudoirSetWaterJugPhoto from '@assets/IMG_0838_1796315600488.jpeg';
 
 export type Product = {
   id: string;
@@ -3407,6 +3411,39 @@ const products: Product[] = [
     images: [
       photoFrameSetDetailPhoto,
       photoFrameSetPrimaryPhoto,
+    ],
+  },
+  {
+    id: '165',
+    name: 'Будуарный гарнитур',
+    brand: '',
+    article: 'WS-001',
+    catalogHighlight: '4 предмета',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 23700,
+    material: [],
+    color: [],
+    collection: '',
+    country: 'Англия',
+    description: '',
+    customMeasurements: [
+      {
+        label: 'Состав набора',
+        value: 'Кувшин для воды, таз для умывания, футляр с крышкой для щёток и гигиенических принадлежностей, ночной горшок',
+      },
+      { label: 'Объём кувшина для воды', value: '2,6 л' },
+      { label: 'Диаметр таза для умывания', value: '35 см' },
+      { label: 'Объём ночного горшка', value: '2,5 л' },
+      { label: 'Диаметр ночного горшка', value: '23 см' },
+      { label: 'Длина футляра', value: '28 см' },
+      { label: 'Ширина футляра', value: '9 см' },
+    ],
+    images: [
+      boudoirSetPrimaryPhoto,
+      boudoirSetCasePhoto,
+      boudoirSetWashbasinPhoto,
+      boudoirSetWaterJugPhoto,
     ],
   },
 ];
