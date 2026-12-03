@@ -386,11 +386,23 @@ import jaegerInteriorVaseDetailPhoto from '@assets/IMG_0839_1796319138995.jpeg';
 import thomasIvoryFloralVasePrimaryPhoto from '@assets/IMG_0802_1796320613197.jpeg';
 import thomasIvoryFloralVaseDetailPhoto from '@assets/IMG_0803_1796320613197.jpeg';
 import thomasIvoryFloralVaseLifestylePhoto from '@assets/IMG_0804_1796320613197.jpeg';
+import martiniGlassPrimaryPhoto from '@assets/IMG_0813_1796335706375.jpeg';
+import martiniGlassLifestylePhoto from '@assets/IMG_0811_1796335706375.jpeg';
+import martiniGlassBoxPhoto from '@assets/IMG_0872_1796335706375.jpeg';
+import martiniGlassBoxLabelPhoto from '@assets/IMG_0874_1796335706375.jpeg';
+import martiniGlassBoxInteriorPhoto from '@assets/IMG_0875_1796335706375.jpeg';
+import champagneGlassPrimaryPhoto from '@assets/IMG_0810_1796337263667.jpeg';
+import champagneGlassBoxInteriorPhoto from '@assets/IMG_0870_1796337263667.jpeg';
+import champagneGlassBoxLabelPhoto from '@assets/IMG_0871_1796337263667.jpeg';
+import champagneGlassBoxPhoto from '@assets/IMG_0873_1796337263667.jpeg';
+import champagneGlassDetailPhoto from '@assets/IMG_0815_1796337263667.jpeg';
 
 export type Product = {
   id: string;
   name: string;
   brand: string;
+  brandLabel?: string;
+  manufacturer?: string;
   series?: string;
   article?: string;
   volume?: string;
@@ -3493,6 +3505,68 @@ const products: Product[] = [
       thomasIvoryFloralVasePrimaryPhoto,
       thomasIvoryFloralVaseDetailPhoto,
       thomasIvoryFloralVaseLifestylePhoto,
+    ],
+  },
+  {
+    id: '168',
+    name: 'Набор из шести бокалов для мартини',
+    brand: 'Bohemia Crystal',
+    brandLabel: 'Бренд',
+    manufacturer: 'Moravské sklárny Květná',
+    series: 'Flamingo',
+    volume: '120 мл',
+    catalogHighlight: '6 предметов',
+    customMeasurements: [
+      { label: 'Состав набора', value: '6 бокалов для мартини, оригинальная коробка' },
+    ],
+    category: 'Посуда',
+    subcategory: 'Бокалы',
+    price: 33983,
+    material: [],
+    color: ['Розовый', 'Прозрачный'],
+    collection: '',
+    country: 'Чехия',
+    description: '',
+    shortDescription: '',
+    itemDescription: 'У нашего редкого набора бокалов есть своя, до боли знакомая история. Около 25 лет назад их прежняя владелица, увидев эти розовые «Фламинго» в Чехии, ультимативно сказала мужу: «Без них я отсюда не уйду».\n\nТак бокалы оказались у неё дома, где следующие 25 лет провели в шкафу. Вот закончится ремонт, вот наступит тот самый момент, когда будет не жалко их достать… Так шли годы, и однажды, открыв коробку, она поняла, что больше не видит себя с этим кокетливым бокалом в руке. Время, для которого она их так бережно хранила, уже прошло.\n\nНам бы хотелось, чтобы их следующая история сложилась иначе. Чтобы в них разливали коктейли посреди недели, приглашали подруг без повода и позволяли себе маленькие женские капризы.\n\nНе откладывайте красивую жизнь до особенного случая. Она происходит с вами уже сейчас.',
+    collectionDescription: '',
+    images: [
+      martiniGlassPrimaryPhoto,
+      martiniGlassBoxPhoto,
+      martiniGlassBoxInteriorPhoto,
+      martiniGlassBoxLabelPhoto,
+      martiniGlassLifestylePhoto,
+    ],
+  },
+  {
+    id: '169',
+    name: 'Набор из шести бокалов для шампанского',
+    brand: 'Bohemia Crystal',
+    brandLabel: 'Бренд',
+    manufacturer: 'Moravské sklárny Květná',
+    series: 'Flamingo',
+    volume: '150 мл',
+    catalogHighlight: '6 предметов',
+    customMeasurements: [
+      { label: 'Состав набора', value: '6 бокалов для шампанского и игристых вин, оригинальная коробка' },
+    ],
+    category: 'Посуда',
+    subcategory: 'Бокалы',
+    price: 46785,
+    material: [],
+    color: ['Розовый', 'Прозрачный'],
+    collection: '',
+    country: 'Чехия',
+    description: '',
+    shortDescription: '',
+    itemDescription: 'У нашего редкого набора бокалов есть своя, до боли знакомая история. Около 25 лет назад их прежняя владелица, увидев эти розовые «Фламинго» в Чехии, ультимативно сказала мужу: «Без них я отсюда не уйду».\n\nТак бокалы оказались у неё дома, где следующие 25 лет провели в шкафу. Вот закончится ремонт, вот наступит тот самый момент, когда будет не жалко их достать… Так шли годы, и однажды, открыв коробку, она поняла, что больше не видит себя с этим кокетливым бокалом в руке. Время, для которого она их так бережно хранила, уже прошло.\n\nНам бы хотелось, чтобы их следующая история сложилась иначе. Чтобы в них разливали коктейли посреди недели, приглашали подруг без повода и позволяли себе маленькие женские капризы.\n\nНе откладывайте красивую жизнь до особенного случая. Она происходит с вами уже сейчас.',
+    collectionDescription: '',
+    images: [
+      champagneGlassPrimaryPhoto,
+      champagneGlassBoxInteriorPhoto,
+      champagneGlassBoxLabelPhoto,
+      champagneGlassBoxPhoto,
+      champagneGlassDetailPhoto,
     ],
   },
 ];

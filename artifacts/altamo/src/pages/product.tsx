@@ -170,8 +170,14 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
               <TabsContent value="attributes" className="text-sm font-light space-y-4">
                 {product.brand && (
                   <div className="flex justify-between border-b border-border/50 pb-2">
-                    <span className="text-muted-foreground">Мануфактура</span>
+                    <span className="text-muted-foreground">{product.brandLabel ?? 'Мануфактура'}</span>
                     <span>{product.brand}</span>
+                  </div>
+                )}
+                {product.manufacturer && (
+                  <div className="flex justify-between border-b border-border/50 pb-2">
+                    <span className="text-muted-foreground">Производитель</span>
+                    <span>{product.manufacturer}</span>
                   </div>
                 )}
                 {product.series && (
