@@ -1,0 +1,149 @@
+.altamo-about-blue-crest {
+  --altamo-paper: hsl(38 37% 93%);
+  --altamo-ink: hsl(0 0% 8%);
+  min-height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 17% 47%, hsl(208 28% 86% / 0.22), transparent 34%),
+    var(--altamo-paper);
+  color: var(--altamo-ink);
+}
+
+.altamo-about-blue-crest .altamo-crest-header {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid hsl(208 9% 68% / 0.38);
+}
+
+.altamo-about-blue-crest .altamo-crest-wordmark {
+  display: block;
+  width: 104px;
+  height: auto;
+  opacity: 0.9;
+}
+
+.altamo-about-blue-crest .altamo-about-blue-section {
+  width: 100%;
+  max-width: 1220px;
+  min-height: calc(100dvh - 76px);
+  padding: clamp(72px, 9vw, 126px) clamp(24px, 6.5vw, 92px);
+  display: grid;
+  grid-template-columns: minmax(250px, 0.84fr) minmax(0, 1.16fr);
+  align-items: center;
+  column-gap: clamp(54px, 8vw, 120px);
+}
+
+.altamo-about-blue-crest .altamo-blue-crest-figure {
+  width: 100%;
+  max-width: 390px;
+  min-height: 440px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  isolation: isolate;
+}
+
+.altamo-about-blue-crest .altamo-blue-crest-figure::before {
+  display: none;
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 82%;
+  height: 74%;
+  top: 12%;
+  left: 7%;
+  border: 1px solid hsl(208 20% 70% / 0.42);
+  transform: translate(12px, 12px);
+  transition: transform 500ms cubic-bezier(.2, .75, .25, 1), opacity 500ms ease;
+  opacity: 0.76;
+}
+
+.altamo-about-blue-crest .altamo-blue-crest-image {
+  display: block;
+  width: 100%;
+  max-height: 510px;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 22px hsl(210 24% 34% / 0.12));
+  transform: translateY(0);
+  transition: transform 600ms cubic-bezier(.2, .75, .25, 1), filter 600ms ease;
+}
+
+.altamo-about-blue-crest .altamo-blue-crest-figure:hover::before {
+  transform: translate(17px, 17px);
+  opacity: 1;
+}
+
+.altamo-about-blue-crest .altamo-blue-crest-figure:hover .altamo-blue-crest-image {
+  transform: translateY(-5px);
+  filter: drop-shadow(0 26px 25px hsl(210 24% 34% / 0.17));
+}
+
+.altamo-about-blue-crest .altamo-about-manifesto {
+  max-width: 650px;
+}
+
+.altamo-about-blue-crest .altamo-about-manifesto > span {
+  margin-bottom: 38px;
+}
+
+.altamo-about-blue-crest .altamo-about-manifesto > p:first-of-type {
+  max-width: 660px;
+}
+
+.altamo-about-blue-crest .altamo-about-manifesto > p:not(:first-of-type) {
+  max-width: 570px;
+}
+
+@media (max-width: 760px) {
+  .altamo-about-blue-crest .altamo-crest-header {
+    height: 64px;
+  }
+
+  .altamo-about-blue-crest .altamo-crest-wordmark {
+    width: 92px;
+  }
+
+  .altamo-about-blue-crest .altamo-about-blue-section {
+    min-height: auto;
+    padding: 58px 26px 78px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 30px;
+  }
+
+  .altamo-about-blue-crest .altamo-blue-crest-figure {
+    width: min(100%, 310px);
+    min-height: 0;
+    height: clamp(230px, 68vw, 330px);
+    margin: 0 auto;
+  }
+
+  .altamo-about-blue-crest .altamo-blue-crest-image {
+    max-height: 100%;
+  }
+
+  .altamo-about-blue-crest .altamo-blue-crest-figure::before {
+    width: 78%;
+    height: 76%;
+    top: 11%;
+    left: 8%;
+  }
+
+  .altamo-about-blue-crest .altamo-about-manifesto > span {
+    margin-bottom: 26px;
+  }
+
+  .altamo-about-blue-crest .altamo-about-manifesto > p:first-of-type {
+    margin-bottom: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .altamo-about-blue-crest .altamo-blue-crest-figure::before,
+  .altamo-about-blue-crest .altamo-blue-crest-image {
+    transition: none;
+  }
+}

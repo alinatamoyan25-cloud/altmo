@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Forum&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+  --background: 38 37% 93%;
+  --foreground: 0 0% 0%;
+  --muted-foreground: 38 23% 25%;
+  --border: 208 7% 78%;
+}
+
+.altamo-about-extract {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Forum', 'Montserrat', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.altamo-about-extract .font-serif {
+  font-family: 'Cormorant Garamond', serif;
+}
+.altamo-about-extract .text-muted-foreground\/60 {
+  color: hsl(var(--muted-foreground) / .6);
+}
+.altamo-about-extract h1,
+.altamo-about-extract h2,
+.altamo-about-extract h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  letter-spacing: normal;
+}

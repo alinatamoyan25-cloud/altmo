@@ -420,3 +420,17 @@ mtime_ms = 1796303930245
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/10bde7ab-5876-48d8-af15-c78af1168bd0/778d4105-cda6-4cb1-9d16-d6b6066ff2d1"
 storage_version_token = "1796303995388203"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "zjFjMPYocQdYwekbN9bs9"
+uri = "file://generated-artifacts/altamo-crest-mockup/desktop.jpg"
+type = "image"
+title = "Синий герб на странице «О нас»"
+description = "Отдельный макет: герб рядом с существующим текстом. Сайт не изменён."
+logical_id = "2bf72a2a-b46f-4c59-a010-7b436c10d1d1"
+content_hash = "sha256:31dde3f3c4bb56ca7499d025f67c48941a74b54bdcc3b2d3eab075c3bd1c7324"
+size = 74290
+mtime_ms = 1796311791411
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/2bf72a2a-b46f-4c59-a010-7b436c10d1d1/67f595ab-dccb-48c5-b7bd-bc9281b2b0bd"
+storage_version_token = "1796311805233406"
+content_type = "image/jpeg"
