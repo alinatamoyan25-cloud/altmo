@@ -381,6 +381,8 @@ import boudoirSetPrimaryPhoto from '@assets/IMG_0836_1796315600488.jpeg';
 import boudoirSetCasePhoto from '@assets/IMG_0834_1796315600488.jpeg';
 import boudoirSetWashbasinPhoto from '@assets/IMG_0831_1796315600488.jpeg';
 import boudoirSetWaterJugPhoto from '@assets/IMG_0838_1796315600488.jpeg';
+import jaegerInteriorVasePrimaryPhoto from '@assets/IMG_0842_1796319138995.jpeg';
+import jaegerInteriorVaseDetailPhoto from '@assets/IMG_0839_1796319138995.jpeg';
 
 export type Product = {
   id: string;
@@ -3442,6 +3444,24 @@ const products: Product[] = [
       boudoirSetCasePhoto,
       boudoirSetWashbasinPhoto,
       boudoirSetWaterJugPhoto,
+    ],
+  },
+  {
+    id: '166',
+    name: 'Интерьерная ваза',
+    brand: 'Jaeger & Co',
+    height: '29 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 28900,
+    material: 'Фарфор',
+    color: ['Белый', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: 'Ваза из фарфора тёплого молочного оттенка с россыпью золотых цветов — наследие Jaeger & Co, первой фарфоровой мануфактуры города Марктредвиц, открывшей в 1920-х годах собственное художественное ателье в Мюнхене. Производство прекратилось в 1986 году, оставив после себя предметы, которые сегодня становятся частью частных коллекций. Представьте её на комоде из тёмного дерева с высокими ветвями цветущей магнолии — сочетание, достойное интерьера европейского особняка. Особенно очаровательна с букетом садовых роз.',
+    images: [
+      jaegerInteriorVasePrimaryPhoto,
+      jaegerInteriorVaseDetailPhoto,
     ],
   },
 ];
