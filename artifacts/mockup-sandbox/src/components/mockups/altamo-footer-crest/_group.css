@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Forum&family=Montserrat:wght@300;400;500;600&display=swap');
+
+.altamo-footer-study {
+  font-family: 'Forum', 'Montserrat', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: #1a1a1a;
+  color: #f3eee5;
+  min-height: 100vh;
+}
+.altamo-footer-study .font-sans,
+.altamo-footer-study input,
+.altamo-footer-study button {
+  font-family: 'Forum', 'Montserrat', sans-serif;
+}
+.altamo-footer-study h4 {
+  font-weight: 500;
+}
+.altamo-footer-study .footer-blue-crest {
+  width: 220px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 32px;
+}
+@media (max-width: 767px) {
+  .altamo-footer-study .footer-blue-brand {
+    align-items: center;
+  }
+  .altamo-footer-study .footer-blue-crest {
+    width: 210px;
+  }
+}

@@ -434,3 +434,31 @@ mtime_ms = 1796311791411
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/2bf72a2a-b46f-4c59-a010-7b436c10d1d1/67f595ab-dccb-48c5-b7bd-bc9281b2b0bd"
 storage_version_token = "1796311805233406"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "MMilEDaBkWZ76VZ6WbV9z"
+uri = "file://generated-artifacts/altamo-crest-mockup/footer-mobile.jpg"
+type = "image"
+title = "Синий герб внизу сайта — телефон"
+description = "Отдельный макет на основе настоящего нижнего блока. Сайт не изменён."
+logical_id = "709eeef8-a4c2-4372-a842-b77fbbd1f2f0"
+content_hash = "sha256:e90775ff1a2cba50e6d6d7527b3c01bd6681e687892e6f6c9c106dbb6142eef8"
+size = 25123
+mtime_ms = 1796313460358
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/709eeef8-a4c2-4372-a842-b77fbbd1f2f0/4166127a-8143-4249-88b8-5af3376eed4a"
+storage_version_token = "1796313486745668"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "_uADE76kUgsCNv4Lf-rUN"
+uri = "file://generated-artifacts/altamo-crest-mockup/footer-desktop.jpg"
+type = "image"
+title = "Синий герб внизу сайта — компьютер"
+description = "Прежние тексты и типографика, новый логотип только в макете."
+logical_id = "1198e432-9e6f-4123-a7f3-4a27d302cf04"
+content_hash = "sha256:6871b514f204f90a893ed98cad1fa41d4378da2c13924bd0730f3498676e8737"
+size = 30135
+mtime_ms = 1796313461590
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/1198e432-9e6f-4123-a7f3-4a27d302cf04/faf9d698-ed98-4454-be2b-cb4811a91e21"
+storage_version_token = "1796313488083490"
+content_type = "image/jpeg"
