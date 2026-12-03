@@ -430,6 +430,8 @@ export function normalizeProductColor(color: string): string {
   const normalizedKey = displayColor.toLocaleLowerCase('ru-RU').replace(/ё/gu, 'е');
   if (normalizedKey === 'зеленый') return 'Зелёный';
   if (normalizedKey === 'черный') return 'Чёрный';
+  if (normalizedKey === 'золотистый' || normalizedKey === 'состаренное золото') return 'Золотой';
+  if (normalizedKey === 'мультиколор' || normalizedKey === 'multicolor' || normalizedKey === 'многоцветный') return 'Многоцветный';
   return displayColor;
 }
 
@@ -3142,7 +3144,7 @@ const products: Product[] = [
     subcategory: 'Декор',
     price: 22500,
     material: ['Металл', 'Позолота'],
-    color: ['Золотистый'],
+    color: ['Золотой'],
     collection: '',
     country: 'Германия',
     description: '',
@@ -3163,7 +3165,7 @@ const products: Product[] = [
     subcategory: 'Декор',
     price: 11100,
     material: ['Металл', 'Позолота'],
-    color: ['Золотистый'],
+    color: ['Золотой'],
     collection: '',
     country: 'Германия',
     description: '',
@@ -3182,7 +3184,7 @@ const products: Product[] = [
     subcategory: 'Декор',
     price: 13800,
     material: ['Металл', 'Позолота'],
-    color: ['Золотистый'],
+    color: ['Золотой'],
     collection: '',
     country: 'Германия',
     description: '',
@@ -3204,7 +3206,7 @@ const products: Product[] = [
     subcategory: 'Декор',
     price: 8800,
     material: ['Металл', 'Позолота'],
-    color: ['Золотистый'],
+    color: ['Золотой'],
     collection: '',
     country: 'Германия',
     description: '',
@@ -3412,10 +3414,10 @@ const products: Product[] = [
     subcategory: 'Декор',
     price: 46359,
     material: 'Дерево',
-    color: ['Состаренное золото'],
+    color: ['Золотой'],
     collection: '',
     country: 'Германия',
-    description: 'Тёплый оттенок состаренного золота и классическая овальная форма — красивое обрамление для личной истории в фотографиях.',
+    description: 'Тёплый золотой оттенок и классическая овальная форма — красивое обрамление для личной истории в фотографиях.',
     images: [
       photoFrameSetDetailPhoto,
       photoFrameSetPrimaryPhoto,
@@ -3431,7 +3433,7 @@ const products: Product[] = [
     subcategory: 'Наборы',
     price: 23700,
     material: 'Глазурованная керамика',
-    color: ['Молочный', 'Мультиколор'],
+    color: ['Молочный', 'Многоцветный'],
     collection: '',
     country: 'Англия',
     description: '',
@@ -3480,7 +3482,7 @@ const products: Product[] = [
     subcategory: 'Вазы',
     price: 31700,
     material: 'Фарфор',
-    color: ['Молочный', 'Мультиколор'],
+    color: ['Молочный', 'Многоцветный'],
     collection: '',
     country: 'Германия',
     description: '',
