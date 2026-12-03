@@ -3514,6 +3514,7 @@ const products: Product[] = [
     brandLabel: 'Бренд',
     manufacturer: 'Moravské sklárny Květná',
     series: 'Flamingo',
+    article: 'GL-002',
     volume: '120 мл',
     catalogHighlight: '6 предметов',
     customMeasurements: [
@@ -3545,6 +3546,7 @@ const products: Product[] = [
     brandLabel: 'Бренд',
     manufacturer: 'Moravské sklárny Květná',
     series: 'Flamingo',
+    article: 'GL-003',
     volume: '150 мл',
     catalogHighlight: '6 предметов',
     customMeasurements: [
