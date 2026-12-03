@@ -42,7 +42,10 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
   const collectionName = product.collection && product.collection !== 'Винтажная коллекция'
     ? product.collection
     : productSeries;
-  const collectionDescription = collectionDescriptions[collectionName];
+  const isInteriorCollectible = product.category === 'Декор' || product.subcategory === 'Вазы';
+  const shortDescription = product.shortDescription ?? (isInteriorCollectible ? '' : product.description);
+  const itemDescription = product.itemDescription ?? (isInteriorCollectible ? product.description : '');
+  const collectionDescription = product.collectionDescription ?? collectionDescriptions[collectionName] ?? '';
   const productMeasurements = getProductMeasurements(product);
   const setComposition = productMeasurements.filter(measurement => measurement.label === 'Состав набора');
   const otherMeasurements = productMeasurements.filter(measurement => measurement.label !== 'Состав набора');
@@ -99,9 +102,9 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
               {isSoldOut ? 'Продан' : product.price === null ? 'Цена уточняется' : formatPrice(product.price)}
             </div>
 
-            {product.description && (
+            {shortDescription && (
               <p className="text-foreground/80 leading-relaxed font-light mb-10">
-                {product.description}
+                {shortDescription}
               </p>
             )}
             <div className="mb-12">
@@ -129,6 +132,18 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
               </div>
               <PhotoRequestDialog product={product} productTitle={productTitle} />
             </div>
+            {itemDescription && (
+              <section className="mb-10" aria-labelledby="product-item-description-title">
+                <h2 id="product-item-description-title" className="font-serif text-2xl mb-3">
+                  О предмете
+                </h2>
+                <div className="space-y-4 text-sm leading-7 font-light text-muted-foreground">
+                  {itemDescription.split(/\n\s*\n/u).map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                </div>
+              </section>
+            )}
             {collectionDescription && (
               <section className="mb-10" aria-labelledby="product-collection-description-title">
                 <h2 id="product-collection-description-title" className="font-serif text-2xl mb-3">
