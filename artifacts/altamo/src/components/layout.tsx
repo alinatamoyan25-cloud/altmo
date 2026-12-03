@@ -16,9 +16,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
   const wishlistCount = wishlist.length;
   const isHome = location === '/' || location === '/about';
+  const previewTypography = import.meta.env.DEV
+    && !location.startsWith('/owner')
+    && location !== '/fonts'
+    && new URLSearchParams(window.location.search).get('typography') !== 'original';
 
   return (
-    <div className="min-h-screen flex flex-col font-sans text-foreground bg-background selection:bg-primary selection:text-primary-foreground">
+    <div
+      data-altamo-typography={previewTypography ? 'preview' : undefined}
+      className="min-h-screen flex flex-col font-sans text-foreground bg-background selection:bg-primary selection:text-primary-foreground"
+    >
       <header className="sticky top-0 z-50 w-full transition-colors duration-300" style={{
         background: isHome ? 'rgba(0, 0, 0, 0.30)' : 'rgba(243, 238, 229, 0.55)',
         backdropFilter: 'blur(24px) saturate(160%)',

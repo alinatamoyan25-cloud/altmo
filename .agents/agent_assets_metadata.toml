@@ -392,3 +392,31 @@ mtime_ms = 1796237493952
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/6818b095-7753-46f4-8820-b4f8173c5ef8/8212ec74-bf1e-4a7f-af04-df2f3e3d0657"
 storage_version_token = "1796237556346668"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "m02GVPNSTSr41nE9-tsU5"
+uri = "file://generated-artifacts/altamo-typography-preview/home-mobile.jpg"
+type = "image"
+title = "ALTAMO — шрифты на мобильном"
+description = "Главная страница в Preview, ширина 390 px. Опубликованный сайт не изменён."
+logical_id = "31518f02-0c60-44d0-8f7d-8d2d19cad9aa"
+content_hash = "sha256:ab86a9663f8d8acaf64865d259f5f3676432c7e3d94aa92bbff07aef9b72157d"
+size = 29990
+mtime_ms = 1796303920733
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/31518f02-0c60-44d0-8f7d-8d2d19cad9aa/56d6ebf4-7111-42fb-85b3-6c7f7d280fba"
+storage_version_token = "1796303994092211"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "ftIeZmzi_Bmoan4nVda0l"
+uri = "file://generated-artifacts/altamo-typography-preview/product-desktop.jpg"
+type = "image"
+title = "ALTAMO — шрифты на компьютере"
+description = "Карточка товара в Preview, ширина 1440 px. Фирменные заголовки и основной текст."
+logical_id = "10bde7ab-5876-48d8-af15-c78af1168bd0"
+content_hash = "sha256:b5da2ae5d8f8bfba66ddb5fb1f9836409b7bd5eac94bf3fd4dbdb461e002f3d2"
+size = 71153
+mtime_ms = 1796303930245
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/10bde7ab-5876-48d8-af15-c78af1168bd0/778d4105-cda6-4cb1-9d16-d6b6066ff2d1"
+storage_version_token = "1796303995388203"
+content_type = "image/jpeg"

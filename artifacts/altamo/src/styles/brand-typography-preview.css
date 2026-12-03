@@ -1,0 +1,57 @@
+/*
+ * ALTAMO brandbook typography test — development only.
+ * The original stylesheet and component typography classes are preserved.
+ * Open a page with ?typography=original to compare its original typography.
+ * Layout excludes owner/admin pages and the font specimen page.
+ * Body scoping also covers menus/dialogs rendered into React portals.
+ */
+body:has([data-altamo-typography="preview"]) {
+  font-family: 'AltamoForum', 'Times New Roman', serif;
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+body:has([data-altamo-typography="preview"]) .font-sans,
+body:has([data-altamo-typography="preview"]) :is(button, input, textarea, select) {
+  font-family: 'AltamoForum', 'Times New Roman', serif;
+  font-weight: 400;
+}
+
+body:has([data-altamo-typography="preview"]) .font-serif {
+  font-family: 'AltamoCormorant', 'Times New Roman', serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+body:has([data-altamo-typography="preview"]) :is(h1, h2, h3, h4, h5, h6) {
+  font-family: 'AltamoCormorant', 'Times New Roman', serif;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1;
+}
+
+body:has([data-altamo-typography="preview"]) h1 {
+  font-weight: 300;
+  line-height: .85;
+}
+
+/* Preserve explicit body-font roles such as small footer/filter labels. */
+body:has([data-altamo-typography="preview"]) :is(h2, h3, h4, h5, h6):is(.font-sans, .text-xs, .text-sm) {
+  font-family: 'AltamoForum', 'Times New Roman', serif;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* The brandbook specifies upright Light/Medium, not simulated italic faces. */
+body:has([data-altamo-typography="preview"]) :is(h1, h2, h3, h4, h5, h6) :is(em, .italic) {
+  font-weight: inherit;
+  font-style: normal;
+}
+
+body:has([data-altamo-typography="preview"]) p {
+  line-height: 1.2;
+}
+
+body:has([data-altamo-typography="preview"]) :is(.text-xs, .text-sm, small, label) {
+  line-height: 1.2;
+}
