@@ -412,6 +412,8 @@ import furstenbergAltVaseDetailPhoto from '@assets/IMG_0901_1796367402150.png';
 import jaegerInteriorVase30Photo from '@assets/IMG_0903_1796368455267.png';
 import royalDelftDelftBlueVasePrimaryPhoto from '@assets/IMG_0852_1796391262070.jpeg';
 import royalDelftDelftBlueVaseDetailPhoto from '@assets/IMG_0848_1796391262070.jpeg';
+import jaegerBlaueRoseVasePrimaryPhoto from '@assets/IMG_0849_1796391819150.jpeg';
+import jaegerBlaueRoseVaseDetailPhoto from '@assets/IMG_0851_1796391819150.jpeg';
 
 export type Product = {
   id: string;
@@ -3777,6 +3779,29 @@ const products: Product[] = [
     images: [
       royalDelftDelftBlueVasePrimaryPhoto,
       royalDelftDelftBlueVaseDetailPhoto,
+    ],
+  },
+  {
+    id: '179',
+    name: 'Ваза',
+    brand: 'Jäger & Co',
+    article: 'VZ-018',
+    height: '32 см',
+    customMeasurements: [{ label: 'Декор', value: 'Blaue Rose' }],
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 16368,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: 'Особенный экземпляр в нашей коллекции — ваза уже не существующей баварской мануфактуры Jäger & Co. Прекрасное приобретение для дома, в котором роскошные букеты являются не атрибутом торжества, а красивой повседневной привычкой.',
+    collectionDescription: '',
+    images: [
+      jaegerBlaueRoseVasePrimaryPhoto,
+      jaegerBlaueRoseVaseDetailPhoto,
     ],
   },
 ];
