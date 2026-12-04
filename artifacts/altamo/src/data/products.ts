@@ -394,6 +394,8 @@ import seltmannWeidenInteriorVasePrimaryPhoto from '@assets/IMG_0840_17963451448
 import seltmannWeidenInteriorVaseDetailPhoto from '@assets/IMG_0837_1796345144803.jpeg';
 import thomasIvoryChintzVasePrimaryPhoto from '@assets/IMG_0801_1796345595569.jpeg';
 import thomasIvoryChintzVaseDetailPhoto from '@assets/IMG_0797_1796345595569.jpeg';
+import royalPorzellanRococoVasePrimaryPhoto from '@assets/IMG_0821_1796346093210.jpeg';
+import royalPorzellanRococoVaseDetailPhoto from '@assets/IMG_0820_1796346093210.jpeg';
 import martiniGlassPrimaryPhoto from '@assets/IMG_0813_1796335706375.jpeg';
 import martiniGlassLifestylePhoto from '@assets/IMG_0811_1796335706375.jpeg';
 import martiniGlassBoxPhoto from '@assets/IMG_0872_1796335706375.jpeg';
@@ -3666,6 +3668,27 @@ const products: Product[] = [
     images: [
       thomasIvoryChintzVasePrimaryPhoto,
       thomasIvoryChintzVaseDetailPhoto,
+    ],
+  },
+  {
+    id: '174',
+    name: 'Интерьерная ваза',
+    brand: 'Royal Porzellan',
+    height: '24 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 19076,
+    material: 'Фарфор',
+    color: [],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: 'Фарфоровая ваза Royal Porzellan в стилистике неорококо. Белоснежные рельефные завитки обрамляют цветочные миниатюры, словно картины в фигурных рамах, а широкая золотая кайма подчёркивает торжественность формы.\n\nВ ней есть та доля кокетства и декоративной избыточности, которую так редко позволяет себе современный интерьер. Прекрасный экземпляр для тех, кто не боится привносить в свой дом немного театральности.',
+    collectionDescription: '',
+    images: [
+      royalPorzellanRococoVasePrimaryPhoto,
+      royalPorzellanRococoVaseDetailPhoto,
     ],
   },
 ];
