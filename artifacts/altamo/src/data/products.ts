@@ -392,6 +392,8 @@ import thomasIvoryParadiesVasePrimaryPhoto from '@assets/IMG_0809_1796344600323.
 import thomasIvoryParadiesVaseDetailPhoto from '@assets/IMG_0882_1796344600324.png';
 import seltmannWeidenInteriorVasePrimaryPhoto from '@assets/IMG_0840_1796345144803.jpeg';
 import seltmannWeidenInteriorVaseDetailPhoto from '@assets/IMG_0837_1796345144803.jpeg';
+import thomasIvoryChintzVasePrimaryPhoto from '@assets/IMG_0801_1796345595569.jpeg';
+import thomasIvoryChintzVaseDetailPhoto from '@assets/IMG_0797_1796345595569.jpeg';
 import martiniGlassPrimaryPhoto from '@assets/IMG_0813_1796335706375.jpeg';
 import martiniGlassLifestylePhoto from '@assets/IMG_0811_1796335706375.jpeg';
 import martiniGlassBoxPhoto from '@assets/IMG_0872_1796335706375.jpeg';
@@ -3641,6 +3643,29 @@ const products: Product[] = [
     images: [
       seltmannWeidenInteriorVasePrimaryPhoto,
       seltmannWeidenInteriorVaseDetailPhoto,
+    ],
+  },
+  {
+    id: '173',
+    name: 'Ваза',
+    brand: 'Thomas',
+    series: 'Ivory',
+    article: 'VZ-005',
+    height: '26 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 46446,
+    material: 'Фарфор',
+    color: [],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: 'Ваза Thomas в стилистике чинц (Chintz), вдохновлённой орнаментами старинных набивных тканей. Обилие садовых цветов, округлый силуэт и тонкая золотая окантовка отсылают к романтической эстетике английских загородных усадеб.\n\nВ неё хочется поставить не безупречно собранный флористом букет, а охапку цветов, словно только что срезанных в собственном саду.',
+    collectionDescription: '',
+    images: [
+      thomasIvoryChintzVasePrimaryPhoto,
+      thomasIvoryChintzVaseDetailPhoto,
     ],
   },
 ];
