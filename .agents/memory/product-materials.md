@@ -3,11 +3,11 @@ name: ALTAMO Product Materials
 description: Rules for representing multiple product materials and finishes as independent values.
 ---
 
-Represent each material and finish as its own value. For example, crystal and silver plating are separate values, as are metal and gilding. Render each separately in product characteristics and expose each as an independent catalog filter.
+Represent each material and finish as its own value, except when the product material is explicitly “Хрустальное стекло”: preserve that full phrase in product characteristics, but let the product match both the “Хрусталь” and “Стекло” catalog filters without exposing “Хрустальное стекло” as its own filter choice. All products made of “Хрусталь” should also match “Стекло”. For other mixed materials, keep each material and finish separate.
 
-**Why:** The user clarified on December 1, 2026 that crystal, silver plating, metal, and gilding are separate materials or finishes, not combined labels.
+**Why:** The user asked that crystal glass retain its full material name in product characteristics while customers can find it under either crystal or glass filters, and that all crystal items also appear under glass.
 
-**How to apply:** For products made from multiple materials or with a finish, store one label per component. Selecting a material returns products containing that component, with the customer-facing group exceptions below.
+**How to apply:** Store “Хрустальное стекло” as written for the Bohemia glass sets, and map both “Хрустальное стекло” and “Хрусталь” to the customer-facing “Хрусталь” and “Стекло” filter groups. For other mixed materials or finishes, store one label per component and match each separately.
 
 ## Short labels in the material filter
 

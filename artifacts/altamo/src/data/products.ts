@@ -3513,9 +3513,9 @@ const products: Product[] = [
     itemDescription: 'Внушительные 39 см, благородный кремовый оттенок и цветочный декор, напоминающий иллюстрации из старинных ботанических альбомов, — в лучших традициях немецкой мануфактуры Thomas.\n\nВаза, которой хочется украсить консоль в прихожей, чтобы с первых минут пребывания в доме чувствовалась его индивидуальность. Её размер позволяет создавать роскошные композиции из высоких ветвей цветущих деревьев, словно приглашая весну в свой дом.',
     collectionDescription: '',
     images: [
+      thomasIvoryFloralVaseLifestylePhoto,
       thomasIvoryFloralVasePrimaryPhoto,
       thomasIvoryFloralVaseDetailPhoto,
-      thomasIvoryFloralVaseLifestylePhoto,
     ],
   },
   {
@@ -3534,7 +3534,7 @@ const products: Product[] = [
     category: 'Посуда',
     subcategory: 'Бокалы',
     price: 46785,
-    material: [],
+    material: 'Хрустальное стекло',
     color: ['Розовый', 'Прозрачный'],
     collection: '',
     country: 'Чехия',
@@ -3566,7 +3566,7 @@ const products: Product[] = [
     category: 'Посуда',
     subcategory: 'Бокалы',
     price: 33983,
-    material: [],
+    material: 'Хрустальное стекло',
     color: ['Розовый', 'Прозрачный'],
     collection: '',
     country: 'Чехия',

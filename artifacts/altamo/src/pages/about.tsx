@@ -8,7 +8,7 @@ import heroImg from '@assets/e3f990286a2eef82cad6e1f7ea6de46bcefedb1f_1783679793
 import platesImg from '@assets/8c27f3e260a41a3a3362919afe04c61d1e3be61a_1783679793164.webp';
 import keyholePlatesImg from '@assets/66a1acd36dde2b9954603d1fabb9c401badd09f4_1783679793165.webp';
 import teacupImg from '@assets/4b981288a3538c2b778516b210d4117c70ff680f_1783679793164.webp';
-import crestImg from '@assets/197098aeb793ac905cce6d28a96494917d54816f_1783679793165.webp';
+import crestImg from '../assets/altamo-crest-clean.png';
 import velvetImg from '@assets/bb246febba3eef9cb8964a9d2fc8f6bb110fbd15_1783679793165.webp';
 import vaseImg from '@assets/60474dc4c92fe280abcfb7069a03e2c2fbf109fa_1783679793165.webp';
 import logoBlack from '@assets/logo_black_nobg_1783694481163.webp';
@@ -256,7 +256,7 @@ export default function About() {
             <motion.img
               src={crestImg}
               alt=""
-              className="w-20 h-20 object-contain mx-auto mb-16 opacity-70"
+              className="w-36 h-36 object-contain mx-auto mb-12 opacity-90"
               style={{ mixBlendMode: 'screen' }}
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}

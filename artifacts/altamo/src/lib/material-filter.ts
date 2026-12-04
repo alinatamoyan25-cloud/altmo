@@ -3,6 +3,7 @@ export function getMaterialFilterOptions(materials: string[]): string[] {
   const labels = materials.flatMap(material => {
     const value = material.trim();
     if (/^акрил$/i.test(value)) return [];
+    if (/^(?:хрусталь|хрустальное\s+стекло)$/i.test(value)) return ['Хрусталь', 'Стекло'];
     if (/^(?:нержавеющая\s+)?сталь(?:\s+\d+(?:\/\d+)?)?$/i.test(value)) return ['Сталь'];
     if (/^(?:глазурованная\s+)?керамика$/i.test(value)) return ['Керамика'];
     if (/^посеребрение(?:\s+100)?$/i.test(value)) return ['Посеребрение'];

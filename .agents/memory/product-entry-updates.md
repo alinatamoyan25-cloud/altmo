@@ -69,11 +69,11 @@ Unless the user specifies another country, set the country to Germany for produc
 
 **How to apply:** For new products, set country to Germany unless the user gives a different country. Keep existing country values unless the user asks to change them.
 
-Every product's characteristics must include color, material, and country. If color or material is missing, ask the user instead of omitting or guessing it.
+Every product's characteristics must include color, material, and country. If the user omits a value, fill it using the strongest available evidence from the product, photos, and manufacturer context instead of leaving it blank or asking. Country defaults to Germany unless the user specifies another country.
 
-**Why:** the user asked for color, material, and country to always appear in product characteristics.
+**Why:** the user asked for color, material, and country to always appear in product characteristics and for missing values to be filled automatically.
 
-**How to apply:** Before adding a product, make sure color and material are provided. Country defaults to Germany unless the user specifies another country.
+**How to apply:** Populate color, material, and country for every new product. Infer omitted color and material from reliable product evidence; use Germany as the country default unless another country is specified.
 
 For sets, show the item count the user provides on the catalog card before it is opened, using a value such as “8 предметов”. Keep that count consistent with the user's latest instruction.
 
