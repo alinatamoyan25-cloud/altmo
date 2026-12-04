@@ -219,21 +219,17 @@ export default function About() {
         </SlideIn>
         <SlideIn from="right" className="flex items-center bg-background px-10 py-20 lg:px-16 lg:py-0">
           <div className="max-w-md">
-            <span className="uppercase tracking-[0.35em] text-[10px] text-muted-foreground/60 font-light block mb-10">
-              Символ
-            </span>
             <h2 className="font-serif text-4xl md:text-5xl leading-tight mb-8">
-              Глаз{' '}
-              <span className="italic font-light">влюблённого</span>
+              У красоты есть свидетели
             </h2>
             <p className="font-light text-foreground/65 leading-relaxed mb-6">
-              В Георгианской Англии существовал обычай: дама хранила миниатюрный портрет глаза 
-              своего возлюбленного, вписанный в медальон. Не имени, не лица — только взгляда. 
-              Этого было достаточно, чтобы помнить всё.
+              Представьте, сколько всего могла увидеть старинная фарфоровая чашка за полвека своего существования. Признания в любви, долгожданные встречи, прощания, чью-то совершенно обыкновенную, но неповторимую жизнь.
+            </p>
+            <p className="font-light text-foreground/65 leading-relaxed mb-6">
+              Глаз стал символом ALTAMO как олицетворение безмолвного свидетеля времени. В нашем воображении предметы обретают способность видеть, помнить и хранить чужие тайны.
             </p>
             <p className="font-light text-foreground/65 leading-relaxed mb-10">
-              Мы взяли этот образ как основу нашей эстетики. Взгляд, устремлённый сквозь время. 
-              Интимность, скрытая в обыденном предмете. Тайна, которую носят с собой ежедневно.
+              Теперь им предстоит стать свидетелями вашей истории.
             </p>
             <div className="w-8 h-px bg-foreground/30" />
           </div>
