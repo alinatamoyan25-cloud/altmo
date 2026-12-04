@@ -407,6 +407,8 @@ import champagneGlassBoxLabelPhoto from '@assets/IMG_0871_1796337263667.jpeg';
 import champagneGlassBoxPhoto from '@assets/IMG_0873_1796337263667.jpeg';
 import champagneGlassDetailPhoto from '@assets/IMG_0815_1796337263667.jpeg';
 import thomasIvoryFlowerVasePhoto from '@assets/IMG_0887_1796347482149.png';
+import furstenbergAltVasePrimaryPhoto from '@assets/IMG_0900_1796367402150.png';
+import furstenbergAltVaseDetailPhoto from '@assets/IMG_0901_1796367402150.png';
 
 export type Product = {
   id: string;
@@ -3711,6 +3713,28 @@ const products: Product[] = [
     itemDescription: 'Одна из тех ваз Thomas, в которых масштаб изделия удивительным образом сочетается с деликатностью декора. Цветочные букеты на фарфоре напоминают фрагменты старинных акварелей и особенно красиво перекликаются с живыми цветами. Прекрасный экземпляр для роскошных монобукетов из пионов или садовых роз.',
     collectionDescription: '',
     images: [thomasIvoryFlowerVasePhoto],
+  },
+  {
+    id: '176',
+    name: 'Интерьерная ваза · Alt Fürstenberg',
+    brand: 'Fürstenberg',
+    series: 'Alt Fürstenberg',
+    height: '28 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 33622,
+    material: 'Фарфор',
+    color: ['Белый', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: 'Фарфоровая ваза из старейшей серии легендарной мануфактуры Fürstenberg, основанной по указу немецкого герцога в 1747 году. Её силуэт сохранил эстетику эпохи рококо, когда подобные изделия украшали интерьеры европейской аристократии.',
+    collectionDescription: '',
+    images: [
+      furstenbergAltVasePrimaryPhoto,
+      furstenbergAltVaseDetailPhoto,
+    ],
   },
 ];
 
