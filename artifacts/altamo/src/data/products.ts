@@ -386,6 +386,8 @@ import jaegerInteriorVaseDetailPhoto from '@assets/IMG_0839_1796319138995.jpeg';
 import thomasIvoryFloralVasePrimaryPhoto from '@assets/IMG_0802_1796320613197.jpeg';
 import thomasIvoryFloralVaseDetailPhoto from '@assets/IMG_0803_1796320613197.jpeg';
 import thomasIvoryFloralVaseLifestylePhoto from '@assets/IMG_0804_1796320613197.jpeg';
+import bareutherInteriorVasePrimaryPhoto from '@assets/IMG_0816_1796343622063.jpeg';
+import bareutherInteriorVaseDetailPhoto from '@assets/IMG_0817_1796343622063.jpeg';
 import martiniGlassPrimaryPhoto from '@assets/IMG_0813_1796335706375.jpeg';
 import martiniGlassLifestylePhoto from '@assets/IMG_0811_1796335706375.jpeg';
 import martiniGlassBoxPhoto from '@assets/IMG_0872_1796335706375.jpeg';
@@ -3569,6 +3571,28 @@ const products: Product[] = [
       champagneGlassBoxLabelPhoto,
       champagneGlassBoxPhoto,
       champagneGlassDetailPhoto,
+    ],
+  },
+  {
+    id: '170',
+    name: 'Интерьерная ваза',
+    brand: 'Bareuther',
+    article: 'VZ-015',
+    height: '36 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 31804,
+    material: 'Фарфор',
+    color: [],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: 'Ваза создана старинной баварской мануфактурой Bareuther, история которой началась в 1866 году. За почти 130 лет своего существования мануфактура оставила богатое наследие немецкого фарфорового искусства.\n\nТакие вазы особенно красивы в паре — по обе стороны камина, на консоли или старинном комоде, словно они всегда были частью интерьера вашего дома.',
+    collectionDescription: '',
+    images: [
+      bareutherInteriorVasePrimaryPhoto,
+      bareutherInteriorVaseDetailPhoto,
     ],
   },
 ];
