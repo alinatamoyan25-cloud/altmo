@@ -390,6 +390,8 @@ import bareutherInteriorVasePrimaryPhoto from '@assets/IMG_0816_1796343622063.jp
 import bareutherInteriorVaseDetailPhoto from '@assets/IMG_0817_1796343622063.jpeg';
 import thomasIvoryParadiesVasePrimaryPhoto from '@assets/IMG_0809_1796344600323.jpeg';
 import thomasIvoryParadiesVaseDetailPhoto from '@assets/IMG_0882_1796344600324.png';
+import seltmannWeidenInteriorVasePrimaryPhoto from '@assets/IMG_0840_1796345144803.jpeg';
+import seltmannWeidenInteriorVaseDetailPhoto from '@assets/IMG_0837_1796345144803.jpeg';
 import martiniGlassPrimaryPhoto from '@assets/IMG_0813_1796335706375.jpeg';
 import martiniGlassLifestylePhoto from '@assets/IMG_0811_1796335706375.jpeg';
 import martiniGlassBoxPhoto from '@assets/IMG_0872_1796335706375.jpeg';
@@ -3618,6 +3620,27 @@ const products: Product[] = [
     images: [
       thomasIvoryParadiesVasePrimaryPhoto,
       thomasIvoryParadiesVaseDetailPhoto,
+    ],
+  },
+  {
+    id: '172',
+    name: 'Интерьерная ваза',
+    brand: 'Seltmann Weiden',
+    height: '30 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 25949,
+    material: 'Фарфор',
+    color: ['Молочный', 'Золотой', 'Зелёный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: 'Ваза баварской мануфактуры в стилистике шинуазри — с характерными для восточной живописи воздушными пейзажами, тонкими ветвями и приглушёнными природными оттенками.\n\nОсобенно красиво она будет смотреться на фоне тёмного дерева или однотонных стен, где ничто не отвлекает от тонкого рисунка. Это тот случай, когда один предмет способен придать интерьеру глубину и характер, которых невозможно добиться, обставляя дом исключительно современными вещами.',
+    collectionDescription: '',
+    images: [
+      seltmannWeidenInteriorVasePrimaryPhoto,
+      seltmannWeidenInteriorVaseDetailPhoto,
     ],
   },
 ];
