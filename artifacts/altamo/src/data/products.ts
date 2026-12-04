@@ -410,6 +410,8 @@ import thomasIvoryFlowerVasePhoto from '@assets/IMG_0887_1796347482149.png';
 import furstenbergAltVasePrimaryPhoto from '@assets/IMG_0900_1796367402150.png';
 import furstenbergAltVaseDetailPhoto from '@assets/IMG_0901_1796367402150.png';
 import jaegerInteriorVase30Photo from '@assets/IMG_0903_1796368455267.png';
+import royalDelftDelftBlueVasePrimaryPhoto from '@assets/IMG_0852_1796391262070.jpeg';
+import royalDelftDelftBlueVaseDetailPhoto from '@assets/IMG_0848_1796391262070.jpeg';
 
 export type Product = {
   id: string;
@@ -3754,6 +3756,28 @@ const products: Product[] = [
     itemDescription: 'Есть предметы, по которым спустя десятилетия узнают родительский дом на старых семейных фотографиях. Эта роскошная ваза Jaeger & Co. вполне могла бы стать одним из них. Меняются цветы, интерьеры, поколения, а она по-прежнему занимает своё любимое место в доме.',
     collectionDescription: '',
     images: [jaegerInteriorVase30Photo],
+  },
+  {
+    id: '178',
+    name: 'Интерьерная ваза · Delft Blue',
+    brand: 'Royal Delft',
+    series: 'Delft Blue',
+    height: '31 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 28073,
+    material: 'Фаянс',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Нидерланды',
+    description: '',
+    shortDescription: '',
+    itemDescription: 'Почти четыре столетия назад в Нидерландах зародилась история Royal Delft — мануфактуры, чьи изделия со временем стали неотъемлемой частью европейской интерьерной культуры. Эту вазу легко представить на старинном комоде под большим зеркалом в золочёной раме, в доме, обстановка которого складывалась годами, а не за один визит к дизайнеру.',
+    collectionDescription: '',
+    images: [
+      royalDelftDelftBlueVasePrimaryPhoto,
+      royalDelftDelftBlueVaseDetailPhoto,
+    ],
   },
 ];
 
