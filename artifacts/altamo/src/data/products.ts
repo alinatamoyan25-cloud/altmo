@@ -406,6 +406,7 @@ import champagneGlassBoxInteriorPhoto from '@assets/IMG_0870_1796337263667.jpeg'
 import champagneGlassBoxLabelPhoto from '@assets/IMG_0871_1796337263667.jpeg';
 import champagneGlassBoxPhoto from '@assets/IMG_0873_1796337263667.jpeg';
 import champagneGlassDetailPhoto from '@assets/IMG_0815_1796337263667.jpeg';
+import thomasIvoryFlowerVasePhoto from '@assets/IMG_0887_1796347482149.png';
 
 export type Product = {
   id: string;
@@ -3690,6 +3691,26 @@ const products: Product[] = [
       royalPorzellanRococoVasePrimaryPhoto,
       royalPorzellanRococoVaseDetailPhoto,
     ],
+  },
+  {
+    id: '175',
+    name: 'Ваза',
+    brand: 'Thomas',
+    series: 'Ivory',
+    article: 'VZ-008',
+    height: '29 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 23606,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: 'Одна из тех ваз Thomas, в которых масштаб изделия удивительным образом сочетается с деликатностью декора. Цветочные букеты на фарфоре напоминают фрагменты старинных акварелей и особенно красиво перекликаются с живыми цветами. Прекрасный экземпляр для роскошных монобукетов из пионов или садовых роз.',
+    collectionDescription: '',
+    images: [thomasIvoryFlowerVasePhoto],
   },
 ];
 
