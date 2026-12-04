@@ -168,6 +168,12 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 <TabsTrigger value="delivery" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-0 pb-4 uppercase tracking-widest text-xs">Доставка</TabsTrigger>
               </TabsList>
               <TabsContent value="attributes" className="text-sm font-light space-y-4">
+                {setComposition.map(measurement => (
+                  <div key={measurement.label} className="flex justify-between gap-4 border-b border-border/50 pb-2">
+                    <span className="shrink-0 whitespace-nowrap text-muted-foreground">{measurement.label}</span>
+                    <span className="min-w-0 text-right">{measurement.value}</span>
+                  </div>
+                ))}
                 {product.brand && (
                   <div className="flex justify-between border-b border-border/50 pb-2">
                     <span className="text-muted-foreground">{product.brandLabel ?? 'Мануфактура'}</span>
@@ -192,12 +198,6 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                     <span>{product.collection}</span>
                   </div>
                 )}
-                {setComposition.map(measurement => (
-                  <div key={measurement.label} className="flex justify-between gap-4 border-b border-border/50 pb-2">
-                    <span className="shrink-0 whitespace-nowrap text-muted-foreground">{measurement.label}</span>
-                    <span className="min-w-0 text-right">{measurement.value}</span>
-                  </div>
-                ))}
                 {otherMeasurements.map(measurement => (
                   <div key={measurement.label} className="flex justify-between border-b border-border/50 pb-2">
                     <span className="text-muted-foreground">{measurement.label}</span>
