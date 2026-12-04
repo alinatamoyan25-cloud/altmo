@@ -409,6 +409,7 @@ import champagneGlassDetailPhoto from '@assets/IMG_0815_1796337263667.jpeg';
 import thomasIvoryFlowerVasePhoto from '@assets/IMG_0887_1796347482149.png';
 import furstenbergAltVasePrimaryPhoto from '@assets/IMG_0900_1796367402150.png';
 import furstenbergAltVaseDetailPhoto from '@assets/IMG_0901_1796367402150.png';
+import jaegerInteriorVase30Photo from '@assets/IMG_0903_1796368455267.png';
 
 export type Product = {
   id: string;
@@ -3735,6 +3736,24 @@ const products: Product[] = [
       furstenbergAltVasePrimaryPhoto,
       furstenbergAltVaseDetailPhoto,
     ],
+  },
+  {
+    id: '177',
+    name: 'Ваза',
+    brand: 'Jaeger & Co',
+    height: '30 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 9090,
+    material: 'Фарфор',
+    color: ['Молочный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: 'Есть предметы, по которым спустя десятилетия узнают родительский дом на старых семейных фотографиях. Эта роскошная ваза Jaeger & Co. вполне могла бы стать одним из них. Меняются цветы, интерьеры, поколения, а она по-прежнему занимает своё любимое место в доме.',
+    collectionDescription: '',
+    images: [jaegerInteriorVase30Photo],
   },
 ];
 
