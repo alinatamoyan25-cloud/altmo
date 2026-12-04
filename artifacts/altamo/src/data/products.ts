@@ -388,6 +388,8 @@ import thomasIvoryFloralVaseDetailPhoto from '@assets/IMG_0803_1796320613197.jpe
 import thomasIvoryFloralVaseLifestylePhoto from '@assets/IMG_0804_1796320613197.jpeg';
 import bareutherInteriorVasePrimaryPhoto from '@assets/IMG_0816_1796343622063.jpeg';
 import bareutherInteriorVaseDetailPhoto from '@assets/IMG_0817_1796343622063.jpeg';
+import thomasIvoryParadiesVasePrimaryPhoto from '@assets/IMG_0809_1796344600323.jpeg';
+import thomasIvoryParadiesVaseDetailPhoto from '@assets/IMG_0882_1796344600324.png';
 import martiniGlassPrimaryPhoto from '@assets/IMG_0813_1796335706375.jpeg';
 import martiniGlassLifestylePhoto from '@assets/IMG_0811_1796335706375.jpeg';
 import martiniGlassBoxPhoto from '@assets/IMG_0872_1796335706375.jpeg';
@@ -3593,6 +3595,29 @@ const products: Product[] = [
     images: [
       bareutherInteriorVasePrimaryPhoto,
       bareutherInteriorVaseDetailPhoto,
+    ],
+  },
+  {
+    id: '171',
+    name: 'Интерьерная ваза',
+    brand: 'Thomas',
+    series: 'Ivory Paradies',
+    article: 'VZ-004',
+    height: '28 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 42647,
+    material: '',
+    color: [],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: 'Сказочный сад, среди цветов которого притаились райские птицы. Декор Paradies немецкой мануфактуры Thomas воплощает эстетику шинуазри — европейского увлечения искусством Востока.\n\nЕсть вещи, которые приобретают, уже зная, куда их поставить. А есть те, ради которых хочется переосмыслить весь интерьер. Эта ваза — из числа вторых. Она словно из дома, обстановка которого складывалась десятилетиями, где вещи выбирали не из соображений практичности или соответствия моде, а исключительно по любви.',
+    collectionDescription: '',
+    images: [
+      thomasIvoryParadiesVasePrimaryPhoto,
+      thomasIvoryParadiesVaseDetailPhoto,
     ],
   },
 ];

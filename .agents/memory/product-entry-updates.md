@@ -63,11 +63,11 @@ For Blue Onion products, use the user's uploaded table as the source for article
 
 **How to apply:** Match product type and all identifying characteristics against the table. Do not apply a row to an existing product unless it matches; retain unmatched rows for future Blue Onion product additions.
 
-Unless the user explicitly provides a country, leave the product country unset. Do not infer Germany from the brand or previous catalog defaults. Keep existing country values unless the user asks to remove or change them.
+Unless the user specifies another country, set the country to Germany for products.
 
-**Why:** the user asked not to include country information until she provides it.
+**Why:** the user asked to use Germany as the country for all products unless she specifies otherwise.
 
-**How to apply:** For new or updated products, set country only when the user provides it. When asked to omit it, leave the value blank and hide the country row and empty country filter option.
+**How to apply:** For new products, set country to Germany unless the user gives a different country. Keep existing country values unless the user asks to change them.
 
 For sets, show the item count the user provides on the catalog card before it is opened, using a value such as “8 предметов”. Keep that count consistent with the user's latest instruction.
 
