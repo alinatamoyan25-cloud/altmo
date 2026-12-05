@@ -439,6 +439,7 @@ import rosenthalSanssouciHandledDishPhoto from '@assets/IMG_0966_1796452983451.j
 import rosenthalSanssouciSauceboatPrimaryPhoto from '@assets/IMG_0956_1796455093894.jpeg';
 import rosenthalSanssouciSauceboatDetailPhoto from '@assets/IMG_0959_1796455093894.jpeg';
 import rosenthalSanssouciSauceboatAdditionalPhoto from '@assets/IMG_0957_1796455093894.jpeg';
+import rosenthalSanssouciDeepDinnerPlatePhoto from '@assets/IMG_0963_1796455172552.jpeg';
 
 export type Product = {
   id: string;
@@ -4136,6 +4137,25 @@ const products: Product[] = [
       rosenthalSanssouciSauceboatDetailPhoto,
       rosenthalSanssouciSauceboatAdditionalPhoto,
     ],
+  },
+  {
+    id: '194',
+    name: 'Глубокая обеденная тарелка',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    diameter: '24 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 14760,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [rosenthalSanssouciDeepDinnerPlatePhoto],
   },
 ];
 
