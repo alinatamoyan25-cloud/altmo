@@ -539,6 +539,8 @@ import rosenthalPompadourRosetteGalleryPhoto2 from '@assets/IMG_0930_17964606135
 import villeroyRusticanaTeapotPrimaryPhoto from '@assets/IMG_1104_1796490366148.jpeg';
 import villeroyRusticanaTeapotPhoto2 from '@assets/IMG_1107_1796490366148.jpeg';
 import villeroyRusticanaTeapotPhoto3 from '@assets/IMG_1106_1796490366148.jpeg';
+import villeroyRusticanaDinnerPlatePrimaryPhoto from '@assets/IMG_1145_1796490629934.jpeg';
+import villeroyRusticanaDinnerPlateDetailPhoto from '@assets/IMG_1147_1796490629934.jpeg';
 
 export type Product = {
   id: string;
@@ -5134,6 +5136,26 @@ const products: Product[] = [
       villeroyRusticanaTeapotPrimaryPhoto,
       villeroyRusticanaTeapotPhoto2,
       villeroyRusticanaTeapotPhoto3,
+    ],
+  },
+  {
+    id: '234',
+    name: 'Обеденная тарелка',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    article: 'PL-008',
+    diameter: '26 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 5929,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyRusticanaDinnerPlatePrimaryPhoto,
+      villeroyRusticanaDinnerPlateDetailPhoto,
     ],
   },
 ];
