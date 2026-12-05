@@ -421,6 +421,8 @@ import schumannBlaueRoseVasePhoto from '@assets/IMG_0850_1796441631348.jpeg';
 import rosenthalSanssouciDessertPlatePrimaryPhoto from '@assets/IMG_0918_1796449478324.jpeg';
 import rosenthalSanssouciDessertPlateDetailPhoto from '@assets/IMG_0926_1796449478324.jpeg';
 import rosenthalSanssouciDessertPlateBoxPhoto from '@assets/IMG_0920_1796449478324.jpeg';
+import rosenthalSanssouciTeapotPrimaryPhoto from '@assets/IMG_0952_1796450186380.jpeg';
+import rosenthalSanssouciTeapotAdditionalPhoto from '@assets/IMG_0949_1796450186380.jpeg';
 
 export type Product = {
   id: string;
@@ -3897,6 +3899,29 @@ const products: Product[] = [
       rosenthalSanssouciDessertPlatePrimaryPhoto,
       rosenthalSanssouciDessertPlateDetailPhoto,
       rosenthalSanssouciDessertPlateBoxPhoto,
+    ],
+  },
+  {
+    id: '184',
+    name: 'Чайник',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    volume: '1.6 л',
+    height: '25 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: 32480,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [
+      rosenthalSanssouciTeapotPrimaryPhoto,
+      rosenthalSanssouciTeapotAdditionalPhoto,
     ],
   },
 ];
