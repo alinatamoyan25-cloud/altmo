@@ -479,6 +479,9 @@ import rosenthalSanssouciHandledCakePlateAdditionalPhoto from '@assets/IMG_0919_
 import rosenthalSanssouciEarCakePlatePrimaryPhoto from '@assets/IMG_0991_1796466494432.jpeg';
 import rosenthalSanssouciEarCakePlateDetailPhoto from '@assets/IMG_0989_1796466494432.jpeg';
 import rosenthalSanssouciEarCakePlateAdditionalPhoto from '@assets/IMG_0990_1796466494432.jpeg';
+import thomasIvoryBonbonnierePrimaryPhoto from '@assets/IMG_1068_1796472275032.jpeg';
+import thomasIvoryBonbonniereSidePhoto from '@assets/IMG_1069_1796472275032.jpeg';
+import thomasIvoryBonbonniereOpenPhoto from '@assets/IMG_1070_1796472275032.jpeg';
 import rosenthalPompadourRosetteSetPrimaryPhoto from '@assets/IMG_0930_1796456885510.jpeg';
 import rosenthalPompadourRosetteSetPhoto2 from '@assets/IMG_0923_1796456885510.jpeg';
 import rosenthalPompadourRosetteSetPhoto3 from '@assets/IMG_0929_1796456885510.jpeg';
@@ -4728,6 +4731,28 @@ const products: Product[] = [
     images: [
       schumannIvoryTeaTrioPrimaryPhoto,
       schumannIvoryTeaTrioDetailPhoto,
+    ],
+  },
+  {
+    id: '217',
+    name: 'Бонбоньерка',
+    brand: 'Thomas',
+    series: 'Ivory',
+    article: 'BX-001',
+    height: '6 см',
+    diameter: '17 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 14700,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      thomasIvoryBonbonnierePrimaryPhoto,
+      thomasIvoryBonbonniereSidePhoto,
+      thomasIvoryBonbonniereOpenPhoto,
     ],
   },
 ];
