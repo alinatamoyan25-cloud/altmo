@@ -416,6 +416,7 @@ import jaegerBlaueRoseVasePrimaryPhoto from '@assets/IMG_0849_1796391819150.jpeg
 import jaegerBlaueRoseVaseDetailPhoto from '@assets/IMG_0851_1796391819150.jpeg';
 import johannSeltmannLiddedVasePrimaryPhoto from '@assets/IMG_0916_1796440222993.png';
 import johannSeltmannLiddedVaseDetailPhoto from '@assets/IMG_0844_1796440222993.jpeg';
+import royalPorzellanCobaltGoldVasePhoto from '@assets/IMG_0846_1796441161843.jpeg';
 
 export type Product = {
   id: string;
@@ -3826,6 +3827,24 @@ const products: Product[] = [
       johannSeltmannLiddedVasePrimaryPhoto,
       johannSeltmannLiddedVaseDetailPhoto,
     ],
+  },
+  {
+    id: '181',
+    name: 'Интерьерная ваза',
+    brand: 'Royal Porzellan',
+    height: '26 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 14332,
+    material: 'Фарфор',
+    color: ['Синий', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: 'Сочетание глубокого кобальта и золота было излюбленным декоративным приёмом европейских придворных мануфактур XVIII века. В этой вазе Royal Porzellan есть что-то от эстетики старинных ювелирных украшений: почти чернильный кобальт и тончайший золотой рисунок. Роскошная альтернатива живым цветам в доме. Особенное очарование вазы Royal Porzellan раскрывается при свечах.',
+    collectionDescription: '',
+    images: [royalPorzellanCobaltGoldVasePhoto],
   },
 ];
 
