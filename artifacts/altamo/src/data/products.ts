@@ -339,6 +339,8 @@ import kahlaRosetteSetAdditionalPhoto from '@assets/IMG_1057_1796481950574.jpeg'
 import kahlaFootedServingDishPrimaryPhoto from '@assets/IMG_1061_1796482178584.jpeg';
 import kahlaFootedServingDishDetailPhoto from '@assets/IMG_1060_1796482178584.jpeg';
 import kahlaFootedServingDishAdditionalPhoto from '@assets/IMG_1062_1796482178584.jpeg';
+import schumannDresdenSugarBowlPrimaryPhoto from '@assets/IMG_1045_1796482477761.jpeg';
+import schumannDresdenSugarBowlDetailPhoto from '@assets/IMG_1047_1796482477761.jpeg';
 import thomasIvoryArtDecoVasePrimaryPhoto from '@assets/посуда_151521_1796015975782.jpeg';
 import thomasIvoryArtDecoVaseDetailPhoto from '@assets/посуда_151523_1796015975782.jpeg';
 import randolffPhotoFramesPrimaryPhoto from '@assets/посуда_151525_1796016569360.jpeg';
@@ -4995,6 +4997,26 @@ const products: Product[] = [
       kahlaFootedServingDishPrimaryPhoto,
       kahlaFootedServingDishDetailPhoto,
       kahlaFootedServingDishAdditionalPhoto,
+    ],
+  },
+  {
+    id: '228',
+    name: 'Сахарница',
+    brand: 'Schumann',
+    series: 'Dresden',
+    article: 'JAR-002',
+    height: '11 см',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: 31772,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    images: [
+      schumannDresdenSugarBowlPrimaryPhoto,
+      schumannDresdenSugarBowlDetailPhoto,
     ],
   },
 ];
