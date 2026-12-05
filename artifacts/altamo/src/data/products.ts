@@ -343,6 +343,8 @@ import schumannDresdenSugarBowlPrimaryPhoto from '@assets/IMG_1045_1796482477761
 import schumannDresdenSugarBowlDetailPhoto from '@assets/IMG_1047_1796482477761.jpeg';
 import handledServingDishPrimaryPhoto from '@assets/IMG_1052_1796482939613.jpeg';
 import handledServingDishDetailPhoto from '@assets/IMG_1048_1796482939613.jpeg';
+import kaiserIndigoSugarBowlPrimaryPhoto from '@assets/IMG_1049_1796483445272.jpeg';
+import kaiserIndigoSugarBowlDetailPhoto from '@assets/IMG_1050_1796483445272.jpeg';
 import thomasIvoryArtDecoVasePrimaryPhoto from '@assets/посуда_151521_1796015975782.jpeg';
 import thomasIvoryArtDecoVaseDetailPhoto from '@assets/посуда_151523_1796015975782.jpeg';
 import randolffPhotoFramesPrimaryPhoto from '@assets/посуда_151525_1796016569360.jpeg';
@@ -5039,6 +5041,27 @@ const products: Product[] = [
     images: [
       handledServingDishPrimaryPhoto,
       handledServingDishDetailPhoto,
+    ],
+  },
+  {
+    id: '230',
+    name: 'Сахарница',
+    brand: 'Kaiser',
+    series: 'Indigo',
+    article: 'SG-024',
+    volume: '200 мл',
+    height: '10 см',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: 26776,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    images: [
+      kaiserIndigoSugarBowlPrimaryPhoto,
+      kaiserIndigoSugarBowlDetailPhoto,
     ],
   },
 ];
