@@ -5479,6 +5479,7 @@ const products: Product[] = [
     name: 'Пашотница',
     brand: 'VILLEROY & BOCH',
     series: 'Rusticana',
+    article: 'EG-004',
     height: '5 см',
     category: 'Посуда',
     subcategory: 'Пашотница',
