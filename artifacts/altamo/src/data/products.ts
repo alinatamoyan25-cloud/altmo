@@ -4191,6 +4191,7 @@ const products: Product[] = [
     name: 'Набор из 6 розеток',
     brand: 'Rosenthal',
     series: 'Pompadour',
+    article: 'ROZ-002',
     diameter: '11 см',
     catalogHighlight: '6 предметов',
     category: 'Посуда',
