@@ -441,6 +441,9 @@ import rosenthalSanssouciSauceboatDetailPhoto from '@assets/IMG_0959_17964550938
 import rosenthalSanssouciSauceboatAdditionalPhoto from '@assets/IMG_0957_1796455093894.jpeg';
 import rosenthalSanssouciDeepDinnerPlatePhoto from '@assets/IMG_0963_1796455172552.jpeg';
 import rosenthalSanssouciCakePlatePhoto from '@assets/IMG_0968_1796455725821.jpeg';
+import rosenthalSanssouciHandledCakePlatePrimaryPhoto from '@assets/IMG_0967_1796465174548.jpeg';
+import rosenthalSanssouciHandledCakePlateDetailPhoto from '@assets/IMG_0965_1796465174548.jpeg';
+import rosenthalSanssouciHandledCakePlateAdditionalPhoto from '@assets/IMG_0919_1796465174548.jpeg';
 import rosenthalPompadourRosetteSetPrimaryPhoto from '@assets/IMG_0930_1796456885510.jpeg';
 import rosenthalPompadourRosetteSetPhoto2 from '@assets/IMG_0923_1796456885510.jpeg';
 import rosenthalPompadourRosetteSetPhoto3 from '@assets/IMG_0929_1796456885510.jpeg';
@@ -4343,6 +4346,29 @@ const products: Product[] = [
     itemDescription: '',
     collectionDescription: '',
     images: [rosenthalPompadourRosette202Photo, rosenthalPompadourRosetteGalleryPhoto1, rosenthalPompadourRosetteGalleryPhoto2],
+  },
+  {
+    id: '203',
+    name: 'Тортовница с ручками',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    diameter: '32 см',
+    category: 'Посуда',
+    subcategory: 'Тортницы',
+    price: 17840,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [
+      rosenthalSanssouciHandledCakePlatePrimaryPhoto,
+      rosenthalSanssouciHandledCakePlateDetailPhoto,
+      rosenthalSanssouciHandledCakePlateAdditionalPhoto,
+    ],
   },
 ];
 
