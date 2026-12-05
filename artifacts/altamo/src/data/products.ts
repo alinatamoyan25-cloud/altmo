@@ -484,6 +484,9 @@ import manualCoffeeGrinderTopPhoto from '@assets/IMG_1067_1796477587704.jpeg';
 import manualCoffeeGrinderSidePhoto from '@assets/IMG_1063_1796477587704.jpeg';
 import thomasIvorySnackPlatePrimaryPhoto from '@assets/IMG_1073_1796477780300.jpeg';
 import thomasIvorySnackPlateContextPhoto from '@assets/IMG_1071_1796477780300.jpeg';
+import kahlaSpiceRackSetPrimaryPhoto from '@assets/IMG_1074_1796478030516.jpeg';
+import kahlaSpiceRackSetDetailPhoto from '@assets/IMG_1077_1796478030516.jpeg';
+import kahlaSpiceRackSetCloseupPhoto from '@assets/IMG_1076_1796478030516.jpeg';
 import thomasIvoryBonbonnierePrimaryPhoto from '@assets/IMG_1068_1796472275032.jpeg';
 import thomasIvoryBonbonniereSidePhoto from '@assets/IMG_1069_1796472275032.jpeg';
 import thomasIvoryBonbonniereOpenPhoto from '@assets/IMG_1070_1796472275032.jpeg';
@@ -4801,6 +4804,31 @@ const products: Product[] = [
     images: [
       thomasIvorySnackPlatePrimaryPhoto,
       thomasIvorySnackPlateContextPhoto,
+    ],
+  },
+  {
+    id: '220',
+    name: 'Набор для специй с полкой',
+    brand: 'Kahla',
+    series: 'Zwiebelmuster',
+    catalogHighlight: '14 предметов',
+    height: '36 см',
+    width: '45 см',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 24600,
+    material: ['Фарфор', 'Дерево'],
+    color: ['Белый', 'Синий', 'Коричневый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: '7 баночек, 7 крышек-блюдец и двухъярусная деревянная полка' },
+    ],
+    images: [
+      kahlaSpiceRackSetPrimaryPhoto,
+      kahlaSpiceRackSetDetailPhoto,
+      kahlaSpiceRackSetCloseupPhoto,
     ],
   },
 ];
