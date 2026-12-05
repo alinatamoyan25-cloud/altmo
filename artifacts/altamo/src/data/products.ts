@@ -336,6 +336,9 @@ import winterlingBlaueRoseRosetteSetAdditionalPhoto from '@assets/IMG_1036_17964
 import kahlaRosetteSetPrimaryPhoto from '@assets/IMG_1058_1796481950574.jpeg';
 import kahlaRosetteSetDetailPhoto from '@assets/IMG_1059_1796481950574.jpeg';
 import kahlaRosetteSetAdditionalPhoto from '@assets/IMG_1057_1796481950574.jpeg';
+import kahlaFootedServingDishPrimaryPhoto from '@assets/IMG_1061_1796482178584.jpeg';
+import kahlaFootedServingDishDetailPhoto from '@assets/IMG_1060_1796482178584.jpeg';
+import kahlaFootedServingDishAdditionalPhoto from '@assets/IMG_1062_1796482178584.jpeg';
 import thomasIvoryArtDecoVasePrimaryPhoto from '@assets/посуда_151521_1796015975782.jpeg';
 import thomasIvoryArtDecoVaseDetailPhoto from '@assets/посуда_151523_1796015975782.jpeg';
 import randolffPhotoFramesPrimaryPhoto from '@assets/посуда_151525_1796016569360.jpeg';
@@ -4971,6 +4974,27 @@ const products: Product[] = [
       kahlaRosetteSetPrimaryPhoto,
       kahlaRosetteSetDetailPhoto,
       kahlaRosetteSetAdditionalPhoto,
+    ],
+  },
+  {
+    id: '227',
+    name: 'Сервировочное блюдо на ножке',
+    brand: 'Kahla',
+    article: 'DS-034',
+    length: '24 см',
+    width: '20 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 40095,
+    material: 'Фарфор',
+    color: ['Голубой', 'Многоцветный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      kahlaFootedServingDishPrimaryPhoto,
+      kahlaFootedServingDishDetailPhoto,
+      kahlaFootedServingDishAdditionalPhoto,
     ],
   },
 ];
