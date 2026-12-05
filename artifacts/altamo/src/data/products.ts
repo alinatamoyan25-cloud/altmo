@@ -557,6 +557,13 @@ import villeroyRusticanaCandlestickDetailPhoto from '@assets/IMG_1125_1796491448
 import villeroyRusticanaBowlPrimaryPhoto from '@assets/IMG_1127_1796491638366.jpeg';
 import villeroyRusticanaBowlPhoto2 from '@assets/IMG_1146_1796491638366.jpeg';
 import villeroyRusticanaBowlPhoto3 from '@assets/IMG_1148_1796491638366.jpeg';
+import villeroyRusticanaSugarBowlPrimaryPhoto from '@assets/IMG_1137_1796494718552.jpeg';
+import villeroyRusticanaSugarBowlPhoto2 from '@assets/IMG_1135_1796494718552.jpeg';
+import villeroyRusticanaBouillonPairPrimaryPhoto from '@assets/IMG_1141_1796494872724.jpeg';
+import villeroyRusticanaBouillonPairPhoto2 from '@assets/IMG_1140_1796494872724.jpeg';
+import villeroyRusticanaBouillonPairPhoto3 from '@assets/IMG_1100_1796494872724.jpeg';
+import villeroyRusticanaSmallSoupTureenPhoto2 from '@assets/IMG_1151_1796495004475.jpeg';
+import villeroyRusticanaSmallSoupTureenPhoto3 from '@assets/IMG_1157_1796495004475.jpeg';
 
 export type Product = {
   id: string;
@@ -5298,6 +5305,70 @@ const products: Product[] = [
       villeroyRusticanaBowlPrimaryPhoto,
       villeroyRusticanaBowlPhoto2,
       villeroyRusticanaBowlPhoto3,
+    ],
+  },
+  {
+    id: '241',
+    name: 'Сахарница',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    article: 'SG-010',
+    volume: '200 мл',
+    height: '9 см',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: 46619,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    images: [
+      villeroyRusticanaSugarBowlPrimaryPhoto,
+      villeroyRusticanaSugarBowlPhoto2,
+      villeroyRusticanaMilkJugPhoto2,
+    ],
+  },
+  {
+    id: '242',
+    name: 'Бульонная пара',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    volume: '350 мл',
+    saucerDiameter: '17 см',
+    category: 'Посуда',
+    subcategory: 'Супницы',
+    price: 19228,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: 'Чаша с блюдцем для горячего бульона и ломтика свежего хлеба.',
+    images: [
+      villeroyRusticanaBouillonPairPrimaryPhoto,
+      villeroyRusticanaBouillonPairPhoto2,
+      villeroyRusticanaBouillonPairPhoto3,
+    ],
+  },
+  {
+    id: '243',
+    name: 'Супница',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    article: 'TU-012',
+    volume: '1,5 л',
+    category: 'Посуда',
+    subcategory: 'Супницы',
+    price: 35340,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyRusticanaSoupTureenPhoto4,
+      villeroyRusticanaSmallSoupTureenPhoto2,
+      villeroyRusticanaSmallSoupTureenPhoto3,
     ],
   },
 ];
