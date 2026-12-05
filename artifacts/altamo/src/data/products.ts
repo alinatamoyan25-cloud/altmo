@@ -3792,7 +3792,7 @@ const products: Product[] = [
     subcategory: 'Вазы',
     price: 16368,
     material: 'Фарфор',
-    color: ['Белый', 'Синий', 'Золотой'],
+    color: ['Молочный', 'Синий', 'Золотой'],
     collection: '',
     country: 'Германия',
     description: '',

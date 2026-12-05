@@ -57,7 +57,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
   return (
     <Layout>
       <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-12 lg:gap-24">
           {/* Image Gallery */}
           <div className="space-y-4">
             <div className="aspect-[3/4] w-full relative overflow-hidden bg-muted">
@@ -88,17 +88,17 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
           </div>
 
           {/* Details */}
-          <div className="flex flex-col pt-8">
+          <div className="flex flex-col pt-4 md:pt-8">
             {(product.brand || productSeries) && (
               <span className="uppercase tracking-[0.08em] text-xs text-muted-foreground mb-4">
                 {[product.brand, productSeries].filter(Boolean).join(' · ')}
               </span>
             )}
-            <h1 className="font-serif text-3xl md:text-5xl mb-6 leading-tight">{productTitle}</h1>
+            <h1 className="font-serif text-3xl md:text-5xl mb-4 md:mb-6 leading-tight">{productTitle}</h1>
             {measurementSummary && (
               <span className="text-xs tracking-[0.15em] text-muted-foreground mb-4">{measurementSummary}</span>
             )}
-            <div className="text-2xl font-medium mb-8">
+            <div className="text-2xl font-medium mb-4 md:mb-8">
               {isSoldOut ? 'Продан' : product.price === null ? 'Цена уточняется' : formatPrice(product.price)}
             </div>
 
@@ -112,7 +112,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 Не удалось загрузить сохранённые тексты. Показаны исходные описания карточки.
               </p>
             )}
-            <div className="mb-12">
+            <div className="mb-8 md:mb-12">
               {isSingleCopy && !isSoldOut && (
                 <p className="mb-3 text-xs font-light tracking-[0.12em] text-muted-foreground">
                   В единственном экземпляре
