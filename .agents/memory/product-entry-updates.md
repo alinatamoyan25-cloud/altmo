@@ -37,7 +37,7 @@ When matching a user's inventory table to existing products, use product type, a
 
 **Why:** the user asked to match the Sanssouci inventory rows by size and photo because their names may differ from catalog titles, while avoiding guesses.
 
-**How to apply:** For each row, compare type, measurements, series, and image to the existing catalog item. Assign only values that are present in the table and missing from the item; when the row has no quantity, leave inventory unchanged.
+**How to apply:** Search the entire catalog by type, measurements, and photos—not only by collection or exact title—before deciding a row has no existing item. Assign only values present in the table and missing from the uniquely matched item. If a likely match already has another article, do not overwrite it or create a duplicate; ask which card the user means. When the row has no quantity, leave inventory unchanged.
 
 Repeated names and measurements may represent distinct product variants, such as a deep plate and a flat plate with the same diameter. Keep their article rows separate; use the product form or other identifying details to match each article, and do not collapse them or assign the codes by guess.
 

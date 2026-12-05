@@ -18,7 +18,8 @@ export function getDefaultProductCopy(product: Product): ProductCopyFields {
   return {
     shortDescription: product.shortDescription ?? (isInteriorCollectible ? "" : product.description),
     itemDescription: product.itemDescription ?? (isInteriorCollectible ? product.description : ""),
-    collectionDescription: product.collectionDescription ?? collectionDescriptions[collectionName] ?? "",
+    collectionDescription:
+      product.collectionDescription?.trim() || collectionDescriptions[collectionName] || "",
   };
 }
 

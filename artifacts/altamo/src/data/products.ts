@@ -206,6 +206,9 @@ import rosenthalPompadourSoupTureen3LAdditionalPhoto from '@assets/IMG_9555_1795
 import thomasIvoryTeaTrioPrimaryPhoto from '@assets/IMG_9567_1795559485139.jpeg';
 import thomasIvoryTeaTrioDetailPhoto from '@assets/IMG_9568_1795559485139.jpeg';
 import thomasIvoryTeaTrioCloseupPhoto from '@assets/IMG_9566_1795559485139.jpeg';
+import thomasIvoryFloralTeaTrioPrimaryPhoto from '@assets/IMG_1028_1796470985677.jpeg';
+import thomasIvoryFloralTeaTrioDetailPhoto from '@assets/IMG_1029_1796470985677.jpeg';
+import thomasIvoryFloralTeaTrioCloseupPhoto from '@assets/IMG_1026_1796470985677.jpeg';
 import thomasIvoryTeaPotPrimaryPhoto from '@assets/0_IMG_9575_1795571213677.jpeg';
 import thomasIvoryTeaPotDetailPhoto from '@assets/1_IMG_9565_1795571213677.jpeg';
 import thomasIvoryTeaPotAdditionalPhoto from '@assets/2_IMG_9576_1795571213677.jpeg';
@@ -417,6 +420,8 @@ import johannSeltmannLiddedVasePrimaryPhoto from '@assets/IMG_0916_1796440222993
 import johannSeltmannLiddedVaseDetailPhoto from '@assets/IMG_0844_1796440222993.jpeg';
 import royalPorzellanCobaltGoldVasePhoto from '@assets/IMG_0846_1796441161843.jpeg';
 import schumannBlaueRoseVasePhoto from '@assets/IMG_0850_1796441631348.jpeg';
+import schumannIvoryTeaTrioPrimaryPhoto from '@assets/IMG_1032_1796471545873.jpeg';
+import schumannIvoryTeaTrioDetailPhoto from '@assets/IMG_1031_1796471545873.jpeg';
 import rosenthalSanssouciDessertPlatePrimaryPhoto from '@assets/IMG_0918_1796449478324.jpeg';
 import rosenthalSanssouciDessertPlateDetailPhoto from '@assets/IMG_0926_1796449478324.jpeg';
 import rosenthalSanssouciDessertPlateBoxPhoto from '@assets/IMG_0920_1796449478324.jpeg';
@@ -4649,6 +4654,55 @@ const products: Product[] = [
       rosenthalSanssouciEarCakePlatePrimaryPhoto,
       rosenthalSanssouciEarCakePlateDetailPhoto,
       rosenthalSanssouciEarCakePlateAdditionalPhoto,
+    ],
+  },
+  {
+    id: '214',
+    name: 'Чайное трио',
+    brand: 'Thomas',
+    series: 'Ivory',
+    article: 'TT-007',
+    volume: '200 мл',
+    saucerDiameter: '15 / 20 см',
+    category: 'Посуда',
+    subcategory: 'Трио',
+    price: null,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [
+      thomasIvoryFloralTeaTrioPrimaryPhoto,
+      thomasIvoryFloralTeaTrioDetailPhoto,
+      thomasIvoryFloralTeaTrioCloseupPhoto,
+    ],
+  },
+  {
+    id: '215',
+    name: 'Чайное трио',
+    brand: 'Schumann',
+    series: 'Ivory',
+    article: 'TT-006',
+    volume: '230 мл',
+    saucerDiameter: '15 / 20 см',
+    category: 'Посуда',
+    subcategory: 'Трио',
+    price: null,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий', 'Зелёный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [
+      schumannIvoryTeaTrioPrimaryPhoto,
+      schumannIvoryTeaTrioDetailPhoto,
     ],
   },
 ];
