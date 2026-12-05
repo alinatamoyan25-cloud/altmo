@@ -418,6 +418,9 @@ import johannSeltmannLiddedVasePrimaryPhoto from '@assets/IMG_0916_1796440222993
 import johannSeltmannLiddedVaseDetailPhoto from '@assets/IMG_0844_1796440222993.jpeg';
 import royalPorzellanCobaltGoldVasePhoto from '@assets/IMG_0846_1796441161843.jpeg';
 import schumannBlaueRoseVasePhoto from '@assets/IMG_0850_1796441631348.jpeg';
+import rosenthalSanssouciDessertPlatePrimaryPhoto from '@assets/IMG_0918_1796449478324.jpeg';
+import rosenthalSanssouciDessertPlateDetailPhoto from '@assets/IMG_0926_1796449478324.jpeg';
+import rosenthalSanssouciDessertPlateBoxPhoto from '@assets/IMG_0920_1796449478324.jpeg';
 
 export type Product = {
   id: string;
@@ -3875,6 +3878,26 @@ const products: Product[] = [
     itemDescription: 'В истории мануфактуры Schumann, основанной в 1881 году, особую роль сыграла женщина, возглавившая семейное предприятие после смерти супруга. Часть ее наследия — великолепная 44-сантиметровая ваза из коллекции Blaue Rose, позволяющая приносить в дом цветы в том виде, в котором они растут в саду, сохраняя их естественную красоту.',
     collectionDescription: '',
     images: [schumannBlaueRoseVasePhoto],
+  },
+  {
+    id: '183',
+    name: 'Десертная тарелка',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    diameter: '20 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 31480,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
+    images: [
+      rosenthalSanssouciDessertPlatePrimaryPhoto,
+      rosenthalSanssouciDessertPlateDetailPhoto,
+      rosenthalSanssouciDessertPlateBoxPhoto,
+    ],
   },
 ];
 

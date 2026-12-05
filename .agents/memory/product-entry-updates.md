@@ -121,3 +121,11 @@ Store a product's stated series separately from its collection, with the charact
 **Why:** the user explicitly provides series names as distinct product attributes.
 
 **How to apply:** When the user gives a series, populate the `series` field and keep `collection` separate. Keep any manufacturer in `brand`.
+
+## Stock quantities come from the separate inventory table
+
+Do not ask the user for stock quantities while they are preparing a separate inventory table. Do not guess or apply a default quantity for newly added products; wait for the table and match quantities from it.
+
+**Why:** the user asked not to be prompted for quantities because they will provide a separate table.
+
+**How to apply:** When adding products before that table is provided, add the catalog details without assigning stock. Once the table arrives, match exact product identifiers and measurements before updating inventory.
