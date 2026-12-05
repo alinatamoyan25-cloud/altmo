@@ -47,8 +47,9 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
   const savedCopy = productCopiesQuery.data?.items.find(item => item.productId === product.id);
   const { shortDescription, itemDescription, collectionDescription } = resolveProductCopy(product, savedCopy);
   const productMeasurements = getProductMeasurements(product);
-  const setComposition = productMeasurements.filter(measurement => measurement.label === 'Состав набора');
-  const otherMeasurements = productMeasurements.filter(measurement => measurement.label !== 'Состав набора');
+  const compositionLabels = new Set(['Состав набора', 'В составе']);
+  const setComposition = productMeasurements.filter(measurement => compositionLabels.has(measurement.label));
+  const otherMeasurements = productMeasurements.filter(measurement => !compositionLabels.has(measurement.label));
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(price);
