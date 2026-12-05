@@ -430,6 +430,9 @@ import rosenthalSanssouciMilkJugPrimaryPhoto from '@assets/IMG_0996_179645079008
 import rosenthalSanssouciSugarBowlPrimaryPhoto from '@assets/IMG_0954_1796450917286.jpeg';
 import rosenthalSanssouciSugarBowlDetailPhoto from '@assets/IMG_0953_1796450917286.jpeg';
 import rosenthalSanssouciSaladBowlPhoto from '@assets/IMG_0964_1796451888715.jpeg';
+import rosenthalParadiesvogelRosettePrimaryPhoto from '@assets/IMG_0948_1796452345013.jpeg';
+import rosenthalParadiesvogelRosetteDetailPhoto from '@assets/IMG_0945_1796452345013.jpeg';
+import rosenthalParadiesvogelRosetteAdditionalPhoto from '@assets/IMG_0946_1796452345013.jpeg';
 
 export type Product = {
   id: string;
@@ -4018,6 +4021,30 @@ const products: Product[] = [
     itemDescription: '',
     collectionDescription: '',
     images: [rosenthalSanssouciSaladBowlPhoto],
+  },
+  {
+    id: '189',
+    name: 'Розетка',
+    brand: 'Rosenthal',
+    series: 'Paradiesvogel',
+    article: 'ROZ-009',
+    diameter: '9 см',
+    category: 'Посуда',
+    subcategory: 'Розетки',
+    price: 7420,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [
+      rosenthalParadiesvogelRosettePrimaryPhoto,
+      rosenthalParadiesvogelRosetteDetailPhoto,
+      rosenthalParadiesvogelRosetteAdditionalPhoto,
+    ],
   },
 ];
 
