@@ -3689,6 +3689,7 @@ const products: Product[] = [
     id: '174',
     name: 'Интерьерная ваза',
     brand: 'Royal Porzellan',
+    article: 'VZ-012',
     height: '24 см',
     category: 'Декор',
     subcategory: 'Вазы',
