@@ -425,7 +425,24 @@ import rosenthalSanssouciTeapotAdditionalPhoto from '@assets/IMG_0949_1796450186
 import rosenthalSanssouciCoffeePairPrimaryPhoto from '@assets/IMG_0940_1796450486940.jpeg';
 import rosenthalSanssouciCoffeePairDetailPhoto from '@assets/IMG_0944_1796450486940.jpeg';
 import rosenthalSanssouciCoffeePairBoxPhoto from '@assets/IMG_0947_1796450486940.jpeg';
-import rosenthalSanssouciMilkJugPrimaryPhoto from '@assets/IMG_0996_1796450790081.png';
+import rosenthalSanssouciSmallCoffeePairPrimaryPhoto from '@assets/IMG_0977_1796465882471.jpeg';
+import rosenthalSanssouciSmallCoffeePairDetailPhoto from '@assets/IMG_0976_1796465882471.jpeg';
+import rosenthalSanssouciSmallCoffeePairAdditionalPhoto from '@assets/IMG_0971_1796466028251.jpeg';
+import rosenthalSanssouciCandlestickPrimaryPhoto from '@assets/IMG_0975_1796466040384.jpeg';
+import rosenthalSanssouciCandlestickAdditionalPhoto from '@assets/IMG_0971_1796466040384.jpeg';
+import rosenthalSanssouciSnackPlatePrimaryPhoto from '@assets/IMG_0973_1796466102821.jpeg';
+import rosenthalSanssouciSnackPlateDetailPhoto from '@assets/IMG_0970_1796466102821.jpeg';
+import rosenthalSanssouciSnackPlateAdditionalPhoto from '@assets/IMG_0971_1796466102821.jpeg';
+import rosenthalSanssouciTeaPairPrimaryPhoto from '@assets/IMG_0976_1796466222321.jpeg';
+import rosenthalSanssouciTeaPairAdditionalPhoto from '@assets/IMG_0971_1796466222321.jpeg';
+import rosenthalSanssouciLargeSugarBowlPrimaryPhoto from '@assets/IMG_0986_1796466292798.jpeg';
+import rosenthalSanssouciLargeSugarBowlAdditionalPhoto from '@assets/IMG_0981_1796466292798.jpeg';
+import rosenthalSanssouciMediumMilkJugPrimaryPhoto from '@assets/IMG_0974_1796466374799.jpeg';
+import rosenthalSanssouciMediumMilkJugAdditionalPhoto from '@assets/IMG_0971_1796466374799.jpeg';
+import rosenthalSanssouciMilkJugPhoto1 from '@assets/IMG_0971_1796465748078.jpeg';
+import rosenthalSanssouciMilkJugPhoto2 from '@assets/IMG_0970_1796465748078.jpeg';
+import rosenthalSanssouciMilkJugPhoto3 from '@assets/IMG_0969_1796465748078.jpeg';
+import rosenthalSanssouciMilkJugPhoto4 from '@assets/IMG_0978_1796465748078.jpeg';
 import rosenthalSanssouciSugarBowlPrimaryPhoto from '@assets/IMG_0954_1796450917286.jpeg';
 import rosenthalSanssouciSugarBowlDetailPhoto from '@assets/IMG_0953_1796450917286.jpeg';
 import rosenthalSanssouciSaladBowlPhoto from '@assets/IMG_0964_1796451888715.jpeg';
@@ -433,6 +450,14 @@ import rosenthalParadiesvogelRosettePrimaryPhoto from '@assets/IMG_0948_17964523
 import rosenthalParadiesvogelRosetteDetailPhoto from '@assets/IMG_0945_1796452345013.jpeg';
 import rosenthalParadiesvogelRosetteAdditionalPhoto from '@assets/IMG_0946_1796452345013.jpeg';
 import rosenthalSanssouciSoupTureenPhoto from '@assets/IMG_0955_1796452593429.jpeg';
+import rosenthalSanssouciTeaPotPrimaryPhoto from '@assets/IMG_0969_1796465563030.jpeg';
+import rosenthalSanssouciTeaPotDetailPhoto from '@assets/IMG_0979_1796465563030.jpeg';
+import rosenthalSanssouciTeaPotAdditionalPhoto from '@assets/IMG_0978_1796465563030.jpeg';
+import rosenthalSanssouciBlueDecorTeaPotPrimaryPhoto from '@assets/IMG_0987_1796465777749.jpeg';
+import rosenthalSanssouciBlueDecorTeaPotDetailPhoto from '@assets/IMG_0988_1796465777749.jpeg';
+import rosenthalSanssouciPlainTeaPotPrimaryPhoto from '@assets/IMG_0982_1796465838798.jpeg';
+import rosenthalSanssouciPlainTeaPotDetailPhoto from '@assets/IMG_0983_1796465838798.jpeg';
+import rosenthalSanssouciPlainTeaPotAdditionalPhoto from '@assets/IMG_0981_1796465838798.jpeg';
 import rosenthalSanssouciDinnerPlatePrimaryPhoto from '@assets/IMG_0962_1796452713767.jpeg';
 import rosenthalSanssouciDinnerPlateDetailPhoto from '@assets/IMG_0960_1796452713767.jpeg';
 import rosenthalSanssouciHandledDishPhoto from '@assets/IMG_0966_1796452983451.jpeg';
@@ -444,6 +469,9 @@ import rosenthalSanssouciCakePlatePhoto from '@assets/IMG_0968_1796455725821.jpe
 import rosenthalSanssouciHandledCakePlatePrimaryPhoto from '@assets/IMG_0967_1796465174548.jpeg';
 import rosenthalSanssouciHandledCakePlateDetailPhoto from '@assets/IMG_0965_1796465174548.jpeg';
 import rosenthalSanssouciHandledCakePlateAdditionalPhoto from '@assets/IMG_0919_1796465174548.jpeg';
+import rosenthalSanssouciEarCakePlatePrimaryPhoto from '@assets/IMG_0991_1796466494432.jpeg';
+import rosenthalSanssouciEarCakePlateDetailPhoto from '@assets/IMG_0989_1796466494432.jpeg';
+import rosenthalSanssouciEarCakePlateAdditionalPhoto from '@assets/IMG_0990_1796466494432.jpeg';
 import rosenthalPompadourRosetteSetPrimaryPhoto from '@assets/IMG_0930_1796456885510.jpeg';
 import rosenthalPompadourRosetteSetPhoto2 from '@assets/IMG_0923_1796456885510.jpeg';
 import rosenthalPompadourRosetteSetPhoto3 from '@assets/IMG_0929_1796456885510.jpeg';
@@ -3998,7 +4026,7 @@ const products: Product[] = [
     subcategory: 'Молочники',
     price: 9680,
     material: 'Фарфор',
-    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    color: ['Белый', 'Многоцветный', 'Золотой'],
     collection: '',
     country: 'Германия',
     description: '',
@@ -4006,8 +4034,10 @@ const products: Product[] = [
     itemDescription: '',
     collectionDescription: '',
     images: [
-      rosenthalSanssouciCoffeePairBoxPhoto,
-      rosenthalSanssouciMilkJugPrimaryPhoto,
+      rosenthalSanssouciMilkJugPhoto1,
+      rosenthalSanssouciMilkJugPhoto2,
+      rosenthalSanssouciMilkJugPhoto3,
+      rosenthalSanssouciMilkJugPhoto4,
     ],
   },
   {
@@ -4368,6 +4398,235 @@ const products: Product[] = [
       rosenthalSanssouciHandledCakePlatePrimaryPhoto,
       rosenthalSanssouciHandledCakePlateDetailPhoto,
       rosenthalSanssouciHandledCakePlateAdditionalPhoto,
+    ],
+  },
+  {
+    id: '204',
+    name: 'Чайник',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    volume: '1,6 л',
+    height: '25 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: 17360,
+    material: 'Фарфор',
+    color: ['Белый', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [
+      rosenthalSanssouciTeaPotPrimaryPhoto,
+      rosenthalSanssouciTeaPotDetailPhoto,
+      rosenthalSanssouciTeaPotAdditionalPhoto,
+    ],
+  },
+  {
+    id: '205',
+    name: 'Чайник',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    volume: '1,6 л',
+    height: '25 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: 17940,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [rosenthalSanssouciBlueDecorTeaPotPrimaryPhoto, rosenthalSanssouciBlueDecorTeaPotDetailPhoto],
+  },
+  {
+    id: '206',
+    name: 'Чайник',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    volume: '1,6 л',
+    height: '25 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: 17640,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [
+      rosenthalSanssouciPlainTeaPotPrimaryPhoto,
+      rosenthalSanssouciPlainTeaPotDetailPhoto,
+      rosenthalSanssouciPlainTeaPotAdditionalPhoto,
+    ],
+  },
+  {
+    id: '207',
+    name: 'Кофейная пара',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    volume: '90 мл',
+    saucerDiameter: '11 см',
+    category: 'Посуда',
+    subcategory: 'Кофейные пары',
+    price: 6840,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [
+      rosenthalSanssouciSmallCoffeePairPrimaryPhoto,
+      rosenthalSanssouciSmallCoffeePairDetailPhoto,
+      rosenthalSanssouciSmallCoffeePairAdditionalPhoto,
+    ],
+  },
+  {
+    id: '208',
+    name: 'Подсвечник',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    height: '14 см',
+    category: 'Посуда',
+    subcategory: 'Подсвечники',
+    price: 10740,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровый подсвечник, одинаково уместный на накрытом к ужину столе и на комоде среди любимых вещей.',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [
+      rosenthalSanssouciCandlestickPrimaryPhoto,
+      rosenthalSanssouciCandlestickAdditionalPhoto,
+    ],
+  },
+  {
+    id: '209',
+    name: 'Закусочная тарелка',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    diameter: '20 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 12640,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [
+      rosenthalSanssouciSnackPlatePrimaryPhoto,
+      rosenthalSanssouciSnackPlateDetailPhoto,
+      rosenthalSanssouciSnackPlateAdditionalPhoto,
+    ],
+  },
+  {
+    id: '210',
+    name: 'Чайная пара',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    volume: '200 мл',
+    saucerDiameter: '14 см',
+    category: 'Посуда',
+    subcategory: 'Чайные пары',
+    price: 14680,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [
+      rosenthalSanssouciTeaPairPrimaryPhoto,
+      rosenthalSanssouciTeaPairAdditionalPhoto,
+    ],
+  },
+  {
+    id: '211',
+    name: 'Сахарница',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    volume: '400 мл',
+    height: '12 см',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: 13360,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: '',
+    country: 'Германия',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [
+      rosenthalSanssouciLargeSugarBowlPrimaryPhoto,
+      rosenthalSanssouciLargeSugarBowlAdditionalPhoto,
+    ],
+  },
+  {
+    id: '212',
+    name: 'Молочник',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    volume: '200 мл',
+    height: '10 см',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: 9340,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [
+      rosenthalSanssouciMediumMilkJugPrimaryPhoto,
+      rosenthalSanssouciMediumMilkJugAdditionalPhoto,
+    ],
+  },
+  {
+    id: '213',
+    name: 'Тортовница с ушками',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    diameter: '31 см',
+    category: 'Посуда',
+    subcategory: 'Тортницы',
+    price: 18960,
+    material: 'Фарфор',
+    color: ['Белый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [
+      rosenthalSanssouciEarCakePlatePrimaryPhoto,
+      rosenthalSanssouciEarCakePlateDetailPhoto,
+      rosenthalSanssouciEarCakePlateAdditionalPhoto,
     ],
   },
 ];
