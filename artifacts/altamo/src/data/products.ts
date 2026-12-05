@@ -479,6 +479,9 @@ import rosenthalSanssouciHandledCakePlateAdditionalPhoto from '@assets/IMG_0919_
 import rosenthalSanssouciEarCakePlatePrimaryPhoto from '@assets/IMG_0991_1796466494432.jpeg';
 import rosenthalSanssouciEarCakePlateDetailPhoto from '@assets/IMG_0989_1796466494432.jpeg';
 import rosenthalSanssouciEarCakePlateAdditionalPhoto from '@assets/IMG_0990_1796466494432.jpeg';
+import manualCoffeeGrinderPrimaryPhoto from '@assets/IMG_1066_1796477587704.jpeg';
+import manualCoffeeGrinderTopPhoto from '@assets/IMG_1067_1796477587704.jpeg';
+import manualCoffeeGrinderSidePhoto from '@assets/IMG_1063_1796477587704.jpeg';
 import thomasIvoryBonbonnierePrimaryPhoto from '@assets/IMG_1068_1796472275032.jpeg';
 import thomasIvoryBonbonniereSidePhoto from '@assets/IMG_1069_1796472275032.jpeg';
 import thomasIvoryBonbonniereOpenPhoto from '@assets/IMG_1070_1796472275032.jpeg';
@@ -4753,6 +4756,29 @@ const products: Product[] = [
       thomasIvoryBonbonnierePrimaryPhoto,
       thomasIvoryBonbonniereSidePhoto,
       thomasIvoryBonbonniereOpenPhoto,
+    ],
+  },
+  {
+    id: '218',
+    name: 'Ручная кофемолка',
+    brand: '',
+    article: 'DEC-001',
+    height: '17 см',
+    length: '13 см',
+    width: '13 см',
+    catalogHighlight: '17 см',
+    category: 'Декор',
+    subcategory: 'Декор',
+    price: 18400,
+    material: ['Керамика', 'Дерево', 'Металл'],
+    color: ['Белый', 'Синий', 'Коричневый', 'Чёрный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      manualCoffeeGrinderPrimaryPhoto,
+      manualCoffeeGrinderTopPhoto,
+      manualCoffeeGrinderSidePhoto,
     ],
   },
 ];
