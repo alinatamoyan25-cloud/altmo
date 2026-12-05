@@ -448,6 +448,8 @@ import rosenthalSanssouciMilkJugPhoto1 from '@assets/IMG_0971_1796465748078.jpeg
 import rosenthalSanssouciMilkJugPhoto2 from '@assets/IMG_0970_1796465748078.jpeg';
 import rosenthalSanssouciMilkJugPhoto3 from '@assets/IMG_0969_1796465748078.jpeg';
 import rosenthalSanssouciMilkJugPhoto4 from '@assets/IMG_0978_1796465748078.jpeg';
+import rosenthalSanssouciBouquetMilkJugPrimaryPhoto from '@assets/IMG_0950_1796472054805.jpeg';
+import rosenthalSanssouciBouquetMilkJugAdditionalPhoto from '@assets/IMG_0947_1796472054805.jpeg';
 import rosenthalSanssouciSugarBowlPrimaryPhoto from '@assets/IMG_0954_1796450917286.jpeg';
 import rosenthalSanssouciSugarBowlDetailPhoto from '@assets/IMG_0953_1796450917286.jpeg';
 import rosenthalSanssouciSaladBowlPhoto from '@assets/IMG_0964_1796451888715.jpeg';
@@ -4024,16 +4026,15 @@ const products: Product[] = [
     ],
   },
   {
-    id: '186',
+    id: '216',
     name: 'Молочник',
     brand: 'Rosenthal',
     series: 'Sanssouci',
-    article: 'MJ-009',
+    article: 'MJ-010',
     volume: '180 мл',
-    height: '10 см',
     category: 'Посуда',
     subcategory: 'Молочники',
-    price: 9680,
+    price: null,
     material: 'Фарфор',
     color: ['Белый', 'Многоцветный', 'Золотой'],
     collection: '',
@@ -4043,10 +4044,8 @@ const products: Product[] = [
     itemDescription: '',
     collectionDescription: '',
     images: [
-      rosenthalSanssouciMilkJugPhoto1,
-      rosenthalSanssouciMilkJugPhoto2,
-      rosenthalSanssouciMilkJugPhoto3,
-      rosenthalSanssouciMilkJugPhoto4,
+      rosenthalSanssouciBouquetMilkJugPrimaryPhoto,
+      rosenthalSanssouciBouquetMilkJugAdditionalPhoto,
     ],
   },
   {
@@ -4440,6 +4439,32 @@ const products: Product[] = [
       rosenthalSanssouciTeaPotPrimaryPhoto,
       rosenthalSanssouciTeaPotDetailPhoto,
       rosenthalSanssouciTeaPotAdditionalPhoto,
+    ],
+  },
+  {
+    id: '186',
+    name: 'Молочник',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    article: 'MJ-009',
+    volume: '180 мл',
+    height: '10 см',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: 9680,
+    material: 'Фарфор',
+    color: ['Белый', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [
+      rosenthalSanssouciMilkJugPhoto1,
+      rosenthalSanssouciMilkJugPhoto2,
+      rosenthalSanssouciMilkJugPhoto3,
+      rosenthalSanssouciMilkJugPhoto4,
     ],
   },
   {
