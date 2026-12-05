@@ -441,6 +441,15 @@ import rosenthalSanssouciSauceboatDetailPhoto from '@assets/IMG_0959_17964550938
 import rosenthalSanssouciSauceboatAdditionalPhoto from '@assets/IMG_0957_1796455093894.jpeg';
 import rosenthalSanssouciDeepDinnerPlatePhoto from '@assets/IMG_0963_1796455172552.jpeg';
 import rosenthalSanssouciCakePlatePhoto from '@assets/IMG_0968_1796455725821.jpeg';
+import rosenthalPompadourRosetteSetPrimaryPhoto from '@assets/IMG_0930_1796456885510.jpeg';
+import rosenthalPompadourRosetteSetPhoto2 from '@assets/IMG_0923_1796456885510.jpeg';
+import rosenthalPompadourRosetteSetPhoto3 from '@assets/IMG_0929_1796456885510.jpeg';
+import rosenthalPompadourRosetteSetPhoto4 from '@assets/IMG_0936_1796456885510.jpeg';
+import rosenthalPompadourRosetteSetPhoto5 from '@assets/IMG_0934_1796456885510.jpeg';
+import rosenthalPompadourRosetteSetPhoto6 from '@assets/IMG_0933_1796456885510.jpeg';
+import rosenthalPompadourRosetteSetPhoto7 from '@assets/IMG_0931_1796456885510.jpeg';
+import rosenthalPompadourRosetteSetPhoto8 from '@assets/IMG_0932_1796456885510.jpeg';
+import rosenthalPompadourRosetteSetPhoto9 from '@assets/IMG_0935_1796456885510.jpeg';
 
 export type Product = {
   id: string;
@@ -4176,6 +4185,36 @@ const products: Product[] = [
     itemDescription: '',
     collectionDescription: '',
     images: [rosenthalSanssouciCakePlatePhoto],
+  },
+  {
+    id: '196',
+    name: 'Набор из 6 розеток',
+    brand: 'Rosenthal',
+    series: 'Pompadour',
+    diameter: '11 см',
+    catalogHighlight: '6 предметов',
+    category: 'Посуда',
+    subcategory: 'Розетки',
+    price: 21450,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [
+      rosenthalPompadourRosetteSetPrimaryPhoto,
+      rosenthalPompadourRosetteSetPhoto2,
+      rosenthalPompadourRosetteSetPhoto3,
+      rosenthalPompadourRosetteSetPhoto4,
+      rosenthalPompadourRosetteSetPhoto5,
+      rosenthalPompadourRosetteSetPhoto6,
+      rosenthalPompadourRosetteSetPhoto7,
+      rosenthalPompadourRosetteSetPhoto8,
+      rosenthalPompadourRosetteSetPhoto9,
+    ],
   },
 ];
 
