@@ -341,10 +341,9 @@ import nachtmannCrystalBowlDetailPhoto from '@assets/посуда_151598_1796050
 import medalionFramesPrimaryPhoto from '@assets/посуда_151538_1796051358306.jpeg';
 import medalionFramesDetailPhoto from '@assets/посуда_151544_1796051358306.jpeg';
 import medalionFrameBabyPhoto from '@assets/посуда_151546_1796051358306.jpeg';
-import medalionFrameGirlPhoto from '@assets/посуда_151539_1796051358306.jpeg';
 import medalionFrameOfficerPhoto from '@assets/посуда_151542_1796051358306.jpeg';
 import medalionFrameLadyPhoto from '@assets/посуда_151540_1796051358306.jpeg';
-import sieglMedallionFramePrimaryPhoto from '@assets/посуда_151539_1796133981012.jpeg';
+import medallionPortraitReplacementPhoto from '@assets/посуда_151539_1796455062057.jpeg';
 import sieglMedallionFrameDetailPhoto from '@assets/посуда_151544_1796133981012.jpeg';
 import sieglMedallionFrameSetPhoto from '@assets/посуда_151538_1796133981012.jpeg';
 import sieglSmallMedallionFrameOfficerPhoto from '@assets/посуда_151542_1796134056566.jpeg';
@@ -437,6 +436,9 @@ import rosenthalSanssouciSoupTureenPhoto from '@assets/IMG_0955_1796452593429.jp
 import rosenthalSanssouciDinnerPlatePrimaryPhoto from '@assets/IMG_0962_1796452713767.jpeg';
 import rosenthalSanssouciDinnerPlateDetailPhoto from '@assets/IMG_0960_1796452713767.jpeg';
 import rosenthalSanssouciHandledDishPhoto from '@assets/IMG_0966_1796452983451.jpeg';
+import rosenthalSanssouciSauceboatPrimaryPhoto from '@assets/IMG_0956_1796455093894.jpeg';
+import rosenthalSanssouciSauceboatDetailPhoto from '@assets/IMG_0959_1796455093894.jpeg';
+import rosenthalSanssouciSauceboatAdditionalPhoto from '@assets/IMG_0957_1796455093894.jpeg';
 
 export type Product = {
   id: string;
@@ -3182,7 +3184,7 @@ const products: Product[] = [
       medalionFramesPrimaryPhoto,
       medalionFramesDetailPhoto,
       medalionFrameBabyPhoto,
-      medalionFrameGirlPhoto,
+      medallionPortraitReplacementPhoto,
       medalionFrameOfficerPhoto,
       medalionFrameLadyPhoto,
     ],
@@ -3203,7 +3205,7 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     images: [
-      sieglMedallionFramePrimaryPhoto,
+      medallionPortraitReplacementPhoto,
       sieglMedallionFrameDetailPhoto,
       sieglMedallionFrameSetPhoto,
     ],
@@ -3576,8 +3578,8 @@ const products: Product[] = [
     itemDescription: 'У нашего редкого набора бокалов есть своя, до боли знакомая история. Около 25 лет назад их прежняя владелица, увидев эти розовые «Фламинго» в Чехии, ультимативно сказала мужу: «Без них я отсюда не уйду».\n\nТак бокалы оказались у неё дома, где следующие 25 лет провели в шкафу. Вот закончится ремонт, вот наступит тот самый момент, когда будет не жалко их достать… Так шли годы, и однажды, открыв коробку, она поняла, что больше не видит себя с этим кокетливым бокалом в руке. Время, для которого она их так бережно хранила, уже прошло.\n\nНам бы хотелось, чтобы их следующая история сложилась иначе. Чтобы в них разливали коктейли посреди недели, приглашали подруг без повода и позволяли себе маленькие женские капризы.\n\nНе откладывайте красивую жизнь до особенного случая. Она происходит с вами уже сейчас.',
     collectionDescription: '',
     images: [
-      champagneGlassPrimaryPhoto,
       champagneGlassBoxInteriorPhoto,
+      champagneGlassPrimaryPhoto,
       champagneGlassBoxLabelPhoto,
       champagneGlassBoxPhoto,
       champagneGlassDetailPhoto,
@@ -3608,8 +3610,8 @@ const products: Product[] = [
     itemDescription: 'У нашего редкого набора бокалов есть своя, до боли знакомая история. Около 25 лет назад их прежняя владелица, увидев эти розовые «Фламинго» в Чехии, ультимативно сказала мужу: «Без них я отсюда не уйду».\n\nТак бокалы оказались у неё дома, где следующие 25 лет провели в шкафу. Вот закончится ремонт, вот наступит тот самый момент, когда будет не жалко их достать… Так шли годы, и однажды, открыв коробку, она поняла, что больше не видит себя с этим кокетливым бокалом в руке. Время, для которого она их так бережно хранила, уже прошло.\n\nНам бы хотелось, чтобы их следующая история сложилась иначе. Чтобы в них разливали коктейли посреди недели, приглашали подруг без повода и позволяли себе маленькие женские капризы.\n\nНе откладывайте красивую жизнь до особенного случая. Она происходит с вами уже сейчас.',
     collectionDescription: '',
     images: [
-      martiniGlassBoxInteriorPhoto,
       martiniGlassPrimaryPhoto,
+      martiniGlassBoxInteriorPhoto,
       martiniGlassBoxPhoto,
       martiniGlassBoxLabelPhoto,
       martiniGlassLifestylePhoto,
@@ -4112,6 +4114,29 @@ const products: Product[] = [
     collectionDescription: '',
     images: [rosenthalSanssouciHandledDishPhoto],
   },
+  {
+    id: '193',
+    name: 'Соусник',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    volume: '500 мл',
+    category: 'Посуда',
+    subcategory: 'Соусники',
+    price: 18450,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [
+      rosenthalSanssouciSauceboatPrimaryPhoto,
+      rosenthalSanssouciSauceboatDetailPhoto,
+      rosenthalSanssouciSauceboatAdditionalPhoto,
+    ],
+  },
 ];
 
 // Temporary estimates requested for items that had no usable price.
@@ -4244,8 +4269,17 @@ for (const product of products) {
 
 // Keep Romance out of public listings until the user gives its placement.
 const temporarilyHiddenCollections = new Set(['Romance']);
-export const publicProducts = products.filter(
+const publicProductCatalog = products.filter(
   product => !temporarilyHiddenCollections.has(product.collection),
 );
+const martiniSetIndex = publicProductCatalog.findIndex(product => product.id === '168');
+const champagneSetIndex = publicProductCatalog.findIndex(product => product.id === '169');
+if (martiniSetIndex > champagneSetIndex && champagneSetIndex >= 0) {
+  [publicProductCatalog[champagneSetIndex], publicProductCatalog[martiniSetIndex]] = [
+    publicProductCatalog[martiniSetIndex],
+    publicProductCatalog[champagneSetIndex],
+  ];
+}
+export const publicProducts = publicProductCatalog;
 
 export default products;
