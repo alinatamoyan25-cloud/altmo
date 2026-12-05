@@ -417,6 +417,7 @@ import jaegerBlaueRoseVaseDetailPhoto from '@assets/IMG_0851_1796391819150.jpeg'
 import johannSeltmannLiddedVasePrimaryPhoto from '@assets/IMG_0916_1796440222993.png';
 import johannSeltmannLiddedVaseDetailPhoto from '@assets/IMG_0844_1796440222993.jpeg';
 import royalPorzellanCobaltGoldVasePhoto from '@assets/IMG_0846_1796441161843.jpeg';
+import schumannBlaueRoseVasePhoto from '@assets/IMG_0850_1796441631348.jpeg';
 
 export type Product = {
   id: string;
@@ -3845,6 +3846,25 @@ const products: Product[] = [
     itemDescription: 'Сочетание глубокого кобальта и золота было излюбленным декоративным приёмом европейских придворных мануфактур XVIII века. В этой вазе Royal Porzellan есть что-то от эстетики старинных ювелирных украшений: почти чернильный кобальт и тончайший золотой рисунок. Роскошная альтернатива живым цветам в доме. Особенное очарование вазы Royal Porzellan раскрывается при свечах.',
     collectionDescription: '',
     images: [royalPorzellanCobaltGoldVasePhoto],
+  },
+  {
+    id: '182',
+    name: 'Ваза · Blaue Rose',
+    brand: 'Schumann',
+    series: 'Blaue Rose',
+    height: '44 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 38427,
+    material: 'Фарфор',
+    color: ['Молочный', 'Синий', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: 'В истории мануфактуры Schumann, основанной в 1881 году, особую роль сыграла женщина, возглавившая семейное предприятие после смерти супруга. Часть ее наследия — великолепная 44-сантиметровая ваза из коллекции Blaue Rose, позволяющая приносить в дом цветы в том виде, в котором они растут в саду, сохраняя их естественную красоту.',
+    collectionDescription: '',
+    images: [schumannBlaueRoseVasePhoto],
   },
 ];
 
