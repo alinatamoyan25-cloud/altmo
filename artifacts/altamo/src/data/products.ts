@@ -311,6 +311,12 @@ import burgenlandTeaPair350DetailPhoto from '@assets/IMG_9980_1795900455320.jpeg
 import burgenlandTeaPair350AdditionalPhoto from '@assets/IMG_9984_1795900455320.jpeg';
 import edelsteinMariaTheresiaCoffeeTrioPrimaryPhoto from '@assets/IMG_9686_1795856877921.jpeg';
 import edelsteinMariaTheresiaCoffeeTrioDetailPhoto from '@assets/IMG_9685_1795856877921.jpeg';
+import edelsteinMariaTheresiaTeaTrioPrimaryPhoto from '@assets/IMG_1024_1796480555011.jpeg';
+import edelsteinMariaTheresiaTeaTrioDetailPhoto from '@assets/IMG_1025_1796480555011.jpeg';
+import edelsteinMariaTheresiaTeaTrioAdditionalPhoto from '@assets/IMG_1023_1796480555011.jpeg';
+import rosenthalPerlrandTeaTrioPrimaryPhoto from '@assets/IMG_1053_1796480772981.jpeg';
+import rosenthalPerlrandTeaTrioDetailPhoto from '@assets/IMG_1054_1796480772981.jpeg';
+import rosenthalPerlrandTeaTrioAdditionalPhoto from '@assets/IMG_1051_1796480772981.jpeg';
 import winterlingGoldRimHandledDishPrimaryPhoto from '@assets/IMG_9753_1795863094423.jpeg';
 import winterlingGoldRimHandledDishDetailPhoto from '@assets/IMG_9762_1795863094423.jpeg';
 import winterlingGoldRimSauceboatPrimaryPhoto from '@assets/IMG_9752_1795863130223.jpeg';
@@ -324,6 +330,9 @@ import winterlingGoldRimTeapotAdditionalPhoto from '@assets/IMG_9754_17958637044
 import winterlingGoldRimSaladBowlPrimaryPhoto from '@assets/IMG_9756_1795863758744.jpeg';
 import winterlingGoldRimSaladBowlDetailPhoto from '@assets/IMG_9757_1795863758744.jpeg';
 import winterlingGoldRimDeepPlate24Photo from '@assets/IMG_9762_1795863951584.jpeg';
+import winterlingBlaueRoseRosetteSetPrimaryPhoto from '@assets/IMG_1037_1796481037004.jpeg';
+import winterlingBlaueRoseRosetteSetDetailPhoto from '@assets/IMG_1038_1796481037004.jpeg';
+import winterlingBlaueRoseRosetteSetAdditionalPhoto from '@assets/IMG_1036_1796481037004.jpeg';
 import thomasIvoryArtDecoVasePrimaryPhoto from '@assets/посуда_151521_1796015975782.jpeg';
 import thomasIvoryArtDecoVaseDetailPhoto from '@assets/посуда_151523_1796015975782.jpeg';
 import randolffPhotoFramesPrimaryPhoto from '@assets/посуда_151525_1796016569360.jpeg';
@@ -422,6 +431,9 @@ import royalPorzellanCobaltGoldVasePhoto from '@assets/IMG_0846_1796441161843.jp
 import schumannBlaueRoseVasePhoto from '@assets/IMG_0850_1796441631348.jpeg';
 import schumannIvoryTeaTrioPrimaryPhoto from '@assets/IMG_1032_1796471545873.jpeg';
 import schumannIvoryTeaTrioDetailPhoto from '@assets/IMG_1031_1796471545873.jpeg';
+import schumannFloralTeaTrioPrimaryPhoto from '@assets/IMG_1034_1796480130996.jpeg';
+import schumannFloralTeaTrioDetailPhoto from '@assets/IMG_1035_1796480130996.jpeg';
+import schumannFloralTeaTrioAdditionalPhoto from '@assets/IMG_1033_1796480130996.jpeg';
 import rosenthalSanssouciDessertPlatePrimaryPhoto from '@assets/IMG_0918_1796449478324.jpeg';
 import rosenthalSanssouciDessertPlateDetailPhoto from '@assets/IMG_0926_1796449478324.jpeg';
 import rosenthalSanssouciDessertPlateBoxPhoto from '@assets/IMG_0920_1796449478324.jpeg';
@@ -446,7 +458,7 @@ import rosenthalSanssouciMediumMilkJugPrimaryPhoto from '@assets/IMG_0974_179646
 import rosenthalSanssouciMediumMilkJugAdditionalPhoto from '@assets/IMG_0971_1796466374799.jpeg';
 import rosenthalSanssouciMilkJugPhoto1 from '@assets/IMG_0971_1796465748078.jpeg';
 import rosenthalSanssouciMilkJugPhoto2 from '@assets/IMG_0970_1796465748078.jpeg';
-import rosenthalSanssouciMilkJugPhoto3 from '@assets/IMG_0969_1796465748078.jpeg';
+import rosenthalSanssouciSharedTeaPotMilkJugPhoto from '@assets/IMG_0969_1796479918865.jpeg';
 import rosenthalSanssouciMilkJugPhoto4 from '@assets/IMG_0978_1796465748078.jpeg';
 import rosenthalSanssouciBouquetMilkJugPrimaryPhoto from '@assets/IMG_0950_1796472054805.jpeg';
 import rosenthalSanssouciBouquetMilkJugAdditionalPhoto from '@assets/IMG_0947_1796472054805.jpeg';
@@ -457,7 +469,6 @@ import rosenthalParadiesvogelRosettePrimaryPhoto from '@assets/IMG_0948_17964523
 import rosenthalParadiesvogelRosetteDetailPhoto from '@assets/IMG_0945_1796452345013.jpeg';
 import rosenthalParadiesvogelRosetteAdditionalPhoto from '@assets/IMG_0946_1796452345013.jpeg';
 import rosenthalSanssouciSoupTureenPhoto from '@assets/IMG_0955_1796452593429.jpeg';
-import rosenthalSanssouciTeaPotPrimaryPhoto from '@assets/IMG_0969_1796465563030.jpeg';
 import rosenthalSanssouciTeaPotDetailPhoto from '@assets/IMG_0979_1796465563030.jpeg';
 import rosenthalSanssouciTeaPotAdditionalPhoto from '@assets/IMG_0978_1796465563030.jpeg';
 import rosenthalSanssouciBlueDecorTeaPotPrimaryPhoto from '@assets/IMG_0987_1796465777749.jpeg';
@@ -3302,7 +3313,6 @@ const products: Product[] = [
     id: '153',
     name: 'Фоторамка-медальон',
     brand: 'Siegl',
-    article: 'DEC-011',
     diameter: '5 см',
     category: 'Декор',
     subcategory: 'Декор',
@@ -4055,8 +4065,8 @@ const products: Product[] = [
     itemDescription: '',
     collectionDescription: '',
     images: [
-      rosenthalSanssouciBouquetMilkJugPrimaryPhoto,
       rosenthalSanssouciBouquetMilkJugAdditionalPhoto,
+      rosenthalSanssouciBouquetMilkJugPrimaryPhoto,
     ],
   },
   {
@@ -4447,7 +4457,7 @@ const products: Product[] = [
     itemDescription: '',
     collectionDescription: '',
     images: [
-      rosenthalSanssouciTeaPotPrimaryPhoto,
+      rosenthalSanssouciSharedTeaPotMilkJugPhoto,
       rosenthalSanssouciTeaPotDetailPhoto,
       rosenthalSanssouciTeaPotAdditionalPhoto,
     ],
@@ -4474,7 +4484,7 @@ const products: Product[] = [
     images: [
       rosenthalSanssouciMilkJugPhoto1,
       rosenthalSanssouciMilkJugPhoto2,
-      rosenthalSanssouciMilkJugPhoto3,
+      rosenthalSanssouciSharedTeaPotMilkJugPhoto,
       rosenthalSanssouciMilkJugPhoto4,
     ],
   },
@@ -4781,8 +4791,8 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     images: [
-      manualCoffeeGrinderPrimaryPhoto,
       manualCoffeeGrinderTopPhoto,
+      manualCoffeeGrinderPrimaryPhoto,
       manualCoffeeGrinderSidePhoto,
     ],
   },
@@ -4811,6 +4821,7 @@ const products: Product[] = [
     name: 'Набор для специй с полкой',
     brand: 'Kahla',
     series: 'Zwiebelmuster',
+    article: 'DEC-020',
     catalogHighlight: '14 предметов',
     height: '36 см',
     width: '45 см',
@@ -4829,6 +4840,112 @@ const products: Product[] = [
       kahlaSpiceRackSetPrimaryPhoto,
       kahlaSpiceRackSetDetailPhoto,
       kahlaSpiceRackSetCloseupPhoto,
+    ],
+  },
+  {
+    id: '221',
+    name: 'Чайное трио',
+    brand: 'Schumann',
+    article: 'TT-008',
+    volume: '230 мл',
+    saucerDiameter: '15 / 20 см',
+    category: 'Посуда',
+    subcategory: 'Трио',
+    price: 48262,
+    material: 'Фарфор',
+    color: ['Белый', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      schumannFloralTeaTrioPrimaryPhoto,
+      schumannFloralTeaTrioDetailPhoto,
+      schumannFloralTeaTrioAdditionalPhoto,
+    ],
+  },
+  {
+    id: '222',
+    name: 'Чайное трио',
+    brand: 'Edelstein',
+    series: 'Maria Theresia',
+    volume: '200 мл',
+    saucerDiameter: '15 / 20 см',
+    category: 'Посуда',
+    subcategory: 'Трио',
+    price: 33678,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      edelsteinMariaTheresiaTeaTrioPrimaryPhoto,
+      edelsteinMariaTheresiaTeaTrioDetailPhoto,
+      edelsteinMariaTheresiaTeaTrioAdditionalPhoto,
+    ],
+  },
+  {
+    id: '223',
+    name: 'Чайное трио',
+    brand: 'Rosenthal',
+    series: 'Perlrand',
+    article: 'TT-004',
+    volume: '180 мл',
+    saucerDiameter: '15 / 20 см',
+    category: 'Посуда',
+    subcategory: 'Трио',
+    price: 7447,
+    material: 'Фарфор',
+    color: ['Белый', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      rosenthalPerlrandTeaTrioPrimaryPhoto,
+      rosenthalPerlrandTeaTrioDetailPhoto,
+      rosenthalPerlrandTeaTrioAdditionalPhoto,
+    ],
+  },
+  {
+    id: '224',
+    name: 'Набор из 6 розеток',
+    brand: 'Winterling',
+    series: 'Blaue Rose',
+    article: 'ROZ-016',
+    catalogHighlight: '6 предметов',
+    category: 'Посуда',
+    subcategory: 'Розетки',
+    price: 3672,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [{ label: 'В составе', value: '6 розеток' }],
+    images: [
+      winterlingBlaueRoseRosetteSetPrimaryPhoto,
+      winterlingBlaueRoseRosetteSetDetailPhoto,
+      winterlingBlaueRoseRosetteSetAdditionalPhoto,
+    ],
+  },
+  {
+    id: '225',
+    name: 'Розетка',
+    brand: 'Winterling',
+    series: 'Blaue Rose',
+    article: 'ROZ-005',
+    category: 'Посуда',
+    subcategory: 'Розетки',
+    price: 34270,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      winterlingBlaueRoseRosetteSetDetailPhoto,
+      winterlingBlaueRoseRosetteSetPrimaryPhoto,
+      winterlingBlaueRoseRosetteSetAdditionalPhoto,
     ],
   },
 ];

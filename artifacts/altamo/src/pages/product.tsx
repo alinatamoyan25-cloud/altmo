@@ -50,6 +50,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
   const compositionLabels = new Set(['Состав набора', 'В составе']);
   const setComposition = productMeasurements.filter(measurement => compositionLabels.has(measurement.label));
   const otherMeasurements = productMeasurements.filter(measurement => !compositionLabels.has(measurement.label));
+  const productMaterialText = product.materialDisplay ?? getProductMaterials(product).join(', ');
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(price);
@@ -205,18 +206,11 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                     <span>{measurement.value}</span>
                   </div>
                 ))}
-                {product.materialDisplay ? (
+                {productMaterialText && (
                   <div className="flex justify-between border-b border-border/50 pb-2">
                     <span className="text-muted-foreground">Материал</span>
-                    <span>{product.materialDisplay}</span>
+                    <span>{productMaterialText}</span>
                   </div>
-                ) : (
-                  getProductMaterials(product).map((material, index) => (
-                    <div key={`${material}-${index}`} className="flex justify-between border-b border-border/50 pb-2">
-                      <span className="text-muted-foreground">Материал</span>
-                      <span>{material}</span>
-                    </div>
-                  ))
                 )}
                 {getProductColors(product).length > 0 && (
                   <div className="flex justify-between border-b border-border/50 pb-2">

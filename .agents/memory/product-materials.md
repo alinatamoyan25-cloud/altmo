@@ -9,6 +9,12 @@ Represent each material and finish as its own value, except when the product mat
 
 **How to apply:** Store “Хрустальное стекло” as written for the Bohemia glass sets, and map both “Хрустальное стекло” and “Хрусталь” to the customer-facing “Хрусталь” and “Стекло” filter groups. For other mixed materials or finishes, store one label per component and match each separately.
 
+On product detail pages, display all material values together in one “Материал” row, separated by commas; keep the underlying values separate for filtering.
+
+**Why:** The user asked to avoid repeating the “Материал” label for mixed-material products.
+
+**How to apply:** Join material values for display only; do not combine or rewrite their stored values.
+
 ## Short labels in the material filter
 
 Only in the checkbox filter: group stainless steel (including 18/8 and other numeric grades) under «Сталь», glazed ceramics under «Керамика», and «Посеребрение 100» together with «Посеребрение». Omit «Акрил» from the available filter choices, without removing its products. Preserve the full original material characteristics in product cards.
