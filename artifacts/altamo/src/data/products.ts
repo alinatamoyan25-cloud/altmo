@@ -409,6 +409,7 @@ import boudoirSetPrimaryPhoto from '@assets/IMG_0836_1796315600488.jpeg';
 import boudoirSetCasePhoto from '@assets/IMG_0834_1796315600488.jpeg';
 import boudoirSetWashbasinPhoto from '@assets/IMG_0831_1796315600488.jpeg';
 import boudoirSetWaterJugPhoto from '@assets/IMG_0838_1796315600488.jpeg';
+import boudoirSetExtraWashbasinPhoto from '@assets/IMG_1021_1796485804660.jpeg';
 import jaegerInteriorVasePrimaryPhoto from '@assets/IMG_0842_1796319138995.jpeg';
 import jaegerInteriorVaseDetailPhoto from '@assets/IMG_0839_1796319138995.jpeg';
 import thomasIvoryFloralVasePrimaryPhoto from '@assets/IMG_0802_1796320613197.jpeg';
@@ -3603,6 +3604,7 @@ const products: Product[] = [
       boudoirSetCasePhoto,
       boudoirSetWashbasinPhoto,
       boudoirSetWaterJugPhoto,
+      boudoirSetExtraWashbasinPhoto,
     ],
   },
   {
