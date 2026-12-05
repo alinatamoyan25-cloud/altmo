@@ -426,6 +426,9 @@ import rosenthalSanssouciTeapotAdditionalPhoto from '@assets/IMG_0949_1796450186
 import rosenthalSanssouciCoffeePairPrimaryPhoto from '@assets/IMG_0940_1796450486940.jpeg';
 import rosenthalSanssouciCoffeePairDetailPhoto from '@assets/IMG_0944_1796450486940.jpeg';
 import rosenthalSanssouciCoffeePairBoxPhoto from '@assets/IMG_0947_1796450486940.jpeg';
+import rosenthalSanssouciMilkJugPrimaryPhoto from '@assets/IMG_0996_1796450790081.png';
+import rosenthalSanssouciSugarBowlPrimaryPhoto from '@assets/IMG_0954_1796450917286.jpeg';
+import rosenthalSanssouciSugarBowlDetailPhoto from '@assets/IMG_0953_1796450917286.jpeg';
 
 export type Product = {
   id: string;
@@ -3949,6 +3952,49 @@ const products: Product[] = [
       rosenthalSanssouciCoffeePairPrimaryPhoto,
       rosenthalSanssouciCoffeePairDetailPhoto,
       rosenthalSanssouciCoffeePairBoxPhoto,
+    ],
+  },
+  {
+    id: '186',
+    name: 'Молочник',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    volume: '180 мл',
+    height: '10 см',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: 9680,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [
+      rosenthalSanssouciMilkJugPrimaryPhoto,
+      rosenthalSanssouciCoffeePairBoxPhoto,
+    ],
+  },
+  {
+    id: '187',
+    name: 'Сахарница',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    volume: '250 мл',
+    height: '13 см',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: 8740,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    images: [
+      rosenthalSanssouciSugarBowlPrimaryPhoto,
+      rosenthalSanssouciSugarBowlDetailPhoto,
     ],
   },
 ];
