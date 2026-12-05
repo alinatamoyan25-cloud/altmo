@@ -541,6 +541,22 @@ import villeroyRusticanaTeapotPhoto2 from '@assets/IMG_1107_1796490366148.jpeg';
 import villeroyRusticanaTeapotPhoto3 from '@assets/IMG_1106_1796490366148.jpeg';
 import villeroyRusticanaDinnerPlatePrimaryPhoto from '@assets/IMG_1145_1796490629934.jpeg';
 import villeroyRusticanaDinnerPlateDetailPhoto from '@assets/IMG_1147_1796490629934.jpeg';
+import villeroyRusticanaSoupTureenPrimaryPhoto from '@assets/IMG_1152_1796490823620.jpeg';
+import villeroyRusticanaSoupTureenPhoto2 from '@assets/IMG_1156_1796490823620.jpeg';
+import villeroyRusticanaSoupTureenPhoto3 from '@assets/IMG_1155_1796490823620.jpeg';
+import villeroyRusticanaSoupTureenPhoto4 from '@assets/IMG_1111_1796490867440.jpeg';
+import villeroyRusticanaTeaPairPrimaryPhoto from '@assets/IMG_1121_1796491005231.jpeg';
+import villeroyRusticanaTeaPairPhoto2 from '@assets/IMG_1119_1796491005231.jpeg';
+import villeroyRusticanaTeaPairPhoto3 from '@assets/IMG_1120_1796491005231.jpeg';
+import villeroyRusticanaSaladBowlPrimaryPhoto from '@assets/IMG_1139_1796491110362.jpeg';
+import villeroyRusticanaMilkJugPrimaryPhoto from '@assets/IMG_1134_1796491275124.jpeg';
+import villeroyRusticanaMilkJugPhoto2 from '@assets/IMG_1132_1796491275124.jpeg';
+import villeroyRusticanaMilkJugPhoto3 from '@assets/IMG_1128_1796491275124.jpeg';
+import villeroyRusticanaCandlestickPrimaryPhoto from '@assets/IMG_1124_1796491448335.jpeg';
+import villeroyRusticanaCandlestickDetailPhoto from '@assets/IMG_1125_1796491448335.jpeg';
+import villeroyRusticanaBowlPrimaryPhoto from '@assets/IMG_1127_1796491638366.jpeg';
+import villeroyRusticanaBowlPhoto2 from '@assets/IMG_1146_1796491638366.jpeg';
+import villeroyRusticanaBowlPhoto3 from '@assets/IMG_1148_1796491638366.jpeg';
 
 export type Product = {
   id: string;
@@ -5156,6 +5172,132 @@ const products: Product[] = [
     images: [
       villeroyRusticanaDinnerPlatePrimaryPhoto,
       villeroyRusticanaDinnerPlateDetailPhoto,
+    ],
+  },
+  {
+    id: '235',
+    name: 'Супница',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    article: 'TU-011',
+    volume: '2,5 л',
+    category: 'Посуда',
+    subcategory: 'Супницы',
+    price: 14851,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyRusticanaSoupTureenPrimaryPhoto,
+      villeroyRusticanaSoupTureenPhoto2,
+      villeroyRusticanaSoupTureenPhoto3,
+      villeroyRusticanaSoupTureenPhoto4,
+    ],
+  },
+  {
+    id: '236',
+    name: 'Чайная пара',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    article: 'TP-010',
+    volume: '200 мл',
+    category: 'Посуда',
+    subcategory: 'Чайные пары',
+    price: 43295,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyRusticanaTeaPairPrimaryPhoto,
+      villeroyRusticanaTeaPairPhoto2,
+      villeroyRusticanaTeaPairPhoto3,
+    ],
+  },
+  {
+    id: '237',
+    name: 'Салатник',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    article: 'SB-007',
+    length: '23 см',
+    width: '23 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: 47520,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyRusticanaSaladBowlPrimaryPhoto,
+    ],
+  },
+  {
+    id: '238',
+    name: 'Молочник',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    article: 'MJ-007',
+    volume: '420 мл',
+    height: '8 см',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: 21756,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: 'Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу.',
+    images: [
+      villeroyRusticanaMilkJugPrimaryPhoto,
+      villeroyRusticanaMilkJugPhoto2,
+      villeroyRusticanaMilkJugPhoto3,
+    ],
+  },
+  {
+    id: '239',
+    name: 'Подсвечник',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    article: 'CH-004',
+    height: '9 см',
+    category: 'Посуда',
+    subcategory: 'Подсвечники',
+    price: 9542,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровый подсвечник, которому найдётся место и на обеденном столе, и рядом с любимыми книгами.',
+    images: [
+      villeroyRusticanaCandlestickPrimaryPhoto,
+      villeroyRusticanaCandlestickDetailPhoto,
+    ],
+  },
+  {
+    id: '240',
+    name: 'Пиала',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    article: 'BV-005',
+    diameter: '16 см',
+    category: 'Посуда',
+    subcategory: 'Пиалы',
+    price: 43964,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyRusticanaBowlPrimaryPhoto,
+      villeroyRusticanaBowlPhoto2,
+      villeroyRusticanaBowlPhoto3,
     ],
   },
 ];
