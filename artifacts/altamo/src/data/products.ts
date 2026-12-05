@@ -341,6 +341,8 @@ import kahlaFootedServingDishDetailPhoto from '@assets/IMG_1060_1796482178584.jp
 import kahlaFootedServingDishAdditionalPhoto from '@assets/IMG_1062_1796482178584.jpeg';
 import schumannDresdenSugarBowlPrimaryPhoto from '@assets/IMG_1045_1796482477761.jpeg';
 import schumannDresdenSugarBowlDetailPhoto from '@assets/IMG_1047_1796482477761.jpeg';
+import handledServingDishPrimaryPhoto from '@assets/IMG_1052_1796482939613.jpeg';
+import handledServingDishDetailPhoto from '@assets/IMG_1048_1796482939613.jpeg';
 import thomasIvoryArtDecoVasePrimaryPhoto from '@assets/посуда_151521_1796015975782.jpeg';
 import thomasIvoryArtDecoVaseDetailPhoto from '@assets/посуда_151523_1796015975782.jpeg';
 import randolffPhotoFramesPrimaryPhoto from '@assets/посуда_151525_1796016569360.jpeg';
@@ -5017,6 +5019,26 @@ const products: Product[] = [
     images: [
       schumannDresdenSugarBowlPrimaryPhoto,
       schumannDresdenSugarBowlDetailPhoto,
+    ],
+  },
+  {
+    id: '229',
+    name: 'Блюдо с ручками',
+    brand: '',
+    article: 'DS-035',
+    length: '28 см',
+    width: '22 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 18465,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      handledServingDishPrimaryPhoto,
+      handledServingDishDetailPhoto,
     ],
   },
 ];
