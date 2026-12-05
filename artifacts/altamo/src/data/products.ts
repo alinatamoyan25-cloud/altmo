@@ -339,12 +339,12 @@ import kahlaRosetteSetAdditionalPhoto from '@assets/IMG_1057_1796481950574.jpeg'
 import kahlaFootedServingDishPrimaryPhoto from '@assets/IMG_1061_1796482178584.jpeg';
 import kahlaFootedServingDishDetailPhoto from '@assets/IMG_1060_1796482178584.jpeg';
 import kahlaFootedServingDishAdditionalPhoto from '@assets/IMG_1062_1796482178584.jpeg';
-import schumannDresdenSugarBowlPrimaryPhoto from '@assets/IMG_1045_1796482477761.jpeg';
-import schumannDresdenSugarBowlDetailPhoto from '@assets/IMG_1047_1796482477761.jpeg';
-import handledServingDishPrimaryPhoto from '@assets/IMG_1052_1796482939613.jpeg';
-import handledServingDishDetailPhoto from '@assets/IMG_1048_1796482939613.jpeg';
-import kaiserIndigoSugarBowlPrimaryPhoto from '@assets/IMG_1049_1796483445272.jpeg';
-import kaiserIndigoSugarBowlDetailPhoto from '@assets/IMG_1050_1796483445272.jpeg';
+import schumannDresdenSugarBowlPrimaryPhoto from '@assets/IMG_1045_1796485517938.jpeg';
+import schumannDresdenSugarBowlDetailPhoto from '@assets/IMG_1047_1796485517938.jpeg';
+import handledServingDishPrimaryPhoto from '@assets/IMG_1052_1796485517938.jpeg';
+import handledServingDishDetailPhoto from '@assets/IMG_1048_1796485517938.jpeg';
+import kaiserIndigoSugarBowlPrimaryPhoto from '@assets/IMG_1049_1796485517938.jpeg';
+import kaiserIndigoSugarBowlDetailPhoto from '@assets/IMG_1050_1796485517938.jpeg';
 import miniatureInteriorVasePrimaryPhoto from '@assets/IMG_1041_1796483517243.jpeg';
 import miniatureInteriorVaseDetailPhoto from '@assets/IMG_1043_1796483517243.jpeg';
 import gingerJarVasePrimaryPhoto from '@assets/IMG_1042_1796484288766.jpeg';
@@ -515,7 +515,7 @@ import thomasIvorySnackPlateContextPhoto from '@assets/IMG_1071_1796477780300.jp
 import kahlaSpiceRackSetPrimaryPhoto from '@assets/IMG_1074_1796478030516.jpeg';
 import kahlaSpiceRackSetDetailPhoto from '@assets/IMG_1077_1796478030516.jpeg';
 import kahlaSpiceRackSetCloseupPhoto from '@assets/IMG_1076_1796478030516.jpeg';
-import thomasIvoryBonbonnierePrimaryPhoto from '@assets/IMG_1068_1796472275032.jpeg';
+import thomasIvoryBonbonnierePrimaryPhoto from '@assets/IMG_1070_1796485721484.jpeg';
 import thomasIvoryBonbonniereSidePhoto from '@assets/IMG_1069_1796472275032.jpeg';
 import thomasIvoryBonbonniereOpenPhoto from '@assets/IMG_1070_1796472275032.jpeg';
 import rosenthalPompadourRosetteSetPrimaryPhoto from '@assets/IMG_0930_1796456885510.jpeg';
