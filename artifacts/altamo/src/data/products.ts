@@ -345,6 +345,8 @@ import handledServingDishPrimaryPhoto from '@assets/IMG_1052_1796482939613.jpeg'
 import handledServingDishDetailPhoto from '@assets/IMG_1048_1796482939613.jpeg';
 import kaiserIndigoSugarBowlPrimaryPhoto from '@assets/IMG_1049_1796483445272.jpeg';
 import kaiserIndigoSugarBowlDetailPhoto from '@assets/IMG_1050_1796483445272.jpeg';
+import miniatureInteriorVasePrimaryPhoto from '@assets/IMG_1041_1796483517243.jpeg';
+import miniatureInteriorVaseDetailPhoto from '@assets/IMG_1043_1796483517243.jpeg';
 import thomasIvoryArtDecoVasePrimaryPhoto from '@assets/посуда_151521_1796015975782.jpeg';
 import thomasIvoryArtDecoVaseDetailPhoto from '@assets/посуда_151523_1796015975782.jpeg';
 import randolffPhotoFramesPrimaryPhoto from '@assets/посуда_151525_1796016569360.jpeg';
@@ -5062,6 +5064,25 @@ const products: Product[] = [
     images: [
       kaiserIndigoSugarBowlPrimaryPhoto,
       kaiserIndigoSugarBowlDetailPhoto,
+    ],
+  },
+  {
+    id: '231',
+    name: 'Миниатюрная интерьерная ваза',
+    brand: '',
+    article: 'VZ-021',
+    height: '11 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 49485,
+    material: 'Фарфор',
+    color: ['Белый', 'Многоцветный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      miniatureInteriorVasePrimaryPhoto,
+      miniatureInteriorVaseDetailPhoto,
     ],
   },
 ];
