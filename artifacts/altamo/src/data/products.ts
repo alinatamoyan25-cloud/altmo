@@ -564,6 +564,18 @@ import villeroyRusticanaBouillonPairPhoto2 from '@assets/IMG_1140_1796494872724.
 import villeroyRusticanaBouillonPairPhoto3 from '@assets/IMG_1100_1796494872724.jpeg';
 import villeroyRusticanaSmallSoupTureenPhoto2 from '@assets/IMG_1151_1796495004475.jpeg';
 import villeroyRusticanaSmallSoupTureenPhoto3 from '@assets/IMG_1157_1796495004475.jpeg';
+import villeroyRusticanaEarCakePlatePrimaryPhoto from '@assets/IMG_1133_1796495731797.jpeg';
+import villeroyRusticanaEarCakePlatePhoto2 from '@assets/IMG_1129_1796495731797.jpeg';
+import villeroyRusticanaSaltCellarsPrimaryPhoto from '@assets/IMG_1122_1796495887262.jpeg';
+import villeroyRusticanaSaltCellarsDetailPhoto from '@assets/IMG_1123_1796495887262.jpeg';
+import villeroyRusticanaSaltCellarsAdditionalPhoto from '@assets/IMG_1102_1796495887262.jpeg';
+import villeroyRusticanaTeaPairTp011PrimaryPhoto from '@assets/IMG_1118_1796496016178.jpeg';
+import villeroyRusticanaTeaPairTp011Photo3 from '@assets/IMG_1109_1796496016178.jpeg';
+import villeroyRusticanaSauceboatPrimaryPhoto from '@assets/IMG_1116_1796496096942.jpeg';
+import villeroyRusticanaSauceboatDetailPhoto from '@assets/IMG_1117_1796496096942.jpeg';
+import villeroyRusticanaPoachedEggCupPrimaryPhoto from '@assets/IMG_1136_1796496147352.jpeg';
+import villeroyRusticanaPoachedEggCupPhoto3 from '@assets/IMG_1105_1796496147352.jpeg';
+import villeroyRusticanaSoupTureenTu002Photo2 from '@assets/IMG_1153_1796496333644.jpeg';
 
 export type Product = {
   id: string;
@@ -5197,9 +5209,9 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     images: [
+      villeroyRusticanaSoupTureenPhoto3,
       villeroyRusticanaSoupTureenPrimaryPhoto,
       villeroyRusticanaSoupTureenPhoto2,
-      villeroyRusticanaSoupTureenPhoto3,
       villeroyRusticanaSoupTureenPhoto4,
     ],
   },
@@ -5369,6 +5381,128 @@ const products: Product[] = [
       villeroyRusticanaSoupTureenPhoto4,
       villeroyRusticanaSmallSoupTureenPhoto2,
       villeroyRusticanaSmallSoupTureenPhoto3,
+    ],
+  },
+  {
+    id: '244',
+    name: 'Тортница с ушками',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    diameter: '28 см',
+    category: 'Посуда',
+    subcategory: 'Тортницы',
+    price: 12455,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyRusticanaEarCakePlatePrimaryPhoto,
+      villeroyRusticanaEarCakePlatePhoto2,
+    ],
+  },
+  {
+    id: '245',
+    name: 'Солонки',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    height: '9 см',
+    category: 'Посуда',
+    subcategory: 'Солонки',
+    price: 18048,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyRusticanaSaltCellarsPrimaryPhoto,
+      villeroyRusticanaSaltCellarsDetailPhoto,
+      villeroyRusticanaSaltCellarsAdditionalPhoto,
+    ],
+  },
+  {
+    id: '246',
+    name: 'Чайная пара',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    article: 'TP-011',
+    volume: '180 мл',
+    saucerDiameter: '15 см',
+    category: 'Посуда',
+    subcategory: 'Чайные пары',
+    price: 49345,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyRusticanaTeaPairTp011PrimaryPhoto,
+      villeroyRusticanaTeaPairPhoto2,
+      villeroyRusticanaTeaPairTp011Photo3,
+    ],
+  },
+  {
+    id: '247',
+    name: 'Соусник',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    volume: '500 мл',
+    category: 'Посуда',
+    subcategory: 'Соусники',
+    price: 13760,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyRusticanaSauceboatPrimaryPhoto,
+      villeroyRusticanaSauceboatDetailPhoto,
+    ],
+  },
+  {
+    id: '248',
+    name: 'Пашотница',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    height: '5 см',
+    category: 'Посуда',
+    subcategory: 'Пашотница',
+    price: 49474,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyRusticanaPoachedEggCupPrimaryPhoto,
+      villeroyRusticanaMilkJugPhoto3,
+      villeroyRusticanaPoachedEggCupPhoto3,
+    ],
+  },
+  {
+    id: '249',
+    name: 'Супница',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    article: 'TU-002',
+    volume: '1,6 л',
+    height: '15 см',
+    category: 'Посуда',
+    subcategory: 'Супницы',
+    price: 49089,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyRusticanaSoupTureenPrimaryPhoto,
+      villeroyRusticanaSoupTureenTu002Photo2,
+      villeroyRusticanaSoupTureenPhoto4,
     ],
   },
 ];
