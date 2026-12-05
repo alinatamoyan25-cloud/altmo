@@ -429,6 +429,7 @@ import rosenthalSanssouciCoffeePairBoxPhoto from '@assets/IMG_0947_1796450486940
 import rosenthalSanssouciMilkJugPrimaryPhoto from '@assets/IMG_0996_1796450790081.png';
 import rosenthalSanssouciSugarBowlPrimaryPhoto from '@assets/IMG_0954_1796450917286.jpeg';
 import rosenthalSanssouciSugarBowlDetailPhoto from '@assets/IMG_0953_1796450917286.jpeg';
+import rosenthalSanssouciSaladBowlPhoto from '@assets/IMG_0964_1796451888715.jpeg';
 
 export type Product = {
   id: string;
@@ -474,6 +475,7 @@ export function normalizeProductColor(color: string): string {
   const displayColor = `${trimmed.charAt(0).toLocaleUpperCase('ru-RU')}${trimmed.slice(1)}`;
   const normalizedKey = displayColor.toLocaleLowerCase('ru-RU').replace(/ё/gu, 'е');
   if (normalizedKey === 'зеленый') return 'Зелёный';
+  if (normalizedKey === 'бирюзовый') return 'Зелёный';
   if (normalizedKey === 'черный') return 'Чёрный';
   if (normalizedKey === 'золотистый' || normalizedKey === 'состаренное золото') return 'Золотой';
   if (normalizedKey === 'мультиколор' || normalizedKey === 'multicolor' || normalizedKey === 'многоцветный') return 'Многоцветный';
@@ -3836,7 +3838,7 @@ const products: Product[] = [
     subcategory: 'Вазы',
     price: 29661,
     material: 'Фарфор',
-    color: ['Молочный', 'Бирюзовый', 'Золотой', 'Многоцветный'],
+    color: ['Молочный', 'Зелёный', 'Золотой', 'Многоцветный'],
     collection: '',
     country: 'Германия',
     description: '',
@@ -3973,8 +3975,8 @@ const products: Product[] = [
     itemDescription: '',
     collectionDescription: '',
     images: [
-      rosenthalSanssouciMilkJugPrimaryPhoto,
       rosenthalSanssouciCoffeePairBoxPhoto,
+      rosenthalSanssouciMilkJugPrimaryPhoto,
     ],
   },
   {
@@ -3996,6 +3998,26 @@ const products: Product[] = [
       rosenthalSanssouciSugarBowlPrimaryPhoto,
       rosenthalSanssouciSugarBowlDetailPhoto,
     ],
+  },
+  {
+    id: '188',
+    name: 'Салатник',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    length: '24 см',
+    width: '24 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: 17840,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [rosenthalSanssouciSaladBowlPhoto],
   },
 ];
 
