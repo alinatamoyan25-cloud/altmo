@@ -536,6 +536,9 @@ import rosenthalPompadourRosette201Photo from '@assets/IMG_0932_1796460533162.jp
 import rosenthalPompadourRosette202Photo from '@assets/IMG_0931_1796460533162.jpeg';
 import rosenthalPompadourRosetteGalleryPhoto1 from '@assets/IMG_0929_1796460613507.jpeg';
 import rosenthalPompadourRosetteGalleryPhoto2 from '@assets/IMG_0930_1796460613507.jpeg';
+import villeroyRusticanaTeapotPrimaryPhoto from '@assets/IMG_1104_1796490366148.jpeg';
+import villeroyRusticanaTeapotPhoto2 from '@assets/IMG_1107_1796490366148.jpeg';
+import villeroyRusticanaTeapotPhoto3 from '@assets/IMG_1106_1796490366148.jpeg';
 
 export type Product = {
   id: string;
@@ -5109,6 +5112,28 @@ const products: Product[] = [
       gingerJarVasePrimaryPhoto,
       gingerJarVaseDetailPhoto,
       gingerJarVaseAdditionalPhoto,
+    ],
+  },
+  {
+    id: '233',
+    name: 'Чайник',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    article: 'TK-007',
+    volume: '1,5 л',
+    height: '22 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: 26365,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyRusticanaTeapotPrimaryPhoto,
+      villeroyRusticanaTeapotPhoto2,
+      villeroyRusticanaTeapotPhoto3,
     ],
   },
 ];
