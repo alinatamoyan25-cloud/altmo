@@ -347,6 +347,9 @@ import kaiserIndigoSugarBowlPrimaryPhoto from '@assets/IMG_1049_1796483445272.jp
 import kaiserIndigoSugarBowlDetailPhoto from '@assets/IMG_1050_1796483445272.jpeg';
 import miniatureInteriorVasePrimaryPhoto from '@assets/IMG_1041_1796483517243.jpeg';
 import miniatureInteriorVaseDetailPhoto from '@assets/IMG_1043_1796483517243.jpeg';
+import gingerJarVasePrimaryPhoto from '@assets/IMG_1042_1796484288766.jpeg';
+import gingerJarVaseDetailPhoto from '@assets/IMG_1039_1796484288766.jpeg';
+import gingerJarVaseAdditionalPhoto from '@assets/IMG_1040_1796484288766.jpeg';
 import thomasIvoryArtDecoVasePrimaryPhoto from '@assets/посуда_151521_1796015975782.jpeg';
 import thomasIvoryArtDecoVaseDetailPhoto from '@assets/посуда_151523_1796015975782.jpeg';
 import randolffPhotoFramesPrimaryPhoto from '@assets/посуда_151525_1796016569360.jpeg';
@@ -5083,6 +5086,26 @@ const products: Product[] = [
     images: [
       miniatureInteriorVasePrimaryPhoto,
       miniatureInteriorVaseDetailPhoto,
+    ],
+  },
+  {
+    id: '232',
+    name: 'Ваза-имбирница',
+    brand: '',
+    article: 'JAR-003',
+    height: '12 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 24682,
+    material: 'Фарфор',
+    color: ['Белый', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: '',
+    description: '',
+    images: [
+      gingerJarVasePrimaryPhoto,
+      gingerJarVaseDetailPhoto,
+      gingerJarVaseAdditionalPhoto,
     ],
   },
 ];
