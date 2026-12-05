@@ -440,6 +440,7 @@ import rosenthalSanssouciSauceboatPrimaryPhoto from '@assets/IMG_0956_1796455093
 import rosenthalSanssouciSauceboatDetailPhoto from '@assets/IMG_0959_1796455093894.jpeg';
 import rosenthalSanssouciSauceboatAdditionalPhoto from '@assets/IMG_0957_1796455093894.jpeg';
 import rosenthalSanssouciDeepDinnerPlatePhoto from '@assets/IMG_0963_1796455172552.jpeg';
+import rosenthalSanssouciCakePlatePhoto from '@assets/IMG_0968_1796455725821.jpeg';
 
 export type Product = {
   id: string;
@@ -4156,6 +4157,25 @@ const products: Product[] = [
     itemDescription: '',
     collectionDescription: '',
     images: [rosenthalSanssouciDeepDinnerPlatePhoto],
+  },
+  {
+    id: '195',
+    name: 'Тортница',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    diameter: '33 см',
+    category: 'Посуда',
+    subcategory: 'Тортницы',
+    price: 15860,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [rosenthalSanssouciCakePlatePhoto],
   },
 ];
 
