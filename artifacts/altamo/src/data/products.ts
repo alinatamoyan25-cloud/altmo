@@ -482,6 +482,8 @@ import rosenthalSanssouciEarCakePlateAdditionalPhoto from '@assets/IMG_0990_1796
 import manualCoffeeGrinderPrimaryPhoto from '@assets/IMG_1066_1796477587704.jpeg';
 import manualCoffeeGrinderTopPhoto from '@assets/IMG_1067_1796477587704.jpeg';
 import manualCoffeeGrinderSidePhoto from '@assets/IMG_1063_1796477587704.jpeg';
+import thomasIvorySnackPlatePrimaryPhoto from '@assets/IMG_1073_1796477780300.jpeg';
+import thomasIvorySnackPlateContextPhoto from '@assets/IMG_1071_1796477780300.jpeg';
 import thomasIvoryBonbonnierePrimaryPhoto from '@assets/IMG_1068_1796472275032.jpeg';
 import thomasIvoryBonbonniereSidePhoto from '@assets/IMG_1069_1796472275032.jpeg';
 import thomasIvoryBonbonniereOpenPhoto from '@assets/IMG_1070_1796472275032.jpeg';
@@ -4779,6 +4781,26 @@ const products: Product[] = [
       manualCoffeeGrinderPrimaryPhoto,
       manualCoffeeGrinderTopPhoto,
       manualCoffeeGrinderSidePhoto,
+    ],
+  },
+  {
+    id: '219',
+    name: 'Закусочная тарелка',
+    brand: 'Thomas',
+    series: 'Ivory',
+    article: 'PL-039',
+    diameter: '20 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 15800,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Голубой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      thomasIvorySnackPlatePrimaryPhoto,
+      thomasIvorySnackPlateContextPhoto,
     ],
   },
 ];
