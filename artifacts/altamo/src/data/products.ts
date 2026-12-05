@@ -333,6 +333,9 @@ import winterlingGoldRimDeepPlate24Photo from '@assets/IMG_9762_1795863951584.jp
 import winterlingBlaueRoseRosetteSetPrimaryPhoto from '@assets/IMG_1037_1796481037004.jpeg';
 import winterlingBlaueRoseRosetteSetDetailPhoto from '@assets/IMG_1038_1796481037004.jpeg';
 import winterlingBlaueRoseRosetteSetAdditionalPhoto from '@assets/IMG_1036_1796481037004.jpeg';
+import kahlaRosetteSetPrimaryPhoto from '@assets/IMG_1058_1796481950574.jpeg';
+import kahlaRosetteSetDetailPhoto from '@assets/IMG_1059_1796481950574.jpeg';
+import kahlaRosetteSetAdditionalPhoto from '@assets/IMG_1057_1796481950574.jpeg';
 import thomasIvoryArtDecoVasePrimaryPhoto from '@assets/посуда_151521_1796015975782.jpeg';
 import thomasIvoryArtDecoVaseDetailPhoto from '@assets/посуда_151523_1796015975782.jpeg';
 import randolffPhotoFramesPrimaryPhoto from '@assets/посуда_151525_1796016569360.jpeg';
@@ -4908,11 +4911,11 @@ const products: Product[] = [
   },
   {
     id: '224',
-    name: 'Набор из 6 розеток',
+    name: 'Набор из 5 розеток',
     brand: 'Winterling',
     series: 'Blaue Rose',
     article: 'ROZ-016',
-    catalogHighlight: '6 предметов',
+    catalogHighlight: '5 предметов',
     category: 'Посуда',
     subcategory: 'Розетки',
     price: 3672,
@@ -4921,7 +4924,7 @@ const products: Product[] = [
     collection: '',
     country: 'Германия',
     description: '',
-    customMeasurements: [{ label: 'В составе', value: '6 розеток' }],
+    customMeasurements: [{ label: 'В составе', value: '5 розеток' }],
     images: [
       winterlingBlaueRoseRosetteSetPrimaryPhoto,
       winterlingBlaueRoseRosetteSetDetailPhoto,
@@ -4946,6 +4949,28 @@ const products: Product[] = [
       winterlingBlaueRoseRosetteSetDetailPhoto,
       winterlingBlaueRoseRosetteSetPrimaryPhoto,
       winterlingBlaueRoseRosetteSetAdditionalPhoto,
+    ],
+  },
+  {
+    id: '226',
+    name: 'Набор из 3 розеток',
+    brand: 'Kahla',
+    article: 'ROZ-004',
+    catalogHighlight: '3 предмета',
+    diameter: '13 см',
+    category: 'Посуда',
+    subcategory: 'Розетки',
+    price: 21257,
+    material: 'Фарфор',
+    color: ['Белый', 'Голубой', 'Жёлтый', 'Многоцветный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [{ label: 'В составе', value: '3 розетки' }],
+    images: [
+      kahlaRosetteSetPrimaryPhoto,
+      kahlaRosetteSetDetailPhoto,
+      kahlaRosetteSetAdditionalPhoto,
     ],
   },
 ];
