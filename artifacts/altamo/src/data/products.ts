@@ -576,6 +576,13 @@ import villeroyRusticanaSauceboatDetailPhoto from '@assets/IMG_1117_179649609694
 import villeroyRusticanaPoachedEggCupPrimaryPhoto from '@assets/IMG_1136_1796496147352.jpeg';
 import villeroyRusticanaPoachedEggCupPhoto3 from '@assets/IMG_1105_1796496147352.jpeg';
 import villeroyRusticanaSoupTureenTu002Photo2 from '@assets/IMG_1153_1796496333644.jpeg';
+import villeroyRusticanaPlatePl010PrimaryPhoto from '@assets/IMG_1144_1796499904004.jpeg';
+import villeroyRusticanaDessertPlatePl009PrimaryPhoto from '@assets/IMG_1142_1796500049960.jpeg';
+import villeroyRusticanaPastryPlatePl011Photo3 from '@assets/IMG_1126_1796500125025.jpeg';
+import villeroyRusticanaBowlBv004Photo2 from '@assets/IMG_1149_1796500314769.jpeg';
+import villeroyRusticanaCakePlate32PrimaryPhoto from '@assets/IMG_1113_1796500354940.jpeg';
+import villeroyRusticanaCakePlate32Photo2 from '@assets/IMG_1101_1796500354940.jpeg';
+import villeroyRusticanaCakePlate32Photo3 from '@assets/IMG_1108_1796500354940.jpeg';
 
 export type Product = {
   id: string;
@@ -5273,8 +5280,8 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу.',
     images: [
-      villeroyRusticanaMilkJugPrimaryPhoto,
       villeroyRusticanaMilkJugPhoto2,
+      villeroyRusticanaMilkJugPrimaryPhoto,
       villeroyRusticanaMilkJugPhoto3,
     ],
   },
@@ -5398,8 +5405,8 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     images: [
-      villeroyRusticanaEarCakePlatePrimaryPhoto,
       villeroyRusticanaEarCakePlatePhoto2,
+      villeroyRusticanaEarCakePlatePrimaryPhoto,
     ],
   },
   {
@@ -5503,6 +5510,129 @@ const products: Product[] = [
       villeroyRusticanaSoupTureenPrimaryPhoto,
       villeroyRusticanaSoupTureenTu002Photo2,
       villeroyRusticanaSoupTureenPhoto4,
+    ],
+  },
+  {
+    id: '250',
+    name: 'Закусочная тарелка',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    article: 'PL-010',
+    diameter: '23 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 31243,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [villeroyRusticanaPlatePl010PrimaryPhoto],
+  },
+  {
+    id: '251',
+    name: 'Десертная тарелка',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    article: 'PL-009',
+    diameter: '20 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 36388,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
+    images: [
+      villeroyRusticanaDessertPlatePl009PrimaryPhoto,
+      villeroyRusticanaDinnerPlateDetailPhoto,
+    ],
+  },
+  {
+    id: '252',
+    name: 'Пирожковая тарелка',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    article: 'PL-011',
+    diameter: '15 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 41675,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyRusticanaBowlPrimaryPhoto,
+      villeroyRusticanaCandlestickPrimaryPhoto,
+      villeroyRusticanaPastryPlatePl011Photo3,
+    ],
+  },
+  {
+    id: '253',
+    name: 'Пиала',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    article: 'BV-004',
+    diameter: '13 см',
+    category: 'Посуда',
+    subcategory: 'Пиалы',
+    price: 29439,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyRusticanaBowlPhoto2,
+      villeroyRusticanaBowlBv004Photo2,
+      villeroyRusticanaPoachedEggCupPhoto3,
+    ],
+  },
+  {
+    id: '254',
+    name: 'Тортовница',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    diameter: '32 см',
+    category: 'Посуда',
+    subcategory: 'Тортницы',
+    price: 49173,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyRusticanaCakePlate32PrimaryPhoto,
+      villeroyRusticanaCakePlate32Photo2,
+      villeroyRusticanaCakePlate32Photo3,
+    ],
+  },
+  {
+    id: '255',
+    name: 'Набор из 6 десертных тарелок',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    article: 'SET-004',
+    catalogHighlight: '6 предметов',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 7068,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бордовый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: '6 десертных тарелок' },
+      { label: 'Десертная тарелка', value: 'Ø 20 см' },
+    ],
+    images: [
+      villeroyRusticanaDinnerPlateDetailPhoto,
+      villeroyRusticanaDessertPlatePl009PrimaryPhoto,
     ],
   },
 ];
@@ -5646,6 +5776,14 @@ if (martiniSetIndex > champagneSetIndex && champagneSetIndex >= 0) {
   [publicProductCatalog[champagneSetIndex], publicProductCatalog[martiniSetIndex]] = [
     publicProductCatalog[martiniSetIndex],
     publicProductCatalog[champagneSetIndex],
+  ];
+}
+const soupTureenTu011Index = publicProductCatalog.findIndex(product => product.id === '235');
+const soupTureenTu002Index = publicProductCatalog.findIndex(product => product.id === '249');
+if (soupTureenTu011Index >= 0 && soupTureenTu002Index >= 0) {
+  [publicProductCatalog[soupTureenTu011Index], publicProductCatalog[soupTureenTu002Index]] = [
+    publicProductCatalog[soupTureenTu002Index],
+    publicProductCatalog[soupTureenTu011Index],
   ];
 }
 export const publicProducts = publicProductCatalog;
