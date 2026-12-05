@@ -423,6 +423,9 @@ import rosenthalSanssouciDessertPlateDetailPhoto from '@assets/IMG_0926_17964494
 import rosenthalSanssouciDessertPlateBoxPhoto from '@assets/IMG_0920_1796449478324.jpeg';
 import rosenthalSanssouciTeapotPrimaryPhoto from '@assets/IMG_0952_1796450186380.jpeg';
 import rosenthalSanssouciTeapotAdditionalPhoto from '@assets/IMG_0949_1796450186380.jpeg';
+import rosenthalSanssouciCoffeePairPrimaryPhoto from '@assets/IMG_0940_1796450486940.jpeg';
+import rosenthalSanssouciCoffeePairDetailPhoto from '@assets/IMG_0944_1796450486940.jpeg';
+import rosenthalSanssouciCoffeePairBoxPhoto from '@assets/IMG_0947_1796450486940.jpeg';
 
 export type Product = {
   id: string;
@@ -3922,6 +3925,30 @@ const products: Product[] = [
     images: [
       rosenthalSanssouciTeapotPrimaryPhoto,
       rosenthalSanssouciTeapotAdditionalPhoto,
+    ],
+  },
+  {
+    id: '185',
+    name: 'Кофейная пара',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    volume: '150 мл',
+    saucerDiameter: '14 см',
+    category: 'Посуда',
+    subcategory: 'Кофейные пары',
+    price: 9480,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [
+      rosenthalSanssouciCoffeePairPrimaryPhoto,
+      rosenthalSanssouciCoffeePairDetailPhoto,
+      rosenthalSanssouciCoffeePairBoxPhoto,
     ],
   },
 ];
