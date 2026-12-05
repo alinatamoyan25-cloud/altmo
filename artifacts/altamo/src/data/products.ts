@@ -414,6 +414,8 @@ import royalDelftDelftBlueVasePrimaryPhoto from '@assets/IMG_0852_1796391262070.
 import royalDelftDelftBlueVaseDetailPhoto from '@assets/IMG_0848_1796391262070.jpeg';
 import jaegerBlaueRoseVasePrimaryPhoto from '@assets/IMG_0849_1796391819150.jpeg';
 import jaegerBlaueRoseVaseDetailPhoto from '@assets/IMG_0851_1796391819150.jpeg';
+import johannSeltmannLiddedVasePrimaryPhoto from '@assets/IMG_0916_1796440222993.png';
+import johannSeltmannLiddedVaseDetailPhoto from '@assets/IMG_0844_1796440222993.jpeg';
 
 export type Product = {
   id: string;
@@ -3802,6 +3804,27 @@ const products: Product[] = [
     images: [
       jaegerBlaueRoseVasePrimaryPhoto,
       jaegerBlaueRoseVaseDetailPhoto,
+    ],
+  },
+  {
+    id: '180',
+    name: 'Интерьерная ваза',
+    brand: 'Johann Seltmann',
+    height: '26 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 29661,
+    material: 'Фарфор',
+    color: ['Молочный', 'Бирюзовый', 'Золотой', 'Многоцветный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: 'В 1901 году владелец баварского поместья Иоганн Зельтман вместе с младшим братом основал фарфоровую мануфактуру. Спустя почти столетие она закрылась навсегда.\n\nСегодня познакомиться с её наследием можно лишь благодаря сохранившимся экземплярам. Один из них мы с удовольствием включили в коллекцию ALTAMO — необыкновенно кокетливую фарфоровую вазу с крышкой, в которой классический силуэт сочетается с неожиданно жизнерадостной палитрой.',
+    collectionDescription: '',
+    images: [
+      johannSeltmannLiddedVasePrimaryPhoto,
+      johannSeltmannLiddedVaseDetailPhoto,
     ],
   },
 ];
