@@ -122,6 +122,14 @@ Store a product's stated series separately from its collection, with the charact
 
 **How to apply:** When the user gives a series, populate the `series` field and keep `collection` separate. Keep any manufacturer in `brand`.
 
+## Rosenthal Sanssouci product sequence
+
+For the two most recently added product positions and subsequent positions in this sequence, use manufacturer “Rosenthal” and series “Sanssouci” separately.
+
+**Why:** the user specified these values for the latest two products and onward.
+
+**How to apply:** Keep `brand` as Rosenthal and `series` as Sanssouci for the current sequence unless the user gives a different manufacturer or series.
+
 ## Stock quantities come from the separate inventory table
 
 Do not ask the user for stock quantities while they are preparing a separate inventory table. Do not guess or apply a default quantity for newly added products; wait for the table and match quantities from it.
