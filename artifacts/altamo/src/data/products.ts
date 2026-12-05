@@ -434,6 +434,9 @@ import rosenthalParadiesvogelRosettePrimaryPhoto from '@assets/IMG_0948_17964523
 import rosenthalParadiesvogelRosetteDetailPhoto from '@assets/IMG_0945_1796452345013.jpeg';
 import rosenthalParadiesvogelRosetteAdditionalPhoto from '@assets/IMG_0946_1796452345013.jpeg';
 import rosenthalSanssouciSoupTureenPhoto from '@assets/IMG_0955_1796452593429.jpeg';
+import rosenthalSanssouciDinnerPlatePrimaryPhoto from '@assets/IMG_0962_1796452713767.jpeg';
+import rosenthalSanssouciDinnerPlateDetailPhoto from '@assets/IMG_0960_1796452713767.jpeg';
+import rosenthalSanssouciHandledDishPhoto from '@assets/IMG_0966_1796452983451.jpeg';
 
 export type Product = {
   id: string;
@@ -4066,6 +4069,48 @@ const products: Product[] = [
     itemDescription: '',
     collectionDescription: '',
     images: [rosenthalSanssouciSoupTureenPhoto],
+  },
+  {
+    id: '191',
+    name: 'Обеденная тарелка',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    diameter: '25 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 15620,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [
+      rosenthalSanssouciDinnerPlatePrimaryPhoto,
+      rosenthalSanssouciDinnerPlateDetailPhoto,
+    ],
+  },
+  {
+    id: '192',
+    name: 'Блюдо с ушками',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    length: '33 см',
+    width: '22 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 12740,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [rosenthalSanssouciHandledDishPhoto],
   },
 ];
 
