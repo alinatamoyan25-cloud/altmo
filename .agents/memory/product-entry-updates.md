@@ -33,11 +33,11 @@ For candlesticks, use one of these descriptions: “Фарфоровый под�
 
 **How to apply:** Use only these alternatives for products in the candlestick category; alternate for new listings unless the user asks for a specific phrase.
 
-Only assign article numbers and stock quantities from a table when the product name/type and every listed identifying characteristic match an existing catalog item exactly. If a name or measurement differs, leave the item unassigned and ask the user; do not infer a match from approximate measurements or partial similarity.
+When matching a user's inventory table to existing products, use product type, all listed measurements, series, appearance, and photos together. The title wording need not match exactly when the other details uniquely identify the item. Do not infer through a real ambiguity, invent a missing quantity, or overwrite an existing article or stock value; leave unresolved rows pending.
 
-**Why:** the user explicitly requires exact matches before assigning catalog articles and quantities.
+**Why:** the user asked to match the Sanssouci inventory rows by size and photo because their names may differ from catalog titles, while avoiding guesses.
 
-**How to apply:** Compare the product name/type and all supplied measurements. Treat even small differences (for example, 1.6 L versus 1650 ml) as a mismatch; do not alter the product’s existing data to force a match.
+**How to apply:** For each row, compare type, measurements, series, and image to the existing catalog item. Assign only values that are present in the table and missing from the item; when the row has no quantity, leave inventory unchanged.
 
 Repeated names and measurements may represent distinct product variants, such as a deep plate and a flat plate with the same diameter. Keep their article rows separate; use the product form or other identifying details to match each article, and do not collapse them or assign the codes by guess.
 
