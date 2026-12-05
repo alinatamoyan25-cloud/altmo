@@ -433,6 +433,7 @@ import rosenthalSanssouciSaladBowlPhoto from '@assets/IMG_0964_1796451888715.jpe
 import rosenthalParadiesvogelRosettePrimaryPhoto from '@assets/IMG_0948_1796452345013.jpeg';
 import rosenthalParadiesvogelRosetteDetailPhoto from '@assets/IMG_0945_1796452345013.jpeg';
 import rosenthalParadiesvogelRosetteAdditionalPhoto from '@assets/IMG_0946_1796452345013.jpeg';
+import rosenthalSanssouciSoupTureenPhoto from '@assets/IMG_0955_1796452593429.jpeg';
 
 export type Product = {
   id: string;
@@ -4045,6 +4046,26 @@ const products: Product[] = [
       rosenthalParadiesvogelRosetteDetailPhoto,
       rosenthalParadiesvogelRosetteAdditionalPhoto,
     ],
+  },
+  {
+    id: '190',
+    name: 'Супница',
+    brand: 'Rosenthal',
+    series: 'Sanssouci',
+    volume: '2 л',
+    height: '16 см',
+    category: 'Посуда',
+    subcategory: 'Супницы',
+    price: 18740,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    shortDescription: '',
+    itemDescription: '',
+    collectionDescription: '',
+    images: [rosenthalSanssouciSoupTureenPhoto],
   },
 ];
 
