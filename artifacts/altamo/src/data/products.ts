@@ -625,6 +625,8 @@ import villeroyValeriaPlate15DetailPhoto from '@assets/IMG_1244_1796568467124.jp
 import villeroyValeriaSauceboatPrimaryPhoto from '@assets/IMG_1231_1796568646717.jpeg';
 import villeroyValeriaSauceboatDetailPhoto from '@assets/IMG_1229_1796568646718.jpeg';
 import villeroyValeriaSauceboatLifestylePhoto from '@assets/IMG_1230_1796568646718.jpeg';
+import villeroyValeriaServingBowlPrimaryPhoto from '@assets/IMG_1261_1796568774068.jpeg';
+import villeroyValeriaServingBowlSetPhoto from '@assets/IMG_1254_1796568774068.jpeg';
 
 export type Product = {
   id: string;
@@ -6015,6 +6017,26 @@ const products: Product[] = [
       villeroyValeriaSauceboatPrimaryPhoto,
       villeroyValeriaSauceboatDetailPhoto,
       villeroyValeriaSauceboatLifestylePhoto,
+    ],
+  },
+  {
+    id: '272',
+    name: 'Сервировочная миска',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    article: 'TU-007',
+    volume: '500 мл',
+    category: 'Посуда',
+    subcategory: 'Миски',
+    price: 19420,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyValeriaServingBowlPrimaryPhoto,
+      villeroyValeriaServingBowlSetPhoto,
     ],
   },
 ];
