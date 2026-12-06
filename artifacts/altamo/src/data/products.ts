@@ -609,6 +609,12 @@ import villeroyValeriaDinnerPlateSetDetailPhoto from '@assets/IMG_1246_179655945
 import villeroyValeriaSoupTureenPrimaryPhoto from '@assets/IMG_1275_1796560501867.jpeg';
 import villeroyValeriaSoupTureenDetailPhoto from '@assets/IMG_1271_1796560501868.jpeg';
 import villeroyValeriaSoupTureenSetPhoto from '@assets/IMG_1274_1796560501868.jpeg';
+import villeroyValeriaServingDishPrimaryPhoto from '@assets/IMG_1251_1796561041446.jpeg';
+import villeroyValeriaServingDishDetailPhoto from '@assets/IMG_1279_1796561041446.jpeg';
+import villeroyValeriaServingDishSetPhoto from '@assets/IMG_1249_1796561041446.jpeg';
+import villeroyValeriaCandlestickPrimaryPhoto from '@assets/IMG_1237_1796561214779.jpeg';
+import villeroyValeriaCandlestickDetailPhoto from '@assets/IMG_1234_1796561214779.jpeg';
+import villeroyValeriaCandlestickLifestylePhoto from '@assets/IMG_1238_1796561214779.jpeg';
 
 export type Product = {
   id: string;
@@ -5875,6 +5881,48 @@ const products: Product[] = [
       villeroyValeriaSoupTureenPrimaryPhoto,
       villeroyValeriaSoupTureenDetailPhoto,
       villeroyValeriaSoupTureenSetPhoto,
+    ],
+  },
+  {
+    id: '266',
+    name: 'Сервировочное блюдо',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    article: 'DS-025',
+    length: '27 см',
+    width: '18 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 24782,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyValeriaServingDishPrimaryPhoto,
+      villeroyValeriaServingDishDetailPhoto,
+      villeroyValeriaServingDishSetPhoto,
+    ],
+  },
+  {
+    id: '267',
+    name: 'Подсвечник',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    height: '11 см',
+    category: 'Посуда',
+    subcategory: 'Подсвечники',
+    price: 35162,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровый подсвечник, одинаково уместный на накрытом к ужину столе и на комоде среди любимых вещей.',
+    images: [
+      villeroyValeriaCandlestickPrimaryPhoto,
+      villeroyValeriaCandlestickDetailPhoto,
+      villeroyValeriaCandlestickLifestylePhoto,
     ],
   },
 ];
