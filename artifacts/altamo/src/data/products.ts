@@ -598,6 +598,9 @@ import seltmannWeidenAndreaDeepSnackPlateDetailPhoto from '@assets/IMG_1188_1796
 import seltmannWeidenAndreaPialPrimaryPhoto from '@assets/IMG_1183_1796555472718.jpeg';
 import seltmannWeidenAndreaPialContextPhoto from '@assets/IMG_1179_1796555472718.jpeg';
 import seltmannWeidenAndreaPialSetPhoto from '@assets/IMG_1188_1796555472718.jpeg';
+import villeroyValeriaCoffeePairPrimaryPhoto from '@assets/IMG_1235_1796559001090.jpeg';
+import villeroyValeriaCoffeePairDetailPhoto from '@assets/IMG_1219_1796559001090.jpeg';
+import villeroyValeriaCoffeePairSetPhoto from '@assets/IMG_1232_1796559001090.jpeg';
 
 export type Product = {
   id: string;
@@ -5777,6 +5780,27 @@ const products: Product[] = [
       seltmannWeidenAndreaPialPrimaryPhoto,
       seltmannWeidenAndreaPialContextPhoto,
       seltmannWeidenAndreaPialSetPhoto,
+    ],
+  },
+  {
+    id: '262',
+    name: 'Кофейная пара',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    volume: '160 мл',
+    saucerDiameter: '14 см',
+    category: 'Посуда',
+    subcategory: 'Кофейные пары',
+    price: 24817,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyValeriaCoffeePairPrimaryPhoto,
+      villeroyValeriaCoffeePairDetailPhoto,
+      villeroyValeriaCoffeePairSetPhoto,
     ],
   },
 ];
