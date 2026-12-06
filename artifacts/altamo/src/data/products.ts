@@ -704,6 +704,9 @@ import villeroyValeriaTeaPairTp029OverheadPhoto from '@assets/IMG_1456_179658744
 import villeroyValeriaBowl13Photo from '@assets/IMG_1457_1796589344870.png';
 import villeroyValeriaCandlestickCh002PrimaryPhoto from '@assets/IMG_1459_1796589625821.png';
 import villeroyValeriaCandlestickCh002DetailPhoto from '@assets/IMG_1432_1796589625821.jpeg';
+import villeroyFasanRedPoachedEggCupPrimaryPhoto from '@assets/IMG_1436_1796589825529.jpeg';
+import villeroyFasanRedPoachedEggCupDetailPhoto from '@assets/IMG_1449_1796589825529.jpeg';
+import villeroyFasanRedPoachedEggCupOverheadPhoto from '@assets/IMG_1458_1796589825529.png';
 
 export type Product = {
   id: string;
@@ -6924,6 +6927,27 @@ const products: Product[] = [
     images: [
       villeroyValeriaCandlestickCh002PrimaryPhoto,
       villeroyValeriaCandlestickCh002DetailPhoto,
+    ],
+  },
+  {
+    id: '306',
+    name: 'Пашотница',
+    brand: 'VILLEROY & BOCH',
+    series: 'Fasan',
+    article: 'EG-007',
+    height: '5 см',
+    category: 'Посуда',
+    subcategory: 'Пашотница',
+    price: 15762,
+    material: 'Витрофарфор',
+    color: ['Красный', 'Молочный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyFasanRedPoachedEggCupPrimaryPhoto,
+      villeroyFasanRedPoachedEggCupDetailPhoto,
+      villeroyFasanRedPoachedEggCupOverheadPhoto,
     ],
   },
 ];
