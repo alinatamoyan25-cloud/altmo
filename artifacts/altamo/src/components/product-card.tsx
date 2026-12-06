@@ -105,6 +105,8 @@ export function ProductCard({ product }: ProductCardProps) {
                   src={image}
                   alt=""
                   draggable={false}
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 h-full w-full object-contain"
                 />
               </div>
