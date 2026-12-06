@@ -130,6 +130,14 @@ For the two most recently added product positions and subsequent positions in th
 
 **How to apply:** Keep `brand` as Rosenthal and `series` as Sanssouci for the current sequence unless the user gives a different manufacturer or series.
 
+## Seltmann Weiden Andrea product sequence
+
+For subsequent product uploads in this sequence, use manufacturer “Seltmann Weiden” and series “Andrea” separately.
+
+**Why:** The user said the next products they upload will also be this manufacturer and series.
+
+**How to apply:** Set `brand` to Seltmann Weiden and `series` to Andrea on the following uploads unless the user specifies otherwise.
+
 ## Stock quantities come from the separate inventory table
 
 Do not ask the user for stock quantities while they are preparing a separate inventory table. Do not guess or apply a default quantity for newly added products; wait for the table and match quantities from it.

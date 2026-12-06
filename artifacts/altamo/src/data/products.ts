@@ -583,6 +583,11 @@ import villeroyRusticanaBowlBv004Photo2 from '@assets/IMG_1149_1796500314769.jpe
 import villeroyRusticanaCakePlate32PrimaryPhoto from '@assets/IMG_1113_1796500354940.jpeg';
 import villeroyRusticanaCakePlate32Photo2 from '@assets/IMG_1101_1796500354940.jpeg';
 import villeroyRusticanaCakePlate32Photo3 from '@assets/IMG_1108_1796500354940.jpeg';
+import seltmannWeidenAndreaDinnerPlatePrimaryPhoto from '@assets/IMG_1180_1796554804119.jpeg';
+import seltmannWeidenAndreaDinnerPlateDetailPhoto from '@assets/IMG_1188_1796554804119.jpeg';
+import seltmannWeidenAndreaSaladBowlPrimaryPhoto from '@assets/IMG_1194_1796554910915.jpeg';
+import seltmannWeidenAndreaSaladBowlContextPhoto from '@assets/IMG_1188_1796554910915.jpeg';
+import seltmannWeidenAndreaSaladBowlSetPhoto from '@assets/IMG_1179_1796554910915.jpeg';
 
 export type Product = {
   id: string;
@@ -5638,6 +5643,45 @@ const products: Product[] = [
     images: [
       villeroyRusticanaDinnerPlateDetailPhoto,
       villeroyRusticanaDessertPlatePl009PrimaryPhoto,
+    ],
+  },
+  {
+    id: '256',
+    name: 'Обеденная тарелка',
+    brand: 'Seltmann Weiden',
+    series: 'Andrea',
+    diameter: '25 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 21580,
+    material: 'Фарфор',
+    color: ['Молочный', 'Розовый', 'Зелёный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenAndreaDinnerPlatePrimaryPhoto,
+      seltmannWeidenAndreaDinnerPlateDetailPhoto,
+    ],
+  },
+  {
+    id: '257',
+    name: 'Салатник',
+    brand: 'Seltmann Weiden',
+    series: 'Andrea',
+    diameter: '23 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: 49205,
+    material: 'Фарфор',
+    color: ['Молочный', 'Розовый', 'Зелёный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenAndreaSaladBowlPrimaryPhoto,
+      seltmannWeidenAndreaSaladBowlContextPhoto,
+      seltmannWeidenAndreaSaladBowlSetPhoto,
     ],
   },
 ];
