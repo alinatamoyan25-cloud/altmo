@@ -707,6 +707,8 @@ import villeroyValeriaCandlestickCh002DetailPhoto from '@assets/IMG_1432_1796589
 import villeroyFasanRedPoachedEggCupPrimaryPhoto from '@assets/IMG_1436_1796589825529.jpeg';
 import villeroyFasanRedPoachedEggCupDetailPhoto from '@assets/IMG_1449_1796589825529.jpeg';
 import villeroyFasanRedPoachedEggCupOverheadPhoto from '@assets/IMG_1458_1796589825529.png';
+import villeroyFasanMiniatureVasePrimaryPhoto from '@assets/IMG_1450_1796593901770.jpeg';
+import villeroyFasanMiniatureVaseDetailPhoto from '@assets/IMG_1438_1796593901770.jpeg';
 
 export type Product = {
   id: string;
@@ -6945,6 +6947,26 @@ const products: Product[] = [
       villeroyFasanRedPoachedEggCupPrimaryPhoto,
       villeroyFasanRedPoachedEggCupDetailPhoto,
       villeroyFasanRedPoachedEggCupOverheadPhoto,
+    ],
+  },
+  {
+    id: '307',
+    name: 'Миниатюрная ваза',
+    brand: 'VILLEROY & BOCH',
+    series: 'Fasan',
+    article: 'VZ-001',
+    height: '12 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 33280,
+    material: 'Витрофарфор',
+    color: ['Красный', 'Молочный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyFasanMiniatureVasePrimaryPhoto,
+      villeroyFasanMiniatureVaseDetailPhoto,
     ],
   },
 ];
