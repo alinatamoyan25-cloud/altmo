@@ -49,7 +49,15 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
   const productMeasurements = getProductMeasurements(product);
   const compositionLabels = new Set(['Состав набора', 'В составе']);
   const setComposition = productMeasurements.filter(measurement => compositionLabels.has(measurement.label));
-  const otherMeasurements = productMeasurements.filter(measurement => !compositionLabels.has(measurement.label));
+  const setComponents = product.setComponents ?? [];
+  const repeatedSetMeasurementLabels = new Set(
+    setComponents.length > 0 ? ['Объём чашки', 'Диаметр блюдец'] : [],
+  );
+  const otherMeasurements = productMeasurements.filter(
+    measurement =>
+      !compositionLabels.has(measurement.label) &&
+      !repeatedSetMeasurementLabels.has(measurement.label),
+  );
   const productMaterialText = product.materialDisplay ?? getProductMaterials(product).join(', ');
 
   const formatPrice = (price: number) => {
@@ -174,6 +182,12 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   <div key={measurement.label} className="flex justify-between gap-4 border-b border-border/50 pb-2">
                     <span className="shrink-0 whitespace-nowrap text-muted-foreground">{measurement.label}</span>
                     <span className="min-w-0 text-right">{measurement.value}</span>
+                  </div>
+                ))}
+                {setComponents.map(component => (
+                  <div key={`${component.label}-${component.value}`} className="flex justify-between gap-4 border-b border-border/50 pb-2">
+                    <span className="shrink-0 whitespace-nowrap text-muted-foreground">{component.label}</span>
+                    <span className="min-w-0 text-right">{component.value}</span>
                   </div>
                 ))}
                 {product.brand && (

@@ -679,6 +679,10 @@ import villeroyValeriaBouillonPairDetailPhoto from '@assets/IMG_1257_17965764147
 import villeroyValeriaBouillonPairSetPhoto from '@assets/IMG_1252_1796576414716.jpeg';
 import enochWedgwoodCountrysideSugarBowlPrimaryPhoto from '@assets/IMG_1208_1796580282379.jpeg';
 import enochWedgwoodCountrysideSugarBowlDetailPhoto from '@assets/IMG_1207_1796580282379.jpeg';
+import woodAndSonsEnglishSceneryTeaTrioPrimaryPhoto from '@assets/IMG_1211_1796581974190.jpeg';
+import woodAndSonsEnglishSceneryTeaTrioDetailPhoto from '@assets/IMG_1212_1796582055055.jpeg';
+import myottTheHunterTeaPairPrimaryPhoto from '@assets/IMG_1210_1796582977095.jpeg';
+import myottTheHunterTeaPairDetailPhoto from '@assets/IMG_1209_1796582977095.jpeg';
 
 export type Product = {
   id: string;
@@ -698,6 +702,7 @@ export type Product = {
   dimensions?: string;
   catalogHighlight?: string;
   customMeasurements?: { label: string; value: string }[];
+  setComponents?: { label: string; value: string }[];
   materialDisplay?: string;
   category: string;
   subcategory: string;
@@ -3356,17 +3361,18 @@ const products: Product[] = [
   },
   {
     id: '148',
-    name: 'Чайная пара · English Scenery',
-    brand: 'Enoch Woods',
+    name: 'Чайная пара',
+    brand: 'Wood & Sons',
+    series: 'English Scenery',
     article: 'TP-020',
     volume: '180 мл',
     saucerDiameter: '15 см',
     category: 'Посуда',
     subcategory: 'Чайные пары',
     price: 12400,
-    material: '',
-    color: [],
-    collection: 'English Scenery',
+    material: 'Фаянс',
+    color: ['Белый', 'Синий'],
+    collection: '',
     country: 'Англия',
     description: 'Английская классика с живописным пейзажем в насыщенных кобальтовых оттенках. Маленький фрагмент старой Англии, который хочется оставить себе, а со временем — передать по наследству.',
     images: [
@@ -6535,6 +6541,73 @@ const products: Product[] = [
     images: [
       enochWedgwoodCountrysideSugarBowlPrimaryPhoto,
       enochWedgwoodCountrysideSugarBowlDetailPhoto,
+    ],
+  },
+  {
+    id: '294',
+    name: 'Чайное трио',
+    brand: 'Wood & Sons',
+    series: 'English Scenery',
+    article: 'TT-016',
+    volume: '180 мл',
+    saucerDiameter: '15 / 20 см',
+    category: 'Посуда',
+    subcategory: 'Трио',
+    price: 47431,
+    material: 'Фаянс',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Англия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Чашка и два блюдца' },
+    ],
+    setComponents: [
+      { label: 'Чашка', value: '180 мл' },
+      { label: 'Блюдце', value: 'Ø 15 см' },
+      { label: 'Блюдце', value: 'Ø 20 см' },
+    ],
+    images: [
+      woodAndSonsEnglishSceneryTeaTrioPrimaryPhoto,
+      woodAndSonsEnglishSceneryTeaTrioDetailPhoto,
+    ],
+  },
+  {
+    id: '295',
+    name: 'Закусочная тарелка',
+    brand: 'Wood & Sons',
+    series: 'English Scenery',
+    article: 'PL-034',
+    diameter: '20 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 37574,
+    material: 'Фаянс',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Англия',
+    description: '',
+    images: [],
+  },
+  {
+    id: '296',
+    name: 'Чайная пара',
+    brand: 'Myott',
+    series: 'The Hunter',
+    article: 'TP-021',
+    volume: '180 мл',
+    saucerDiameter: '14 см',
+    category: 'Посуда',
+    subcategory: 'Чайные пары',
+    price: 46511,
+    material: 'Плотный фаянс',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Англия',
+    description: '',
+    images: [
+      myottTheHunterTeaPairPrimaryPhoto,
+      myottTheHunterTeaPairDetailPhoto,
     ],
   },
 ];
