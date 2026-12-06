@@ -628,6 +628,20 @@ import villeroyValeriaSauceboatLifestylePhoto from '@assets/IMG_1230_17965686467
 import villeroyValeriaServingBowlPrimaryPhoto from '@assets/IMG_1261_1796568774068.jpeg';
 import villeroyValeriaServingBowlSetPhoto from '@assets/IMG_1254_1796568774068.jpeg';
 import villeroyValeriaDeepSnackPlatePrimaryPhoto from '@assets/IMG_1262_1796569025631.jpeg';
+import villeroyValeriaMilkJugPrimaryPhoto from '@assets/IMG_1222_1796569611588.jpeg';
+import villeroyValeriaMilkJugDetailPhoto from '@assets/IMG_1224_1796569611588.jpeg';
+import villeroyValeriaMilkJugLifestylePhoto from '@assets/IMG_1220_1796569611588.jpeg';
+import villeroyValeriaSaltCellarsPrimaryPhoto from '@assets/IMG_1217_1796569705009.jpeg';
+import villeroyValeriaSaltCellarsDetailPhoto from '@assets/IMG_1215_1796569705009.jpeg';
+import villeroyValeriaServingDish32PrimaryPhoto from '@assets/IMG_1277_1796569810723.jpeg';
+import villeroyValeriaServingDish32Photo2 from '@assets/IMG_1253_1796569897917.jpeg';
+import villeroyValeriaServingDish32Photo3 from '@assets/IMG_1198_1796569897917.jpeg';
+import villeroyValeriaPastryPlateSetPrimaryPhoto from '@assets/IMG_1244_1796569940007.jpeg';
+import villeroyValeriaPastryPlateSetDetailPhoto from '@assets/IMG_1246_1796570131031.jpeg';
+import villeroyValeriaTeaPairPrimaryPhoto from '@assets/IMG_1218_1796570197690.jpeg';
+import villeroyValeriaTeaPairDetailPhoto from '@assets/IMG_1219_1796570197690.jpeg';
+import villeroyValeriaSaladBowl22PrimaryPhoto from '@assets/IMG_1263_1796570299906.jpeg';
+import villeroyValeriaSaladBowl22SetPhoto from '@assets/IMG_1200_1796570299906.jpeg';
 
 export type Product = {
   id: string;
@@ -5982,7 +5996,7 @@ const products: Product[] = [
   },
   {
     id: '270',
-    name: 'Тарелка',
+    name: 'Пирожковая тарелка',
     brand: 'VILLEROY & BOCH',
     series: 'Valeria',
     article: 'PL-029',
@@ -6056,6 +6070,132 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     images: [villeroyValeriaDeepSnackPlatePrimaryPhoto],
+  },
+  {
+    id: '274',
+    name: 'Молочник',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    volume: '180 мл',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: 18360,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyValeriaMilkJugPrimaryPhoto,
+      villeroyValeriaMilkJugDetailPhoto,
+      villeroyValeriaMilkJugLifestylePhoto,
+    ],
+  },
+  {
+    id: '275',
+    name: 'Солонки',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    height: '8 см',
+    category: 'Посуда',
+    subcategory: 'Солонки',
+    price: 12800,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyValeriaSaltCellarsPrimaryPhoto,
+      villeroyValeriaSaltCellarsDetailPhoto,
+    ],
+  },
+  {
+    id: '276',
+    name: 'Сервировочное блюдо',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    article: 'DS-024',
+    length: '32 см',
+    width: '21 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 25400,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyValeriaServingDish32PrimaryPhoto,
+      villeroyValeriaServingDish32Photo2,
+      villeroyValeriaServingDish32Photo3,
+    ],
+  },
+  {
+    id: '277',
+    name: 'Набор из 6 пирожковых тарелок',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    article: 'SET-006',
+    catalogHighlight: '6 предметов · Ø 15 см',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 32870,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: '6 пирожковых тарелок' },
+      { label: 'Пирожковая тарелка', value: 'Ø 15 см' },
+    ],
+    images: [
+      villeroyValeriaPastryPlateSetPrimaryPhoto,
+      villeroyValeriaPastryPlateSetDetailPhoto,
+    ],
+  },
+  {
+    id: '278',
+    name: 'Чайная пара',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    volume: '180 мл',
+    saucerDiameter: '14 см',
+    category: 'Посуда',
+    subcategory: 'Чайные пары',
+    price: 23940,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyValeriaTeaPairPrimaryPhoto,
+      villeroyValeriaTeaPairDetailPhoto,
+    ],
+  },
+  {
+    id: '279',
+    name: 'Салатник',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    article: 'SB-012',
+    length: '22 см',
+    width: '22 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: 22650,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyValeriaSaladBowl22PrimaryPhoto,
+      villeroyValeriaSaladBowl22SetPhoto,
+    ],
   },
 ];
 
