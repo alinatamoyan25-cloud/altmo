@@ -5810,7 +5810,7 @@ const products: Product[] = [
   },
   {
     id: '263',
-    name: 'Тарелка',
+    name: 'Обеденная тарелка',
     brand: 'VILLEROY & BOCH',
     series: 'Valeria',
     article: 'PL-027',
@@ -5834,7 +5834,8 @@ const products: Product[] = [
     name: 'Набор из 6 обеденных тарелок',
     brand: 'VILLEROY & BOCH',
     series: 'Valeria',
-    catalogHighlight: '6 предметов',
+    article: 'SET-005',
+    catalogHighlight: 'Ø 24 см',
     category: 'Посуда',
     subcategory: 'Наборы',
     price: 41644,
