@@ -691,7 +691,7 @@ import johannSeltmannTeaTrioTt005OverheadPhoto from '@assets/IMG_1452_1796584122
 import crownDucalBristolBouillonPairPrimaryPhoto from '@assets/IMG_1448_1796584611064.jpeg';
 import crownDucalBristolBouillonPairDetailPhoto from '@assets/IMG_1424_1796584611064.jpeg';
 import gebruderReinerHildesheimerRoseCakeServerVp001Photo from '@assets/IMG_1430_1796584910462.jpeg';
-import gebruderReinerHildesheimerRoseCakeServerAdditionalPhoto from '@assets/IMG_1442_1796586758979.jpeg';
+import gebruderReinerHildesheimerRoseCakeServerAdditionalPhoto from '@assets/IMG_1460_1796587398331.png';
 import rosenthalParadiesvogelFootedCandyDishPrimaryPhoto from '@assets/IMG_1443_1796585422112.jpeg';
 import rosenthalParadiesvogelFootedCandyDishDetailPhoto from '@assets/IMG_1431_1796585422112.jpeg';
 import thomasIvoryTeaTrioTt010PrimaryPhoto from '@assets/IMG_1429_1796585703180.jpeg';
