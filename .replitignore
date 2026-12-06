@@ -6,3 +6,6 @@
 
 # Private downloadable exports must never enter the published application.
 generated-artifacts
+
+# Product photos are bundled into the web build; source uploads are not needed at runtime.
+attached_assets
