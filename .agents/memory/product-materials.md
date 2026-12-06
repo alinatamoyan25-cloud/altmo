@@ -22,3 +22,9 @@ Only in the checkbox filter: group stainless steel (including 18/8 and other num
 **Why:** The user explicitly requested shorter, combined choices in the customer menu while retaining the full characteristics in each product.
 
 **How to apply:** Normalize filter choices and matching together; never rewrite catalogue material data or product-detail labels for this purpose.
+
+Keep “Витрофарфор” as the product's material characteristic, but group it under the existing “Фарфор” customer filter. Do not add a separate material-filter choice for it.
+
+**Why:** The user asked for vitreous porcelain to remain in the ordinary porcelain category rather than creating a new category.
+
+**How to apply:** When adding or filtering products with material “Витрофарфор”, normalize it to “Фарфор” only in filter options and matching; preserve the full material name on the product card.

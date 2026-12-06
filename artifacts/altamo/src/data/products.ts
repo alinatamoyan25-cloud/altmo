@@ -698,6 +698,9 @@ import thomasIvoryTeaTrioTt010PrimaryPhoto from '@assets/IMG_1429_1796585703180.
 import thomasIvoryTeaTrioTt010DetailPhoto from '@assets/IMG_1451_1796585703181.jpeg';
 import seltmannWeidenAndreaServingPlatterDs050PrimaryPhoto from '@assets/IMG_1440_1796586077671.jpeg';
 import seltmannWeidenAndreaServingPlatterDs050DetailPhoto from '@assets/IMG_1427_1796586077671.jpeg';
+import villeroyValeriaTeaPairTp029PrimaryPhoto from '@assets/IMG_1432_1796587447847.jpeg';
+import villeroyValeriaTeaPairTp029DetailPhoto from '@assets/IMG_1434_1796587447847.jpeg';
+import villeroyValeriaTeaPairTp029OverheadPhoto from '@assets/IMG_1456_1796587447847.png';
 
 export type Product = {
   id: string;
@@ -6860,6 +6863,27 @@ const products: Product[] = [
     images: [
       seltmannWeidenAndreaServingPlatterDs050PrimaryPhoto,
       seltmannWeidenAndreaServingPlatterDs050DetailPhoto,
+    ],
+  },
+  {
+    id: '303',
+    name: 'Чайная пара',
+    brand: 'VILLEROY & BOCH',
+    article: 'TP-029',
+    volume: '200 мл',
+    saucerDiameter: '14 см',
+    category: 'Посуда',
+    subcategory: 'Чайные пары',
+    price: 14613,
+    material: 'Витрофарфор',
+    color: ['Белый', 'Красный'],
+    collection: 'Valeria',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyValeriaTeaPairTp029PrimaryPhoto,
+      villeroyValeriaTeaPairTp029DetailPhoto,
+      villeroyValeriaTeaPairTp029OverheadPhoto,
     ],
   },
 ];
