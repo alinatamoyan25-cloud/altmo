@@ -606,6 +606,9 @@ import villeroyValeriaPlateSetPhoto from '@assets/IMG_1248_1796559310169.jpeg';
 import villeroyValeriaPlateStackPhoto from '@assets/IMG_1243_1796559310169.jpeg';
 import villeroyValeriaDinnerPlateSetPrimaryPhoto from '@assets/IMG_1248_1796559453865.jpeg';
 import villeroyValeriaDinnerPlateSetDetailPhoto from '@assets/IMG_1246_1796559453865.jpeg';
+import villeroyValeriaSoupTureenPrimaryPhoto from '@assets/IMG_1275_1796560501867.jpeg';
+import villeroyValeriaSoupTureenDetailPhoto from '@assets/IMG_1271_1796560501868.jpeg';
+import villeroyValeriaSoupTureenSetPhoto from '@assets/IMG_1274_1796560501868.jpeg';
 
 export type Product = {
   id: string;
@@ -5851,6 +5854,27 @@ const products: Product[] = [
     images: [
       villeroyValeriaDinnerPlateSetPrimaryPhoto,
       villeroyValeriaDinnerPlateSetDetailPhoto,
+    ],
+  },
+  {
+    id: '265',
+    name: 'Супница',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    article: 'TU-013',
+    volume: '3 л',
+    category: 'Посуда',
+    subcategory: 'Супницы',
+    price: 8076,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyValeriaSoupTureenPrimaryPhoto,
+      villeroyValeriaSoupTureenDetailPhoto,
+      villeroyValeriaSoupTureenSetPhoto,
     ],
   },
 ];
