@@ -206,9 +206,9 @@ import rosenthalPompadourSoupTureen3LAdditionalPhoto from '@assets/IMG_9555_1795
 import thomasIvoryTeaTrioPrimaryPhoto from '@assets/IMG_9567_1795559485139.jpeg';
 import thomasIvoryTeaTrioDetailPhoto from '@assets/IMG_9568_1795559485139.jpeg';
 import thomasIvoryTeaTrioCloseupPhoto from '@assets/IMG_9566_1795559485139.jpeg';
-import thomasIvoryFloralTeaTrioPrimaryPhoto from '@assets/IMG_1028_1796470985677.jpeg';
+import thomasIvoryFloralTeaTrioPrimaryPhoto from '@assets/IMG_1026_1796470985677.jpeg';
 import thomasIvoryFloralTeaTrioDetailPhoto from '@assets/IMG_1029_1796470985677.jpeg';
-import thomasIvoryFloralTeaTrioCloseupPhoto from '@assets/IMG_1026_1796470985677.jpeg';
+import thomasIvoryFloralTeaTrioSetPhoto from '@assets/IMG_1028_1796470985677.jpeg';
 import thomasIvoryTeaPotPrimaryPhoto from '@assets/0_IMG_9575_1795571213677.jpeg';
 import thomasIvoryTeaPotDetailPhoto from '@assets/1_IMG_9565_1795571213677.jpeg';
 import thomasIvoryTeaPotAdditionalPhoto from '@assets/2_IMG_9576_1795571213677.jpeg';
@@ -465,7 +465,7 @@ import rosenthalSanssouciSmallCoffeePairDetailPhoto from '@assets/IMG_0976_17964
 import rosenthalSanssouciSmallCoffeePairAdditionalPhoto from '@assets/IMG_0971_1796466028251.jpeg';
 import rosenthalSanssouciCandlestickPrimaryPhoto from '@assets/IMG_0975_1796466040384.jpeg';
 import rosenthalSanssouciCandlestickAdditionalPhoto from '@assets/IMG_0971_1796466040384.jpeg';
-import rosenthalSanssouciSnackPlatePrimaryPhoto from '@assets/IMG_0973_1796466102821.jpeg';
+import rosenthalSanssouciSnackPlatePrimaryPhoto from '@assets/IMG_0973_1796564256277.jpeg';
 import rosenthalSanssouciSnackPlateDetailPhoto from '@assets/IMG_0970_1796466102821.jpeg';
 import rosenthalSanssouciSnackPlateAdditionalPhoto from '@assets/IMG_0971_1796466102821.jpeg';
 import rosenthalSanssouciTeaPairPrimaryPhoto from '@assets/IMG_0976_1796466222321.jpeg';
@@ -583,20 +583,20 @@ import villeroyRusticanaBowlBv004Photo2 from '@assets/IMG_1149_1796500314769.jpe
 import villeroyRusticanaCakePlate32PrimaryPhoto from '@assets/IMG_1113_1796500354940.jpeg';
 import villeroyRusticanaCakePlate32Photo2 from '@assets/IMG_1101_1796500354940.jpeg';
 import villeroyRusticanaCakePlate32Photo3 from '@assets/IMG_1108_1796500354940.jpeg';
-import seltmannWeidenAndreaDinnerPlatePrimaryPhoto from '@assets/IMG_1180_1796554804119.jpeg';
+import seltmannWeidenAndreaDinnerPlatePrimaryPhoto from '@assets/IMG_1180_1796564256277.jpeg';
 import seltmannWeidenAndreaDinnerPlateDetailPhoto from '@assets/IMG_1188_1796554804119.jpeg';
-import seltmannWeidenAndreaSaladBowlPrimaryPhoto from '@assets/IMG_1194_1796554910915.jpeg';
-import seltmannWeidenAndreaSaladBowlContextPhoto from '@assets/IMG_1188_1796554910915.jpeg';
+import seltmannWeidenAndreaSaladBowlPrimaryPhoto from '@assets/IMG_1188_1796554910915.jpeg';
+import seltmannWeidenAndreaSaladBowlContextPhoto from '@assets/IMG_1194_1796554910915.jpeg';
 import seltmannWeidenAndreaSaladBowlSetPhoto from '@assets/IMG_1179_1796554910915.jpeg';
-import seltmannWeidenAndreaServingPlatterPrimaryPhoto from '@assets/IMG_1184_1796555037181.jpeg';
-import seltmannWeidenAndreaServingPlatterDetailPhoto from '@assets/IMG_1186_1796555037181.jpeg';
+import seltmannWeidenAndreaServingPlatterPrimaryPhoto from '@assets/IMG_1186_1796564256277.jpeg';
+import seltmannWeidenAndreaServingPlatterDetailPhoto from '@assets/IMG_1184_1796555037181.jpeg';
 import seltmannWeidenAndreaSaladBowl20PrimaryPhoto from '@assets/IMG_1190_1796555205069.jpeg';
 import seltmannWeidenAndreaSaladBowl20ContextPhoto from '@assets/IMG_1179_1796555205069.jpeg';
 import seltmannWeidenAndreaSaladBowl20DetailPhoto from '@assets/IMG_1181_1796555205069.jpeg';
 import seltmannWeidenAndreaDeepSnackPlatePrimaryPhoto from '@assets/IMG_1197_1796555276996.jpeg';
 import seltmannWeidenAndreaDeepSnackPlateDetailPhoto from '@assets/IMG_1188_1796555276996.jpeg';
-import seltmannWeidenAndreaPialPrimaryPhoto from '@assets/IMG_1183_1796555472718.jpeg';
-import seltmannWeidenAndreaPialContextPhoto from '@assets/IMG_1179_1796555472718.jpeg';
+import seltmannWeidenAndreaPialPrimaryPhoto from '@assets/IMG_1179_1796555472718.jpeg';
+import seltmannWeidenAndreaPialContextPhoto from '@assets/IMG_1183_1796555472718.jpeg';
 import seltmannWeidenAndreaPialSetPhoto from '@assets/IMG_1188_1796555472718.jpeg';
 import villeroyValeriaCoffeePairPrimaryPhoto from '@assets/IMG_1235_1796559001090.jpeg';
 import villeroyValeriaCoffeePairDetailPhoto from '@assets/IMG_1219_1796559001090.jpeg';
@@ -4822,8 +4822,8 @@ const products: Product[] = [
     collectionDescription: '',
     images: [
       thomasIvoryFloralTeaTrioPrimaryPhoto,
+      thomasIvoryFloralTeaTrioSetPhoto,
       thomasIvoryFloralTeaTrioDetailPhoto,
-      thomasIvoryFloralTeaTrioCloseupPhoto,
     ],
   },
   {
@@ -6083,12 +6083,14 @@ const andreaProductIds = new Set(andreaProducts.map(product => product.id));
 const productsWithoutAndrea = publicProductCatalog.filter(
   product => !andreaProductIds.has(product.id),
 );
-const lastRosenthalIndex = productsWithoutAndrea.reduce(
-  (lastIndex, product, index) => product.brand === 'Rosenthal' ? index : lastIndex,
+const lastSanssouciIndex = productsWithoutAndrea.reduce(
+  (lastIndex, product, index) => (
+    product.brand === 'Rosenthal' && product.series === 'Sanssouci' ? index : lastIndex
+  ),
   -1,
 );
-if (andreaProducts.length > 0 && lastRosenthalIndex >= 0) {
-  productsWithoutAndrea.splice(lastRosenthalIndex + 1, 0, ...andreaProducts);
+if (andreaProducts.length > 0 && lastSanssouciIndex >= 0) {
+  productsWithoutAndrea.splice(lastSanssouciIndex + 1, 0, ...andreaProducts);
   publicProductCatalog.splice(0, publicProductCatalog.length, ...productsWithoutAndrea);
 }
 export const publicProducts = publicProductCatalog;
