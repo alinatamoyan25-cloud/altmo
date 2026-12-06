@@ -604,6 +604,8 @@ import villeroyValeriaCoffeePairSetPhoto from '@assets/IMG_1232_1796559001090.jp
 import villeroyValeriaPlatePrimaryPhoto from '@assets/IMG_1246_1796559310169.jpeg';
 import villeroyValeriaPlateSetPhoto from '@assets/IMG_1248_1796559310169.jpeg';
 import villeroyValeriaPlateStackPhoto from '@assets/IMG_1243_1796559310169.jpeg';
+import villeroyValeriaDinnerPlateSetPrimaryPhoto from '@assets/IMG_1248_1796559453865.jpeg';
+import villeroyValeriaDinnerPlateSetDetailPhoto from '@assets/IMG_1246_1796559453865.jpeg';
 
 export type Product = {
   id: string;
@@ -5825,6 +5827,29 @@ const products: Product[] = [
       villeroyValeriaPlatePrimaryPhoto,
       villeroyValeriaPlateSetPhoto,
       villeroyValeriaPlateStackPhoto,
+    ],
+  },
+  {
+    id: '264',
+    name: 'Набор из 6 обеденных тарелок',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    catalogHighlight: '6 предметов',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 41644,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: '6 обеденных тарелок' },
+      { label: 'Обеденная тарелка', value: 'Ø 24 см' },
+    ],
+    images: [
+      villeroyValeriaDinnerPlateSetPrimaryPhoto,
+      villeroyValeriaDinnerPlateSetDetailPhoto,
     ],
   },
 ];
