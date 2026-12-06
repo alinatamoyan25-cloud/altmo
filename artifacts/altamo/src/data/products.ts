@@ -6355,14 +6355,11 @@ const andreaProductIds = new Set(andreaProducts.map(product => product.id));
 const productsWithoutAndrea = publicProductCatalog.filter(
   product => !andreaProductIds.has(product.id),
 );
-const lastSanssouciIndex = productsWithoutAndrea.reduce(
-  (lastIndex, product, index) => (
-    product.brand === 'Rosenthal' && product.series === 'Sanssouci' ? index : lastIndex
-  ),
-  -1,
+const firstRusticanaIndex = productsWithoutAndrea.findIndex(
+  product => product.brand === 'VILLEROY & BOCH' && product.series === 'Rusticana',
 );
-if (andreaProducts.length > 0 && lastSanssouciIndex >= 0) {
-  productsWithoutAndrea.splice(lastSanssouciIndex + 1, 0, ...andreaProducts);
+if (andreaProducts.length > 0 && firstRusticanaIndex >= 0) {
+  productsWithoutAndrea.splice(firstRusticanaIndex, 0, ...andreaProducts);
   publicProductCatalog.splice(0, publicProductCatalog.length, ...productsWithoutAndrea);
 }
 export const publicProducts = publicProductCatalog;
