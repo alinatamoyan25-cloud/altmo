@@ -615,6 +615,16 @@ import villeroyValeriaServingDishSetPhoto from '@assets/IMG_1249_1796561041446.j
 import villeroyValeriaCandlestickPrimaryPhoto from '@assets/IMG_1237_1796561214779.jpeg';
 import villeroyValeriaCandlestickDetailPhoto from '@assets/IMG_1234_1796561214779.jpeg';
 import villeroyValeriaCandlestickLifestylePhoto from '@assets/IMG_1238_1796561214779.jpeg';
+import villeroyValeriaSaladBowlPrimaryPhoto from '@assets/IMG_1264_1796567652726.jpeg';
+import villeroyValeriaSaladBowlSetPhoto from '@assets/IMG_1200_1796568294671.jpeg';
+import villeroyValeriaSaladBowlLifestylePhoto from '@assets/IMG_1201_1796568294671.jpeg';
+import villeroyValeriaCoffeePotPrimaryPhoto from '@assets/IMG_1233_1796568372300.jpeg';
+import villeroyValeriaCoffeePotDetailPhoto from '@assets/IMG_1239_1796568372301.jpeg';
+import villeroyValeriaPlate15PrimaryPhoto from '@assets/IMG_1243_1796568467123.jpeg';
+import villeroyValeriaPlate15DetailPhoto from '@assets/IMG_1244_1796568467124.jpeg';
+import villeroyValeriaSauceboatPrimaryPhoto from '@assets/IMG_1231_1796568646717.jpeg';
+import villeroyValeriaSauceboatDetailPhoto from '@assets/IMG_1229_1796568646718.jpeg';
+import villeroyValeriaSauceboatLifestylePhoto from '@assets/IMG_1230_1796568646718.jpeg';
 
 export type Product = {
   id: string;
@@ -5923,6 +5933,88 @@ const products: Product[] = [
       villeroyValeriaCandlestickDetailPhoto,
       villeroyValeriaCandlestickPrimaryPhoto,
       villeroyValeriaCandlestickLifestylePhoto,
+    ],
+  },
+  {
+    id: '268',
+    name: 'Салатник',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    article: 'SB-013',
+    length: '19 см',
+    width: '19 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: 31240,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyValeriaSaladBowlPrimaryPhoto,
+      villeroyValeriaSaladBowlSetPhoto,
+      villeroyValeriaSaladBowlLifestylePhoto,
+    ],
+  },
+  {
+    id: '269',
+    name: 'Кофейник',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    volume: '350 мл',
+    height: '10 см',
+    category: 'Посуда',
+    subcategory: 'Кофейники',
+    price: 24890,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyValeriaCoffeePotPrimaryPhoto,
+      villeroyValeriaCoffeePotDetailPhoto,
+    ],
+  },
+  {
+    id: '270',
+    name: 'Тарелка',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    article: 'PL-029',
+    diameter: '15 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 12650,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyValeriaPlate15PrimaryPhoto,
+      villeroyValeriaPlate15DetailPhoto,
+    ],
+  },
+  {
+    id: '271',
+    name: 'Соусник',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    volume: '400 мл',
+    category: 'Посуда',
+    subcategory: 'Соусники',
+    price: 15700,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyValeriaSauceboatPrimaryPhoto,
+      villeroyValeriaSauceboatDetailPhoto,
+      villeroyValeriaSauceboatLifestylePhoto,
     ],
   },
 ];
