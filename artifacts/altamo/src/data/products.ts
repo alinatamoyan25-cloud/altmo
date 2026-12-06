@@ -513,6 +513,8 @@ import manualCoffeeGrinderTopPhoto from '@assets/IMG_1067_1796477587704.jpeg';
 import manualCoffeeGrinderSidePhoto from '@assets/IMG_1063_1796477587704.jpeg';
 import thomasIvorySnackPlatePrimaryPhoto from '@assets/IMG_1073_1796477780300.jpeg';
 import thomasIvorySnackPlateContextPhoto from '@assets/IMG_1071_1796477780300.jpeg';
+import thomasIvorySnackPlateAdditionalPhoto1441 from '@assets/IMG_1441_1796585249210.jpeg';
+import thomasIvorySnackPlateAdditionalPhoto1428 from '@assets/IMG_1428_1796585249210.jpeg';
 import kahlaSpiceRackSetPrimaryPhoto from '@assets/IMG_1074_1796478030516.jpeg';
 import kahlaSpiceRackSetDetailPhoto from '@assets/IMG_1077_1796478030516.jpeg';
 import kahlaSpiceRackSetCloseupPhoto from '@assets/IMG_1076_1796478030516.jpeg';
@@ -4989,6 +4991,8 @@ const products: Product[] = [
     images: [
       thomasIvorySnackPlatePrimaryPhoto,
       thomasIvorySnackPlateContextPhoto,
+      thomasIvorySnackPlateAdditionalPhoto1441,
+      thomasIvorySnackPlateAdditionalPhoto1428,
     ],
   },
   {
