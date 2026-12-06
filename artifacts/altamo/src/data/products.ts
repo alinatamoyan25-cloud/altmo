@@ -601,6 +601,9 @@ import seltmannWeidenAndreaPialSetPhoto from '@assets/IMG_1188_1796555472718.jpe
 import villeroyValeriaCoffeePairPrimaryPhoto from '@assets/IMG_1235_1796559001090.jpeg';
 import villeroyValeriaCoffeePairDetailPhoto from '@assets/IMG_1219_1796559001090.jpeg';
 import villeroyValeriaCoffeePairSetPhoto from '@assets/IMG_1232_1796559001090.jpeg';
+import villeroyValeriaPlatePrimaryPhoto from '@assets/IMG_1246_1796559310169.jpeg';
+import villeroyValeriaPlateSetPhoto from '@assets/IMG_1248_1796559310169.jpeg';
+import villeroyValeriaPlateStackPhoto from '@assets/IMG_1243_1796559310169.jpeg';
 
 export type Product = {
   id: string;
@@ -5801,6 +5804,27 @@ const products: Product[] = [
       villeroyValeriaCoffeePairPrimaryPhoto,
       villeroyValeriaCoffeePairDetailPhoto,
       villeroyValeriaCoffeePairSetPhoto,
+    ],
+  },
+  {
+    id: '263',
+    name: 'Тарелка',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    article: 'PL-027',
+    diameter: '24 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 48636,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyValeriaPlatePrimaryPhoto,
+      villeroyValeriaPlateSetPhoto,
+      villeroyValeriaPlateStackPhoto,
     ],
   },
 ];
