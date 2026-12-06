@@ -709,6 +709,9 @@ import villeroyFasanRedPoachedEggCupDetailPhoto from '@assets/IMG_1449_179658982
 import villeroyFasanRedPoachedEggCupOverheadPhoto from '@assets/IMG_1458_1796589825529.png';
 import villeroyFasanMiniatureVasePrimaryPhoto from '@assets/IMG_1450_1796593901770.jpeg';
 import villeroyFasanMiniatureVaseDetailPhoto from '@assets/IMG_1438_1796593901770.jpeg';
+import brassTrayTr006PrimaryPhoto from '@assets/IMG_1488_1796595136705.jpeg';
+import brassTrayTr006LifestylePhoto from '@assets/IMG_1471_1796595136705.jpeg';
+import brassTrayTr006DetailPhoto from '@assets/IMG_1486_1796595136705.jpeg';
 
 export type Product = {
   id: string;
@@ -6967,6 +6970,26 @@ const products: Product[] = [
     images: [
       villeroyFasanMiniatureVasePrimaryPhoto,
       villeroyFasanMiniatureVaseDetailPhoto,
+    ],
+  },
+  {
+    id: '308',
+    name: 'Поднос',
+    brand: '',
+    article: 'TR-006',
+    diameter: '24 см',
+    category: 'Посуда',
+    subcategory: 'Подносы',
+    price: 22525,
+    material: 'Латунь',
+    color: ['Золотой'],
+    collection: '',
+    country: '',
+    description: '',
+    images: [
+      brassTrayTr006PrimaryPhoto,
+      brassTrayTr006LifestylePhoto,
+      brassTrayTr006DetailPhoto,
     ],
   },
 ];
