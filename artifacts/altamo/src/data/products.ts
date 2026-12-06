@@ -5175,9 +5175,9 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     images: [
+      villeroyRusticanaTeapotPhoto3,
       villeroyRusticanaTeapotPrimaryPhoto,
       villeroyRusticanaTeapotPhoto2,
-      villeroyRusticanaTeapotPhoto3,
     ],
   },
   {
@@ -5321,9 +5321,8 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     images: [
-      villeroyRusticanaBowlPrimaryPhoto,
-      villeroyRusticanaBowlPhoto2,
       villeroyRusticanaBowlPhoto3,
+      villeroyRusticanaBowlPhoto2,
     ],
   },
   {
@@ -5386,9 +5385,9 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     images: [
+      villeroyRusticanaSmallSoupTureenPhoto3,
       villeroyRusticanaSoupTureenPhoto4,
       villeroyRusticanaSmallSoupTureenPhoto2,
-      villeroyRusticanaSmallSoupTureenPhoto3,
     ],
   },
   {
