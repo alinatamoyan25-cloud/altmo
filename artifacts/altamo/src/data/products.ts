@@ -5888,7 +5888,6 @@ const products: Product[] = [
     id: '257',
     name: 'Салатник',
     brand: 'Seltmann Weiden',
-    series: 'Andrea',
     article: 'SB-027',
     diameter: '23 см',
     category: 'Посуда',
@@ -5896,7 +5895,7 @@ const products: Product[] = [
     price: 49205,
     material: 'Фарфор',
     color: ['Молочный', 'Розовый', 'Зелёный'],
-    collection: '',
+    collection: 'Andrea',
     country: 'Германия',
     description: '',
     images: [
@@ -5930,7 +5929,6 @@ const products: Product[] = [
     id: '259',
     name: 'Салатник',
     brand: 'Seltmann Weiden',
-    series: 'Andrea',
     article: 'SB-028',
     diameter: '20 см',
     category: 'Посуда',
@@ -5938,7 +5936,7 @@ const products: Product[] = [
     price: 22949,
     material: 'Фарфор',
     color: ['Молочный', 'Розовый', 'Зелёный'],
-    collection: '',
+    collection: 'Andrea',
     country: 'Германия',
     description: '',
     images: [
@@ -6777,8 +6775,8 @@ const products: Product[] = [
     country: 'Англия',
     description: '',
     images: [
-      crownDucalBristolBouillonPairPrimaryPhoto,
       crownDucalBristolBouillonPairDetailPhoto,
+      crownDucalBristolBouillonPairPrimaryPhoto,
     ],
   },
   {
@@ -6854,7 +6852,6 @@ const products: Product[] = [
     id: '302',
     name: 'Сервировочное блюдо',
     brand: 'Seltmann Weiden',
-    series: 'Andrea',
     article: 'DS-050',
     length: '32 см',
     width: '21 см',
@@ -7129,7 +7126,7 @@ if (soupTureenTu011Index >= 0 && soupTureenTu002Index >= 0) {
   ];
 }
 const andreaProducts = publicProductCatalog.filter(
-  product => product.brand === 'Seltmann Weiden' && product.series === 'Andrea',
+  product => product.brand === 'Seltmann Weiden' && getProductSeries(product) === 'Andrea',
 );
 const andreaProductIds = new Set(andreaProducts.map(product => product.id));
 const productsWithoutAndrea = publicProductCatalog.filter(
