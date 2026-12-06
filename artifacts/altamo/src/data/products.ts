@@ -691,6 +691,8 @@ import johannSeltmannTeaTrioTt005OverheadPhoto from '@assets/IMG_1452_1796584122
 import crownDucalBristolBouillonPairPrimaryPhoto from '@assets/IMG_1448_1796584611064.jpeg';
 import crownDucalBristolBouillonPairDetailPhoto from '@assets/IMG_1424_1796584611064.jpeg';
 import gebruderReinerHildesheimerRoseCakeServerVp001Photo from '@assets/IMG_1430_1796584910462.jpeg';
+import rosenthalParadiesvogelFootedCandyDishPrimaryPhoto from '@assets/IMG_1443_1796585422112.jpeg';
+import rosenthalParadiesvogelFootedCandyDishDetailPhoto from '@assets/IMG_1431_1796585422112.jpeg';
 
 export type Product = {
   id: string;
@@ -6685,6 +6687,26 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     images: [gebruderReinerHildesheimerRoseCakeServerVp001Photo],
+  },
+  {
+    id: '300',
+    name: 'Конфетница на ножке',
+    brand: 'Rosenthal',
+    series: 'Paradiesvogel',
+    article: 'CD-001',
+    diameter: '15 см',
+    category: 'Посуда',
+    subcategory: 'Конфетницы',
+    price: 21451,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      rosenthalParadiesvogelFootedCandyDishPrimaryPhoto,
+      rosenthalParadiesvogelFootedCandyDishDetailPhoto,
+    ],
   },
 ];
 
