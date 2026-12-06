@@ -715,6 +715,9 @@ import brassTrayTr006DetailPhoto from '@assets/IMG_1486_1796595136705.jpeg';
 import coasterSetDec002PrimaryPhoto from '@assets/IMG_1487_1796595564265.jpeg';
 import coasterSetDec002BoxPhoto from '@assets/IMG_1499_1796595564265.jpeg';
 import coasterSetDec002StackPhoto from '@assets/IMG_1476_1796595564265.jpeg';
+import trinketPillboxBx015PrimaryPhoto from '@assets/IMG_1479_1796596125725.jpeg';
+import trinketPillboxBx015OpenPhoto from '@assets/IMG_1493_1796596125725.jpeg';
+import trinketPillboxBx015OverheadPhoto from '@assets/IMG_1468_1796596125725.jpeg';
 
 export type Product = {
   id: string;
@@ -7016,6 +7019,26 @@ const products: Product[] = [
       coasterSetDec002PrimaryPhoto,
       coasterSetDec002BoxPhoto,
       coasterSetDec002StackPhoto,
+    ],
+  },
+  {
+    id: '310',
+    name: 'Шкатулка-таблетница',
+    brand: '',
+    article: 'BX-015',
+    height: '5 см',
+    category: 'Посуда',
+    subcategory: 'Шкатулки',
+    price: 38807,
+    material: ['Фарфор', 'Металл'],
+    color: ['Синий', 'Белый', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      trinketPillboxBx015PrimaryPhoto,
+      trinketPillboxBx015OpenPhoto,
+      trinketPillboxBx015OverheadPhoto,
     ],
   },
 ];
