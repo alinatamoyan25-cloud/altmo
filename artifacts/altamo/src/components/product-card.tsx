@@ -102,7 +102,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 style={{ width: `${100 / product.images.length}%` }}
               >
                 <img
-                  src={image}
+                  src={index === imageIndex ? image : undefined}
                   alt=""
                   draggable={false}
                   loading="lazy"
