@@ -683,6 +683,9 @@ import woodAndSonsEnglishSceneryTeaTrioPrimaryPhoto from '@assets/IMG_1211_17965
 import woodAndSonsEnglishSceneryTeaTrioDetailPhoto from '@assets/IMG_1212_1796582055055.jpeg';
 import myottTheHunterTeaPairPrimaryPhoto from '@assets/IMG_1210_1796582977095.jpeg';
 import myottTheHunterTeaPairDetailPhoto from '@assets/IMG_1209_1796582977095.jpeg';
+import johannSeltmannTeaTrioTt005PrimaryPhoto from '@assets/IMG_1425_1796584122877.jpeg';
+import johannSeltmannTeaTrioTt005DetailPhoto from '@assets/IMG_1439_1796584122877.jpeg';
+import johannSeltmannTeaTrioTt005OverheadPhoto from '@assets/IMG_1452_1796584122877.jpeg';
 
 export type Product = {
   id: string;
@@ -6610,6 +6613,35 @@ const products: Product[] = [
       myottTheHunterTeaPairDetailPhoto,
     ],
   },
+  {
+    id: '297',
+    name: 'Чайное трио',
+    brand: 'Johann Seltmann',
+    article: 'TT-005',
+    volume: '200 мл',
+    saucerDiameter: '15 / 20 см',
+    category: 'Посуда',
+    subcategory: 'Трио',
+    price: 40443,
+    material: 'Фарфор',
+    color: ['Молочный', 'Синий', 'Оранжевый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Чашка и два блюдца' },
+    ],
+    setComponents: [
+      { label: 'Чашка', value: '200 мл' },
+      { label: 'Блюдце', value: 'Ø 15 см' },
+      { label: 'Блюдце', value: 'Ø 20 см' },
+    ],
+    images: [
+      johannSeltmannTeaTrioTt005PrimaryPhoto,
+      johannSeltmannTeaTrioTt005DetailPhoto,
+      johannSeltmannTeaTrioTt005OverheadPhoto,
+    ],
+  },
 ];
 
 const swapProductPositions = (firstProductId: string, secondProductId: string) => {
@@ -6771,11 +6803,7 @@ for (const product of products) {
   if (estimate !== undefined) product.price = estimate;
 }
 
-// Keep Romance out of public listings until the user gives its placement.
-const temporarilyHiddenCollections = new Set(['Romance']);
-const publicProductCatalog = products.filter(
-  product => !temporarilyHiddenCollections.has(product.collection),
-);
+const publicProductCatalog = [...products];
 const martiniSetIndex = publicProductCatalog.findIndex(product => product.id === '168');
 const champagneSetIndex = publicProductCatalog.findIndex(product => product.id === '169');
 if (martiniSetIndex > champagneSetIndex && champagneSetIndex >= 0) {
