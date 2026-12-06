@@ -670,6 +670,9 @@ import villeroyValeriaTeaPairPrimaryPhoto from '@assets/IMG_1218_1796570197690.j
 import villeroyValeriaTeaPairDetailPhoto from '@assets/IMG_1219_1796570197690.jpeg';
 import villeroyValeriaSaladBowl22PrimaryPhoto from '@assets/IMG_1263_1796570299906.jpeg';
 import villeroyValeriaSaladBowl22SetPhoto from '@assets/IMG_1200_1796570299906.jpeg';
+import villeroyValeriaBouillonPairPrimaryPhoto from '@assets/IMG_1256_1796576414716.jpeg';
+import villeroyValeriaBouillonPairDetailPhoto from '@assets/IMG_1257_1796576414716.jpeg';
+import villeroyValeriaBouillonPairSetPhoto from '@assets/IMG_1252_1796576414716.jpeg';
 
 export type Product = {
   id: string;
@@ -6460,6 +6463,28 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     images: [villeroyValeriaSaladBowl18PrimaryPhoto],
+  },
+  {
+    id: '291',
+    name: 'Бульонная пара',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    article: 'TU-009',
+    volume: '280 мл',
+    saucerDiameter: '16 см',
+    category: 'Посуда',
+    subcategory: 'Супницы',
+    price: 5500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyValeriaBouillonPairPrimaryPhoto,
+      villeroyValeriaBouillonPairDetailPhoto,
+      villeroyValeriaBouillonPairSetPhoto,
+    ],
   },
 ];
 
