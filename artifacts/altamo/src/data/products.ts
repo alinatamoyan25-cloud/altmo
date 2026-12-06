@@ -695,6 +695,8 @@ import rosenthalParadiesvogelFootedCandyDishPrimaryPhoto from '@assets/IMG_1443_
 import rosenthalParadiesvogelFootedCandyDishDetailPhoto from '@assets/IMG_1431_1796585422112.jpeg';
 import thomasIvoryTeaTrioTt010PrimaryPhoto from '@assets/IMG_1429_1796585703180.jpeg';
 import thomasIvoryTeaTrioTt010DetailPhoto from '@assets/IMG_1451_1796585703181.jpeg';
+import seltmannWeidenAndreaServingPlatterDs050PrimaryPhoto from '@assets/IMG_1440_1796586077671.jpeg';
+import seltmannWeidenAndreaServingPlatterDs050DetailPhoto from '@assets/IMG_1427_1796586077671.jpeg';
 
 export type Product = {
   id: string;
@@ -6833,6 +6835,27 @@ const products: Product[] = [
     images: [
       thomasIvoryTeaTrioTt010PrimaryPhoto,
       thomasIvoryTeaTrioTt010DetailPhoto,
+    ],
+  },
+  {
+    id: '302',
+    name: 'Сервировочное блюдо',
+    brand: 'Seltmann Weiden',
+    series: 'Andrea',
+    article: 'DS-050',
+    length: '32 см',
+    width: '21 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 40663,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenAndreaServingPlatterDs050PrimaryPhoto,
+      seltmannWeidenAndreaServingPlatterDs050DetailPhoto,
     ],
   },
 ];
