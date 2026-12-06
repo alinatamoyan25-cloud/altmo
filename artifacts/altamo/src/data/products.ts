@@ -627,6 +627,7 @@ import villeroyValeriaSauceboatDetailPhoto from '@assets/IMG_1229_1796568646718.
 import villeroyValeriaSauceboatLifestylePhoto from '@assets/IMG_1230_1796568646718.jpeg';
 import villeroyValeriaServingBowlPrimaryPhoto from '@assets/IMG_1261_1796568774068.jpeg';
 import villeroyValeriaServingBowlSetPhoto from '@assets/IMG_1254_1796568774068.jpeg';
+import villeroyValeriaDeepSnackPlatePrimaryPhoto from '@assets/IMG_1262_1796569025631.jpeg';
 
 export type Product = {
   id: string;
@@ -6038,6 +6039,23 @@ const products: Product[] = [
       villeroyValeriaServingBowlPrimaryPhoto,
       villeroyValeriaServingBowlSetPhoto,
     ],
+  },
+  {
+    id: '273',
+    name: 'Глубокая закусочная тарелка',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    article: 'PL-026',
+    diameter: '22 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 27650,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [villeroyValeriaDeepSnackPlatePrimaryPhoto],
   },
 ];
 
