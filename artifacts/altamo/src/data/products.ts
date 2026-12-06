@@ -701,6 +701,9 @@ import seltmannWeidenAndreaServingPlatterDs050DetailPhoto from '@assets/IMG_1427
 import villeroyValeriaTeaPairTp029PrimaryPhoto from '@assets/IMG_1432_1796587447847.jpeg';
 import villeroyValeriaTeaPairTp029DetailPhoto from '@assets/IMG_1434_1796587447847.jpeg';
 import villeroyValeriaTeaPairTp029OverheadPhoto from '@assets/IMG_1456_1796587447847.png';
+import villeroyValeriaBowl13Photo from '@assets/IMG_1457_1796589344870.png';
+import villeroyValeriaCandlestickCh002PrimaryPhoto from '@assets/IMG_1459_1796589625821.png';
+import villeroyValeriaCandlestickCh002DetailPhoto from '@assets/IMG_1432_1796589625821.jpeg';
 
 export type Product = {
   id: string;
@@ -6884,6 +6887,43 @@ const products: Product[] = [
       villeroyValeriaTeaPairTp029PrimaryPhoto,
       villeroyValeriaTeaPairTp029DetailPhoto,
       villeroyValeriaTeaPairTp029OverheadPhoto,
+    ],
+  },
+  {
+    id: '304',
+    name: 'Пиала',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    article: 'BV-013',
+    diameter: '13 см',
+    category: 'Посуда',
+    subcategory: 'Пиалы',
+    price: 17836,
+    material: 'Витрофарфор',
+    color: ['Белый', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [villeroyValeriaBowl13Photo],
+  },
+  {
+    id: '305',
+    name: 'Подсвечник',
+    brand: 'VILLEROY & BOCH',
+    series: 'Valeria',
+    article: 'CH-002',
+    height: '11 см',
+    category: 'Посуда',
+    subcategory: 'Подсвечники',
+    price: 23714,
+    material: 'Витрофарфор',
+    color: ['Белый', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровый подсвечник, которому найдётся место и на обеденном столе, и рядом с любимыми книгами.',
+    images: [
+      villeroyValeriaCandlestickCh002PrimaryPhoto,
+      villeroyValeriaCandlestickCh002DetailPhoto,
     ],
   },
 ];
