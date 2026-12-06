@@ -693,6 +693,8 @@ import crownDucalBristolBouillonPairDetailPhoto from '@assets/IMG_1424_179658461
 import gebruderReinerHildesheimerRoseCakeServerVp001Photo from '@assets/IMG_1430_1796584910462.jpeg';
 import rosenthalParadiesvogelFootedCandyDishPrimaryPhoto from '@assets/IMG_1443_1796585422112.jpeg';
 import rosenthalParadiesvogelFootedCandyDishDetailPhoto from '@assets/IMG_1431_1796585422112.jpeg';
+import thomasIvoryTeaTrioTt010PrimaryPhoto from '@assets/IMG_1429_1796585703180.jpeg';
+import thomasIvoryTeaTrioTt010DetailPhoto from '@assets/IMG_1451_1796585703181.jpeg';
 
 export type Product = {
   id: string;
@@ -1379,6 +1381,14 @@ const products: Product[] = [
     color: ['Белый', 'Зеленый'],
     collection: '',
     country: 'Германия',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Чашка, блюдце и десертная тарелка' },
+    ],
+    setComponents: [
+      { label: 'Чашка', value: '180 мл' },
+      { label: 'Блюдце', value: 'Ø 14 см' },
+      { label: 'Десертная тарелка', value: 'Ø 19 см' },
+    ],
     description: 'Фарфоровое чайное трио Hutschenreuther.',
     images: [
       hutschenreutherTeaTrioPrimaryPhoto,
@@ -1628,6 +1638,14 @@ const products: Product[] = [
     color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
     collection: 'Romance',
     country: 'Германия',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Чашка, блюдце и десертная тарелка' },
+    ],
+    setComponents: [
+      { label: 'Чашка', value: '200 мл' },
+      { label: 'Блюдце', value: 'Ø 15 см' },
+      { label: 'Десертная тарелка', value: 'Ø 19 см' },
+    ],
     description: 'Фарфоровое трио Rosenthal из серии Romance.',
     images: [rosenthalTrioPrimaryPhoto, rosenthalTrioDetailPhoto],
   },
@@ -1745,6 +1763,14 @@ const products: Product[] = [
     color: ['Молочный', 'Золотой'],
     collection: 'Parzival',
     country: 'Германия',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Чашка, блюдце и десертная тарелка' },
+    ],
+    setComponents: [
+      { label: 'Чашка', value: '200 мл' },
+      { label: 'Блюдце', value: 'Ø 15 см' },
+      { label: 'Десертная тарелка', value: 'Ø 20 см' },
+    ],
     description: 'Фарфоровое чайное трио Rosenthal из серии Parzival.',
     images: [
       rosenthalParzivalTrioPrimaryPhoto,
@@ -1916,6 +1942,14 @@ const products: Product[] = [
     color: ['Молочный', 'Золотой'],
     collection: '',
     country: 'Германия',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Чашка, блюдце и десертная тарелка' },
+    ],
+    setComponents: [
+      { label: 'Чашка', value: '180 мл' },
+      { label: 'Блюдце', value: 'Ø 15 см' },
+      { label: 'Десертная тарелка', value: 'Ø 20 см' },
+    ],
     description: 'Фарфоровое чайное трио Thomas Ivory.',
     images: [
       thomasIvoryTeaTrioCloseupPhoto,
@@ -2336,6 +2370,14 @@ const products: Product[] = [
     color: ['Молочный', 'Золотой'],
     collection: 'Göta',
     country: 'Швеция',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Чашка, блюдце и десертная тарелка' },
+    ],
+    setComponents: [
+      { label: 'Чашка', value: '130 мл' },
+      { label: 'Блюдце', value: 'Ø 15 см' },
+      { label: 'Десертная тарелка', value: 'Ø 18 см' },
+    ],
     description: 'Чайное трио Karlskrona из серии Göta.',
     images: [
       karlskronaGotaTeaTrioPrimaryPhoto,
@@ -2373,6 +2415,14 @@ const products: Product[] = [
     color: ['Молочный'],
     collection: 'Maria-Theresia',
     country: 'Германия',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Чашка, блюдце и десертная тарелка' },
+    ],
+    setComponents: [
+      { label: 'Чашка', value: '60 мл' },
+      { label: 'Блюдце', value: 'Ø 11 см' },
+      { label: 'Десертная тарелка', value: 'Ø 17 см' },
+    ],
     description: 'Кофейное трио Edelstein из серии Maria-Theresia.',
     images: [
       edelsteinMariaTheresiaCoffeeTrioPrimaryPhoto,
@@ -2523,6 +2573,14 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: 'Blue Onion',
     country: 'Германия',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Чашка, блюдце и десертная тарелка' },
+    ],
+    setComponents: [
+      { label: 'Чашка', value: '180 мл' },
+      { label: 'Блюдце', value: 'Ø 14 см' },
+      { label: 'Десертная тарелка', value: 'Ø 19 см' },
+    ],
     description: 'Фарфоровое чайное трио Hutschenreuther из серии Blue Onion.',
     images: [
       hutschenreutherBlueOnionTrioAdditionalPhoto,
@@ -4896,6 +4954,14 @@ const products: Product[] = [
     color: ['Молочный', 'Многоцветный', 'Золотой'],
     collection: '',
     country: 'Германия',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Чашка, блюдце и десертная тарелка' },
+    ],
+    setComponents: [
+      { label: 'Чашка', value: '200 мл' },
+      { label: 'Блюдце', value: 'Ø 15 см' },
+      { label: 'Десертная тарелка', value: 'Ø 20 см' },
+    ],
     description: '',
     shortDescription: '',
     itemDescription: '',
@@ -4921,6 +4987,14 @@ const products: Product[] = [
     color: ['Белый', 'Синий', 'Зелёный'],
     collection: '',
     country: 'Германия',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Чашка, блюдце и десертная тарелка' },
+    ],
+    setComponents: [
+      { label: 'Чашка', value: '230 мл' },
+      { label: 'Блюдце', value: 'Ø 15 см' },
+      { label: 'Десертная тарелка', value: 'Ø 20 см' },
+    ],
     description: '',
     shortDescription: '',
     itemDescription: '',
@@ -5037,6 +5111,14 @@ const products: Product[] = [
     color: ['Белый', 'Многоцветный', 'Золотой'],
     collection: '',
     country: 'Германия',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Чашка, блюдце и десертная тарелка' },
+    ],
+    setComponents: [
+      { label: 'Чашка', value: '230 мл' },
+      { label: 'Блюдце', value: 'Ø 15 см' },
+      { label: 'Десертная тарелка', value: 'Ø 20 см' },
+    ],
     description: '',
     images: [
       schumannFloralTeaTrioPrimaryPhoto,
@@ -5058,6 +5140,14 @@ const products: Product[] = [
     color: ['Молочный', 'Многоцветный', 'Золотой'],
     collection: '',
     country: 'Германия',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Чашка, блюдце и десертная тарелка' },
+    ],
+    setComponents: [
+      { label: 'Чашка', value: '200 мл' },
+      { label: 'Блюдце', value: 'Ø 15 см' },
+      { label: 'Десертная тарелка', value: 'Ø 20 см' },
+    ],
     description: '',
     images: [
       edelsteinMariaTheresiaTeaTrioPrimaryPhoto,
@@ -5080,6 +5170,14 @@ const products: Product[] = [
     color: ['Белый', 'Многоцветный', 'Золотой'],
     collection: '',
     country: 'Германия',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Чашка, блюдце и десертная тарелка' },
+    ],
+    setComponents: [
+      { label: 'Чашка', value: '180 мл' },
+      { label: 'Блюдце', value: 'Ø 15 см' },
+      { label: 'Десертная тарелка', value: 'Ø 20 см' },
+    ],
     description: '',
     images: [
       rosenthalPerlrandTeaTrioPrimaryPhoto,
@@ -6572,12 +6670,12 @@ const products: Product[] = [
     country: 'Англия',
     description: '',
     customMeasurements: [
-      { label: 'Состав набора', value: 'Чашка и два блюдца' },
+      { label: 'Состав набора', value: 'Чашка, блюдце и десертная тарелка' },
     ],
     setComponents: [
       { label: 'Чашка', value: '180 мл' },
       { label: 'Блюдце', value: 'Ø 15 см' },
-      { label: 'Блюдце', value: 'Ø 20 см' },
+      { label: 'Десертная тарелка', value: 'Ø 20 см' },
     ],
     images: [
       woodAndSonsEnglishSceneryTeaTrioPrimaryPhoto,
@@ -6638,12 +6736,12 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     customMeasurements: [
-      { label: 'Состав набора', value: 'Чашка и два блюдца' },
+      { label: 'Состав набора', value: 'Чашка, блюдце и десертная тарелка' },
     ],
     setComponents: [
       { label: 'Чашка', value: '200 мл' },
       { label: 'Блюдце', value: 'Ø 15 см' },
-      { label: 'Блюдце', value: 'Ø 20 см' },
+      { label: 'Десертная тарелка', value: 'Ø 20 см' },
     ],
     images: [
       johannSeltmannTeaTrioTt005PrimaryPhoto,
@@ -6706,6 +6804,35 @@ const products: Product[] = [
     images: [
       rosenthalParadiesvogelFootedCandyDishPrimaryPhoto,
       rosenthalParadiesvogelFootedCandyDishDetailPhoto,
+    ],
+  },
+  {
+    id: '301',
+    name: 'Чайное трио',
+    brand: 'Thomas',
+    series: 'Ivory',
+    article: 'TT-010',
+    volume: '160 мл',
+    saucerDiameter: '15 / 20 см',
+    category: 'Посуда',
+    subcategory: 'Трио',
+    price: 34475,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Чашка, блюдце и десертная тарелка' },
+    ],
+    setComponents: [
+      { label: 'Чашка', value: '160 мл' },
+      { label: 'Блюдце', value: 'Ø 15 см' },
+      { label: 'Десертная тарелка', value: 'Ø 20 см' },
+    ],
+    images: [
+      thomasIvoryTeaTrioTt010PrimaryPhoto,
+      thomasIvoryTeaTrioTt010DetailPhoto,
     ],
   },
 ];
