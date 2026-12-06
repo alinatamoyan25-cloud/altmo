@@ -718,6 +718,10 @@ import coasterSetDec002StackPhoto from '@assets/IMG_1476_1796595564265.jpeg';
 import trinketPillboxBx015PrimaryPhoto from '@assets/IMG_1479_1796596125725.jpeg';
 import trinketPillboxBx015OpenPhoto from '@assets/IMG_1493_1796596125725.jpeg';
 import trinketPillboxBx015OverheadPhoto from '@assets/IMG_1468_1796596125725.jpeg';
+import royalCutleryVp010PrimaryPhoto from '@assets/IMG_1490_1796597505547.jpeg';
+import royalCutleryVp010OpenCasePhoto from '@assets/IMG_1467_1796597505547.jpeg';
+import royalCutleryVp010DetailPhoto from '@assets/IMG_1464_1796597505547.jpeg';
+import royalCutleryVp010CasePhoto from '@assets/IMG_1478_1796597505547.jpeg';
 
 export type Product = {
   id: string;
@@ -7039,6 +7043,33 @@ const products: Product[] = [
       trinketPillboxBx015PrimaryPhoto,
       trinketPillboxBx015OpenPhoto,
       trinketPillboxBx015OverheadPhoto,
+    ],
+  },
+  {
+    id: '311',
+    name: 'Набор столовых приборов в футляре',
+    brand: 'Royal',
+    article: 'VP-010',
+    catalogHighlight: '30 предметов',
+    category: 'Посуда',
+    subcategory: 'Приборы',
+    price: 31742,
+    material: ['Бронза', 'Розовое дерево'],
+    color: ['Бронзовый', 'Коричневый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      {
+        label: 'Состав набора',
+        value: '6 столовых ножей, 6 столовых вилок, 6 столовых ложек, 6 десертных ложек, 6 чайных ложек',
+      },
+    ],
+    images: [
+      royalCutleryVp010PrimaryPhoto,
+      royalCutleryVp010OpenCasePhoto,
+      royalCutleryVp010DetailPhoto,
+      royalCutleryVp010CasePhoto,
     ],
   },
 ];

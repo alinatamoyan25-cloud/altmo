@@ -7,6 +7,7 @@ export function getMaterialFilterOptions(materials: string[]): string[] {
     if (/^(?:нержавеющая\s+)?сталь(?:\s+\d+(?:\/\d+)?)?$/i.test(value)) return ['Сталь'];
     if (/^(?:глазурованная\s+)?керамика$/i.test(value)) return ['Керамика'];
     if (/^(?:плотный\s+)?фаянс$/i.test(value)) return ['Фаянс'];
+    if (/^розовое\s+дерево$/i.test(value)) return ['Дерево'];
     if (/^(?:двп|ламинированное\s+покрытие|пробка)$/i.test(value)) return ['Дерево'];
     if (/^витрофарфор$/i.test(value)) return ['Фарфор'];
     if (/^посеребрение(?:\s+100)?$/i.test(value)) return ['Посеребрение'];
