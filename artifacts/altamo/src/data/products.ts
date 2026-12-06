@@ -5980,9 +5980,9 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровый подсвечник, одинаково уместный на накрытом к ужину столе и на комоде среди любимых вещей.',
     images: [
+      villeroyValeriaCandlestickLifestylePhoto,
       villeroyValeriaCandlestickDetailPhoto,
       villeroyValeriaCandlestickPrimaryPhoto,
-      villeroyValeriaCandlestickLifestylePhoto,
     ],
   },
   {
@@ -6164,8 +6164,8 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     images: [
-      villeroyValeriaServingDish32PrimaryPhoto,
       villeroyValeriaServingDish32Photo2,
+      villeroyValeriaServingDish32PrimaryPhoto,
       villeroyValeriaServingDish32Photo3,
     ],
   },
@@ -6487,6 +6487,37 @@ const products: Product[] = [
     ],
   },
 ];
+
+const swapProductPositions = (firstProductId: string, secondProductId: string) => {
+  const firstIndex = products.findIndex(product => product.id === firstProductId);
+  const secondIndex = products.findIndex(product => product.id === secondProductId);
+  if (firstIndex < 0 || secondIndex < 0) {
+    throw new Error(`Cannot reorder missing products: ${firstProductId}, ${secondProductId}`);
+  }
+  [products[firstIndex], products[secondIndex]] = [products[secondIndex], products[firstIndex]];
+};
+
+const reorderProductSlots = (orderedProductIds: string[]) => {
+  const indices = orderedProductIds.map(productId =>
+    products.findIndex(product => product.id === productId),
+  );
+  if (indices.some(index => index < 0)) {
+    throw new Error(`Cannot reorder missing products: ${orderedProductIds.join(', ')}`);
+  }
+  const sortedIndices = [...indices].sort((first, second) => first - second);
+  if (sortedIndices.some((index, offset) => index !== sortedIndices[0] + offset)) {
+    throw new Error(`Products are not in adjacent catalog slots: ${orderedProductIds.join(', ')}`);
+  }
+  const reorderedProducts = orderedProductIds.map(productId =>
+    products.find(product => product.id === productId)!,
+  );
+  products.splice(sortedIndices[0], orderedProductIds.length, ...reorderedProducts);
+};
+
+swapProductPositions('263', '265');
+swapProductPositions('275', '276');
+swapProductPositions('284', '285');
+reorderProductSlots(['290', '288', '291', '289']);
 
 // Temporary estimates requested for items that had no usable price.
 const temporaryEstimatedPrices: Record<string, number> = {
