@@ -12,6 +12,7 @@ export type BundleComponent = {
 export type BundleConfig = {
   bundleProductId: string;
   components: BundleComponent[];
+  maxQuantity: number | null;
   availableQuantity: number | null;
 };
 
@@ -32,6 +33,7 @@ async function readResponse<T>(response: Response): Promise<T> {
 export function InventoryBundleManager({ products, bundles, onSaved }: Props) {
   const [bundleProductId, setBundleProductId] = useState(products[0]?.id ?? "");
   const [components, setComponents] = useState<BundleComponent[]>([]);
+  const [maxQuantity, setMaxQuantity] = useState("");
   const [newArticle, setNewArticle] = useState("");
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
@@ -45,6 +47,7 @@ export function InventoryBundleManager({ products, bundles, onSaved }: Props) {
 
   useEffect(() => {
     setComponents(currentBundle?.components.map((component) => ({ ...component })) ?? []);
+    setMaxQuantity(currentBundle?.maxQuantity == null ? "" : String(currentBundle.maxQuantity));
     setMessage("");
   }, [bundleProductId, currentBundle]);
 
@@ -83,6 +86,18 @@ export function InventoryBundleManager({ products, bundles, onSaved }: Props) {
       setMessage("Укажите составляющую и её количество для каждой строки.");
       return;
     }
+    const maxQuantityValue = maxQuantity.trim() === "" ? null : Number(maxQuantity);
+    if (
+      maxQuantity.trim() !== ""
+      && (!/^\d+$/.test(maxQuantity.trim()) || !Number.isSafeInteger(maxQuantityValue) || maxQuantityValue! > 10000)
+    ) {
+      setMessage("Укажите целый максимум от 0 до 10000 комплектов.");
+      return;
+    }
+    if (components.length === 0 && maxQuantityValue !== null) {
+      setMessage("Сначала добавьте состав комплекта, затем задайте его максимум.");
+      return;
+    }
     if (new Set(components.map((component) => component.componentProductId)).size !== components.length) {
       setMessage("Один артикул можно добавить в состав только один раз.");
       return;
@@ -97,7 +112,7 @@ export function InventoryBundleManager({ products, bundles, onSaved }: Props) {
           method: "PUT",
           credentials: "same-origin",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ components }),
+          body: JSON.stringify({ components, maxQuantity: maxQuantityValue }),
         },
       ));
       await onSaved();
@@ -139,9 +154,10 @@ export function InventoryBundleManager({ products, bundles, onSaved }: Props) {
             <option key={product.id} value={product.id}>{productLabel(product)}</option>
           ))}
         </select>
-        {currentBundle && (
+      {currentBundle && (
           <p data-testid="text-bundle-availability" className="text-xs text-muted-foreground">
             Расчётный остаток: {availableLabel}
+          {currentBundle.maxQuantity !== null && ` · максимум ${currentBundle.maxQuantity} компл.`}
             {currentBundle.availableQuantity === 0 && " — проверьте остатки составляющих"}
           </p>
         )}
@@ -155,6 +171,29 @@ export function InventoryBundleManager({ products, bundles, onSaved }: Props) {
             </p>
             <h2 className="font-serif text-2xl">{selectedBundle.name}</h2>
           </div>
+
+          {(components.length > 0 || currentBundle?.maxQuantity != null) && (
+            <div className="mb-6 max-w-xs space-y-2">
+              <label htmlFor="bundle-max-quantity" className="block text-xs text-muted-foreground">
+                Максимум комплектов
+              </label>
+              <Input
+                id="bundle-max-quantity"
+                data-testid="input-bundle-max-quantity"
+                type="number"
+                min="0"
+                max="10000"
+                step="1"
+                value={maxQuantity}
+                onChange={(event) => setMaxQuantity(event.target.value)}
+                placeholder="Без отдельного ограничения"
+                className="rounded-none"
+              />
+              <p className="text-xs text-muted-foreground">
+                Ограничивает доступность сверху, но не заменяет остатки составляющих.
+              </p>
+            </div>
+          )}
 
           <div className="space-y-3">
             {components.map((component, index) => (

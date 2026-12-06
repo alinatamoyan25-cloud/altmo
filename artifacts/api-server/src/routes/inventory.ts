@@ -8,9 +8,15 @@ import {
   inventoryOrders,
   orderEmailNotifications,
   productBundleComponents,
+  productBundleLimits,
   productInventory,
 } from "@workspace/db";
-import { availableQuantity, bundleMapFromRows, expandOrderNeeds } from "../lib/stock";
+import {
+  availableQuantity,
+  bundleLimitMapFromRows,
+  bundleMapFromRows,
+  expandOrderNeeds,
+} from "../lib/stock";
 import {
   notificationTypeForOrderStatus,
   ownerOrderStatuses,
@@ -76,18 +82,20 @@ function validQuantity(value: unknown): value is number {
 
 router.get("/inventory/status", async (_req, res, next) => {
   try {
-    const [stockRows, componentRows] = await Promise.all([
+    const [stockRows, componentRows, limitRows] = await Promise.all([
       db.select().from(productInventory),
       db.select().from(productBundleComponents),
+      db.select().from(productBundleLimits),
     ]);
     const stock = new Map(stockRows.map((row) => [row.productId, row.quantity]));
     const bundles = bundleMapFromRows(componentRows);
+    const maxQuantities = bundleLimitMapFromRows(limitRows);
     const productIds = new Set([...stock.keys(), ...bundles.keys()]);
     const soldOutIds: string[] = [];
     const singleCopyIds: string[] = [];
 
     for (const productId of productIds) {
-      const quantity = availableQuantity(productId, bundles, stock);
+      const quantity = availableQuantity(productId, bundles, stock, maxQuantities);
       if (quantity === null) continue;
       if (quantity === 0) soldOutIds.push(productId);
       if (quantity === 1) singleCopyIds.push(productId);
@@ -113,13 +121,15 @@ router.post("/inventory/check", async (req, res, next) => {
   }
 
   try {
-    const [stockRows, componentRows] = await Promise.all([
+    const [stockRows, componentRows, limitRows] = await Promise.all([
       db.select().from(productInventory),
       db.select().from(productBundleComponents),
+      db.select().from(productBundleLimits),
     ]);
     const stock = new Map(stockRows.map((row) => [row.productId, row.quantity]));
     const bundles = bundleMapFromRows(componentRows);
-    const available = availableQuantity(productId, bundles, stock);
+    const maxQuantities = bundleLimitMapFromRows(limitRows);
+    const available = availableQuantity(productId, bundles, stock, maxQuantities);
     res.set("Cache-Control", "no-store").json({
       allowed: available === null || quantity <= available,
     });
@@ -175,16 +185,19 @@ router.post("/inventory/owner/logout", (_req, res) => {
 
 router.get("/inventory/owner", requireOwner, async (_req, res, next) => {
   try {
-    const [rows, componentRows] = await Promise.all([
+    const [rows, componentRows, limitRows] = await Promise.all([
       db.select().from(productInventory),
       db.select().from(productBundleComponents),
+      db.select().from(productBundleLimits),
     ]);
     const stock = new Map(rows.map((row) => [row.productId, row.quantity]));
     const bundles = bundleMapFromRows(componentRows);
+    const maxQuantities = bundleLimitMapFromRows(limitRows);
     const bundleAvailability = [...bundles].map(([bundleProductId, components]) => ({
       bundleProductId,
       components,
-      availableQuantity: availableQuantity(bundleProductId, bundles, stock),
+      maxQuantity: maxQuantities.get(bundleProductId) ?? null,
+      availableQuantity: availableQuantity(bundleProductId, bundles, stock, maxQuantities),
     }));
     res.set("Cache-Control", "no-store").json({ items: rows, bundles: bundleAvailability });
   } catch (error) {
@@ -194,15 +207,20 @@ router.get("/inventory/owner", requireOwner, async (_req, res, next) => {
 
 router.get("/inventory/owner/bundles", requireOwner, async (_req, res, next) => {
   try {
-    const rows = await db.select().from(productBundleComponents);
-    const [stockRows] = await Promise.all([db.select().from(productInventory)]);
+    const [rows, stockRows, limitRows] = await Promise.all([
+      db.select().from(productBundleComponents),
+      db.select().from(productInventory),
+      db.select().from(productBundleLimits),
+    ]);
     const bundles = bundleMapFromRows(rows);
     const stock = new Map(stockRows.map((row) => [row.productId, row.quantity]));
+    const maxQuantities = bundleLimitMapFromRows(limitRows);
     res.set("Cache-Control", "no-store").json({
       bundles: [...bundles].map(([bundleProductId, components]) => ({
         bundleProductId,
         components,
-        availableQuantity: availableQuantity(bundleProductId, bundles, stock),
+        maxQuantity: maxQuantities.get(bundleProductId) ?? null,
+        availableQuantity: availableQuantity(bundleProductId, bundles, stock, maxQuantities),
       })),
     });
   } catch (error) {
@@ -254,7 +272,8 @@ router.put("/inventory/owner/:bundleProductId/components", requireOwner, async (
   const bundleProductId = Array.isArray(req.params.bundleProductId)
     ? req.params.bundleProductId[0]
     : req.params.bundleProductId;
-  const { components } = req.body ?? {};
+  const { components, maxQuantity } = req.body ?? {};
+  const hasMaxQuantity = Object.hasOwn(req.body ?? {}, "maxQuantity");
 
   if (
     !bundleProductId
@@ -269,8 +288,10 @@ router.put("/inventory/owner/:bundleProductId/components", requireOwner, async (
       || component.quantityPerBundle < 1
       || component.quantityPerBundle > 10000
     )
+    || (hasMaxQuantity && maxQuantity !== null && !validQuantity(maxQuantity))
+    || (components.length === 0 && hasMaxQuantity && maxQuantity !== null)
   ) {
-    res.status(400).json({ error: "Проверьте состав комплекта и количество составляющих" });
+    res.status(400).json({ error: "Проверьте состав комплекта, лимит и количество составляющих" });
     return;
   }
 
@@ -317,12 +338,29 @@ router.put("/inventory/owner/:bundleProductId/components", requireOwner, async (
         );
       }
 
-      const stockRows = await tx.select().from(productInventory);
+      if (components.length === 0 || hasMaxQuantity) {
+        await tx
+          .delete(productBundleLimits)
+          .where(eq(productBundleLimits.bundleProductId, bundleProductId));
+        if (components.length > 0 && typeof maxQuantity === "number") {
+          await tx.insert(productBundleLimits).values({
+            bundleProductId,
+            maxQuantity,
+          });
+        }
+      }
+
+      const [stockRows, limitRows] = await Promise.all([
+        tx.select().from(productInventory),
+        tx.select().from(productBundleLimits),
+      ]);
       const stock = new Map(stockRows.map((row) => [row.productId, row.quantity]));
+      const maxQuantities = bundleLimitMapFromRows(limitRows);
       return {
         bundleProductId,
         components: proposedBundles.get(bundleProductId) ?? [],
-        availableQuantity: availableQuantity(bundleProductId, proposedBundles, stock),
+        maxQuantity: maxQuantities.get(bundleProductId) ?? null,
+        availableQuantity: availableQuantity(bundleProductId, proposedBundles, stock, maxQuantities),
       };
     });
     res.set("Cache-Control", "no-store").json({ bundle: result });
@@ -606,15 +644,17 @@ router.post("/inventory/checkout", async (req, res, next) => {
         return existingOrder.id;
       }
 
-      const [bundleRows, stockRows] = await Promise.all([
+      const [bundleRows, stockRows, limitRows] = await Promise.all([
         tx.select().from(productBundleComponents),
         tx.select().from(productInventory),
+        tx.select().from(productBundleLimits),
       ]);
       const bundles = bundleMapFromRows(bundleRows);
       const stock = new Map(stockRows.map((row) => [row.productId, row.quantity]));
+      const maxQuantities = bundleLimitMapFromRows(limitRows);
       const requestedItems = items as { productId: string; quantity: number }[];
       for (const item of requestedItems) {
-        const available = availableQuantity(item.productId, bundles, stock);
+        const available = availableQuantity(item.productId, bundles, stock, maxQuantities);
         if (available !== null && item.quantity > available) {
           throw new Error("INVENTORY_STOCK_CHANGED");
         }

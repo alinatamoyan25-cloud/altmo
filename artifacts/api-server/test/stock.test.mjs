@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   availableQuantity,
+  bundleLimitMapFromRows,
   bundleMapFromRows,
   expandOrderNeeds,
 } from "../src/lib/stock.ts";
@@ -27,6 +28,25 @@ test("missing component stock makes a configured bundle unavailable", () => {
   const bundles = bundleMapFromRows(bundleRows);
   assert.equal(availableQuantity("trio", bundles, new Map([["pair", 2]])), 0);
   assert.equal(availableQuantity("pair", bundles, new Map()), null);
+});
+
+test("a bundle maximum caps, but never increases, component-based availability", () => {
+  const bundles = bundleMapFromRows(bundleRows);
+  const limits = bundleLimitMapFromRows([
+    { bundleProductId: "trio", maxQuantity: 6 },
+  ]);
+  assert.equal(availableQuantity("trio", bundles, new Map([
+    ["pair", 20],
+    ["saucer", 18],
+  ]), limits), 6);
+  assert.equal(availableQuantity("trio", bundles, new Map([
+    ["pair", 4],
+    ["saucer", 20],
+  ]), limits), 4);
+  assert.equal(availableQuantity("trio", bundles, new Map([
+    ["pair", 20],
+    ["saucer", 20],
+  ])), 20);
 });
 
 test("bundle checkout aggregates component demands with standalone purchases", () => {

@@ -10,6 +10,7 @@ export type OrderRequestItem = {
 
 export type StockMap = ReadonlyMap<string, number>;
 export type BundleMap = ReadonlyMap<string, readonly BundleComponent[]>;
+export type BundleLimitMap = ReadonlyMap<string, number>;
 
 export function expandProductNeeds(
   productId: string,
@@ -60,6 +61,7 @@ export function availableQuantity(
   productId: string,
   bundles: BundleMap,
   stock: StockMap,
+  maxQuantities: BundleLimitMap = new Map(),
 ): number | null {
   const isBundle = Boolean(bundles.get(productId)?.length);
   const needs = expandProductNeeds(productId, 1, bundles);
@@ -73,7 +75,8 @@ export function availableQuantity(
     available = Math.min(available, Math.floor(quantity / quantityPerBundle));
   }
 
-  return Number.isFinite(available) ? available : 0;
+  const calculatedAvailability = Number.isFinite(available) ? available : 0;
+  return Math.min(calculatedAvailability, maxQuantities.get(productId) ?? Number.POSITIVE_INFINITY);
 }
 
 export function bundleMapFromRows(
@@ -89,4 +92,10 @@ export function bundleMapFromRows(
     bundles.set(row.bundleProductId, components);
   }
   return bundles;
+}
+
+export function bundleLimitMapFromRows(
+  rows: readonly { bundleProductId: string; maxQuantity: number }[],
+): Map<string, number> {
+  return new Map(rows.map((row) => [row.bundleProductId, row.maxQuantity]));
 }

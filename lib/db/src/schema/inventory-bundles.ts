@@ -24,6 +24,17 @@ export const productBundleComponents = pgTable(
   ],
 );
 
+export const productBundleLimits = pgTable(
+  "product_bundle_limits",
+  {
+    bundleProductId: text("bundle_product_id").primaryKey(),
+    maxQuantity: integer("max_quantity").notNull(),
+  },
+  (table) => [
+    check("product_bundle_limits_max_quantity_nonnegative", sql`${table.maxQuantity} >= 0`),
+  ],
+);
+
 export const inventoryOrders = pgTable(
   "inventory_orders",
   {
