@@ -588,6 +588,16 @@ import seltmannWeidenAndreaDinnerPlateDetailPhoto from '@assets/IMG_1188_1796554
 import seltmannWeidenAndreaSaladBowlPrimaryPhoto from '@assets/IMG_1194_1796554910915.jpeg';
 import seltmannWeidenAndreaSaladBowlContextPhoto from '@assets/IMG_1188_1796554910915.jpeg';
 import seltmannWeidenAndreaSaladBowlSetPhoto from '@assets/IMG_1179_1796554910915.jpeg';
+import seltmannWeidenAndreaServingPlatterPrimaryPhoto from '@assets/IMG_1184_1796555037181.jpeg';
+import seltmannWeidenAndreaServingPlatterDetailPhoto from '@assets/IMG_1186_1796555037181.jpeg';
+import seltmannWeidenAndreaSaladBowl20PrimaryPhoto from '@assets/IMG_1190_1796555205069.jpeg';
+import seltmannWeidenAndreaSaladBowl20ContextPhoto from '@assets/IMG_1179_1796555205069.jpeg';
+import seltmannWeidenAndreaSaladBowl20DetailPhoto from '@assets/IMG_1181_1796555205069.jpeg';
+import seltmannWeidenAndreaDeepSnackPlatePrimaryPhoto from '@assets/IMG_1197_1796555276996.jpeg';
+import seltmannWeidenAndreaDeepSnackPlateDetailPhoto from '@assets/IMG_1188_1796555276996.jpeg';
+import seltmannWeidenAndreaPialPrimaryPhoto from '@assets/IMG_1183_1796555472718.jpeg';
+import seltmannWeidenAndreaPialContextPhoto from '@assets/IMG_1179_1796555472718.jpeg';
+import seltmannWeidenAndreaPialSetPhoto from '@assets/IMG_1188_1796555472718.jpeg';
 
 export type Product = {
   id: string;
@@ -5650,6 +5660,7 @@ const products: Product[] = [
     name: 'Обеденная тарелка',
     brand: 'Seltmann Weiden',
     series: 'Andrea',
+    article: 'PL-061',
     diameter: '25 см',
     category: 'Посуда',
     subcategory: 'Тарелки',
@@ -5669,6 +5680,7 @@ const products: Product[] = [
     name: 'Салатник',
     brand: 'Seltmann Weiden',
     series: 'Andrea',
+    article: 'SB-027',
     diameter: '23 см',
     category: 'Посуда',
     subcategory: 'Салатники',
@@ -5682,6 +5694,89 @@ const products: Product[] = [
       seltmannWeidenAndreaSaladBowlPrimaryPhoto,
       seltmannWeidenAndreaSaladBowlContextPhoto,
       seltmannWeidenAndreaSaladBowlSetPhoto,
+    ],
+  },
+  {
+    id: '258',
+    name: 'Сервировочное блюдо',
+    brand: 'Seltmann Weiden',
+    series: 'Andrea',
+    article: 'DS-049',
+    length: '32 см',
+    width: '21 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 4446,
+    material: 'Фарфор',
+    color: ['Молочный', 'Розовый', 'Зелёный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenAndreaServingPlatterPrimaryPhoto,
+      seltmannWeidenAndreaServingPlatterDetailPhoto,
+    ],
+  },
+  {
+    id: '259',
+    name: 'Салатник',
+    brand: 'Seltmann Weiden',
+    series: 'Andrea',
+    article: 'SB-028',
+    diameter: '20 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: 22949,
+    material: 'Фарфор',
+    color: ['Молочный', 'Розовый', 'Зелёный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenAndreaSaladBowl20PrimaryPhoto,
+      seltmannWeidenAndreaSaladBowl20ContextPhoto,
+      seltmannWeidenAndreaSaladBowl20DetailPhoto,
+    ],
+  },
+  {
+    id: '260',
+    name: 'Глубокая закусочная тарелка',
+    brand: 'Seltmann Weiden',
+    series: 'Andrea',
+    article: 'PL-062',
+    diameter: '22 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 49167,
+    material: 'Фарфор',
+    color: ['Молочный', 'Розовый', 'Зелёный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenAndreaDeepSnackPlatePrimaryPhoto,
+      seltmannWeidenAndreaDeepSnackPlateDetailPhoto,
+    ],
+  },
+  {
+    id: '261',
+    name: 'Пиала',
+    brand: 'Seltmann Weiden',
+    series: 'Andrea',
+    article: 'BV-014',
+    diameter: '13 см',
+    category: 'Посуда',
+    subcategory: 'Пиалы',
+    price: 34281,
+    material: 'Фарфор',
+    color: ['Молочный', 'Розовый', 'Зелёный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenAndreaPialPrimaryPhoto,
+      seltmannWeidenAndreaPialContextPhoto,
+      seltmannWeidenAndreaPialSetPhoto,
     ],
   },
 ];
@@ -5834,6 +5929,21 @@ if (soupTureenTu011Index >= 0 && soupTureenTu002Index >= 0) {
     publicProductCatalog[soupTureenTu002Index],
     publicProductCatalog[soupTureenTu011Index],
   ];
+}
+const andreaProducts = publicProductCatalog.filter(
+  product => product.brand === 'Seltmann Weiden' && product.series === 'Andrea',
+);
+const andreaProductIds = new Set(andreaProducts.map(product => product.id));
+const productsWithoutAndrea = publicProductCatalog.filter(
+  product => !andreaProductIds.has(product.id),
+);
+const lastRosenthalIndex = productsWithoutAndrea.reduce(
+  (lastIndex, product, index) => product.brand === 'Rosenthal' ? index : lastIndex,
+  -1,
+);
+if (andreaProducts.length > 0 && lastRosenthalIndex >= 0) {
+  productsWithoutAndrea.splice(lastRosenthalIndex + 1, 0, ...andreaProducts);
+  publicProductCatalog.splice(0, publicProductCatalog.length, ...productsWithoutAndrea);
 }
 export const publicProducts = publicProductCatalog;
 
