@@ -688,6 +688,7 @@ import johannSeltmannTeaTrioTt005DetailPhoto from '@assets/IMG_1439_179658412287
 import johannSeltmannTeaTrioTt005OverheadPhoto from '@assets/IMG_1452_1796584122877.jpeg';
 import crownDucalBristolBouillonPairPrimaryPhoto from '@assets/IMG_1448_1796584611064.jpeg';
 import crownDucalBristolBouillonPairDetailPhoto from '@assets/IMG_1424_1796584611064.jpeg';
+import gebruderReinerHildesheimerRoseCakeServerVp001Photo from '@assets/IMG_1430_1796584910462.jpeg';
 
 export type Product = {
   id: string;
@@ -6663,6 +6664,23 @@ const products: Product[] = [
       crownDucalBristolBouillonPairPrimaryPhoto,
       crownDucalBristolBouillonPairDetailPhoto,
     ],
+  },
+  {
+    id: '299',
+    name: 'Лопатка для торта',
+    brand: 'Gebruder Reiner',
+    series: 'Hildesheimer Rose',
+    article: 'VP-001',
+    length: '18 см',
+    category: 'Посуда',
+    subcategory: 'Лопатки',
+    price: 44015,
+    material: ['Посеребрение 100'],
+    color: ['Серебристый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [gebruderReinerHildesheimerRoseCakeServerVp001Photo],
   },
 ];
 
