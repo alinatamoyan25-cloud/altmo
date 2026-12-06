@@ -686,6 +686,8 @@ import myottTheHunterTeaPairDetailPhoto from '@assets/IMG_1209_1796582977095.jpe
 import johannSeltmannTeaTrioTt005PrimaryPhoto from '@assets/IMG_1425_1796584122877.jpeg';
 import johannSeltmannTeaTrioTt005DetailPhoto from '@assets/IMG_1439_1796584122877.jpeg';
 import johannSeltmannTeaTrioTt005OverheadPhoto from '@assets/IMG_1452_1796584122877.jpeg';
+import crownDucalBristolBouillonPairPrimaryPhoto from '@assets/IMG_1448_1796584611064.jpeg';
+import crownDucalBristolBouillonPairDetailPhoto from '@assets/IMG_1424_1796584611064.jpeg';
 
 export type Product = {
   id: string;
@@ -6640,6 +6642,26 @@ const products: Product[] = [
       johannSeltmannTeaTrioTt005PrimaryPhoto,
       johannSeltmannTeaTrioTt005DetailPhoto,
       johannSeltmannTeaTrioTt005OverheadPhoto,
+    ],
+  },
+  {
+    id: '298',
+    name: 'Бульонная пара',
+    brand: 'Crown Ducal',
+    article: 'BP-004',
+    volume: '230 мл',
+    saucerDiameter: '12 см',
+    category: 'Посуда',
+    subcategory: 'Супницы',
+    price: 42453,
+    material: 'Фаянс',
+    color: ['Синий', 'Молочный'],
+    collection: 'Bristol',
+    country: 'Англия',
+    description: '',
+    images: [
+      crownDucalBristolBouillonPairPrimaryPhoto,
+      crownDucalBristolBouillonPairDetailPhoto,
     ],
   },
 ];
