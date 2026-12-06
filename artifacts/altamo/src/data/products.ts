@@ -656,6 +656,7 @@ import villeroyValeriaSaladBowl18PrimaryPhoto from '@assets/IMG_1264_17965738827
 import villeroyValeriaServingBowlPrimaryPhoto from '@assets/IMG_1261_1796579484458.jpeg';
 import villeroyValeriaServingBowlSetPhoto from '@assets/IMG_1254_1796568774068.jpeg';
 import villeroyValeriaDeepSnackPlatePrimaryPhoto from '@assets/IMG_1262_1796569025631.jpeg';
+import villeroyValeriaDeepSnackPlateAdditionalPhoto from '@assets/IMG_1260_1796579542352.jpeg';
 import villeroyValeriaMilkJugPrimaryPhoto from '@assets/IMG_1222_1796569611588.jpeg';
 import villeroyValeriaMilkJugDetailPhoto from '@assets/IMG_1224_1796569611588.jpeg';
 import villeroyValeriaMilkJugLifestylePhoto from '@assets/IMG_1220_1796569611588.jpeg';
@@ -670,9 +671,14 @@ import villeroyValeriaTeaPairPrimaryPhoto from '@assets/IMG_1218_1796570197690.j
 import villeroyValeriaTeaPairDetailPhoto from '@assets/IMG_1219_1796570197690.jpeg';
 import villeroyValeriaSaladBowl22PrimaryPhoto from '@assets/IMG_1263_1796570299906.jpeg';
 import villeroyValeriaSaladBowl22SetPhoto from '@assets/IMG_1200_1796570299906.jpeg';
+import coffeePairEp004PrimaryPhoto from '@assets/IMG_1204_1796579996941.jpeg';
+import coffeePairEp004DetailPhoto from '@assets/IMG_1203_1796579996941.jpeg';
+import coffeePairEp004OverheadPhoto from '@assets/IMG_1206_1796579996941.jpeg';
 import villeroyValeriaBouillonPairPrimaryPhoto from '@assets/IMG_1256_1796576414716.jpeg';
 import villeroyValeriaBouillonPairDetailPhoto from '@assets/IMG_1257_1796576414716.jpeg';
 import villeroyValeriaBouillonPairSetPhoto from '@assets/IMG_1252_1796576414716.jpeg';
+import enochWedgwoodCountrysideSugarBowlPrimaryPhoto from '@assets/IMG_1208_1796580282379.jpeg';
+import enochWedgwoodCountrysideSugarBowlDetailPhoto from '@assets/IMG_1207_1796580282379.jpeg';
 
 export type Product = {
   id: string;
@@ -6125,7 +6131,10 @@ const products: Product[] = [
     collection: '',
     country: 'Германия',
     description: '',
-    images: [villeroyValeriaDeepSnackPlatePrimaryPhoto],
+    images: [
+      villeroyValeriaDeepSnackPlatePrimaryPhoto,
+      villeroyValeriaDeepSnackPlateAdditionalPhoto,
+    ],
   },
   {
     id: '275',
@@ -6484,6 +6493,48 @@ const products: Product[] = [
       villeroyValeriaBouillonPairPrimaryPhoto,
       villeroyValeriaBouillonPairDetailPhoto,
       villeroyValeriaBouillonPairSetPhoto,
+    ],
+  },
+  {
+    id: '292',
+    name: 'Кофейная пара',
+    brand: '',
+    article: 'EP-004',
+    volume: '80 мл',
+    saucerDiameter: '11 см',
+    category: 'Посуда',
+    subcategory: 'Кофейные пары',
+    price: 40105,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: '',
+    description: '',
+    images: [
+      coffeePairEp004PrimaryPhoto,
+      coffeePairEp004DetailPhoto,
+      coffeePairEp004OverheadPhoto,
+    ],
+  },
+  {
+    id: '293',
+    name: 'Сахарница',
+    brand: 'Enoch Wedgwood',
+    series: 'Countryside',
+    article: 'SG-018',
+    volume: '160 мл',
+    height: '9 см',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: 28499,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Англия',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    images: [
+      enochWedgwoodCountrysideSugarBowlPrimaryPhoto,
+      enochWedgwoodCountrysideSugarBowlDetailPhoto,
     ],
   },
 ];
