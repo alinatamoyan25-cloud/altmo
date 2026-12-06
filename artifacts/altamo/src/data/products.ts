@@ -712,6 +712,9 @@ import villeroyFasanMiniatureVaseDetailPhoto from '@assets/IMG_1438_179659390177
 import brassTrayTr006PrimaryPhoto from '@assets/IMG_1488_1796595136705.jpeg';
 import brassTrayTr006LifestylePhoto from '@assets/IMG_1471_1796595136705.jpeg';
 import brassTrayTr006DetailPhoto from '@assets/IMG_1486_1796595136705.jpeg';
+import coasterSetDec002PrimaryPhoto from '@assets/IMG_1487_1796595564265.jpeg';
+import coasterSetDec002BoxPhoto from '@assets/IMG_1499_1796595564265.jpeg';
+import coasterSetDec002StackPhoto from '@assets/IMG_1476_1796595564265.jpeg';
 
 export type Product = {
   id: string;
@@ -6990,6 +6993,29 @@ const products: Product[] = [
       brassTrayTr006PrimaryPhoto,
       brassTrayTr006LifestylePhoto,
       brassTrayTr006DetailPhoto,
+    ],
+  },
+  {
+    id: '309',
+    name: 'Подставки под бокалы',
+    brand: '',
+    article: 'DEC-002',
+    catalogHighlight: '6 предметов',
+    category: 'Декор',
+    subcategory: 'Декор',
+    price: 26256,
+    material: ['ДВП', 'Ламинированное покрытие', 'Пробка'],
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: '6 подставок в оригинальной коробке' },
+    ],
+    images: [
+      coasterSetDec002PrimaryPhoto,
+      coasterSetDec002BoxPhoto,
+      coasterSetDec002StackPhoto,
     ],
   },
 ];
