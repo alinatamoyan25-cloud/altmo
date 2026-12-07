@@ -656,39 +656,37 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                   </SheetTrigger>
                   <SheetContent
                     side="bottom"
-                    className="flex h-[85dvh] max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-2xl border-border bg-[#F3EEE5] p-0"
+                    className="flex h-[85dvh] max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-2xl border-border bg-[#F3EEE5] p-0 [&>button]:top-1/2 [&>button]:-translate-y-1/2"
                   >
-                    <div className="shrink-0 px-5 pb-3 pt-5">
-                      <div className="mb-3 flex items-center justify-between gap-4 pr-8">
-                        <SheetTitle className="font-serif text-2xl font-normal text-[#504532]">
-                          Фильтры
-                        </SheetTitle>
-                        {selectedFilterCount > 0 && (
-                          <button
-                            type="button"
-                            onClick={resetFilters}
-                            className="shrink-0 text-sm font-light text-[#504532] underline-offset-4 hover:underline"
-                          >
-                            Сбросить
-                          </button>
-                        )}
-                      </div>
+                    <div className="flex h-16 shrink-0 items-center px-5 pr-16">
+                      <SheetTitle className="font-serif text-2xl font-normal text-[#504532]">
+                        Фильтры
+                      </SheetTitle>
                     </div>
                     <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4">
                       {renderFilterControls('mobile')}
                     </div>
                     <div
-                      className="shrink-0 border-t border-[#504532]/10 bg-[#F3EEE5] px-5 pt-3"
+                      className="grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-3 border-t border-[#504532]/10 bg-[#F3EEE5] px-4 pt-3 sm:px-5"
                       style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 1rem)' }}
                     >
                       <button
                         type="button"
+                        data-testid="button-reset-mobile-filters"
+                        onClick={resetFilters}
+                        disabled={selectedFilterCount === 0}
+                        className="inline-flex h-12 min-w-[88px] items-center justify-center px-1 text-xs font-light text-[#504532] underline decoration-[#504532]/35 underline-offset-4 transition-opacity disabled:cursor-not-allowed disabled:opacity-35"
+                      >
+                        Сбросить всё
+                      </button>
+                      <button
+                        type="button"
                         data-testid="button-show-filtered-products"
                         onClick={() => setIsFiltersOpen(false)}
-                        className="h-12 w-full bg-[#111111] px-4 text-sm font-light text-[#F3EEE5] transition-colors hover:bg-[#242424] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#504532] focus-visible:ring-offset-2"
+                        className="h-12 w-full min-w-0 bg-[#111111] px-2 text-[13px] font-light text-[#F3EEE5] transition-colors hover:bg-[#242424] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#504532] focus-visible:ring-offset-2 sm:px-4 sm:text-sm"
                         aria-label={`Показать товары: ${formatProductCount(filteredProducts.length)}`}
                       >
-                        Показать товары · {formatProductCount(filteredProducts.length)}
+                        Показать товары · {filteredProducts.length}
                       </button>
                     </div>
                   </SheetContent>
