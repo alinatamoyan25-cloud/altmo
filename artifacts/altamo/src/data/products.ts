@@ -845,9 +845,13 @@ function getVolumeLabel(product: Product) {
   return isCupSet ? 'Объём чашки' : 'Объём';
 }
 
+function formatVolumeForDisplay(volume: string) {
+  return volume.replace(/(\d)\.(?=\d)/gu, '$1,');
+}
+
 export function getProductMeasurements(product: Product) {
   const measurements = [
-    { label: getVolumeLabel(product), value: product.volume },
+    { label: getVolumeLabel(product), value: product.volume ? formatVolumeForDisplay(product.volume) : undefined },
     { label: 'Высота', value: product.height },
     { label: product.diameterLabel ?? 'Диаметр', value: product.diameter },
     { label: product.subcategory === 'Трио' ? 'Диаметр блюдец' : 'Диаметр блюдца', value: product.saucerDiameter },
@@ -862,7 +866,7 @@ export function getProductMeasurements(product: Product) {
 
 export function getProductMeasurementSummary(product: Product) {
   const summary: string[] = [];
-  if (product.volume) summary.push(product.volume);
+  if (product.volume) summary.push(formatVolumeForDisplay(product.volume));
   if (product.height) summary.push(`Высота ${product.height}`);
   if (product.diameter) summary.push(`Ø ${product.diameter}`);
   if (product.saucerDiameter) summary.push(`Ø ${product.saucerDiameter}`);
@@ -879,7 +883,7 @@ export function getPrimaryProductMeasurement(product: Product) {
   if (product.catalogHighlight) return product.catalogHighlight;
   if (product.subcategory === 'Этажерки' && product.height) return product.height;
   if (isButterDish && product.length) return product.length;
-  if (product.volume) return product.volume;
+  if (product.volume) return formatVolumeForDisplay(product.volume);
   if (product.diameter) return product.diameter;
   if (product.length) return product.length;
   if (product.saucerDiameter) return product.saucerDiameter;

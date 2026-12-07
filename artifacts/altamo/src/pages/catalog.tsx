@@ -161,6 +161,17 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     || minPrice
     || maxPrice,
   );
+  const hasMobileAppliedFilters = Boolean(
+    selectedCategories.length
+    || selectedBrands.length
+    || selectedCollections.length
+    || selectedMaterials.length
+    || selectedCoatings.length
+    || selectedColors.length
+    || selectedCountries.length
+    || minPrice
+    || maxPrice,
+  );
 
   function toggleFilter(val: string, state: string[], setState: (v: string[]) => void) {
     setState(state.includes(val) ? state.filter(v => v !== val) : [...state, val]);
@@ -231,7 +242,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     });
   }
 
-  const renderCatalogViewToggle = () => (
+  const renderCatalogViewToggle = (compact = false) => (
     <div className="flex items-center gap-2" role="group" aria-label="Вид каталога">
       <span className="text-[10px] uppercase tracking-widest text-muted-foreground hidden xl:inline">Вид</span>
       <button
@@ -239,26 +250,52 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
         aria-label="Показывать крупные карточки"
         aria-pressed={catalogView === 'large'}
         onClick={() => chooseCatalogView('large')}
-        className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
-          catalogView === 'large'
-            ? 'border-[#504532] bg-[#504532] text-[#F3EEE5]'
-            : 'border-[#504532]/30 text-[#504532]/40 hover:text-[#504532]'
+        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center transition-colors ${
+          compact
+            ? 'text-[#504532]'
+            : `rounded-xl border ${
+                catalogView === 'large'
+                  ? 'border-[#504532] bg-[#504532] text-[#F3EEE5]'
+                  : 'border-[#504532]/30 text-[#504532]/40 hover:text-[#504532]'
+              }`
         }`}
       >
-        <Rows3 className="h-4 w-4" aria-hidden="true" />
+        <span className={compact
+          ? `inline-flex h-7 w-7 items-center justify-center rounded-lg border ${
+              catalogView === 'large'
+                ? 'border-[#504532] bg-[#504532] text-[#F3EEE5]'
+                : 'border-[#504532]/30 text-[#504532]/55'
+            }`
+          : 'contents'}
+        >
+          <Rows3 className="h-4 w-4" aria-hidden="true" />
+        </span>
       </button>
       <button
         type="button"
         aria-label="Показывать компактную сетку"
         aria-pressed={catalogView === 'compact'}
         onClick={() => chooseCatalogView('compact')}
-        className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
-          catalogView === 'compact'
-            ? 'border-[#504532] bg-[#504532] text-[#F3EEE5]'
-            : 'border-[#504532]/30 text-[#504532]/40 hover:text-[#504532]'
+        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center transition-colors ${
+          compact
+            ? 'text-[#504532]'
+            : `rounded-xl border ${
+                catalogView === 'compact'
+                  ? 'border-[#504532] bg-[#504532] text-[#F3EEE5]'
+                  : 'border-[#504532]/30 text-[#504532]/40 hover:text-[#504532]'
+              }`
         }`}
       >
-        <Grid2X2 className="h-4 w-4" aria-hidden="true" />
+        <span className={compact
+          ? `inline-flex h-7 w-7 items-center justify-center rounded-lg border ${
+              catalogView === 'compact'
+                ? 'border-[#504532] bg-[#504532] text-[#F3EEE5]'
+                : 'border-[#504532]/30 text-[#504532]/55'
+            }`
+          : 'contents'}
+        >
+          <Grid2X2 className="h-4 w-4" aria-hidden="true" />
+        </span>
       </button>
     </div>
   );
@@ -516,7 +553,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                     : selectedCatalogCategory?.label ?? (categoryFilter ? categoryFilter.charAt(0).toUpperCase() + categoryFilter.slice(1) : 'Все предметы')}
               </h1>
               <div className="shrink-0 md:hidden">
-                {renderCatalogViewToggle()}
+                {renderCatalogViewToggle(true)}
               </div>
             </div>
 
@@ -566,8 +603,8 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                   </SheetContent>
                 </Sheet>
 
-                <div className="min-w-0 flex-1">
-                  {renderSortSelect('h-10 w-full min-w-0 border-0 bg-transparent px-1 text-center text-[11px] uppercase tracking-widest text-[#504532] focus:outline-none focus:ring-0')}
+                <div className="flex min-w-0 flex-1 justify-center">
+                  {renderSortSelect('h-10 w-auto min-w-0 max-w-full border-0 bg-transparent px-1 text-center text-[11px] uppercase tracking-widest text-[#504532] focus:outline-none focus:ring-0')}
                 </div>
 
                 <button
@@ -600,7 +637,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                 />
               )}
 
-              {hasActiveFilters && (
+              {hasMobileAppliedFilters && (
                 <p className="mt-2 text-xs uppercase tracking-widest text-muted-foreground">
                   {formatProductCount(filteredProducts.length)}
                 </p>
