@@ -1,9 +1,10 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'wouter';
 import { Layout } from '@/components/layout';
 import { ProductCard } from '@/components/product-card';
 import { getProductFilterColors, getProductMaterials, getProductSeries, publicProducts, type Product } from '@/data/products';
 import { collectionDescriptions } from '@/data/collections';
+import { splitDescriptionParagraphs } from '@/data/product-copy';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -113,6 +114,9 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   const [selectedCountries, setSelectedCountries] = useState<string[]>([]);
   const [minPrice, setMinPrice]                   = useState('');
   const [maxPrice, setMaxPrice]                   = useState('');
+  const [expandedCollectionDescriptionName, setExpandedCollectionDescriptionName] = useState<string | null>(null);
+  const [isCollectionDescriptionExpandable, setIsCollectionDescriptionExpandable] = useState(false);
+  const collectionDescriptionMeasureRef = useRef<HTMLDivElement>(null);
   const selectedCatalogCategory = catalogCategories.find(category => category.slug === categoryFilter);
   const activeQuickCategory = selectedCategories.length > 0
     ? null
@@ -145,9 +149,49 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   const filterColorsFor = (product: Product) => getProductFilterColors(product, filterColorsByProductId.get(product.id));
   const allColors = sortProductFilterColors([...new Set(publicProducts.flatMap(filterColorsFor))]);
   const allCountries = [...new Set(publicProducts.map(p => p.country).filter(Boolean))];
-  const selectedCollectionDescription = selectedCollections.length === 1
-    ? collectionDescriptions[selectedCollections[0]]
+  const selectedCollectionName = selectedCollections.length === 1 ? selectedCollections[0] : null;
+  const isCollectionDescriptionExpanded = selectedCollectionName !== null
+    && expandedCollectionDescriptionName === selectedCollectionName;
+  const selectedCollectionDescription = selectedCollectionName
+    ? collectionDescriptions[selectedCollectionName]
     : undefined;
+  const selectedCollectionDescriptionParagraphs = selectedCollectionDescription
+    ? splitDescriptionParagraphs(selectedCollectionDescription)
+    : [];
+  const collectionDescriptionTextClass = 'space-y-2 text-sm font-serif italic font-light leading-[1.55] text-[#6F6454]';
+
+  useEffect(() => {
+    setExpandedCollectionDescriptionName(null);
+    setIsCollectionDescriptionExpandable(false);
+
+    const measureElement = collectionDescriptionMeasureRef.current;
+    if (!measureElement || selectedCollectionDescriptionParagraphs.length === 0) return;
+
+    const updateExpandableState = () => {
+      const styles = window.getComputedStyle(measureElement);
+      const lineHeight = Number.parseFloat(styles.lineHeight);
+      const paragraphGap = measureElement.children.length > 1
+        ? Number.parseFloat(window.getComputedStyle(measureElement.children[1]).marginTop) || 0
+        : 0;
+      if (!Number.isFinite(lineHeight)) return;
+
+      const paragraphSpacing = paragraphGap * Math.min(measureElement.children.length - 1, 3);
+      const fourLineHeight = lineHeight * 4 + paragraphSpacing;
+      setIsCollectionDescriptionExpandable(measureElement.scrollHeight > fourLineHeight + 1);
+    };
+
+    updateExpandableState();
+    const resizeObserver = typeof ResizeObserver === 'undefined'
+      ? null
+      : new ResizeObserver(updateExpandableState);
+    resizeObserver?.observe(measureElement);
+    window.addEventListener('resize', updateExpandableState);
+
+    return () => {
+      resizeObserver?.disconnect();
+      window.removeEventListener('resize', updateExpandableState);
+    };
+  }, [selectedCollectionName, selectedCollectionDescriptionParagraphs.length]);
   const mobileCatalogTitle = selectedCollections.length === 1
     ? selectedCollections[0]
     : selectedBrands.length === 1
@@ -278,7 +322,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     });
   }
 
-  const renderCatalogViewToggle = () => (
+  const renderCatalogViewToggle = (mobileSubtle = false) => (
     <div className="flex items-center gap-2" role="group" aria-label="Вид каталога">
       <span className="text-[10px] uppercase tracking-widest text-muted-foreground hidden xl:inline">Вид</span>
       <button
@@ -290,7 +334,9 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
       >
         <Rows3
           className={`h-4 w-4 transition-colors ${
-            catalogView === 'large' ? 'text-[#504532]' : 'text-[#504532]/40 hover:text-[#504532]'
+            catalogView === 'large'
+              ? mobileSubtle ? 'text-[#504532]/75' : 'text-[#504532]'
+              : mobileSubtle ? 'text-[#504532]/30 hover:text-[#504532]/65' : 'text-[#504532]/40 hover:text-[#504532]'
           }`}
           aria-hidden="true"
         />
@@ -304,7 +350,9 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
       >
         <Grid2X2
           className={`h-4 w-4 transition-colors ${
-            catalogView === 'compact' ? 'text-[#504532]' : 'text-[#504532]/40 hover:text-[#504532]'
+            catalogView === 'compact'
+              ? mobileSubtle ? 'text-[#504532]/75' : 'text-[#504532]'
+              : mobileSubtle ? 'text-[#504532]/30 hover:text-[#504532]/65' : 'text-[#504532]/40 hover:text-[#504532]'
           }`}
           aria-hidden="true"
         />
@@ -555,7 +603,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
         <div className="container mx-auto px-4 py-5 md:py-12">
 
           {/* Header */}
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 mb-[18px] md:flex md:justify-between md:items-end md:mb-12 md:gap-6 md:pb-6 md:border-b md:border-border">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 mb-[18px] md:flex md:justify-between md:items-end md:mb-12 md:gap-6 md:pb-6 md:border-b md:border-border">
             <div className="col-span-2 row-start-1 flex min-w-0 items-center gap-3 md:col-span-1 md:block">
               <h1 className="min-w-0 font-serif text-[clamp(1.75rem,9vw,2.25rem)] md:text-5xl">
                 <span className="md:hidden">{mobileCatalogTitle}</span>
@@ -568,12 +616,12 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                 </span>
               </h1>
               <div className="ml-auto shrink-0 md:hidden">
-                {renderCatalogViewToggle()}
+                {renderCatalogViewToggle(true)}
               </div>
             </div>
 
             <div className="col-span-2 row-start-2 w-full md:hidden">
-              <nav className="grid grid-cols-4 items-center border-b border-border" aria-label="Быстрая навигация по каталогу">
+              <nav className="grid grid-cols-4 items-center border-b-[0.5px] border-[#504532]/20" aria-label="Быстрая навигация по каталогу">
                 {([
                   ['all', 'Все'],
                   ['dishes', 'Посуда'],
@@ -596,12 +644,12 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                 ))}
               </nav>
 
-              <div className="flex h-12 items-center gap-2 border-b border-border">
+              <div className="flex h-12 items-center gap-2 border-b-[0.5px] border-[#504532]/20">
                 <Sheet open={isFiltersOpen} onOpenChange={setIsFiltersOpen}>
                   <SheetTrigger asChild>
                     <button
                       type="button"
-                      className="inline-flex h-10 shrink-0 items-center gap-1 text-[13px] font-light text-[#504532]"
+                      className="inline-flex h-10 shrink-0 items-center gap-1 text-[12px] font-light text-[#504532]/80"
                     >
                       {selectedFilterCount > 0 ? `Фильтры (${selectedFilterCount})` : 'Фильтры'}
                       {selectedFilterCount === 0 && <Plus className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -630,7 +678,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                 </Sheet>
 
                 <div className="flex min-w-0 flex-1 justify-center">
-                  {renderSortSelect('h-10 w-auto min-w-0 max-w-full border-0 bg-transparent px-1 text-center text-[11px] uppercase tracking-widest text-[#504532] focus:outline-none focus:ring-0')}
+                  {renderSortSelect('h-10 w-auto min-w-0 max-w-full border-0 bg-transparent px-1 text-center text-[10px] uppercase tracking-[0.08em] text-[#504532]/75 focus:outline-none focus:ring-0')}
                 </div>
 
                 <button
@@ -641,7 +689,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                     if (isSearchOpen) setSearch('');
                     setIsSearchOpen(open => !open);
                   }}
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center text-[#504532]/80 transition-colors hover:text-[#504532]"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center text-[#504532]/65 transition-colors hover:text-[#504532]/80"
                 >
                   {isSearchOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
                 </button>
@@ -711,13 +759,42 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
 
             <div className="flex-1">
               {selectedCollectionDescription && (
-                <section className="mb-10 max-w-3xl" aria-labelledby="collection-description-title">
+                <section className="relative mb-7 max-w-3xl" aria-labelledby="collection-description-title">
                   <h2 id="collection-description-title" className="hidden font-serif text-3xl mb-3 md:block">
-                    {selectedCollections[0]}
+                    {selectedCollectionName}
                   </h2>
-                  <p className="text-sm leading-7 font-light text-muted-foreground">
-                    {selectedCollectionDescription}
-                  </p>
+                  <div
+                    id="collection-description-copy"
+                    className={`${collectionDescriptionTextClass} ${
+                      isCollectionDescriptionExpanded ? 'line-clamp-none' : 'line-clamp-4 md:line-clamp-none'
+                    }`}
+                  >
+                    {selectedCollectionDescriptionParagraphs.map((paragraph, index) => (
+                      <p key={index} className="whitespace-pre-line">{paragraph}</p>
+                    ))}
+                  </div>
+                  {isCollectionDescriptionExpandable && (
+                    <button
+                      type="button"
+                      aria-controls="collection-description-copy"
+                      aria-expanded={isCollectionDescriptionExpanded}
+                      onClick={() => setExpandedCollectionDescriptionName(
+                        isCollectionDescriptionExpanded ? null : selectedCollectionName,
+                      )}
+                      className="mt-2 text-xs font-light text-[#6F6454] underline-offset-4 transition-opacity hover:opacity-70 hover:underline md:hidden"
+                    >
+                      {isCollectionDescriptionExpanded ? 'Свернуть' : 'Читать далее'}
+                    </button>
+                  )}
+                  <div
+                    ref={collectionDescriptionMeasureRef}
+                    aria-hidden="true"
+                    className={`pointer-events-none invisible absolute inset-x-0 top-0 w-full ${collectionDescriptionTextClass}`}
+                  >
+                    {selectedCollectionDescriptionParagraphs.map((paragraph, index) => (
+                      <p key={index} className="whitespace-pre-line">{paragraph}</p>
+                    ))}
+                  </div>
                 </section>
               )}
               {filteredProducts.length > 0 ? (

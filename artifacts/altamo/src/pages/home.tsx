@@ -297,14 +297,14 @@ export default function Home() {
       </section>
 
       {/* ── FEATURED PRODUCTS ────────────────────────────────────────────── */}
-      <section className="container mx-auto px-4 py-[28.8px] md:py-[67.2px]">
+      <section className="container mx-auto px-4 py-10 md:py-[67.2px]">
         <FadeUp>
           <div className="mb-8">
             <h2 className="font-serif text-[30.6px] md:text-[40.8px]">Выбор куратора</h2>
           </div>
         </FadeUp>
 
-        <div className="flex snap-x snap-proximity flex-nowrap gap-3 overflow-x-auto overflow-y-hidden pb-4">
+        <div className="flex snap-x snap-proximity flex-nowrap gap-4 sm:gap-3 overflow-x-auto overflow-y-hidden pb-4">
           {featuredProducts.map((product, i) => (
             <motion.div
               key={product.id}
@@ -318,7 +318,7 @@ export default function Home() {
             </motion.div>
           ))}
         </div>
-        <div className="mt-3 flex justify-end">
+        <div className="mt-4 sm:mt-3 flex justify-end">
           <Link
             href="/catalog"
             className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] transition-opacity hover:opacity-60"
