@@ -11,9 +11,15 @@ type ProductCardProps = {
   product: Product;
   mobileCatalog?: boolean;
   featured?: boolean;
+  inHorizontalScroller?: boolean;
 };
 
-export function ProductCard({ product, mobileCatalog = false, featured = false }: ProductCardProps) {
+export function ProductCard({
+  product,
+  mobileCatalog = false,
+  featured = false,
+  inHorizontalScroller = false,
+}: ProductCardProps) {
   const { wishlist, toggleWishlist, addToCart } = useShop();
   const { soldOutIds } = useInventory();
   const [imageIndex, setImageIndex] = React.useState(0);
@@ -46,7 +52,7 @@ export function ProductCard({ product, mobileCatalog = false, featured = false }
       transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
     >
       <div
-        className={`relative overflow-hidden aspect-[3/4] ${mobileCatalog ? 'rounded-[5px] md:rounded-[8px]' : 'rounded-2xl'}`}
+        className={`relative overflow-hidden aspect-[3/4] ${mobileCatalog ? 'rounded-[10px] md:rounded-2xl' : 'rounded-2xl'}`}
         style={{
           backgroundColor: '#F3EEE5',
           outline: '1px solid rgba(80, 69, 50, 0.10)',
@@ -55,7 +61,7 @@ export function ProductCard({ product, mobileCatalog = false, featured = false }
         <Link
           href={`/product/${product.id}`}
           aria-label={`Открыть ${product.name}`}
-          className="absolute inset-0 z-0 block touch-pan-y"
+          className={`absolute inset-0 z-0 block ${inHorizontalScroller ? 'touch-auto' : 'touch-pan-y'}`}
           onPointerDown={event => {
             if (product.images.length < 2) return;
             imageSwipeStart.current = { x: event.clientX, y: event.clientY };

@@ -540,7 +540,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   return (
     <Layout>
       <div
-        className="catalog-surface flex-1 bg-[#F3ECE0]"
+        className="catalog-surface flex-1 bg-[#F3EEE5]"
         style={{
           '--foreground':         '31 24% 22%',   /* #504532 bolotny */
           '--muted-foreground':   '31 12% 46%',   /* muted warm brown */
@@ -609,7 +609,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                   </SheetTrigger>
                   <SheetContent
                     side="bottom"
-                    className="max-h-[85dvh] w-full overflow-y-auto rounded-t-2xl border-border bg-[#F3ECE0] p-5"
+                    className="max-h-[85dvh] w-full overflow-y-auto rounded-t-2xl border-border bg-[#F3EEE5] p-5"
                   >
                     <div className="mb-3 flex items-center justify-between gap-4 pr-8">
                       <SheetTitle className="font-serif text-2xl font-normal text-[#504532]">
@@ -722,8 +722,8 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
               )}
               {filteredProducts.length > 0 ? (
                 <div className={catalogView === 'large'
-                  ? 'grid grid-cols-1 gap-y-14'
-                  : 'grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4'}
+                  ? 'grid grid-cols-1 gap-y-[44.8px]'
+                  : 'grid grid-cols-2 gap-x-3 gap-y-[25.6px] sm:gap-x-6 sm:gap-y-8 lg:grid-cols-4'}
                 >
                   {filteredProducts.map((product, index) => (
                     <ProductCard

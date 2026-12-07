@@ -195,7 +195,7 @@ export default function Home() {
             <Link href="/catalog">
               <Button
                 variant="ghost"
-                className="h-12 min-h-12 gap-3 border-0 rounded-none bg-[#F3ECE0] px-8 text-xs uppercase tracking-[0.2em] text-[#504532] shadow-none hover:bg-[#E9E0D2] active:bg-[#E9E0D2]"
+                className="h-12 min-h-12 gap-3 border-0 rounded-none bg-[#F3ECE0] px-5 text-xs uppercase tracking-[0.2em] text-[#504532] shadow-none hover:bg-[#E9E0D2] active:bg-[#E9E0D2]"
               >
                 <span>Смотреть коллекцию</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.2} aria-hidden="true" />
@@ -297,38 +297,35 @@ export default function Home() {
       </section>
 
       {/* ── FEATURED PRODUCTS ────────────────────────────────────────────── */}
-      <section className="py-12 md:py-28 container mx-auto px-4">
+      <section className="container mx-auto px-4 py-[28.8px] md:py-[67.2px]">
         <FadeUp>
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
-            <div>
-              <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground/60 block mb-4">
-                Новые поступления
-              </span>
-              <h2 className="font-serif text-4xl md:text-5xl">Выбор куратора</h2>
-            </div>
-            <Link href="/catalog">
-              <Button
-                variant="outline"
-                className="rounded-none uppercase tracking-[0.2em] text-[10px] h-12 px-8 shrink-0"
-              >
-                Все поступления
-              </Button>
-            </Link>
+          <div className="mb-16">
+            <h2 className="font-serif text-[30.6px] md:text-[40.8px]">Выбор куратора</h2>
           </div>
         </FadeUp>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="flex snap-x snap-proximity flex-nowrap gap-3 overflow-x-auto overflow-y-hidden pb-4">
           {featuredProducts.map((product, i) => (
             <motion.div
               key={product.id}
+              className="w-[calc((100%-3rem)/2)] shrink-0 snap-start sm:w-[calc((100%-0.75rem)/2)] lg:w-[calc((100%-2.25rem)/4)]"
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.8, delay: i * 0.12, ease: [0.25, 0.1, 0.25, 1] }}
             >
-              <ProductCard product={product} />
+              <ProductCard product={product} inHorizontalScroller />
             </motion.div>
           ))}
+        </div>
+        <div className="mt-6 flex justify-end">
+          <Link
+            href="/catalog"
+            className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] transition-opacity hover:opacity-60"
+          >
+            <span>Все поступления</span>
+            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.2} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
