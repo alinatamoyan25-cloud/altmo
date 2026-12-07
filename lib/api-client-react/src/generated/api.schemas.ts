@@ -78,6 +78,51 @@ export interface ProductCopiesResponse {
   items: ProductCopy[];
 }
 
+export type ProductColor = typeof ProductColor[keyof typeof ProductColor];
+
+
+export const ProductColor = {
+  Белый: 'Белый',
+  Молочный: 'Молочный',
+  Прозрачный: 'Прозрачный',
+  Серебристый: 'Серебристый',
+  Коричневый: 'Коричневый',
+  Чёрный: 'Чёрный',
+  Золотой: 'Золотой',
+  Бронзовый: 'Бронзовый',
+  Голубой: 'Голубой',
+  Синий: 'Синий',
+  Зелёный: 'Зелёный',
+  Жёлтый: 'Жёлтый',
+  Оранжевый: 'Оранжевый',
+  Красный: 'Красный',
+  Розовый: 'Розовый',
+  Многоцветный: 'Многоцветный',
+} as const;
+
+export interface ProductFilterColors {
+  productId: string;
+  colors: ProductColor[];
+  updatedAt: string;
+}
+
+export interface ProductFilterColorsResponse {
+  items: ProductFilterColors[];
+}
+
+export interface OwnerProductFilterColorsUpdate {
+  /** @maxItems 16 */
+  colors: ProductColor[];
+}
+
+export interface OwnerProductFilterColorsResponse {
+  item: ProductFilterColors;
+}
+
+export interface OwnerProductFilterColorsResetResponse {
+  productId: string;
+}
+
 export interface OwnerProductCopyUpdate {
   /** @maxLength 20000 */
   shortDescription: string;
@@ -90,3 +135,4 @@ export interface OwnerProductCopyUpdate {
 export interface OwnerProductCopyResponse {
   item: ProductCopy;
 }
+

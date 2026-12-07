@@ -14,6 +14,8 @@ tags:
     description: Owner inventory and order management
   - name: product-copy
     description: Buyer-visible product description fields
+  - name: product-filter-colors
+    description: Product colors used for catalog filtering
 paths:
   /healthz:
     get:
@@ -87,6 +89,69 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ProductCopiesResponse"
+  /product-filter-colors:
+    get:
+      operationId: getProductFilterColors
+      tags: [product-filter-colors]
+      summary: List manual product filter color overrides
+      responses:
+        "200":
+          description: Saved filter colors for products
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductFilterColorsResponse"
+  /inventory/owner/product-filter-colors/{productId}:
+    put:
+      operationId: upsertOwnerProductFilterColors
+      tags: [inventory]
+      summary: Save manual product filter color overrides
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 80
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OwnerProductFilterColorsUpdate"
+      responses:
+        "200":
+          description: Saved filter colors
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OwnerProductFilterColorsResponse"
+        "400":
+          description: Invalid product or colors
+        "401":
+          description: Owner authentication required
+    delete:
+      operationId: resetOwnerProductFilterColors
+      tags: [inventory]
+      summary: Remove manual product filter color overrides
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 80
+      responses:
+        "200":
+          description: Manual filter colors removed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OwnerProductFilterColorsResetResponse"
+        "401":
+          description: Owner authentication required
   /inventory/owner/product-copy/{productId}:
     put:
       operationId: upsertOwnerProductCopy
@@ -236,6 +301,75 @@ components:
             $ref: "#/components/schemas/ProductCopy"
       required:
         - items
+    ProductFilterColors:
+      type: object
+      properties:
+        productId:
+          type: string
+        colors:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProductColor"
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - productId
+        - colors
+        - updatedAt
+    ProductFilterColorsResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProductFilterColors"
+      required:
+        - items
+    ProductColor:
+      type: string
+      enum:
+        - Белый
+        - Молочный
+        - Прозрачный
+        - Серебристый
+        - Коричневый
+        - Чёрный
+        - Золотой
+        - Бронзовый
+        - Голубой
+        - Синий
+        - Зелёный
+        - Жёлтый
+        - Оранжевый
+        - Красный
+        - Розовый
+        - Многоцветный
+    OwnerProductFilterColorsUpdate:
+      type: object
+      properties:
+        colors:
+          type: array
+          uniqueItems: true
+          maxItems: 16
+          items:
+            $ref: "#/components/schemas/ProductColor"
+      required:
+        - colors
+    OwnerProductFilterColorsResponse:
+      type: object
+      properties:
+        item:
+          $ref: "#/components/schemas/ProductFilterColors"
+      required:
+        - item
+    OwnerProductFilterColorsResetResponse:
+      type: object
+      properties:
+        productId:
+          type: string
+      required:
+        - productId
     OwnerProductCopyUpdate:
       type: object
       properties:

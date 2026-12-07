@@ -26,7 +26,11 @@ import type {
   OwnerOrdersResponse,
   OwnerProductCopyResponse,
   OwnerProductCopyUpdate,
-  ProductCopiesResponse
+  OwnerProductFilterColorsResetResponse,
+  OwnerProductFilterColorsResponse,
+  OwnerProductFilterColorsUpdate,
+  ProductCopiesResponse,
+  ProductFilterColorsResponse
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -359,6 +363,224 @@ export function useGetProductCopies<TData = Awaited<ReturnType<typeof getProduct
 
 
 
+export const getGetProductFilterColorsUrl = () => {
+
+
+
+
+  return `/api/product-filter-colors`
+}
+
+/**
+ * @summary List manual product filter color overrides
+ */
+export const getProductFilterColors = async ( options?: RequestInit): Promise<ProductFilterColorsResponse> => {
+
+  return customFetch<ProductFilterColorsResponse>(getGetProductFilterColorsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetProductFilterColorsQueryKey = () => {
+    return [
+    `/api/product-filter-colors`
+    ] as const;
+    }
+
+
+export const getGetProductFilterColorsQueryOptions = <TData = Awaited<ReturnType<typeof getProductFilterColors>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getProductFilterColors>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetProductFilterColorsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getProductFilterColors>>> = ({ signal }) => getProductFilterColors({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getProductFilterColors>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetProductFilterColorsQueryResult = NonNullable<Awaited<ReturnType<typeof getProductFilterColors>>>
+export type GetProductFilterColorsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List manual product filter color overrides
+ */
+
+export function useGetProductFilterColors<TData = Awaited<ReturnType<typeof getProductFilterColors>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getProductFilterColors>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetProductFilterColorsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getUpsertOwnerProductFilterColorsUrl = (productId: string,) => {
+
+
+
+
+  return `/api/inventory/owner/product-filter-colors/${productId}`
+}
+
+/**
+ * @summary Save manual product filter color overrides
+ */
+export const upsertOwnerProductFilterColors = async (productId: string,
+    ownerProductFilterColorsUpdate: OwnerProductFilterColorsUpdate, options?: RequestInit): Promise<OwnerProductFilterColorsResponse> => {
+
+  return customFetch<OwnerProductFilterColorsResponse>(getUpsertOwnerProductFilterColorsUrl(productId),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(ownerProductFilterColorsUpdate)
+  }
+);}
+
+
+
+
+export const getUpsertOwnerProductFilterColorsMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upsertOwnerProductFilterColors>>, TError,{productId: string;data: BodyType<OwnerProductFilterColorsUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof upsertOwnerProductFilterColors>>, TError,{productId: string;data: BodyType<OwnerProductFilterColorsUpdate>}, TContext> => {
+
+const mutationKey = ['upsertOwnerProductFilterColors'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof upsertOwnerProductFilterColors>>, {productId: string;data: BodyType<OwnerProductFilterColorsUpdate>}> = (props) => {
+          const {productId,data} = props ?? {};
+
+          return  upsertOwnerProductFilterColors(productId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpsertOwnerProductFilterColorsMutationResult = NonNullable<Awaited<ReturnType<typeof upsertOwnerProductFilterColors>>>
+    export type UpsertOwnerProductFilterColorsMutationBody = BodyType<OwnerProductFilterColorsUpdate>
+    export type UpsertOwnerProductFilterColorsMutationError = ErrorType<void>
+
+    /**
+ * @summary Save manual product filter color overrides
+ */
+export const useUpsertOwnerProductFilterColors = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upsertOwnerProductFilterColors>>, TError,{productId: string;data: BodyType<OwnerProductFilterColorsUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof upsertOwnerProductFilterColors>>,
+        TError,
+        {productId: string;data: BodyType<OwnerProductFilterColorsUpdate>},
+        TContext
+      > => {
+      return useMutation(getUpsertOwnerProductFilterColorsMutationOptions(options));
+    }
+
+export const getResetOwnerProductFilterColorsUrl = (productId: string,) => {
+
+
+
+
+  return `/api/inventory/owner/product-filter-colors/${productId}`
+}
+
+/**
+ * @summary Remove manual product filter color overrides
+ */
+export const resetOwnerProductFilterColors = async (productId: string, options?: RequestInit): Promise<OwnerProductFilterColorsResetResponse> => {
+
+  return customFetch<OwnerProductFilterColorsResetResponse>(getResetOwnerProductFilterColorsUrl(productId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+export const getResetOwnerProductFilterColorsMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resetOwnerProductFilterColors>>, TError,{productId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof resetOwnerProductFilterColors>>, TError,{productId: string}, TContext> => {
+
+const mutationKey = ['resetOwnerProductFilterColors'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof resetOwnerProductFilterColors>>, {productId: string}> = (props) => {
+          const {productId} = props ?? {};
+
+          return  resetOwnerProductFilterColors(productId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ResetOwnerProductFilterColorsMutationResult = NonNullable<Awaited<ReturnType<typeof resetOwnerProductFilterColors>>>
+
+    export type ResetOwnerProductFilterColorsMutationError = ErrorType<void>
+
+    /**
+ * @summary Remove manual product filter color overrides
+ */
+export const useResetOwnerProductFilterColors = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resetOwnerProductFilterColors>>, TError,{productId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof resetOwnerProductFilterColors>>,
+        TError,
+        {productId: string},
+        TContext
+      > => {
+      return useMutation(getResetOwnerProductFilterColorsMutationOptions(options));
+    }
+
 export const getUpsertOwnerProductCopyUrl = (productId: string,) => {
 
 
@@ -429,3 +651,4 @@ export const useUpsertOwnerProductCopy = <TError = ErrorType<void>,
       > => {
       return useMutation(getUpsertOwnerProductCopyMutationOptions(options));
     }
+

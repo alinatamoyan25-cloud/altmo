@@ -1,16 +1,19 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'wouter';
 import { Layout } from '@/components/layout';
 import { ProductCard } from '@/components/product-card';
-import { getProductColors, getProductMaterials, getProductSeries, publicProducts, type Product } from '@/data/products';
+import { getProductFilterColors, getProductMaterials, getProductSeries, publicProducts, type Product } from '@/data/products';
 import { collectionDescriptions } from '@/data/collections';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Grid2X2, Rows3, Search, X } from 'lucide-react';
-import { getMaterialFilterOptions } from '@/lib/material-filter';
+import { Grid2X2, Plus, Rows3, Search, X } from 'lucide-react';
+import { getCoatingFilterOptions, getMaterialFilterOptions, sortMaterialFilterOptions } from '@/lib/material-filter';
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { sortProductFilterColors } from '@/lib/product-color';
+import { useGetProductFilterColors } from '@workspace/api-client-react';
 
 type CatalogView = 'large' | 'compact';
 type CatalogCategory = {
@@ -23,26 +26,26 @@ type CatalogCategory = {
 
 const catalogCategories: CatalogCategory[] = [
   { slug: 'tea-coffee-pairs-trios', label: 'Чайные пары / Кофейные пары / Трио', subcategories: ['Чайные пары', 'Кофейные пары', 'Трио'] },
-  { slug: 'sets', label: 'Наборы', subcategories: ['Наборы'] },
   { slug: 'teapots', label: 'Чайники/ Кофейники', subcategories: ['Чайники', 'Кофейники'] },
+  { slug: 'sets', label: 'Наборы', subcategories: ['Наборы'] },
   { slug: 'sugar-bowls', label: 'Сахарницы', subcategories: ['Сахарницы'] },
-  { slug: 'salt-cellars', label: 'Солонки', subcategories: ['Солонки'] },
-  { slug: 'egg-cups', label: 'Пашотницы', subcategories: ['Пашотница'], productNameIncludes: ['пашотница'] },
   { slug: 'milk-jugs', label: 'Молочники', subcategories: ['Молочники', 'Кувшины'], productNameIncludes: ['молочник'] },
-  { slug: 'dishes', label: 'Блюда', subcategories: ['Блюда'] },
-  { slug: 'cake-stands', label: 'Тортницы', subcategories: ['Тортницы'] },
-  { slug: 'sauceboats', label: 'Соусники', subcategories: ['Соусники'] },
-  { slug: 'salad-bowls', label: 'Салатники', subcategories: ['Салатники'] },
   { slug: 'plates', label: 'Тарелки', subcategories: ['Тарелки'] },
-  { slug: 'rosettes', label: 'Розетки', subcategories: ['Розетки'] },
-  { slug: 'pials', label: 'Пиалы', subcategories: ['Пиалы'] },
+  { slug: 'dishes', label: 'Блюда', subcategories: ['Блюда'] },
+  { slug: 'salad-bowls', label: 'Салатники', subcategories: ['Салатники'] },
   { slug: 'soup-tureens', label: 'Супницы', subcategories: ['Супницы'] },
-  { slug: 'candlesticks', label: 'Подсвечники', subcategories: ['Подсвечники'] },
+  { slug: 'sauceboats', label: 'Соусники', subcategories: ['Соусники'] },
+  { slug: 'salt-cellars', label: 'Солонки', subcategories: ['Солонки'] },
   { slug: 'butter-dishes', label: 'Масленки', subcategories: ['Масленки'], productNameIncludes: ['для масла'] },
+  { slug: 'egg-cups', label: 'Пашотницы', subcategories: ['Пашотница'], productNameIncludes: ['пашотница'] },
+  { slug: 'pials', label: 'Пиалы', subcategories: ['Пиалы'] },
+  { slug: 'rosettes', label: 'Розетки', subcategories: ['Розетки'] },
   { slug: 'glassware', label: 'Бокалы / Стопки / Рюмки', subcategories: ['Бокалы', 'Стопки', 'Рюмки'] },
   { slug: 'cutlery', label: 'Приборы', subcategories: ['Приборы'] },
-  { slug: 'tiered-stands', label: 'Этажерки', subcategories: ['Этажерки'] },
+  { slug: 'cake-stands', label: 'Тортницы', subcategories: ['Тортницы'] },
   { slug: 'trays', label: 'Подносы', subcategories: ['Подносы'] },
+  { slug: 'tiered-stands', label: 'Этажерки', subcategories: ['Этажерки'] },
+  { slug: 'candlesticks', label: 'Подсвечники', subcategories: ['Подсвечники'] },
   { slug: 'vases', label: 'Вазы', subcategories: ['Вазы'] },
   { slug: 'decor', label: 'Декор', subcategories: ['Декор'], productCategories: ['Декор'] },
 ];
@@ -87,21 +90,39 @@ function getInitialCatalogView(): CatalogView {
 }
 
 export default function Catalog({ params }: { params?: { category?: string } }) {
+  const filterColorsQuery = useGetProductFilterColors();
+  const filterColorsByProductId = useMemo(
+    () => new Map((filterColorsQuery.data?.items ?? []).map(item => [item.productId, item.colors])),
+    [filterColorsQuery.data],
+  );
   const [, setLocation]                            = useLocation();
   const [search, setSearch]                       = useState('');
   const [isSearchOpen, setIsSearchOpen]           = useState(false);
+  const [isFiltersOpen, setIsFiltersOpen]         = useState(false);
+  const [quickCategoryOverride, setQuickCategoryOverride] = useState<'all' | 'dishes' | 'decor' | 'rarities' | null>(null);
   const [sort, setSort]                           = useState('newest');
   const [catalogView, setCatalogView]             = useState<CatalogView>(getInitialCatalogView);
   const categoryFilter                            = params?.category ? decodeURIComponent(params.category) : null;
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedBrands, setSelectedBrands]       = useState<string[]>([]);
   const [selectedCollections, setSelectedCollections] = useState<string[]>([]);
+  const [seriesSearch, setSeriesSearch]           = useState('');
   const [selectedMaterials, setSelectedMaterials] = useState<string[]>([]);
+  const [selectedCoatings, setSelectedCoatings]   = useState<string[]>([]);
   const [selectedColors, setSelectedColors]       = useState<string[]>([]);
   const [selectedCountries, setSelectedCountries] = useState<string[]>([]);
   const [minPrice, setMinPrice]                   = useState('');
   const [maxPrice, setMaxPrice]                   = useState('');
   const selectedCatalogCategory = catalogCategories.find(category => category.slug === categoryFilter);
+  const activeQuickCategory = selectedCategories.length > 0
+    ? null
+    : categoryFilter?.toLocaleLowerCase('ru-RU') === 'посуда'
+      ? 'dishes'
+      : categoryFilter === 'decor'
+        ? 'decor'
+        : categoryFilter
+          ? null
+          : quickCategoryOverride ?? 'all';
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -109,11 +130,20 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     if (b) setSelectedBrands([decodeURIComponent(b)]);
   }, []);
 
-  const allBrands    = [...new Set(publicProducts.map(p => p.brand))].filter(brand => Boolean(brand));
+  const allBrands    = [...new Set(publicProducts.map(p => p.brand))]
+    .filter(brand => Boolean(brand))
+    .sort((first, second) => first.localeCompare(second, 'ru-RU', { sensitivity: 'base' }));
   const allCollections = [...new Set(publicProducts.map(getProductSeries))]
-    .filter(Boolean);
-  const allMaterials = getMaterialFilterOptions(publicProducts.flatMap(getProductMaterials));
-  const allColors = [...new Set(publicProducts.flatMap(getProductColors))];
+    .filter(Boolean)
+    .sort((first, second) => first.localeCompare(second, 'ru-RU', { sensitivity: 'base' }));
+  const visibleCollections = allCollections.filter(collection =>
+    collection.toLocaleLowerCase('ru-RU').includes(seriesSearch.trim().toLocaleLowerCase('ru-RU')),
+  );
+  const allProductMaterials = publicProducts.flatMap(getProductMaterials);
+  const allMaterials = sortMaterialFilterOptions(getMaterialFilterOptions(allProductMaterials));
+  const allCoatings = getCoatingFilterOptions(allProductMaterials);
+  const filterColorsFor = (product: Product) => getProductFilterColors(product, filterColorsByProductId.get(product.id));
+  const allColors = sortProductFilterColors([...new Set(publicProducts.flatMap(filterColorsFor))]);
   const allCountries = [...new Set(publicProducts.map(p => p.country).filter(Boolean))];
   const selectedCollectionDescription = selectedCollections.length === 1
     ? collectionDescriptions[selectedCollections[0]]
@@ -125,6 +155,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     || selectedBrands.length
     || selectedCollections.length
     || selectedMaterials.length
+    || selectedCoatings.length
     || selectedColors.length
     || selectedCountries.length
     || minPrice
@@ -141,6 +172,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   }
 
   function toggleCategory(slug: string) {
+    setQuickCategoryOverride(null);
     if (categoryFilter) {
       if (categoryFilter === slug && selectedCategories.length === 0) {
         setLocation('/catalog');
@@ -149,6 +181,19 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
       setLocation('/catalog');
     }
     toggleFilter(slug, selectedCategories, setSelectedCategories);
+  }
+
+  function chooseQuickCategory(category: 'all' | 'dishes' | 'decor' | 'rarities') {
+    setSelectedCategories([]);
+    setQuickCategoryOverride(category === 'rarities' ? 'rarities' : null);
+
+    if (category === 'dishes') {
+      setLocation(`/catalog/${encodeURIComponent('Посуда')}`);
+    } else if (category === 'decor') {
+      setLocation('/catalog/decor');
+    } else {
+      setLocation('/catalog');
+    }
   }
 
   const filteredProducts = publicProducts.filter(p => {
@@ -167,8 +212,9 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     if (selectedBrands.length > 0 && !selectedBrands.includes(p.brand)) return false;
     if (selectedCollections.length > 0 && !selectedCollections.includes(getProductSeries(p))) return false;
     if (selectedMaterials.length > 0 && !selectedMaterials.some(material => getMaterialFilterOptions(getProductMaterials(p)).includes(material))) return false;
+    if (selectedCoatings.length > 0 && !selectedCoatings.some(coating => getCoatingFilterOptions(getProductMaterials(p)).includes(coating))) return false;
     if (selectedColors.length > 0) {
-      const productColors = getProductColors(p);
+      const productColors = filterColorsFor(p);
       if (!selectedColors.some(color => productColors.includes(color))) return false;
     }
     if (selectedCountries.length > 0 && !selectedCountries.includes(p.country)) return false;
@@ -229,6 +275,219 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     </select>
   );
 
+  const renderFilterControls = (idPrefix: string) => (
+    <Accordion type="multiple" className="w-full">
+      <AccordionItem value="category" className="border-border">
+        <AccordionTrigger className="font-serif text-lg hover:no-underline">Категории</AccordionTrigger>
+        <AccordionContent>
+          <div className="space-y-3 mt-2">
+            <div className="flex items-center space-x-3">
+              <Checkbox
+                id={`${idPrefix}-category-all`}
+                checked={selectedCategories.length === 0 && !categoryFilter}
+                onCheckedChange={() => {
+                  setSelectedCategories([]);
+                  setQuickCategoryOverride('all');
+                  setLocation('/catalog');
+                }}
+                className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+              />
+              <Label htmlFor={`${idPrefix}-category-all`} className="text-sm font-light cursor-pointer leading-none">
+                Все предметы
+              </Label>
+            </div>
+            {catalogCategories.map(category => (
+              <div key={category.slug} className="flex items-center space-x-3">
+                <Checkbox
+                  id={`${idPrefix}-category-${category.slug}`}
+                  checked={
+                    selectedCategories.includes(category.slug)
+                    || (categoryFilter === category.slug && selectedCategories.length === 0)
+                  }
+                  onCheckedChange={() => toggleCategory(category.slug)}
+                  className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+                />
+                <Label htmlFor={`${idPrefix}-category-${category.slug}`} className="text-sm font-light cursor-pointer leading-none">
+                  {category.label}
+                </Label>
+              </div>
+            ))}
+          </div>
+        </AccordionContent>
+      </AccordionItem>
+
+      <AccordionItem value="brand" className="border-border">
+        <AccordionTrigger className="font-serif text-lg hover:no-underline">Мануфактура</AccordionTrigger>
+        <AccordionContent>
+          <div className="space-y-3 mt-2">
+            {allBrands.map(brand => (
+              <div key={brand} className="flex items-center space-x-3">
+                <Checkbox
+                  id={`${idPrefix}-brand-${brand}`}
+                  checked={selectedBrands.includes(brand)}
+                  onCheckedChange={() => toggleFilter(brand, selectedBrands, setSelectedBrands)}
+                  className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+                />
+                <Label htmlFor={`${idPrefix}-brand-${brand}`} className="text-sm font-light cursor-pointer leading-none">
+                  {formatManufacturerName(brand)}
+                </Label>
+              </div>
+            ))}
+          </div>
+        </AccordionContent>
+      </AccordionItem>
+
+      <AccordionItem value="series" className="border-border">
+        <AccordionTrigger className="font-serif text-lg hover:no-underline">Серия</AccordionTrigger>
+        <AccordionContent>
+          <div className="space-y-3 mt-2">
+            <Input
+              type="search"
+              aria-label="Поиск по серии"
+              placeholder="Найти серию"
+              value={seriesSearch}
+              onChange={event => setSeriesSearch(event.target.value)}
+              className="h-9 rounded-lg border-border bg-transparent text-sm"
+            />
+            {visibleCollections.map(collection => (
+              <div key={collection} className="flex items-center space-x-3">
+                <Checkbox
+                  id={`${idPrefix}-series-${collection}`}
+                  checked={selectedCollections.includes(collection)}
+                  onCheckedChange={() => toggleFilter(collection, selectedCollections, setSelectedCollections)}
+                  className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+                />
+                <Label htmlFor={`${idPrefix}-series-${collection}`} className="text-sm font-light cursor-pointer leading-none">
+                  {collection}
+                </Label>
+              </div>
+            ))}
+            {visibleCollections.length === 0 && (
+              <p className="text-sm font-light text-muted-foreground">Серии не найдены</p>
+            )}
+          </div>
+        </AccordionContent>
+      </AccordionItem>
+
+      <AccordionItem value="material" className="border-border">
+        <AccordionTrigger className="font-serif text-lg hover:no-underline">Материал</AccordionTrigger>
+        <AccordionContent>
+          <div className="space-y-3 mt-2">
+            {allMaterials.map(material => (
+              <div key={material} className="flex items-center space-x-3">
+                <Checkbox
+                  id={`${idPrefix}-material-${material}`}
+                  checked={selectedMaterials.includes(material)}
+                  onCheckedChange={() => toggleFilter(material, selectedMaterials, setSelectedMaterials)}
+                  className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+                />
+                <Label htmlFor={`${idPrefix}-material-${material}`} className="text-sm font-light cursor-pointer leading-none">
+                  {material}
+                </Label>
+              </div>
+            ))}
+          </div>
+        </AccordionContent>
+      </AccordionItem>
+
+      <AccordionItem value="coating" className="border-border">
+        <AccordionTrigger className="font-serif text-lg hover:no-underline">Покрытие</AccordionTrigger>
+        <AccordionContent>
+          <div className="space-y-3 mt-2">
+            {allCoatings.map(coating => (
+              <div key={coating} className="flex items-center space-x-3">
+                <Checkbox
+                  id={`${idPrefix}-coating-${coating}`}
+                  checked={selectedCoatings.includes(coating)}
+                  onCheckedChange={() => toggleFilter(coating, selectedCoatings, setSelectedCoatings)}
+                  className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+                />
+                <Label htmlFor={`${idPrefix}-coating-${coating}`} className="text-sm font-light cursor-pointer leading-none">
+                  {coating}
+                </Label>
+              </div>
+            ))}
+          </div>
+        </AccordionContent>
+      </AccordionItem>
+
+      <AccordionItem value="more-filters" className="border-border">
+        <AccordionTrigger className="font-serif text-lg hover:no-underline">Еще фильтры</AccordionTrigger>
+        <AccordionContent>
+          <div className="space-y-6 mt-2">
+            <section>
+              <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-3">Цвет</h3>
+              <div className="space-y-3">
+                {allColors.map(color => (
+                  <div key={color} className="flex items-center space-x-3">
+                    <Checkbox
+                      id={`${idPrefix}-color-${color}`}
+                      checked={selectedColors.includes(color)}
+                      onCheckedChange={() => toggleFilter(color, selectedColors, setSelectedColors)}
+                      className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+                    />
+                    <Label htmlFor={`${idPrefix}-color-${color}`} className="text-sm font-light cursor-pointer leading-none">
+                      {color}
+                    </Label>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section>
+              <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-3">Страна</h3>
+              <div className="space-y-3">
+                {allCountries.map(country => (
+                  <div key={country} className="flex items-center space-x-3">
+                    <Checkbox
+                      id={`${idPrefix}-country-${country}`}
+                      checked={selectedCountries.includes(country)}
+                      onCheckedChange={() => toggleFilter(country, selectedCountries, setSelectedCountries)}
+                      className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+                    />
+                    <Label htmlFor={`${idPrefix}-country-${country}`} className="text-sm font-light cursor-pointer leading-none">
+                      {country}
+                    </Label>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section>
+              <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-3">Цена</h3>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-2">
+                  <Label htmlFor={`${idPrefix}-min-price`} className="text-xs font-light text-muted-foreground">От, ₽</Label>
+                  <Input
+                    id={`${idPrefix}-min-price`}
+                    type="number"
+                    min="0"
+                    inputMode="numeric"
+                    value={minPrice}
+                    onChange={event => setMinPrice(event.target.value)}
+                    className="h-10 rounded-xl border-border bg-transparent"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor={`${idPrefix}-max-price`} className="text-xs font-light text-muted-foreground">До, ₽</Label>
+                  <Input
+                    id={`${idPrefix}-max-price`}
+                    type="number"
+                    min="0"
+                    inputMode="numeric"
+                    value={maxPrice}
+                    onChange={event => setMaxPrice(event.target.value)}
+                    className="h-10 rounded-xl border-border bg-transparent"
+                  />
+                </div>
+              </div>
+            </section>
+          </div>
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+
   return (
     <Layout>
       <div
@@ -244,10 +503,10 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
           color: '#504532',
         } as React.CSSProperties}
       >
-        <div className="container mx-auto px-4 py-12">
+        <div className="container mx-auto px-4 py-5 md:py-12">
 
           {/* Header */}
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-4 mb-6 pb-4 border-b border-border md:flex md:justify-between md:items-end md:mb-12 md:gap-6 md:pb-6">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 mb-2 md:flex md:justify-between md:items-end md:mb-12 md:gap-6 md:pb-6 md:border-b md:border-border">
             <div className="col-span-2 row-start-1 flex min-w-0 items-center gap-3 md:col-span-1 md:block">
               <h1 className="min-w-0 font-serif text-[clamp(1.75rem,9vw,2.25rem)] md:text-5xl">
                 {selectedCategories.length === 1
@@ -262,13 +521,55 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
             </div>
 
             <div className="col-span-2 row-start-2 w-full md:hidden">
-              {hasActiveFilters && (
-                <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">
-                  {formatProductCount(filteredProducts.length)}
-                </p>
-              )}
-              <div className="flex items-center gap-2">
-                {renderSortSelect('h-10 min-w-0 flex-1 px-4 py-2 border border-border bg-transparent rounded-xl text-sm focus:outline-none focus:ring-1 focus:ring-primary uppercase tracking-widest text-xs')}
+              <nav className="grid grid-cols-4 items-center border-b border-border" aria-label="Быстрая навигация по каталогу">
+                {([
+                  ['all', 'Все'],
+                  ['dishes', 'Посуда'],
+                  ['decor', 'Декор'],
+                  ['rarities', 'Редкости'],
+                ] as const).map(([category, label]) => (
+                  <button
+                    key={category}
+                    type="button"
+                    aria-current={activeQuickCategory === category ? 'page' : undefined}
+                    onClick={() => chooseQuickCategory(category)}
+                    className={`relative flex h-10 items-center justify-center text-[13px] font-light transition-colors after:absolute after:inset-x-1/4 after:bottom-0 after:h-px after:bg-[#504532] after:transition-transform ${
+                      activeQuickCategory === category
+                        ? 'text-[#504532] after:scale-x-100'
+                        : 'text-[#504532]/75 after:scale-x-0'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </nav>
+
+              <div className="flex h-11 items-center gap-2 border-b border-border">
+                <Sheet open={isFiltersOpen} onOpenChange={setIsFiltersOpen}>
+                  <SheetTrigger asChild>
+                    <button
+                      type="button"
+                      className="inline-flex h-10 shrink-0 items-center gap-1 text-[13px] font-light text-[#504532]"
+                    >
+                      Фильтры
+                      <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </SheetTrigger>
+                  <SheetContent
+                    side="bottom"
+                    className="max-h-[85dvh] w-full overflow-y-auto rounded-t-2xl border-border bg-[#F3EEE5] p-5"
+                  >
+                    <SheetTitle className="mb-3 pr-8 font-serif text-2xl font-normal text-[#504532]">
+                      Фильтры
+                    </SheetTitle>
+                    {renderFilterControls('mobile')}
+                  </SheetContent>
+                </Sheet>
+
+                <div className="min-w-0 flex-1">
+                  {renderSortSelect('h-10 w-full min-w-0 border-0 bg-transparent px-1 text-center text-[11px] uppercase tracking-widest text-[#504532] focus:outline-none focus:ring-0')}
+                </div>
+
                 <button
                   type="button"
                   aria-label={isSearchOpen ? 'Закрыть поиск' : 'Открыть поиск'}
@@ -277,15 +578,12 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                     if (isSearchOpen) setSearch('');
                     setIsSearchOpen(open => !open);
                   }}
-                  className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                    isSearchOpen
-                      ? 'bg-[#504532]/10 text-[#504532]'
-                      : 'text-[#504532]/55 hover:bg-[#504532]/8 hover:text-[#504532]'
-                  }`}
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center text-[#504532]/80 transition-colors hover:text-[#504532]"
                 >
                   {isSearchOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
                 </button>
               </div>
+
               {isSearchOpen && (
                 <Input
                   autoFocus
@@ -298,8 +596,14 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                       setIsSearchOpen(false);
                     }
                   }}
-                  className="mt-3 w-full rounded-xl border-border bg-transparent h-10"
+                  className="mt-2 h-10 w-full rounded-xl border-border bg-transparent"
                 />
+              )}
+
+              {hasActiveFilters && (
+                <p className="mt-2 text-xs uppercase tracking-widest text-muted-foreground">
+                  {formatProductCount(filteredProducts.length)}
+                </p>
               )}
             </div>
 
@@ -324,176 +628,8 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
 
           {/* Sidebar + grid */}
           <div className="flex flex-col lg:flex-row gap-12">
-            <aside className="w-full lg:w-64 shrink-0">
-              <Accordion type="multiple" className="w-full">
-
-                <AccordionItem value="category" className="border-border">
-                  <AccordionTrigger className="font-serif text-lg hover:no-underline">Категории</AccordionTrigger>
-                  <AccordionContent>
-                    <div className="space-y-3 mt-2">
-                      <div className="flex items-center space-x-3">
-                        <Checkbox
-                          id="category-all"
-                          checked={selectedCategories.length === 0 && !categoryFilter}
-                          onCheckedChange={() => {
-                            setSelectedCategories([]);
-                            setLocation('/catalog');
-                          }}
-                          className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
-                        />
-                        <Label htmlFor="category-all" className="text-sm font-light cursor-pointer leading-none">
-                          Все предметы
-                        </Label>
-                      </div>
-                      {catalogCategories.map(category => (
-                        <div key={category.slug} className="flex items-center space-x-3">
-                          <Checkbox
-                            id={`category-${category.slug}`}
-                            checked={
-                              selectedCategories.includes(category.slug)
-                              || (categoryFilter === category.slug && selectedCategories.length === 0)
-                            }
-                            onCheckedChange={() => toggleCategory(category.slug)}
-                            className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
-                          />
-                          <Label htmlFor={`category-${category.slug}`} className="text-sm font-light cursor-pointer leading-none">
-                            {category.label}
-                          </Label>
-                        </div>
-                      ))}
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-
-                <AccordionItem value="brand" className="border-border">
-                  <AccordionTrigger className="font-serif text-lg hover:no-underline">Мануфактура</AccordionTrigger>
-                  <AccordionContent>
-                    <div className="space-y-3 mt-2">
-                      {allBrands.map(brand => (
-                        <div key={brand} className="flex items-center space-x-3">
-                          <Checkbox
-                            id={`brand-${brand}`}
-                            checked={selectedBrands.includes(brand)}
-                            onCheckedChange={() => toggleFilter(brand, selectedBrands, setSelectedBrands)}
-                            className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
-                          />
-                          <Label htmlFor={`brand-${brand}`} className="text-sm font-light cursor-pointer leading-none">{formatManufacturerName(brand)}</Label>
-                        </div>
-                      ))}
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-
-                <AccordionItem value="series" className="border-border">
-                  <AccordionTrigger className="font-serif text-lg hover:no-underline">Серия</AccordionTrigger>
-                  <AccordionContent>
-                    <div className="space-y-3 mt-2">
-                      {allCollections.map(collection => (
-                        <div key={collection} className="flex items-center space-x-3">
-                          <Checkbox
-                            id={`series-${collection}`}
-                            checked={selectedCollections.includes(collection)}
-                            onCheckedChange={() => toggleFilter(collection, selectedCollections, setSelectedCollections)}
-                            className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
-                          />
-                          <Label htmlFor={`series-${collection}`} className="text-sm font-light cursor-pointer leading-none">{collection}</Label>
-                        </div>
-                      ))}
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-
-                <AccordionItem value="material" className="border-border">
-                  <AccordionTrigger className="font-serif text-lg hover:no-underline">Материал</AccordionTrigger>
-                  <AccordionContent>
-                    <div className="space-y-3 mt-2">
-                      {allMaterials.map(mat => (
-                        <div key={mat} className="flex items-center space-x-3">
-                          <Checkbox
-                            id={`mat-${mat}`}
-                            checked={selectedMaterials.includes(mat)}
-                            onCheckedChange={() => toggleFilter(mat, selectedMaterials, setSelectedMaterials)}
-                            className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
-                          />
-                          <Label htmlFor={`mat-${mat}`} className="text-sm font-light cursor-pointer leading-none">{mat}</Label>
-                        </div>
-                      ))}
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-
-                <AccordionItem value="more-filters" className="border-border">
-                  <AccordionTrigger className="font-serif text-lg hover:no-underline">Еще фильтры</AccordionTrigger>
-                  <AccordionContent>
-                    <div className="space-y-6 mt-2">
-                      <section>
-                        <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-3">Цвет</h3>
-                        <div className="space-y-3">
-                          {allColors.map(color => (
-                            <div key={color} className="flex items-center space-x-3">
-                              <Checkbox
-                                id={`color-${color}`}
-                                checked={selectedColors.includes(color)}
-                                onCheckedChange={() => toggleFilter(color, selectedColors, setSelectedColors)}
-                                className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
-                              />
-                              <Label htmlFor={`color-${color}`} className="text-sm font-light cursor-pointer leading-none">{color}</Label>
-                            </div>
-                          ))}
-                        </div>
-                      </section>
-
-                      <section>
-                        <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-3">Страна</h3>
-                        <div className="space-y-3">
-                          {allCountries.map(country => (
-                            <div key={country} className="flex items-center space-x-3">
-                              <Checkbox
-                                id={`country-${country}`}
-                                checked={selectedCountries.includes(country)}
-                                onCheckedChange={() => toggleFilter(country, selectedCountries, setSelectedCountries)}
-                                className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
-                              />
-                              <Label htmlFor={`country-${country}`} className="text-sm font-light cursor-pointer leading-none">{country}</Label>
-                            </div>
-                          ))}
-                        </div>
-                      </section>
-
-                      <section>
-                        <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-3">Цена</h3>
-                        <div className="grid grid-cols-2 gap-3">
-                          <div className="space-y-2">
-                            <Label htmlFor="min-price" className="text-xs font-light text-muted-foreground">От, ₽</Label>
-                            <Input
-                              id="min-price"
-                              type="number"
-                              min="0"
-                              inputMode="numeric"
-                              value={minPrice}
-                              onChange={event => setMinPrice(event.target.value)}
-                              className="h-10 rounded-xl border-border bg-transparent"
-                            />
-                          </div>
-                          <div className="space-y-2">
-                            <Label htmlFor="max-price" className="text-xs font-light text-muted-foreground">До, ₽</Label>
-                            <Input
-                              id="max-price"
-                              type="number"
-                              min="0"
-                              inputMode="numeric"
-                              value={maxPrice}
-                              onChange={event => setMaxPrice(event.target.value)}
-                              className="h-10 rounded-xl border-border bg-transparent"
-                            />
-                          </div>
-                        </div>
-                      </section>
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-
-              </Accordion>
+            <aside className="hidden w-full shrink-0 md:block lg:w-64">
+              {renderFilterControls('desktop')}
             </aside>
 
             <div className="flex-1">
@@ -528,6 +664,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                       setSelectedBrands([]);
                       setSelectedCollections([]);
                       setSelectedMaterials([]);
+                      setSelectedCoatings([]);
                       setSelectedColors([]);
                       setSelectedCountries([]);
                       setMinPrice('');

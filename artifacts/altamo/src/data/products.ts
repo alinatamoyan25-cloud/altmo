@@ -1,4 +1,5 @@
 import darkFloralTeaSetPhoto from '@assets/IMG_9057_1795204633081_3x4.jpeg';
+import { productPhotoFilterColors } from "./product-photo-filter-colors";
 import darkFloralTeaPotPhoto from '@assets/IMG_9102_1795205280000_3x4.jpeg';
 import hutschenreutherBlueOnionTrioPrimaryPhoto from '@assets/IMG_9780_1795878050112.jpeg';
 import hutschenreutherBlueOnionTrioDetailPhoto from '@assets/IMG_9806_1795878050112.jpeg';
@@ -722,9 +723,23 @@ import brassTrayTr007PrimaryPhoto from '@assets/IMG_1498_1796603828487.jpeg';
 import brassTrayTr007LifestylePhoto from '@assets/IMG_1474_1796603828487.jpeg';
 import brassTrayTr007DetailPhoto from '@assets/IMG_1500_1796603828487.jpeg';
 import brassTrayTr007AdditionalPhoto from '@assets/IMG_1469_1796604039374.jpeg';
-import villeroyOldLuxembourgMilkJugPrimaryPhoto from '@assets/IMG_1469_1796604120665.jpeg';
-import villeroyOldLuxembourgMilkJugDetailPhoto from '@assets/IMG_1497_1796604120665.jpeg';
+import villeroyOldLuxembourgMilkJugPrimaryPhoto from '@assets/IMG_1497_1796605070290.jpeg';
+import villeroyOldLuxembourgMilkJugArrangementPhoto from '@assets/IMG_1469_1796604120665.jpeg';
 import villeroyOldLuxembourgMilkJugLifestylePhoto from '@assets/IMG_1495_1796604120665.jpeg';
+import villeroyOldLuxembourgCoffeePairPrimaryPhoto from '@assets/IMG_1491_1796604453889.jpeg';
+import villeroyOldLuxembourgCoffeePairLifestylePhoto from '@assets/IMG_1466_1796604453889.jpeg';
+import villeroyOldLuxembourgDeepPlatePrimaryPhoto from '@assets/IMG_1492_1796604679608.jpeg';
+import villeroyOldLuxembourgDeepPlateLifestylePhoto from '@assets/IMG_1489_1796604679608.jpeg';
+import villeroyOldLuxembourgDeepPlateDetailPhoto from '@assets/IMG_1475_1796604679608.jpeg';
+import villeroyOldLuxembourgMilkJug180PrimaryPhoto from '@assets/IMG_1481_1796605019451.jpeg';
+import villeroyOldLuxembourgMilkJug180DetailPhoto from '@assets/IMG_1473_1796605019451.jpeg';
+import villeroyOldLuxembourgMilkJug180LifestylePhoto from '@assets/IMG_1469_1796605019451.jpeg';
+import villeroyOldLuxembourgSnackPlate20PrimaryPhoto from '@assets/IMG_1489_1796605213694.jpeg';
+import villeroyOldLuxembourgSnackPlate20DetailPhoto from '@assets/IMG_1480_1796605213695.jpeg';
+import villeroyOldLuxembourgSnackPlate20AdditionalPhoto from '@assets/IMG_1465_1796605322257.jpeg';
+import villeroyOldLuxembourgSugarBowlPrimaryPhoto from '@assets/IMG_1504_1796605260401.png';
+import villeroyOldLuxembourgSugarBowlDetailPhoto from '@assets/IMG_1481_1796605260401.jpeg';
+import villeroyOldLuxembourgSugarBowlLifestylePhoto from '@assets/IMG_1469_1796605260401.jpeg';
 import royalCutleryVp010PrimaryPhoto from '@assets/IMG_1490_1796597505547.jpeg';
 import royalCutleryVp010OpenCasePhoto from '@assets/IMG_1467_1796597505547.jpeg';
 import royalCutleryVp010DetailPhoto from '@assets/IMG_1464_1796597505547.jpeg';
@@ -755,6 +770,8 @@ export type Product = {
   price: number | null;
   material: string | string[];
   color: string[];
+  /** Additional photo-derived colors used only by catalog filtering. */
+  filterColors?: string[];
   collection: string;
   country: string;
   description: string;
@@ -786,12 +803,26 @@ export function getProductColors(product: Product): string[] {
   return [...new Set(product.color.map(normalizeProductColor).filter(Boolean))];
 }
 
+export function getProductFilterColors(product: Product, manualOverride?: readonly string[]): string[] {
+  if (manualOverride !== undefined) {
+    return [...new Set(manualOverride.map(normalizeProductColor).filter(Boolean))];
+  }
+
+  const additionalColors = product.filterColors ?? productPhotoFilterColors[product.id] ?? [];
+  return [...new Set([
+    ...getProductColors(product),
+    ...additionalColors.map(normalizeProductColor).filter(Boolean),
+  ])];
+}
+
 export function getProductSeries(product: Product) {
-  if (product.series) return product.series;
+  if (product.series) return product.series.replace(/Maria[-\s]+Theresia/giu, 'Maria Theresia');
   const seriesSeparator = ' · ';
   const seriesIndex = product.name.lastIndexOf(seriesSeparator);
-  if (seriesIndex >= 0) return product.name.slice(seriesIndex + seriesSeparator.length);
-  return product.collection && product.collection !== 'Винтажная коллекция' ? product.collection : '';
+  if (seriesIndex >= 0) return product.name.slice(seriesIndex + seriesSeparator.length).replace(/Maria[-\s]+Theresia/giu, 'Maria Theresia');
+  return product.collection && product.collection !== 'Винтажная коллекция'
+    ? product.collection.replace(/Maria[-\s]+Theresia/giu, 'Maria Theresia')
+    : '';
 }
 
 export function getProductDisplayName(product: Product) {
@@ -2437,7 +2468,7 @@ const products: Product[] = [
   },
   {
     id: '97',
-    name: 'Кофейное трио · Maria-Theresia',
+    name: 'Кофейное трио · Maria Theresia',
     brand: 'Edelstein',
     article: 'ET-001',
     volume: '60 мл',
@@ -2447,7 +2478,7 @@ const products: Product[] = [
     price: null,
     material: 'Фарфор',
     color: ['Молочный'],
-    collection: 'Maria-Theresia',
+    collection: 'Maria Theresia',
     country: 'Германия',
     customMeasurements: [
       { label: 'Состав набора', value: 'Чашка, блюдце и десертная тарелка' },
@@ -2457,7 +2488,7 @@ const products: Product[] = [
       { label: 'Блюдце', value: 'Ø 11 см' },
       { label: 'Десертная тарелка', value: 'Ø 17 см' },
     ],
-    description: 'Кофейное трио Edelstein из серии Maria-Theresia.',
+    description: 'Кофейное трио Edelstein из серии Maria Theresia.',
     images: [
       edelsteinMariaTheresiaCoffeeTrioPrimaryPhoto,
       edelsteinMariaTheresiaCoffeeTrioDetailPhoto,
@@ -6929,23 +6960,23 @@ const products: Product[] = [
     images: [villeroyValeriaBowl13Photo],
   },
   {
-    id: '305',
-    name: 'Подсвечник',
+    id: '307',
+    name: 'Миниатюрная ваза',
     brand: 'VILLEROY & BOCH',
-    series: 'Valeria',
-    article: 'CH-002',
-    height: '11 см',
-    category: 'Посуда',
-    subcategory: 'Подсвечники',
-    price: 23714,
+    series: 'Fasan',
+    article: 'VZ-001',
+    height: '12 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 33280,
     material: 'Витрофарфор',
-    color: ['Белый', 'Красный'],
+    color: ['Красный', 'Молочный'],
     collection: '',
     country: 'Германия',
-    description: 'Фарфоровый подсвечник, которому найдётся место и на обеденном столе, и рядом с любимыми книгами.',
+    description: '',
     images: [
-      villeroyValeriaCandlestickCh002PrimaryPhoto,
-      villeroyValeriaCandlestickCh002DetailPhoto,
+      villeroyFasanMiniatureVasePrimaryPhoto,
+      villeroyFasanMiniatureVaseDetailPhoto,
     ],
   },
   {
@@ -6970,23 +7001,23 @@ const products: Product[] = [
     ],
   },
   {
-    id: '307',
-    name: 'Миниатюрная ваза',
+    id: '305',
+    name: 'Подсвечник',
     brand: 'VILLEROY & BOCH',
-    series: 'Fasan',
-    article: 'VZ-001',
-    height: '12 см',
-    category: 'Декор',
-    subcategory: 'Вазы',
-    price: 33280,
+    series: 'Valeria',
+    article: 'CH-002',
+    height: '11 см',
+    category: 'Посуда',
+    subcategory: 'Подсвечники',
+    price: 23714,
     material: 'Витрофарфор',
-    color: ['Красный', 'Молочный'],
+    color: ['Белый', 'Красный'],
     collection: '',
     country: 'Германия',
-    description: '',
+    description: 'Фарфоровый подсвечник, которому найдётся место и на обеденном столе, и рядом с любимыми книгами.',
     images: [
-      villeroyFasanMiniatureVasePrimaryPhoto,
-      villeroyFasanMiniatureVaseDetailPhoto,
+      villeroyValeriaCandlestickCh002PrimaryPhoto,
+      villeroyValeriaCandlestickCh002DetailPhoto,
     ],
   },
   {
@@ -7011,8 +7042,8 @@ const products: Product[] = [
   },
   {
     id: '309',
-    name: 'Подставки под бокалы',
-    brand: '',
+    name: 'Костеры в оригинальной коробке',
+    brand: 'Pimpernel',
     article: 'DEC-002',
     catalogHighlight: '6 предметов',
     category: 'Декор',
@@ -7021,8 +7052,9 @@ const products: Product[] = [
     material: ['ДВП', 'Ламинированное покрытие', 'Пробка'],
     color: ['Молочный', 'Многоцветный', 'Золотой'],
     collection: '',
-    country: 'Германия',
+    country: 'Великобритания',
     description: '',
+    itemDescription: 'Именно британская мануфактура Pimpernel в 1933 году создала первые костеры из древесноволокнистой плиты. Все шесть предметов нашего винтажного набора сохранились в оригинальной коробке и индивидуальной заводской плёнке, которая от времени стала настолько хрупкой, что рассыпается при прикосновении.',
     customMeasurements: [
       { label: 'Состав набора', value: '6 подставок в оригинальной коробке' },
     ],
@@ -7034,7 +7066,7 @@ const products: Product[] = [
   },
   {
     id: '310',
-    name: 'Шкатулка-таблетница',
+    name: 'Шкатулка - таблетница',
     brand: '',
     article: 'BX-015',
     height: '5 см',
@@ -7116,8 +7148,110 @@ const products: Product[] = [
     description: '',
     images: [
       villeroyOldLuxembourgMilkJugPrimaryPhoto,
-      villeroyOldLuxembourgMilkJugDetailPhoto,
+      villeroyOldLuxembourgMilkJugArrangementPhoto,
       villeroyOldLuxembourgMilkJugLifestylePhoto,
+    ],
+  },
+  {
+    id: '314',
+    name: 'Кофейная пара',
+    brand: 'VILLEROY & BOCH',
+    series: 'Old Luxembourg',
+    volume: '160 мл',
+    saucerDiameter: '14 см',
+    category: 'Посуда',
+    subcategory: 'Кофейные пары',
+    price: 18422,
+    material: 'Витрофарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyOldLuxembourgCoffeePairPrimaryPhoto,
+      villeroyOldLuxembourgCoffeePairLifestylePhoto,
+    ],
+  },
+  {
+    id: '315',
+    name: 'Глубокая тарелка',
+    brand: 'VILLEROY & BOCH',
+    series: 'Old Luxembourg',
+    length: '22 см',
+    width: '22 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 39967,
+    material: 'Витрофарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyOldLuxembourgDeepPlatePrimaryPhoto,
+      villeroyOldLuxembourgDeepPlateLifestylePhoto,
+      villeroyOldLuxembourgDeepPlateDetailPhoto,
+    ],
+  },
+  {
+    id: '316',
+    name: 'Молочник',
+    brand: 'VILLEROY & BOCH',
+    series: 'Old Luxembourg',
+    volume: '180 мл',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: 12670,
+    material: 'Витрофарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyOldLuxembourgMilkJug180PrimaryPhoto,
+      villeroyOldLuxembourgMilkJug180DetailPhoto,
+      villeroyOldLuxembourgMilkJug180LifestylePhoto,
+    ],
+  },
+  {
+    id: '317',
+    name: 'Закусочная тарелка',
+    brand: 'VILLEROY & BOCH',
+    series: 'Old Luxembourg',
+    diameter: '20 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 21790,
+    material: 'Витрофарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyOldLuxembourgSnackPlate20PrimaryPhoto,
+      villeroyOldLuxembourgSnackPlate20DetailPhoto,
+      villeroyOldLuxembourgSnackPlate20AdditionalPhoto,
+    ],
+  },
+  {
+    id: '318',
+    name: 'Сахарница',
+    brand: 'VILLEROY & BOCH',
+    series: 'Old Luxembourg',
+    volume: '210 мл',
+    height: '10 см',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: 24640,
+    material: 'Витрофарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    images: [
+      villeroyOldLuxembourgSugarBowlPrimaryPhoto,
+      villeroyOldLuxembourgSugarBowlDetailPhoto,
+      villeroyOldLuxembourgSugarBowlLifestylePhoto,
     ],
   },
 ];

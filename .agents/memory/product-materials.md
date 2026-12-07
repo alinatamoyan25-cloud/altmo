@@ -28,3 +28,11 @@ Keep “Витрофарфор” as the product's material characteristic, but 
 **Why:** The user asked for vitreous porcelain to remain in the ordinary porcelain category rather than creating a new category.
 
 **How to apply:** When adding or filtering products with material “Витрофарфор”, normalize it to “Фарфор” only in filter options and matching; preserve the full material name on the product card.
+
+## Finish filters
+
+Keep “Позолота” and “Посеребрение” out of the customer-facing material filter and offer them under a separate “Покрытие” filter. Group “Посеребрение 100” with “Посеребрение”.
+
+**Why:** The user clarified that gilding and silver plating are finishes, not materials.
+
+**How to apply:** Normalize the filter facets and matching separately; retain the existing full product-characteristic values unless the user asks to change them.

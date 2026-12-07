@@ -87,6 +87,62 @@ export const GetProductCopiesResponse = zod.object({
 
 
 /**
+ * @summary List manual product filter color overrides
+ */
+export const GetProductFilterColorsResponse = zod.object({
+  "items": zod.array(zod.object({
+  "productId": zod.string(),
+  "colors": zod.array(zod.enum(['Белый', 'Молочный', 'Прозрачный', 'Серебристый', 'Коричневый', 'Чёрный', 'Золотой', 'Бронзовый', 'Голубой', 'Синий', 'Зелёный', 'Жёлтый', 'Оранжевый', 'Красный', 'Розовый', 'Многоцветный'])),
+  "updatedAt": zod.coerce.date()
+}))
+})
+
+
+/**
+ * @summary Save manual product filter color overrides
+ */
+export const upsertOwnerProductFilterColorsPathProductIdMax = 80;
+
+
+
+export const UpsertOwnerProductFilterColorsParams = zod.object({
+  "productId": zod.coerce.string().min(1).max(upsertOwnerProductFilterColorsPathProductIdMax)
+})
+
+export const upsertOwnerProductFilterColorsBodyColorsMax = 16;
+
+
+
+export const UpsertOwnerProductFilterColorsBody = zod.object({
+  "colors": zod.array(zod.enum(['Белый', 'Молочный', 'Прозрачный', 'Серебристый', 'Коричневый', 'Чёрный', 'Золотой', 'Бронзовый', 'Голубой', 'Синий', 'Зелёный', 'Жёлтый', 'Оранжевый', 'Красный', 'Розовый', 'Многоцветный'])).max(upsertOwnerProductFilterColorsBodyColorsMax)
+})
+
+export const UpsertOwnerProductFilterColorsResponse = zod.object({
+  "item": zod.object({
+  "productId": zod.string(),
+  "colors": zod.array(zod.enum(['Белый', 'Молочный', 'Прозрачный', 'Серебристый', 'Коричневый', 'Чёрный', 'Золотой', 'Бронзовый', 'Голубой', 'Синий', 'Зелёный', 'Жёлтый', 'Оранжевый', 'Красный', 'Розовый', 'Многоцветный'])),
+  "updatedAt": zod.coerce.date()
+})
+})
+
+
+/**
+ * @summary Remove manual product filter color overrides
+ */
+export const resetOwnerProductFilterColorsPathProductIdMax = 80;
+
+
+
+export const ResetOwnerProductFilterColorsParams = zod.object({
+  "productId": zod.coerce.string().min(1).max(resetOwnerProductFilterColorsPathProductIdMax)
+})
+
+export const ResetOwnerProductFilterColorsResponse = zod.object({
+  "productId": zod.string()
+})
+
+
+/**
  * @summary Save product description fields
  */
 export const upsertOwnerProductCopyPathProductIdMax = 80;
@@ -120,3 +176,5 @@ export const UpsertOwnerProductCopyResponse = zod.object({
   "updatedAt": zod.coerce.date()
 })
 })
+
+
