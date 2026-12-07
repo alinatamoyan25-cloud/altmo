@@ -466,6 +466,27 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
         </AccordionContent>
       </AccordionItem>
 
+      <AccordionItem value="color" className="border-border">
+        <AccordionTrigger className="font-serif text-lg hover:no-underline">Цвет</AccordionTrigger>
+        <AccordionContent>
+          <div className="space-y-3 mt-2">
+            {allColors.map(color => (
+              <div key={color} className="flex items-center space-x-3">
+                <Checkbox
+                  id={`${idPrefix}-color-${color}`}
+                  checked={selectedColors.includes(color)}
+                  onCheckedChange={() => toggleFilter(color, selectedColors, setSelectedColors)}
+                  className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+                />
+                <Label htmlFor={`${idPrefix}-color-${color}`} className="text-sm font-light cursor-pointer leading-none">
+                  {color}
+                </Label>
+              </div>
+            ))}
+          </div>
+        </AccordionContent>
+      </AccordionItem>
+
       <AccordionItem value="material" className="border-border">
         <AccordionTrigger className="font-serif text-lg hover:no-underline">Материал</AccordionTrigger>
         <AccordionContent>
@@ -508,77 +529,55 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
         </AccordionContent>
       </AccordionItem>
 
-      <AccordionItem value="more-filters" className="border-border">
-        <AccordionTrigger className="font-serif text-lg hover:no-underline">Еще фильтры</AccordionTrigger>
+      <AccordionItem value="country" className="border-border">
+        <AccordionTrigger className="font-serif text-lg hover:no-underline">Страна</AccordionTrigger>
         <AccordionContent>
-          <div className="space-y-6 mt-2">
-            <section>
-              <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-3">Цвет</h3>
-              <div className="space-y-3">
-                {allColors.map(color => (
-                  <div key={color} className="flex items-center space-x-3">
-                    <Checkbox
-                      id={`${idPrefix}-color-${color}`}
-                      checked={selectedColors.includes(color)}
-                      onCheckedChange={() => toggleFilter(color, selectedColors, setSelectedColors)}
-                      className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
-                    />
-                    <Label htmlFor={`${idPrefix}-color-${color}`} className="text-sm font-light cursor-pointer leading-none">
-                      {color}
-                    </Label>
-                  </div>
-                ))}
+          <div className="space-y-3 mt-2">
+            {allCountries.map(country => (
+              <div key={country} className="flex items-center space-x-3">
+                <Checkbox
+                  id={`${idPrefix}-country-${country}`}
+                  checked={selectedCountries.includes(country)}
+                  onCheckedChange={() => toggleFilter(country, selectedCountries, setSelectedCountries)}
+                  className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+                />
+                <Label htmlFor={`${idPrefix}-country-${country}`} className="text-sm font-light cursor-pointer leading-none">
+                  {country}
+                </Label>
               </div>
-            </section>
+            ))}
+          </div>
+        </AccordionContent>
+      </AccordionItem>
 
-            <section>
-              <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-3">Страна</h3>
-              <div className="space-y-3">
-                {allCountries.map(country => (
-                  <div key={country} className="flex items-center space-x-3">
-                    <Checkbox
-                      id={`${idPrefix}-country-${country}`}
-                      checked={selectedCountries.includes(country)}
-                      onCheckedChange={() => toggleFilter(country, selectedCountries, setSelectedCountries)}
-                      className="rounded-md border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
-                    />
-                    <Label htmlFor={`${idPrefix}-country-${country}`} className="text-sm font-light cursor-pointer leading-none">
-                      {country}
-                    </Label>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-3">Цена</h3>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-2">
-                  <Label htmlFor={`${idPrefix}-min-price`} className="text-xs font-light text-muted-foreground">От, ₽</Label>
-                  <Input
-                    id={`${idPrefix}-min-price`}
-                    type="number"
-                    min="0"
-                    inputMode="numeric"
-                    value={minPrice}
-                    onChange={event => setMinPrice(event.target.value)}
-                    className="h-10 rounded-xl border-border bg-transparent"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor={`${idPrefix}-max-price`} className="text-xs font-light text-muted-foreground">До, ₽</Label>
-                  <Input
-                    id={`${idPrefix}-max-price`}
-                    type="number"
-                    min="0"
-                    inputMode="numeric"
-                    value={maxPrice}
-                    onChange={event => setMaxPrice(event.target.value)}
-                    className="h-10 rounded-xl border-border bg-transparent"
-                  />
-                </div>
-              </div>
-            </section>
+      <AccordionItem value="price" className="border-border">
+        <AccordionTrigger className="font-serif text-lg hover:no-underline">Цена</AccordionTrigger>
+        <AccordionContent>
+          <div className="mt-2 grid grid-cols-2 gap-3">
+            <div className="space-y-2">
+              <Label htmlFor={`${idPrefix}-min-price`} className="text-xs font-light text-muted-foreground">От, ₽</Label>
+              <Input
+                id={`${idPrefix}-min-price`}
+                type="number"
+                min="0"
+                inputMode="numeric"
+                value={minPrice}
+                onChange={event => setMinPrice(event.target.value)}
+                className="h-10 rounded-xl border-border bg-transparent"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor={`${idPrefix}-max-price`} className="text-xs font-light text-muted-foreground">До, ₽</Label>
+              <Input
+                id={`${idPrefix}-max-price`}
+                type="number"
+                min="0"
+                inputMode="numeric"
+                value={maxPrice}
+                onChange={event => setMaxPrice(event.target.value)}
+                className="h-10 rounded-xl border-border bg-transparent"
+              />
+            </div>
           </div>
         </AccordionContent>
       </AccordionItem>
@@ -657,23 +656,41 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                   </SheetTrigger>
                   <SheetContent
                     side="bottom"
-                    className="max-h-[85dvh] w-full overflow-y-auto rounded-t-2xl border-border bg-[#F3EEE5] p-5"
+                    className="flex h-[85dvh] max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-2xl border-border bg-[#F3EEE5] p-0"
                   >
-                    <div className="mb-3 flex items-center justify-between gap-4 pr-8">
-                      <SheetTitle className="font-serif text-2xl font-normal text-[#504532]">
-                        Фильтры
-                      </SheetTitle>
-                      {selectedFilterCount > 0 && (
-                        <button
-                          type="button"
-                          onClick={resetFilters}
-                          className="shrink-0 text-sm font-light text-[#504532] underline-offset-4 hover:underline"
-                        >
-                          Сбросить
-                        </button>
-                      )}
+                    <div className="shrink-0 px-5 pb-3 pt-5">
+                      <div className="mb-3 flex items-center justify-between gap-4 pr-8">
+                        <SheetTitle className="font-serif text-2xl font-normal text-[#504532]">
+                          Фильтры
+                        </SheetTitle>
+                        {selectedFilterCount > 0 && (
+                          <button
+                            type="button"
+                            onClick={resetFilters}
+                            className="shrink-0 text-sm font-light text-[#504532] underline-offset-4 hover:underline"
+                          >
+                            Сбросить
+                          </button>
+                        )}
+                      </div>
                     </div>
-                    {renderFilterControls('mobile')}
+                    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4">
+                      {renderFilterControls('mobile')}
+                    </div>
+                    <div
+                      className="shrink-0 border-t border-[#504532]/10 bg-[#F3EEE5] px-5 pt-3"
+                      style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 1rem)' }}
+                    >
+                      <button
+                        type="button"
+                        data-testid="button-show-filtered-products"
+                        onClick={() => setIsFiltersOpen(false)}
+                        className="h-12 w-full bg-[#111111] px-4 text-sm font-light text-[#F3EEE5] transition-colors hover:bg-[#242424] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#504532] focus-visible:ring-offset-2"
+                        aria-label={`Показать товары: ${formatProductCount(filteredProducts.length)}`}
+                      >
+                        Показать товары · {formatProductCount(filteredProducts.length)}
+                      </button>
+                    </div>
                   </SheetContent>
                 </Sheet>
 
