@@ -148,6 +148,13 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   const selectedCollectionDescription = selectedCollections.length === 1
     ? collectionDescriptions[selectedCollections[0]]
     : undefined;
+  const mobileCatalogTitle = selectedCollections.length === 1
+    ? selectedCollections[0]
+    : selectedBrands.length === 1
+      ? formatManufacturerName(selectedBrands[0])
+      : selectedMaterials.length === 1
+        ? selectedMaterials[0]
+        : 'Каталог';
   const hasActiveFilters = Boolean(
     categoryFilter
     || selectedCategories.length
@@ -546,13 +553,16 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 mb-2 md:flex md:justify-between md:items-end md:mb-12 md:gap-6 md:pb-6 md:border-b md:border-border">
             <div className="col-span-2 row-start-1 flex min-w-0 items-center gap-3 md:col-span-1 md:block">
               <h1 className="min-w-0 font-serif text-[clamp(1.75rem,9vw,2.25rem)] md:text-5xl">
-                {selectedCategories.length === 1
-                  ? catalogCategories.find(category => category.slug === selectedCategories[0])?.label
-                  : selectedCategories.length > 1
-                    ? 'Выбранные категории'
-                    : selectedCatalogCategory?.label ?? (categoryFilter ? categoryFilter.charAt(0).toUpperCase() + categoryFilter.slice(1) : 'Все предметы')}
+                <span className="md:hidden">{mobileCatalogTitle}</span>
+                <span className="hidden md:inline">
+                  {selectedCategories.length === 1
+                    ? catalogCategories.find(category => category.slug === selectedCategories[0])?.label
+                    : selectedCategories.length > 1
+                      ? 'Выбранные категории'
+                      : selectedCatalogCategory?.label ?? (categoryFilter ? categoryFilter.charAt(0).toUpperCase() + categoryFilter.slice(1) : 'Все предметы')}
+                </span>
               </h1>
-              <div className="shrink-0 md:hidden">
+              <div className="ml-auto shrink-0 md:hidden">
                 {renderCatalogViewToggle(true)}
               </div>
             </div>
@@ -637,7 +647,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                 />
               )}
 
-              {hasMobileAppliedFilters && (
+              {hasMobileAppliedFilters && selectedCollections.length !== 1 && (
                 <p className="mt-2 text-xs uppercase tracking-widest text-muted-foreground">
                   {formatProductCount(filteredProducts.length)}
                 </p>
@@ -672,7 +682,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
             <div className="flex-1">
               {selectedCollectionDescription && (
                 <section className="mb-10 max-w-3xl" aria-labelledby="collection-description-title">
-                  <h2 id="collection-description-title" className="font-serif text-3xl mb-3">
+                  <h2 id="collection-description-title" className="hidden font-serif text-3xl mb-3 md:block">
                     {selectedCollections[0]}
                   </h2>
                   <p className="text-sm leading-7 font-light text-muted-foreground">
@@ -689,6 +699,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                     <ProductCard
                       key={product.id}
                       product={product}
+                      mobileCatalog
                     />
                   ))}
                 </div>

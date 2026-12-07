@@ -462,3 +462,45 @@ mtime_ms = 1796313461590
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/1198e432-9e6f-4123-a7f3-4a27d302cf04/faf9d698-ed98-4454-be2b-cb4811a91e21"
 storage_version_token = "1796313488083490"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "Re-Up9bsOuQrFWdx5Do1q"
+uri = "file://mobile-catalog-no-filters.png"
+type = "image"
+title = "Каталог без фильтров"
+description = "Мобильный каталог ALTAMO: заголовок по умолчанию."
+logical_id = "bf436690-451b-44c4-850f-3b9ffd987b48"
+content_hash = "sha256:19191a98a21ea3066e755f77cbf288dd03f81fa2e94643915757c5645edfdd93"
+size = 264757
+mtime_ms = 1796617112013
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/bf436690-451b-44c4-850f-3b9ffd987b48/777e81d8-70a5-404a-a38e-6934ea7e7e2c"
+storage_version_token = "1796617342364846"
+content_type = "image/png"
+
+[[outputs]]
+id = "5uv0OZml_o7eO-pebvxrv"
+uri = "file://mobile-catalog-one-series.png"
+type = "image"
+title = "Каталог с одной серией"
+description = "Заголовок показывает Burgenland; описание серии сохранено, повторного названия и счётчика нет."
+logical_id = "36f6d603-e640-48db-95c9-97ada6eefaa1"
+content_hash = "sha256:c280f349fcd104085de37258a2a5aa3cea2510f4980caef6ccca2d3cfc4d567a"
+size = 171025
+mtime_ms = 1796617277373
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/36f6d603-e640-48db-95c9-97ada6eefaa1/c579459b-db12-4416-b036-f0a275fb524c"
+storage_version_token = "1796617344335087"
+content_type = "image/png"
+
+[[outputs]]
+id = "b7HipKJO43GOqYnuSCWWR"
+uri = "file://mobile-catalog-multiple-series.png"
+type = "image"
+title = "Каталог с несколькими сериями"
+description = "При выбранных Burgenland и Sanssouci заголовок возвращается к «Каталог», описание одной серии не подставляется."
+logical_id = "50ae9fe4-b971-4305-a1ba-f5b4ca97cd4b"
+content_hash = "sha256:cb53a5e05037a504cbed0cc49a3acd1273024d8438dcca9385da659c202f97a4"
+size = 253043
+mtime_ms = 1796617290621
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/50ae9fe4-b971-4305-a1ba-f5b4ca97cd4b/8befc4f9-2b58-4bf5-88af-9dfe6801356a"
+storage_version_token = "1796617345647172"
+content_type = "image/png"

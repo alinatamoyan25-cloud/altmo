@@ -9,9 +9,10 @@ import { getPrimaryProductMeasurement, getProductDisplayName, getProductSeries, 
 
 type ProductCardProps = {
   product: Product;
+  mobileCatalog?: boolean;
 };
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, mobileCatalog = false }: ProductCardProps) {
   const { wishlist, toggleWishlist, addToCart } = useShop();
   const { soldOutIds } = useInventory();
   const [imageIndex, setImageIndex] = React.useState(0);
@@ -44,7 +45,7 @@ export function ProductCard({ product }: ProductCardProps) {
       transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
     >
       <div
-        className="relative overflow-hidden rounded-2xl aspect-[3/4]"
+        className={`relative overflow-hidden aspect-[3/4] ${mobileCatalog ? 'rounded-[10px] md:rounded-2xl' : 'rounded-2xl'}`}
         style={{
           backgroundColor: '#F3EEE5',
           outline: '1px solid rgba(80, 69, 50, 0.10)',
