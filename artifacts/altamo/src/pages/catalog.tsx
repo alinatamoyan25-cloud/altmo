@@ -625,7 +625,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                   ['all', 'Все'],
                   ['dishes', 'Посуда'],
                   ['decor', 'Декор'],
-                  ['rarities', 'Редкости'],
+                  ['rarities', 'Раритеты'],
                 ] as const).map(([category, label]) => (
                   <button
                     key={category}

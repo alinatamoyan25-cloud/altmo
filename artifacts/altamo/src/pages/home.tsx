@@ -185,7 +185,7 @@ export default function Home() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8, duration: 1 }}
           >
-            Редкие предметы с историей для ценителей.
+            Европейский винтаж
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -195,9 +195,9 @@ export default function Home() {
             <Link href="/catalog">
               <Button
                 variant="ghost"
-                className="h-12 min-h-12 gap-3 border-0 rounded-none bg-[#F3ECE0] px-5 text-xs uppercase tracking-[0.2em] text-[#504532] shadow-none hover:bg-[#E9E0D2] active:bg-[#E9E0D2]"
+                className="h-10 min-h-10 gap-3 border-0 rounded-none bg-[#F3ECE0] px-4 text-xs tracking-[0.15em] text-[#504532] shadow-none hover:bg-[#E9E0D2] active:bg-[#E9E0D2]"
               >
-                <span>Смотреть коллекцию</span>
+                <span>К редкостям</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.2} aria-hidden="true" />
               </Button>
             </Link>
