@@ -299,7 +299,7 @@ export default function Home() {
       {/* ── FEATURED PRODUCTS ────────────────────────────────────────────── */}
       <section className="container mx-auto px-4 py-[28.8px] md:py-[67.2px]">
         <FadeUp>
-          <div className="mb-16">
+          <div className="mb-8">
             <h2 className="font-serif text-[30.6px] md:text-[40.8px]">Выбор куратора</h2>
           </div>
         </FadeUp>
@@ -308,17 +308,17 @@ export default function Home() {
           {featuredProducts.map((product, i) => (
             <motion.div
               key={product.id}
-              className="w-[calc((100%-3rem)/2)] shrink-0 snap-start sm:w-[calc((100%-0.75rem)/2)] lg:w-[calc((100%-2.25rem)/4)]"
+              className="w-[calc((100%-4rem)/2)] shrink-0 snap-start sm:w-[calc((100%-0.75rem)/2)] lg:w-[calc((100%-2.25rem)/4)]"
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
+              viewport={{ once: true, margin: '-60px 0px' }}
               transition={{ duration: 0.8, delay: i * 0.12, ease: [0.25, 0.1, 0.25, 1] }}
             >
               <ProductCard product={product} inHorizontalScroller />
             </motion.div>
           ))}
         </div>
-        <div className="mt-6 flex justify-end">
+        <div className="mt-3 flex justify-end">
           <Link
             href="/catalog"
             className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] transition-opacity hover:opacity-60"

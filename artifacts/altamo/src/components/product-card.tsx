@@ -48,11 +48,11 @@ export function ProductCard({
       className={`group flex flex-col gap-4 ${featured ? 'col-span-full' : ''}`}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
+      viewport={{ once: true, margin: inHorizontalScroller ? '-60px 0px' : '-60px' }}
       transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
     >
       <div
-        className={`relative overflow-hidden aspect-[3/4] ${mobileCatalog ? 'rounded-[10px] md:rounded-2xl' : 'rounded-2xl'}`}
+        className="relative overflow-hidden aspect-[3/4] rounded-2xl"
         style={{
           backgroundColor: '#F3EEE5',
           outline: '1px solid rgba(80, 69, 50, 0.10)',

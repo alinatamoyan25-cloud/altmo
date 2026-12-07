@@ -555,7 +555,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
         <div className="container mx-auto px-4 py-5 md:py-12">
 
           {/* Header */}
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 mb-2 md:flex md:justify-between md:items-end md:mb-12 md:gap-6 md:pb-6 md:border-b md:border-border">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 mb-[18px] md:flex md:justify-between md:items-end md:mb-12 md:gap-6 md:pb-6 md:border-b md:border-border">
             <div className="col-span-2 row-start-1 flex min-w-0 items-center gap-3 md:col-span-1 md:block">
               <h1 className="min-w-0 font-serif text-[clamp(1.75rem,9vw,2.25rem)] md:text-5xl">
                 <span className="md:hidden">{mobileCatalogTitle}</span>
@@ -585,7 +585,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                     type="button"
                     aria-current={activeQuickCategory === category ? 'page' : undefined}
                     onClick={() => chooseQuickCategory(category)}
-                    className={`relative flex h-10 items-center justify-center text-[13px] font-light transition-colors after:absolute after:inset-x-1/4 after:bottom-0 after:h-px after:bg-[#504532] after:transition-transform ${
+                    className={`relative flex h-11 items-center justify-center text-[13px] font-light transition-colors after:absolute after:inset-x-1/4 after:bottom-0 after:h-px after:bg-[#504532] after:transition-transform ${
                       activeQuickCategory === category
                         ? 'text-[#504532] after:scale-x-100'
                         : 'text-[#504532]/75 after:scale-x-0'
@@ -596,7 +596,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                 ))}
               </nav>
 
-              <div className="flex h-11 items-center gap-2 border-b border-border">
+              <div className="flex h-12 items-center gap-2 border-b border-border">
                 <Sheet open={isFiltersOpen} onOpenChange={setIsFiltersOpen}>
                   <SheetTrigger asChild>
                     <button
@@ -722,8 +722,8 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
               )}
               {filteredProducts.length > 0 ? (
                 <div className={catalogView === 'large'
-                  ? 'grid grid-cols-1 gap-y-[44.8px]'
-                  : 'grid grid-cols-2 gap-x-3 gap-y-[25.6px] sm:gap-x-6 sm:gap-y-8 lg:grid-cols-4'}
+                  ? 'grid grid-cols-1 gap-y-14'
+                  : 'grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4'}
                 >
                   {filteredProducts.map((product, index) => (
                     <ProductCard
