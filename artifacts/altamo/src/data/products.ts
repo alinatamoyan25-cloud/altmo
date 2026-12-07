@@ -722,6 +722,9 @@ import brassTrayTr007PrimaryPhoto from '@assets/IMG_1498_1796603828487.jpeg';
 import brassTrayTr007LifestylePhoto from '@assets/IMG_1474_1796603828487.jpeg';
 import brassTrayTr007DetailPhoto from '@assets/IMG_1500_1796603828487.jpeg';
 import brassTrayTr007AdditionalPhoto from '@assets/IMG_1469_1796604039374.jpeg';
+import villeroyOldLuxembourgMilkJugPrimaryPhoto from '@assets/IMG_1469_1796604120665.jpeg';
+import villeroyOldLuxembourgMilkJugDetailPhoto from '@assets/IMG_1497_1796604120665.jpeg';
+import villeroyOldLuxembourgMilkJugLifestylePhoto from '@assets/IMG_1495_1796604120665.jpeg';
 import royalCutleryVp010PrimaryPhoto from '@assets/IMG_1490_1796597505547.jpeg';
 import royalCutleryVp010OpenCasePhoto from '@assets/IMG_1467_1796597505547.jpeg';
 import royalCutleryVp010DetailPhoto from '@assets/IMG_1464_1796597505547.jpeg';
@@ -7095,6 +7098,26 @@ const products: Product[] = [
       brassTrayTr007LifestylePhoto,
       brassTrayTr007DetailPhoto,
       brassTrayTr007AdditionalPhoto,
+    ],
+  },
+  {
+    id: '313',
+    name: 'Молочник',
+    brand: 'VILLEROY & BOCH',
+    series: 'Old Luxembourg',
+    volume: '360 мл',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: 27349,
+    material: 'Витрофарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyOldLuxembourgMilkJugPrimaryPhoto,
+      villeroyOldLuxembourgMilkJugDetailPhoto,
+      villeroyOldLuxembourgMilkJugLifestylePhoto,
     ],
   },
 ];
