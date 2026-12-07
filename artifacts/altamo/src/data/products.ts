@@ -65,6 +65,9 @@ import villeroyBurgenlandRedTeaPairPrimaryPhoto from '@assets/IMG_1584_179663391
 import villeroyBurgenlandRedTeaPairLifestylePhoto from '@assets/IMG_1623_1796633917228.jpeg';
 import villeroyBurgenlandRedSaladBowlPrimaryPhoto from '@assets/IMG_1578_1796634077408.jpeg';
 import villeroyBurgenlandRedSaladBowlDetailPhoto from '@assets/IMG_1566_1796634077408.jpeg';
+import villeroyBurgenlandRedTeapotPrimaryPhoto from '@assets/IMG_1598_1796646753728.jpeg';
+import villeroyBurgenlandRedTeapotDetailPhoto from '@assets/IMG_1585_1796646753728.jpeg';
+import villeroyBurgenlandRedTeapotAdditionalPhoto from '@assets/IMG_1599_1796646753728.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -7349,6 +7352,27 @@ const products: Product[] = [
       villeroyBurgenlandRedSaladBowlDetailPhoto,
     ],
   },
+  {
+    id: '323',
+    name: 'Чайник · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'TK-001',
+    volume: '1.1 л',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: 28461,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedTeapotPrimaryPhoto,
+      villeroyBurgenlandRedTeapotDetailPhoto,
+      villeroyBurgenlandRedTeapotAdditionalPhoto,
+    ],
+  },
 ];
 
 const swapProductPositions = (firstProductId: string, secondProductId: string) => {
@@ -7381,6 +7405,9 @@ swapProductPositions('263', '265');
 swapProductPositions('275', '276');
 swapProductPositions('284', '285');
 reorderProductSlots(['290', '288', '291', '289']);
+swapProductPositions('317', '313');
+swapProductPositions('316', '313');
+swapProductPositions('314', '315');
 
 // Temporary estimates requested for items that had no usable price.
 const temporaryEstimatedPrices: Record<string, number> = {
