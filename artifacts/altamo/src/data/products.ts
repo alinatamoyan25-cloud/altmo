@@ -56,6 +56,11 @@ import jugPhoto from '@assets/1_IMG_9141_1795266587131.jpeg';
 import rectangularDishPhoto from '@assets/2_IMG_9111_1795266587131.jpeg';
 import roundDishPhoto from '@assets/5_IMG_9136_1795266587131.jpeg';
 import eggCupPhoto from '@assets/IMG_9143_1795266843307.jpeg';
+import villeroyBurgenlandRedPoachedEggCupPrimaryPhoto from '@assets/IMG_1614_1796633128584.jpeg';
+import villeroyBurgenlandRedPoachedEggCupDetailPhoto from '@assets/IMG_1627_1796633128584.jpeg';
+import villeroyBurgenlandRedTieredStandPrimaryPhoto from '@assets/IMG_1581_1796633271969.jpeg';
+import villeroyBurgenlandRedTieredStandSidePhoto from '@assets/IMG_1596_1796633271969.jpeg';
+import villeroyBurgenlandRedTieredStandDetailPhoto from '@assets/IMG_1610_1796633271969.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -7256,6 +7261,47 @@ const products: Product[] = [
       villeroyOldLuxembourgSugarBowlPrimaryPhoto,
       villeroyOldLuxembourgSugarBowlDetailPhoto,
       villeroyOldLuxembourgSugarBowlLifestylePhoto,
+    ],
+  },
+  {
+    id: '319',
+    name: 'Пашотница · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    height: '5 см',
+    category: 'Посуда',
+    subcategory: 'Пашотница',
+    price: 36232,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedPoachedEggCupPrimaryPhoto,
+      villeroyBurgenlandRedPoachedEggCupDetailPhoto,
+    ],
+  },
+  {
+    id: '320',
+    name: 'Этажерка · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    category: 'Посуда',
+    subcategory: 'Этажерки',
+    price: 30542,
+    material: ['Витрофарфор', 'Металл'],
+    color: ['Молочный', 'Красный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Диаметр ярусов', value: '16 / 21 / 25 см' },
+    ],
+    images: [
+      villeroyBurgenlandRedTieredStandPrimaryPhoto,
+      villeroyBurgenlandRedTieredStandSidePhoto,
+      villeroyBurgenlandRedTieredStandDetailPhoto,
     ],
   },
 ];
