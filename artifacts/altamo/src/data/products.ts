@@ -61,6 +61,10 @@ import villeroyBurgenlandRedPoachedEggCupDetailPhoto from '@assets/IMG_1627_1796
 import villeroyBurgenlandRedTieredStandPrimaryPhoto from '@assets/IMG_1581_1796633271969.jpeg';
 import villeroyBurgenlandRedTieredStandSidePhoto from '@assets/IMG_1596_1796633271969.jpeg';
 import villeroyBurgenlandRedTieredStandDetailPhoto from '@assets/IMG_1610_1796633271969.jpeg';
+import villeroyBurgenlandRedTeaPairPrimaryPhoto from '@assets/IMG_1584_1796633917228.jpeg';
+import villeroyBurgenlandRedTeaPairLifestylePhoto from '@assets/IMG_1623_1796633917228.jpeg';
+import villeroyBurgenlandRedSaladBowlPrimaryPhoto from '@assets/IMG_1578_1796634077408.jpeg';
+import villeroyBurgenlandRedSaladBowlDetailPhoto from '@assets/IMG_1566_1796634077408.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -7302,6 +7306,47 @@ const products: Product[] = [
       villeroyBurgenlandRedTieredStandPrimaryPhoto,
       villeroyBurgenlandRedTieredStandSidePhoto,
       villeroyBurgenlandRedTieredStandDetailPhoto,
+    ],
+  },
+  {
+    id: '321',
+    name: 'Чайная пара · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'TP-001',
+    volume: '250 мл',
+    saucerDiameter: '15 см',
+    category: 'Посуда',
+    subcategory: 'Чайные пары',
+    price: 32177,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedTeaPairPrimaryPhoto,
+      villeroyBurgenlandRedTeaPairLifestylePhoto,
+    ],
+  },
+  {
+    id: '322',
+    name: 'Салатник · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'SB-023',
+    diameter: '19 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: 49769,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedSaladBowlPrimaryPhoto,
+      villeroyBurgenlandRedSaladBowlDetailPhoto,
     ],
   },
 ];
