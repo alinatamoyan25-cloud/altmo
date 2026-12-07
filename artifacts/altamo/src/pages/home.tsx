@@ -5,6 +5,7 @@ import { ProductCard } from '@/components/product-card';
 import { publicProducts } from '@/data/products';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
+import { ArrowRight } from 'lucide-react';
 
 // Hero & atmospheric
 import heroImg from '@assets/IMG_7231_1786577335236.jpeg';
@@ -145,12 +146,17 @@ export default function Home() {
           >
             <source src="/hero2.mp4" type="video/mp4" />
           </video>
-          <div className="absolute inset-0 bg-black/30" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background: 'radial-gradient(ellipse at center, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.34) 56%, rgba(0, 0, 0, 0.30) 100%)',
+            }}
+          />
         </div>
 
-        {/* Liquid glass text card */}
+        {/* Hero text */}
         <motion.div
-          className="relative z-10 text-center px-8 py-12 md:px-16 md:py-16 max-w-3xl mx-4 glass"
+          className="relative z-10 text-center px-8 py-12 md:px-16 md:py-16 max-w-3xl mx-4"
           style={{ opacity: heroOpacity }}
           initial={{ opacity: 0, y: 30, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -174,7 +180,7 @@ export default function Home() {
             <em className="italic font-light whitespace-nowrap">пережившая время</em>
           </motion.h1>
           <motion.p
-            className="text-base md:text-lg text-white/80 mb-10 leading-[110%] text-center mx-auto max-w-sm md:max-w-md"
+            className="text-base md:text-lg text-white/80 mb-8 leading-[110%] text-center mx-auto max-w-sm md:max-w-md"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8, duration: 1 }}
@@ -188,9 +194,11 @@ export default function Home() {
           >
             <Link href="/catalog">
               <Button
-                className="h-13 px-10 text-xs uppercase tracking-[0.2em] rounded-none bg-white text-black hover:bg-white/90"
+                variant="ghost"
+                className="h-12 min-h-12 gap-3 border-0 rounded-none bg-[#F3ECE0] px-8 text-xs uppercase tracking-[0.2em] text-[#504532] shadow-none hover:bg-[#E9E0D2] active:bg-[#E9E0D2]"
               >
-                Смотреть коллекцию
+                <span>Смотреть коллекцию</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={1.2} aria-hidden="true" />
               </Button>
             </Link>
           </motion.div>

@@ -504,3 +504,17 @@ mtime_ms = 1796617290621
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/50ae9fe4-b971-4305-a1ba-f5b4ca97cd4b/8befc4f9-2b58-4bf5-88af-9dfe6801356a"
 storage_version_token = "1796617345647172"
 content_type = "image/png"
+
+[[outputs]]
+id = "rDua-k09DKkDCrDypSeq7"
+uri = "file://generated-artifacts/catalog-previews/catalog-no-filters.png"
+type = "image"
+title = "Каталог ALTAMO на телефоне"
+description = "Мобильное превью каталога после обновления элементов фильтрации."
+logical_id = "7557feb1-7948-4721-ae44-9cd9488690c5"
+content_hash = "sha256:19191a98a21ea3066e755f77cbf288dd03f81fa2e94643915757c5645edfdd93"
+size = 264757
+mtime_ms = 1796625295608
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/7557feb1-7948-4721-ae44-9cd9488690c5/b53d9e9a-4e6b-471d-88dc-889a499a9246"
+storage_version_token = "1796625525935516"
+content_type = "image/png"

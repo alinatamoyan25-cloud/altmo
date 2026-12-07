@@ -179,6 +179,17 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     || minPrice
     || maxPrice,
   );
+  const selectedFilterCount = (
+    (categoryFilter && selectedCategories.length === 0 ? 1 : 0)
+    + selectedCategories.length
+    + selectedBrands.length
+    + selectedCollections.length
+    + selectedMaterials.length
+    + selectedCoatings.length
+    + selectedColors.length
+    + selectedCountries.length
+    + (minPrice || maxPrice ? 1 : 0)
+  );
 
   function toggleFilter(val: string, state: string[], setState: (v: string[]) => void) {
     setState(state.includes(val) ? state.filter(v => v !== val) : [...state, val]);
@@ -210,6 +221,24 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     } else if (category === 'decor') {
       setLocation('/catalog/decor');
     } else {
+      setLocation('/catalog');
+    }
+  }
+
+  function resetFilters() {
+    setSelectedCategories([]);
+    setSelectedBrands([]);
+    setSelectedCollections([]);
+    setSeriesSearch('');
+    setSelectedMaterials([]);
+    setSelectedCoatings([]);
+    setSelectedColors([]);
+    setSelectedCountries([]);
+    setMinPrice('');
+    setMaxPrice('');
+    setQuickCategoryOverride(null);
+
+    if (categoryFilter || new URLSearchParams(window.location.search).has('brand')) {
       setLocation('/catalog');
     }
   }
@@ -249,7 +278,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     });
   }
 
-  const renderCatalogViewToggle = (compact = false) => (
+  const renderCatalogViewToggle = () => (
     <div className="flex items-center gap-2" role="group" aria-label="Вид каталога">
       <span className="text-[10px] uppercase tracking-widest text-muted-foreground hidden xl:inline">Вид</span>
       <button
@@ -257,52 +286,28 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
         aria-label="Показывать крупные карточки"
         aria-pressed={catalogView === 'large'}
         onClick={() => chooseCatalogView('large')}
-        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center transition-colors ${
-          compact
-            ? 'text-[#504532]'
-            : `rounded-xl border ${
-                catalogView === 'large'
-                  ? 'border-[#504532] bg-[#504532] text-[#F3EEE5]'
-                  : 'border-[#504532]/30 text-[#504532]/40 hover:text-[#504532]'
-              }`
-        }`}
+        className="inline-flex h-10 w-10 shrink-0 items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#504532]"
       >
-        <span className={compact
-          ? `inline-flex h-7 w-7 items-center justify-center rounded-lg border ${
-              catalogView === 'large'
-                ? 'border-[#504532] bg-[#504532] text-[#F3EEE5]'
-                : 'border-[#504532]/30 text-[#504532]/55'
-            }`
-          : 'contents'}
-        >
-          <Rows3 className="h-4 w-4" aria-hidden="true" />
-        </span>
+        <Rows3
+          className={`h-4 w-4 transition-colors ${
+            catalogView === 'large' ? 'text-[#504532]' : 'text-[#504532]/40 hover:text-[#504532]'
+          }`}
+          aria-hidden="true"
+        />
       </button>
       <button
         type="button"
         aria-label="Показывать компактную сетку"
         aria-pressed={catalogView === 'compact'}
         onClick={() => chooseCatalogView('compact')}
-        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center transition-colors ${
-          compact
-            ? 'text-[#504532]'
-            : `rounded-xl border ${
-                catalogView === 'compact'
-                  ? 'border-[#504532] bg-[#504532] text-[#F3EEE5]'
-                  : 'border-[#504532]/30 text-[#504532]/40 hover:text-[#504532]'
-              }`
-        }`}
+        className="inline-flex h-10 w-10 shrink-0 items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#504532]"
       >
-        <span className={compact
-          ? `inline-flex h-7 w-7 items-center justify-center rounded-lg border ${
-              catalogView === 'compact'
-                ? 'border-[#504532] bg-[#504532] text-[#F3EEE5]'
-                : 'border-[#504532]/30 text-[#504532]/55'
-            }`
-          : 'contents'}
-        >
-          <Grid2X2 className="h-4 w-4" aria-hidden="true" />
-        </span>
+        <Grid2X2
+          className={`h-4 w-4 transition-colors ${
+            catalogView === 'compact' ? 'text-[#504532]' : 'text-[#504532]/40 hover:text-[#504532]'
+          }`}
+          aria-hidden="true"
+        />
       </button>
     </div>
   );
@@ -535,7 +540,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   return (
     <Layout>
       <div
-        className="catalog-surface flex-1 bg-[#F3EEE5]"
+        className="catalog-surface flex-1 bg-[#F3ECE0]"
         style={{
           '--foreground':         '31 24% 22%',   /* #504532 bolotny */
           '--muted-foreground':   '31 12% 46%',   /* muted warm brown */
@@ -550,7 +555,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
         <div className="container mx-auto px-4 py-5 md:py-12">
 
           {/* Header */}
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 mb-2 md:flex md:justify-between md:items-end md:mb-12 md:gap-6 md:pb-6 md:border-b md:border-border">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 mb-2 md:flex md:justify-between md:items-end md:mb-12 md:gap-6 md:pb-6 md:border-b md:border-border">
             <div className="col-span-2 row-start-1 flex min-w-0 items-center gap-3 md:col-span-1 md:block">
               <h1 className="min-w-0 font-serif text-[clamp(1.75rem,9vw,2.25rem)] md:text-5xl">
                 <span className="md:hidden">{mobileCatalogTitle}</span>
@@ -563,7 +568,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                 </span>
               </h1>
               <div className="ml-auto shrink-0 md:hidden">
-                {renderCatalogViewToggle(true)}
+                {renderCatalogViewToggle()}
               </div>
             </div>
 
@@ -598,17 +603,28 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                       type="button"
                       className="inline-flex h-10 shrink-0 items-center gap-1 text-[13px] font-light text-[#504532]"
                     >
-                      Фильтры
-                      <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                      {selectedFilterCount > 0 ? `Фильтры (${selectedFilterCount})` : 'Фильтры'}
+                      {selectedFilterCount === 0 && <Plus className="h-3.5 w-3.5" aria-hidden="true" />}
                     </button>
                   </SheetTrigger>
                   <SheetContent
                     side="bottom"
-                    className="max-h-[85dvh] w-full overflow-y-auto rounded-t-2xl border-border bg-[#F3EEE5] p-5"
+                    className="max-h-[85dvh] w-full overflow-y-auto rounded-t-2xl border-border bg-[#F3ECE0] p-5"
                   >
-                    <SheetTitle className="mb-3 pr-8 font-serif text-2xl font-normal text-[#504532]">
-                      Фильтры
-                    </SheetTitle>
+                    <div className="mb-3 flex items-center justify-between gap-4 pr-8">
+                      <SheetTitle className="font-serif text-2xl font-normal text-[#504532]">
+                        Фильтры
+                      </SheetTitle>
+                      {selectedFilterCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={resetFilters}
+                          className="shrink-0 text-sm font-light text-[#504532] underline-offset-4 hover:underline"
+                        >
+                          Сбросить
+                        </button>
+                      )}
+                    </div>
                     {renderFilterControls('mobile')}
                   </SheetContent>
                 </Sheet>
@@ -676,6 +692,20 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
           {/* Sidebar + grid */}
           <div className="flex flex-col lg:flex-row gap-12">
             <aside className="hidden w-full shrink-0 md:block lg:w-64">
+              <div className="mb-4 flex items-center justify-between gap-3 border-b border-border pb-3">
+                <h2 className="font-serif text-xl font-normal">
+                  {selectedFilterCount > 0 ? `Фильтры (${selectedFilterCount})` : 'Фильтры'}
+                </h2>
+                {selectedFilterCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="shrink-0 text-sm font-light text-muted-foreground underline-offset-4 hover:underline"
+                  >
+                    Сбросить
+                  </button>
+                )}
+              </div>
               {renderFilterControls('desktop')}
             </aside>
 
@@ -695,11 +725,16 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                   ? 'grid grid-cols-1 gap-y-14'
                   : 'grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4'}
                 >
-                  {filteredProducts.map((product) => (
+                  {filteredProducts.map((product, index) => (
                     <ProductCard
                       key={product.id}
                       product={product}
                       mobileCatalog
+                      featured={
+                        activeQuickCategory === 'rarities'
+                        && catalogView === 'compact'
+                        && (index + 1) % 5 === 0
+                      }
                     />
                   ))}
                 </div>
@@ -709,14 +744,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                   <Button variant="outline" className="rounded-xl uppercase tracking-widest text-xs h-12 px-8 bg-transparent"
                     onClick={() => {
                       setSearch('');
-                      setSelectedBrands([]);
-                      setSelectedCollections([]);
-                      setSelectedMaterials([]);
-                      setSelectedCoatings([]);
-                      setSelectedColors([]);
-                      setSelectedCountries([]);
-                      setMinPrice('');
-                      setMaxPrice('');
+                      resetFilters();
                     }}>
                     Сбросить фильтры
                   </Button>
