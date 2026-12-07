@@ -718,6 +718,10 @@ import coasterSetDec002StackPhoto from '@assets/IMG_1476_1796595564265.jpeg';
 import trinketPillboxBx015PrimaryPhoto from '@assets/IMG_1479_1796596125725.jpeg';
 import trinketPillboxBx015OpenPhoto from '@assets/IMG_1493_1796596125725.jpeg';
 import trinketPillboxBx015OverheadPhoto from '@assets/IMG_1468_1796596125725.jpeg';
+import brassTrayTr007PrimaryPhoto from '@assets/IMG_1498_1796603828487.jpeg';
+import brassTrayTr007LifestylePhoto from '@assets/IMG_1474_1796603828487.jpeg';
+import brassTrayTr007DetailPhoto from '@assets/IMG_1500_1796603828487.jpeg';
+import brassTrayTr007AdditionalPhoto from '@assets/IMG_1469_1796604039374.jpeg';
 import royalCutleryVp010PrimaryPhoto from '@assets/IMG_1490_1796597505547.jpeg';
 import royalCutleryVp010OpenCasePhoto from '@assets/IMG_1467_1796597505547.jpeg';
 import royalCutleryVp010DetailPhoto from '@assets/IMG_1464_1796597505547.jpeg';
@@ -7070,6 +7074,27 @@ const products: Product[] = [
       royalCutleryVp010OpenCasePhoto,
       royalCutleryVp010DetailPhoto,
       royalCutleryVp010CasePhoto,
+    ],
+  },
+  {
+    id: '312',
+    name: 'Поднос',
+    brand: '',
+    article: 'TR-007',
+    diameter: '21 см',
+    category: 'Посуда',
+    subcategory: 'Подносы',
+    price: 21863,
+    material: 'Латунь',
+    color: ['Золотой'],
+    collection: '',
+    country: '',
+    description: '',
+    images: [
+      brassTrayTr007PrimaryPhoto,
+      brassTrayTr007LifestylePhoto,
+      brassTrayTr007DetailPhoto,
+      brassTrayTr007AdditionalPhoto,
     ],
   },
 ];
