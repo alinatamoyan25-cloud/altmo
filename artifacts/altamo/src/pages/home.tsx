@@ -299,8 +299,8 @@ export default function Home() {
       {/* ── FEATURED PRODUCTS ────────────────────────────────────────────── */}
       <section className="container mx-auto px-4 py-10 md:py-[67.2px]">
         <FadeUp>
-          <div className="mb-8">
-            <h2 className="font-serif text-[30.6px] md:text-[40.8px]">Выбор куратора</h2>
+          <div className="mb-[25.6px] text-center md:mb-8 md:text-left">
+            <h2 className="font-serif text-[27.5px] md:text-[40.8px]">Выбор куратора</h2>
           </div>
         </FadeUp>
 
@@ -308,23 +308,25 @@ export default function Home() {
           {featuredProducts.map((product, i) => (
             <motion.div
               key={product.id}
-              className="w-[calc((100%-4rem)/2)] shrink-0 snap-start sm:w-[calc((100%-0.75rem)/2)] lg:w-[calc((100%-2.25rem)/4)]"
+              className="w-[calc((100%-1rem)/2)] shrink-0 snap-start sm:w-[calc((100%-0.75rem)/2)] lg:w-[calc((100%-2.25rem)/4)]"
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px 0px' }}
               transition={{ duration: 0.8, delay: i * 0.12, ease: [0.25, 0.1, 0.25, 1] }}
             >
-              <ProductCard product={product} inHorizontalScroller />
+              <ProductCard product={product} inHorizontalScroller mobileEditorial />
             </motion.div>
           ))}
         </div>
-        <div className="mt-4 sm:mt-3 flex justify-end">
+        <div className="mt-4 sm:mt-3 flex justify-center md:justify-end">
           <Link
             href="/catalog"
-            className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] transition-opacity hover:opacity-60"
+            className="inline-flex items-center transition-opacity hover:opacity-60"
           >
-            <span>Все поступления</span>
-            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.2} aria-hidden="true" />
+            <span className="font-serif text-lg normal-case tracking-normal underline decoration-[0.5px] underline-offset-4 md:font-[inherit] md:text-[10px] md:uppercase md:tracking-[0.2em] md:no-underline">
+              Все поступления
+            </span>
+            <ArrowRight className="hidden h-3.5 w-3.5 md:block" strokeWidth={1.2} aria-hidden="true" />
           </Link>
         </div>
       </section>

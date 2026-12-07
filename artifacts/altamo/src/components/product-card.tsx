@@ -12,6 +12,7 @@ type ProductCardProps = {
   mobileCatalog?: boolean;
   featured?: boolean;
   inHorizontalScroller?: boolean;
+  mobileEditorial?: boolean;
 };
 
 export function ProductCard({
@@ -19,6 +20,7 @@ export function ProductCard({
   mobileCatalog = false,
   featured = false,
   inHorizontalScroller = false,
+  mobileEditorial = false,
 }: ProductCardProps) {
   const { wishlist, toggleWishlist, addToCart } = useShop();
   const { soldOutIds } = useInventory();
@@ -172,7 +174,7 @@ export function ProductCard({
         </div>
       </div>
 
-      <div className="flex flex-col gap-1 px-1">
+      <div className={`flex flex-col ${mobileEditorial ? 'gap-0.5 md:gap-1' : 'gap-1'} px-1`}>
         {cardBrand && (
           <span className="text-[10px] uppercase tracking-[0.08em] opacity-70">
             {cardBrand}
@@ -186,12 +188,12 @@ export function ProductCard({
             {cardName}
           </h3>
           {primaryMeasurement && (
-            <span className="mt-1 block text-[10px] normal-case tracking-[0.08em] opacity-70">
+            <span className={`mt-1 ${mobileEditorial ? 'hidden md:block' : 'block'} text-[10px] normal-case tracking-[0.08em] opacity-70`}>
               {primaryMeasurement}
             </span>
           )}
         </Link>
-        <span className="text-sm font-medium mt-1 tracking-wide opacity-90">
+        <span className={`text-sm font-medium mt-1 tracking-wide opacity-90 ${mobileEditorial ? 'hidden md:block' : ''}`}>
           {priceLabel}
         </span>
       </div>
