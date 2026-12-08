@@ -181,6 +181,9 @@ import rosenthalBlueMilkJugContextPhoto from '@assets/IMG_1841_1796738906674.jpe
 import rosenthalBlueMilkJugAdditionalPhoto from '@assets/IMG_1328_1796738906674.jpeg';
 import rosenthalBlueDeepPastryPlatePrimaryPhoto from '@assets/IMG_1805_1796739034693.jpeg';
 import rosenthalBlueDeepPastryPlateDetailPhoto from '@assets/IMG_1337_1796739034693.jpeg';
+import rosenthalBlueSugarBowlPrimaryPhoto from '@assets/IMG_1811_1796739171607.jpeg';
+import rosenthalBlueSugarBowlDetailPhoto from '@assets/IMG_1795_1796739171607.jpeg';
+import rosenthalBlueSugarBowlContextPhoto from '@assets/IMG_1841_1796739171607.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -8384,6 +8387,26 @@ const products: Product[] = [
     images: [
       rosenthalBlueDeepPastryPlatePrimaryPhoto,
       rosenthalBlueDeepPastryPlateDetailPhoto,
+    ],
+  },
+  {
+    id: '367',
+    name: 'Сахарница',
+    brand: 'Rosenthal',
+    volume: '350 мл',
+    height: '11 см',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: 5500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    images: [
+      rosenthalBlueSugarBowlPrimaryPhoto,
+      rosenthalBlueSugarBowlDetailPhoto,
+      rosenthalBlueSugarBowlContextPhoto,
     ],
   },
 ];
