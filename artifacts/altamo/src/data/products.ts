@@ -71,6 +71,9 @@ import villeroyBurgenlandRedTeapotAdditionalPhoto from '@assets/IMG_1599_1796646
 import villeroyBurgenlandRedSauceboatPrimaryPhoto from '@assets/IMG_1613_1796714828010.jpeg';
 import villeroyBurgenlandRedSauceboatDetailPhoto from '@assets/IMG_1625_1796714828010.jpeg';
 import villeroyBurgenlandRedSauceboatAdditionalPhoto from '@assets/IMG_1626_1796714828010.jpeg';
+import villeroyBurgenlandRedSaltCellarsPrimaryPhoto from '@assets/IMG_1603_1796715182876.jpeg';
+import villeroyBurgenlandRedSaltCellarsDetailPhoto from '@assets/IMG_1590_1796715182876.jpeg';
+import villeroyBurgenlandRedSaltCellarsAdditionalPhoto from '@assets/IMG_1616_1796715279114.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -7395,6 +7398,26 @@ const products: Product[] = [
       villeroyBurgenlandRedSauceboatPrimaryPhoto,
       villeroyBurgenlandRedSauceboatDetailPhoto,
       villeroyBurgenlandRedSauceboatAdditionalPhoto,
+    ],
+  },
+  {
+    id: '325',
+    name: 'Солонки · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    height: '9 см',
+    category: 'Посуда',
+    subcategory: 'Солонки',
+    price: 41673,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedSaltCellarsPrimaryPhoto,
+      villeroyBurgenlandRedSaltCellarsDetailPhoto,
+      villeroyBurgenlandRedSaltCellarsAdditionalPhoto,
     ],
   },
 ];
