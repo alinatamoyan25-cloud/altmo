@@ -173,6 +173,14 @@ import rosenthalBlueTeaPotDetailPhoto from '@assets/IMG_1846_1796738242721.jpeg'
 import rosenthalBlueTeaPotSidePhoto from '@assets/IMG_1801_1796738242721.jpeg';
 import rosenthalBlueTeaWarmerPrimaryPhoto from '@assets/IMG_1359_1796738482489.jpeg';
 import rosenthalBlueTeaWarmerContextPhoto from '@assets/IMG_1846_1796738482489.jpeg';
+import rosenthalBlueRosettePrimaryPhoto from '@assets/IMG_1339_1796738838236.jpeg';
+import rosenthalBlueRosetteDetailPhoto from '@assets/IMG_1347_1796738838236.jpeg';
+import rosenthalBlueRosetteContextPhoto from '@assets/IMG_1841_1796738838236.jpeg';
+import rosenthalBlueMilkJugPrimaryPhoto from '@assets/IMG_1820_1796738906674.jpeg';
+import rosenthalBlueMilkJugContextPhoto from '@assets/IMG_1841_1796738906674.jpeg';
+import rosenthalBlueMilkJugAdditionalPhoto from '@assets/IMG_1328_1796738906674.jpeg';
+import rosenthalBlueDeepPastryPlatePrimaryPhoto from '@assets/IMG_1805_1796739034693.jpeg';
+import rosenthalBlueDeepPastryPlateDetailPhoto from '@assets/IMG_1337_1796739034693.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -8319,6 +8327,63 @@ const products: Product[] = [
     images: [
       rosenthalBlueTeaWarmerPrimaryPhoto,
       rosenthalBlueTeaWarmerContextPhoto,
+    ],
+  },
+  {
+    id: '364',
+    name: 'Розетка',
+    brand: 'Rosenthal',
+    diameter: '10 см',
+    category: 'Посуда',
+    subcategory: 'Розетки',
+    price: 3000,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровая розетка Rosenthal.',
+    images: [
+      rosenthalBlueRosettePrimaryPhoto,
+      rosenthalBlueRosetteDetailPhoto,
+      rosenthalBlueRosetteContextPhoto,
+    ],
+  },
+  {
+    id: '365',
+    name: 'Молочник',
+    brand: 'Rosenthal',
+    volume: '180 мл',
+    height: '10 см',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: 4500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровый молочник Rosenthal.',
+    images: [
+      rosenthalBlueMilkJugPrimaryPhoto,
+      rosenthalBlueMilkJugContextPhoto,
+      rosenthalBlueMilkJugAdditionalPhoto,
+    ],
+  },
+  {
+    id: '366',
+    name: 'Глубокая пирожковая тарелка',
+    brand: 'Rosenthal',
+    diameter: '15 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 3500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: 'Глубокая фарфоровая пирожковая тарелка Rosenthal.',
+    images: [
+      rosenthalBlueDeepPastryPlatePrimaryPhoto,
+      rosenthalBlueDeepPastryPlateDetailPhoto,
     ],
   },
 ];
