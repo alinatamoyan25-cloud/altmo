@@ -314,6 +314,11 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     if (maxPrice && p.price !== null && p.price > Number(maxPrice)) return false;
     return true;
   });
+  if (categoryFilter === 'decor' && sort === 'newest') {
+    filteredProducts.sort(
+      (a, b) => Number(b.subcategory === 'Вазы') - Number(a.subcategory === 'Вазы'),
+    );
+  }
   if (sort !== 'newest') {
     filteredProducts.sort((a, b) => {
       if (a.price === null) return b.price === null ? 0 : 1;
