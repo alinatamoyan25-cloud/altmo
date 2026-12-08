@@ -82,6 +82,7 @@ import villeroyBurgenlandRedDinnerPlate25DetailPhoto from '@assets/IMG_1556_1796
 import villeroyBurgenlandRedSoupTureenPrimaryPhoto from '@assets/IMG_1615_1796715886987.jpeg';
 import villeroyBurgenlandRedSoupTureenLifestylePhoto from '@assets/IMG_1623_1796715886987.jpeg';
 import villeroyBurgenlandRedSnackDish23x14Photo from '@assets/IMG_1602_1796716108504.jpeg';
+import villeroyBurgenlandRedSnackDish23x14AdditionalPhoto from '@assets/IMG_1626_1796723690713.jpeg';
 import villeroyBurgenlandRedCoffeePairPrimaryPhoto from '@assets/IMG_1633_1796716258170.jpeg';
 import villeroyBurgenlandRedCoffeePairDetailPhoto from '@assets/IMG_1557_1796716258170.jpeg';
 import villeroyBurgenlandRedCoffeePairLifestylePhoto from '@assets/IMG_1571_1796716258170.jpeg';
@@ -102,6 +103,21 @@ import villeroyBurgenlandRedDessertPlateSetDetailPhoto from '@assets/IMG_1636_17
 import villeroyBurgenlandRedButterAndCheeseDishPrimaryPhoto from '@assets/IMG_1551_1796723483217.jpeg';
 import villeroyBurgenlandRedButterAndCheeseDishDetailPhoto from '@assets/IMG_1565_1796723483217.jpeg';
 import villeroyBurgenlandRedButterAndCheeseDishAdditionalPhoto from '@assets/IMG_1577_1796723483217.jpeg';
+import villeroyBurgenlandRedDessertPlate19Photo from '@assets/IMG_1569_1796723600846.jpeg';
+import villeroyBurgenlandRedDessertPlate19DetailPhoto from '@assets/IMG_1556_1796723600846.jpeg';
+import villeroyBurgenlandRedDessertPlate19AdditionalPhoto from '@assets/IMG_1636_1796723600846.jpeg';
+import villeroyBurgenlandRedRouladeTrayPrimaryPhoto from '@assets/IMG_1637_1796723892994.jpeg';
+import villeroyBurgenlandRedRouladeTrayDetailPhoto from '@assets/IMG_1562_1796723892994.jpeg';
+import villeroyBurgenlandRedSugarBowl330PrimaryPhoto from '@assets/IMG_1579_1796724030322.jpeg';
+import villeroyBurgenlandRedSugarBowl330DetailPhoto from '@assets/IMG_1567_1796724030322.jpeg';
+import villeroyBurgenlandRedSugarBowl330AdditionalPhoto from '@assets/IMG_1591_1796724030322.jpeg';
+import villeroyBurgenlandRedTeapotWarmerPrimaryPhoto from '@assets/IMG_1560_1796724151828.jpeg';
+import villeroyBurgenlandRedTeapotWarmerArrangementPhoto from '@assets/IMG_1598_1796724151828.jpeg';
+import villeroyBurgenlandRedTeapotWarmerDetailPhoto from '@assets/IMG_1586_1796724151828.jpeg';
+import villeroyBurgenlandRedTeapotWarmerOverheadPhoto from '@assets/IMG_1572_1796724151828.jpeg';
+import villeroyBurgenlandRedTeaPairTP002PrimaryPhoto from '@assets/IMG_1588_1796724383021.jpeg';
+import villeroyBurgenlandRedTeaPairTP002DetailPhoto from '@assets/IMG_1595_1796724383021.jpeg';
+import villeroyBurgenlandRedTeaPairTP002ArrangementPhoto from '@assets/IMG_1623_1796724383021.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -7528,7 +7544,10 @@ const products: Product[] = [
     collection: '',
     country: 'Германия',
     description: '',
-    images: [villeroyBurgenlandRedSnackDish23x14Photo],
+    images: [
+      villeroyBurgenlandRedSnackDish23x14Photo,
+      villeroyBurgenlandRedSnackDish23x14AdditionalPhoto,
+    ],
   },
   {
     id: '330',
@@ -7700,6 +7719,112 @@ const products: Product[] = [
       villeroyBurgenlandRedButterAndCheeseDishPrimaryPhoto,
       villeroyBurgenlandRedButterAndCheeseDishDetailPhoto,
       villeroyBurgenlandRedButterAndCheeseDishAdditionalPhoto,
+    ],
+  },
+  {
+    id: '338',
+    name: 'Десертная тарелка · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'PL-002',
+    diameter: '19 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 24630,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
+    images: [
+      villeroyBurgenlandRedDessertPlate19Photo,
+      villeroyBurgenlandRedDessertPlate19DetailPhoto,
+      villeroyBurgenlandRedDessertPlate19AdditionalPhoto,
+    ],
+  },
+  {
+    id: '339',
+    name: 'Рулетница · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    length: '35 см',
+    width: '17 см',
+    category: 'Посуда',
+    subcategory: 'Рулетницы',
+    price: 25710,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedRouladeTrayPrimaryPhoto,
+      villeroyBurgenlandRedRouladeTrayDetailPhoto,
+    ],
+  },
+  {
+    id: '340',
+    name: 'Сахарница · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'SG-003',
+    volume: '330 мл',
+    height: '10 см',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: 35260,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    images: [
+      villeroyBurgenlandRedSugarBowl330PrimaryPhoto,
+      villeroyBurgenlandRedSugarBowl330DetailPhoto,
+      villeroyBurgenlandRedSugarBowl330AdditionalPhoto,
+    ],
+  },
+  {
+    id: '341',
+    name: 'Подставка для чайника · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    diameter: '15 см',
+    height: '9 см',
+    category: 'Посуда',
+    subcategory: 'Подставки для чайников',
+    price: 32780,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedTeapotWarmerPrimaryPhoto,
+      villeroyBurgenlandRedTeapotWarmerArrangementPhoto,
+      villeroyBurgenlandRedTeapotWarmerDetailPhoto,
+      villeroyBurgenlandRedTeapotWarmerOverheadPhoto,
+    ],
+  },
+  {
+    id: '342',
+    name: 'Чайная пара · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'TP-002',
+    volume: '180 мл',
+    category: 'Посуда',
+    subcategory: 'Чайные пары',
+    price: 33920,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedTeaPairTP002PrimaryPhoto,
+      villeroyBurgenlandRedTeaPairTP002DetailPhoto,
+      villeroyBurgenlandRedTeaPairTP002ArrangementPhoto,
     ],
   },
 ];
