@@ -881,6 +881,10 @@ import ts002TeaSetDetailPhoto from '@assets/IMG_1318_1796742255106.jpeg';
 import ts002TeaSetOverheadPhoto from '@assets/IMG_1333_1796742255106.jpeg';
 import silverTableKnifeVP009PrimaryPhoto from '@assets/IMG_1808_1796742925430.jpeg';
 import silverTableKnifeVP009DetailPhoto from '@assets/IMG_1823_1796742925430.jpeg';
+import antreDishSD001PrimaryPhoto from '@assets/IMG_1809_1796743119403.jpeg';
+import antreDishSD001DetailPhoto from '@assets/IMG_1824_1796743119403.jpeg';
+import antreDishSD001ArrangementPhoto from '@assets/IMG_1341_1796743119403.jpeg';
+import antreDishSD001AdditionalPhoto from '@assets/IMG_1325_1796743119403.jpeg';
 
 export type Product = {
   id: string;
@@ -8515,6 +8519,28 @@ const products: Product[] = [
     images: [
       silverTableKnifeVP009PrimaryPhoto,
       silverTableKnifeVP009DetailPhoto,
+    ],
+  },
+  {
+    id: '372',
+    name: 'Антре-блюдо с крышкой-клошем',
+    brand: '',
+    article: 'SD-001',
+    length: '29 см',
+    width: '21 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 41600,
+    material: 'Посеребрение',
+    color: ['Серебристый'],
+    collection: '',
+    country: '',
+    description: '',
+    images: [
+      antreDishSD001PrimaryPhoto,
+      antreDishSD001DetailPhoto,
+      antreDishSD001ArrangementPhoto,
+      antreDishSD001AdditionalPhoto,
     ],
   },
 ];
