@@ -909,6 +909,9 @@ import iceBucketIB001LidPhoto from '@assets/IMG_1812_1796745190399.jpeg';
 import iceBucketIB001TopDetailPhoto from '@assets/IMG_1355_1796745190399.jpeg';
 import iceBucketIB001WithCaviarPhoto from '@assets/IMG_1827_1796745190399.jpeg';
 import iceBucketIB001InteriorPhoto from '@assets/IMG_1842_1796745190399.jpeg';
+import miniatureShotGlassesSetPrimaryPhoto from '@assets/IMG_1349_1796745502447.jpeg';
+import miniatureShotGlassesSetSidePhoto from '@assets/IMG_1365_1796745502447.jpeg';
+import miniatureShotGlassesSetDetailPhoto from '@assets/IMG_1336_1796745502447.jpeg';
 
 export type Product = {
   id: string;
@@ -8765,6 +8768,29 @@ const products: Product[] = [
       iceBucketIB001TopDetailPhoto,
       iceBucketIB001WithCaviarPhoto,
       iceBucketIB001InteriorPhoto,
+    ],
+  },
+  {
+    id: '381',
+    name: 'Набор миниатюрных рюмок',
+    brand: '',
+    catalogHighlight: '3 предмета',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 31005,
+    material: 'Нержавеющая сталь 18/10',
+    color: ['Серебристый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: '3 рюмки' },
+      { label: 'Рюмки', value: '35 мл · Ø 5 см' },
+    ],
+    images: [
+      miniatureShotGlassesSetPrimaryPhoto,
+      miniatureShotGlassesSetSidePhoto,
+      miniatureShotGlassesSetDetailPhoto,
     ],
   },
 ];
