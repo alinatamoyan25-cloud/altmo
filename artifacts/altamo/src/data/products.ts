@@ -100,9 +100,8 @@ import villeroyBurgenlandRedSugarBowlPrimaryPhoto from '@assets/IMG_1591_1796717
 import villeroyBurgenlandRedSugarBowlDetailPhoto from '@assets/IMG_1605_1796717022571.jpeg';
 import villeroyBurgenlandRedDessertPlateSetPrimaryPhoto from '@assets/IMG_1621_1796723172873.jpeg';
 import villeroyBurgenlandRedDessertPlateSetDetailPhoto from '@assets/IMG_1636_1796723197892.jpeg';
-import villeroyBurgenlandRedButterAndCheeseDishPrimaryPhoto from '@assets/IMG_1551_1796723483217.jpeg';
-import villeroyBurgenlandRedButterAndCheeseDishDetailPhoto from '@assets/IMG_1565_1796723483217.jpeg';
-import villeroyBurgenlandRedButterAndCheeseDishAdditionalPhoto from '@assets/IMG_1577_1796723483217.jpeg';
+import villeroyBurgenlandRedButterDishDS004PrimaryPhoto from '@assets/IMG_1552_1796726395097.jpeg';
+import villeroyBurgenlandRedButterDishDS004DetailPhoto from '@assets/IMG_1577_1796726395097.jpeg';
 import villeroyBurgenlandRedDessertPlate19Photo from '@assets/IMG_1569_1796723600846.jpeg';
 import villeroyBurgenlandRedDessertPlate19DetailPhoto from '@assets/IMG_1556_1796723600846.jpeg';
 import villeroyBurgenlandRedDessertPlate19AdditionalPhoto from '@assets/IMG_1636_1796723600846.jpeg';
@@ -120,6 +119,33 @@ import villeroyBurgenlandRedTeaPairTP002DetailPhoto from '@assets/IMG_1595_17967
 import villeroyBurgenlandRedTeaPairTP002ArrangementPhoto from '@assets/IMG_1623_1796724383021.jpeg';
 import villeroyBurgenlandRedServingDishDS001PrimaryPhoto from '@assets/IMG_1587_1796725470388.jpeg';
 import villeroyBurgenlandRedServingDishDS001DetailPhoto from '@assets/IMG_1626_1796725470388.jpeg';
+import villeroyBurgenlandRedSaladBowlSB003PrimaryPhoto from '@assets/IMG_1628_1796725718555.jpeg';
+import villeroyBurgenlandRedSaladBowlSB003DetailPhoto from '@assets/IMG_1566_1796725718555.jpeg';
+import villeroyBurgenlandRedSaladBowlSB003AdditionalPhoto from '@assets/IMG_1578_1796725718555.jpeg';
+import villeroyBurgenlandRedSaladBowlSB023AdditionalPhoto from '@assets/IMG_1553_1796725890860.jpeg';
+import villeroyBurgenlandRedSaladBowlSB002PrimaryPhoto from '@assets/IMG_1554_1796725959152.jpeg';
+import villeroyBurgenlandRedSaladBowlSB002DetailPhoto from '@assets/IMG_1564_1796725959152.jpeg';
+import villeroyBurgenlandRedSaladBowlSB002AdditionalPhoto from '@assets/IMG_1589_1796725959152.jpeg';
+import villeroyBurgenlandRedAshtrayPrimaryPhoto from '@assets/IMG_1635_1796726075221.jpeg';
+import villeroyBurgenlandRedAshtrayDetailPhoto from '@assets/IMG_1583_1796726075221.jpeg';
+import villeroyBurgenlandRedAshtrayAdditionalPhoto from '@assets/IMG_1627_1796726075222.jpeg';
+import villeroyBurgenlandRedSauceboatSA001Photo from '@assets/IMG_1612_1796726203692.jpeg';
+import villeroyBurgenlandRedMilkJug200PrimaryPhoto from '@assets/IMG_1620_1796726302021.jpeg';
+import villeroyBurgenlandRedMilkJug200DetailPhoto from '@assets/IMG_1561_1796726302021.jpeg';
+import villeroyBurgenlandRedMilkJug200ArrangementPhoto from '@assets/IMG_1623_1796726302021.jpeg';
+import villeroyBurgenlandRedServingDishDS046PrimaryPhoto from '@assets/IMG_1576_1796726524765.jpeg';
+import villeroyBurgenlandRedServingDishDS046DetailPhoto from '@assets/IMG_1587_1796726524765.jpeg';
+import villeroyBurgenlandRedServingDishDS046AdditionalPhoto from '@assets/IMG_1626_1796726544845.jpeg';
+import villeroyBurgenlandRedBouillonPairPrimaryPhoto from '@assets/IMG_1619_1796726705917.jpeg';
+import villeroyBurgenlandRedBouillonPairDetailPhoto from '@assets/IMG_1606_1796726705917.jpeg';
+import villeroyBurgenlandRedBouillonPairArrangementPhoto from '@assets/IMG_1588_1796726705917.jpeg';
+import villeroyBurgenlandRedSugarBowl150SG001PrimaryPhoto from '@assets/IMG_1632_1796726797153.jpeg';
+import villeroyBurgenlandRedSugarBowl150SG001DetailPhoto from '@assets/IMG_1583_1796726797154.jpeg';
+import villeroyBurgenlandRedSugarBowl150SG001AdditionalPhoto from '@assets/IMG_1558_1796726797154.jpeg';
+import villeroyBurgenlandRedBowl16Photo from '@assets/IMG_1634_1796727013170.jpeg';
+import villeroyBurgenlandRedSaladBowlSB024PrimaryPhoto from '@assets/IMG_1600_1796727050177.jpeg';
+import villeroyBurgenlandRedSaladBowlSB024DetailPhoto from '@assets/IMG_1574_1796727050177.jpeg';
+import villeroyBurgenlandRedSaladBowlSB024AdditionalPhoto from '@assets/IMG_1589_1796727050177.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -7402,6 +7428,7 @@ const products: Product[] = [
     images: [
       villeroyBurgenlandRedSaladBowlPrimaryPhoto,
       villeroyBurgenlandRedSaladBowlDetailPhoto,
+      villeroyBurgenlandRedSaladBowlSB023AdditionalPhoto,
     ],
   },
   {
@@ -7703,12 +7730,12 @@ const products: Product[] = [
   },
   {
     id: '337',
-    name: 'Блюдо для масла и сыра · Burgenland',
+    name: 'Блюдо для масла · Burgenland',
     brand: 'VILLEROY & BOCH',
     series: 'Burgenland',
     article: 'DS-004',
-    length: '19 см',
-    width: '16 см',
+    length: '20 см',
+    width: '13 см',
     category: 'Посуда',
     subcategory: 'Блюда',
     price: 34875,
@@ -7718,9 +7745,8 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     images: [
-      villeroyBurgenlandRedButterAndCheeseDishPrimaryPhoto,
-      villeroyBurgenlandRedButterAndCheeseDishDetailPhoto,
-      villeroyBurgenlandRedButterAndCheeseDishAdditionalPhoto,
+      villeroyBurgenlandRedButterDishDS004PrimaryPhoto,
+      villeroyBurgenlandRedButterDishDS004DetailPhoto,
     ],
   },
   {
@@ -7848,6 +7874,211 @@ const products: Product[] = [
     images: [
       villeroyBurgenlandRedServingDishDS001PrimaryPhoto,
       villeroyBurgenlandRedServingDishDS001DetailPhoto,
+    ],
+  },
+  {
+    id: '344',
+    name: 'Салатник · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'SB-003',
+    diameter: '23 см',
+    height: '11 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: 38940,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedSaladBowlSB003PrimaryPhoto,
+      villeroyBurgenlandRedSaladBowlSB003DetailPhoto,
+      villeroyBurgenlandRedSaladBowlSB003AdditionalPhoto,
+    ],
+  },
+  {
+    id: '345',
+    name: 'Салатник · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'SB-002',
+    length: '22 см',
+    width: '22 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: 42310,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedSaladBowlSB002PrimaryPhoto,
+      villeroyBurgenlandRedSaladBowlSB002DetailPhoto,
+      villeroyBurgenlandRedSaladBowlSB002AdditionalPhoto,
+    ],
+  },
+  {
+    id: '346',
+    name: 'Пепельница · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    diameter: '15 см',
+    category: 'Посуда',
+    subcategory: 'Пепельницы',
+    price: 18990,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedAshtrayPrimaryPhoto,
+      villeroyBurgenlandRedAshtrayDetailPhoto,
+      villeroyBurgenlandRedAshtrayAdditionalPhoto,
+    ],
+  },
+  {
+    id: '347',
+    name: 'Соусник · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'SA-001',
+    volume: '180 мл',
+    category: 'Посуда',
+    subcategory: 'Соусники',
+    price: 19860,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [villeroyBurgenlandRedSauceboatSA001Photo],
+  },
+  {
+    id: '348',
+    name: 'Молочник · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    volume: '200 мл',
+    height: '7 см',
+    category: 'Посуда',
+    subcategory: 'Кувшины',
+    price: 23490,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedMilkJug200PrimaryPhoto,
+      villeroyBurgenlandRedMilkJug200DetailPhoto,
+      villeroyBurgenlandRedMilkJug200ArrangementPhoto,
+    ],
+  },
+  {
+    id: '349',
+    name: 'Сервировочное блюдо · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'DS-046',
+    length: '34 см',
+    width: '22 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 29840,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedServingDishDS046PrimaryPhoto,
+      villeroyBurgenlandRedServingDishDS046DetailPhoto,
+      villeroyBurgenlandRedServingDishDS046AdditionalPhoto,
+    ],
+  },
+  {
+    id: '350',
+    name: 'Бульонная пара · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    volume: '330 мл',
+    saucerDiameter: '18 см',
+    category: 'Посуда',
+    subcategory: 'Супницы',
+    price: 21750,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedBouillonPairPrimaryPhoto,
+      villeroyBurgenlandRedBouillonPairDetailPhoto,
+      villeroyBurgenlandRedBouillonPairArrangementPhoto,
+    ],
+  },
+  {
+    id: '351',
+    name: 'Сахарница · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'SG-001',
+    volume: '150 мл',
+    height: '10 см',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: 20750,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    images: [
+      villeroyBurgenlandRedSugarBowl150SG001PrimaryPhoto,
+      villeroyBurgenlandRedSugarBowl150SG001DetailPhoto,
+      villeroyBurgenlandRedSugarBowl150SG001AdditionalPhoto,
+    ],
+  },
+  {
+    id: '352',
+    name: 'Пиала · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    diameter: '16 см',
+    category: 'Посуда',
+    subcategory: 'Пиалы',
+    price: 15450,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [villeroyBurgenlandRedBowl16Photo],
+  },
+  {
+    id: '353',
+    name: 'Салатник · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'SB-024',
+    length: '15 см',
+    width: '15 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: 19760,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedSaladBowlSB024PrimaryPhoto,
+      villeroyBurgenlandRedSaladBowlSB024DetailPhoto,
+      villeroyBurgenlandRedSaladBowlSB024AdditionalPhoto,
     ],
   },
 ];

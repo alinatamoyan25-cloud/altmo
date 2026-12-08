@@ -656,7 +656,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                   </SheetTrigger>
                   <SheetContent
                     side="bottom"
-                    className="flex h-[85dvh] max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-2xl border-border bg-[#F3EEE5] p-0 [&>button]:top-1/2 [&>button]:-translate-y-1/2"
+                    className="flex h-[85dvh] max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-2xl border-border bg-[#F3EEE5] p-0"
                   >
                     <div className="flex h-16 shrink-0 items-center px-5 pr-16">
                       <SheetTitle className="font-serif text-2xl font-normal text-[#504532]">
