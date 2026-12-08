@@ -156,6 +156,7 @@ import villeroyBurgenlandRedButterCheeseDishDS003AdditionalPhoto from '@assets/I
 import villeroyBurgenlandRedServingDishDS003PrimaryPhoto from '@assets/IMG_1626_1796733407669.jpeg';
 import villeroyBurgenlandRedServingDishDS003DetailPhoto from '@assets/IMG_1587_1796733552485.jpeg';
 import rosenthalMariaServingDishPrimaryPhoto from '@assets/IMG_1319_1796736809871.jpeg';
+import rosenthalMariaServingDishDetailPhoto from '@assets/IMG_1833_1796737521862.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -8184,7 +8185,10 @@ const products: Product[] = [
     collection: '',
     country: 'Германия',
     description: 'Сервировочное блюдо Rosenthal из серии Maria.',
-    images: [rosenthalMariaServingDishPrimaryPhoto],
+    images: [
+      rosenthalMariaServingDishPrimaryPhoto,
+      rosenthalMariaServingDishDetailPhoto,
+    ],
   },
 ];
 
