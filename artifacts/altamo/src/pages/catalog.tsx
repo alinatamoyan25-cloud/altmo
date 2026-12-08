@@ -144,7 +144,9 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     collection.toLocaleLowerCase('ru-RU').includes(seriesSearch.trim().toLocaleLowerCase('ru-RU')),
   );
   const allProductMaterials = publicProducts.flatMap(getProductMaterials);
-  const allMaterials = sortMaterialFilterOptions(getMaterialFilterOptions(allProductMaterials));
+  const allMaterials = sortMaterialFilterOptions([
+    ...new Set(publicProducts.flatMap(product => getMaterialFilterOptions(getProductMaterials(product)))),
+  ]);
   const allCoatings = getCoatingFilterOptions(allProductMaterials);
   const filterColorsFor = (product: Product) => getProductFilterColors(product, filterColorsByProductId.get(product.id));
   const allColors = sortProductFilterColors([...new Set(publicProducts.flatMap(filterColorsFor))]);

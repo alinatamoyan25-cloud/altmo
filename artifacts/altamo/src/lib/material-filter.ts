@@ -1,9 +1,32 @@
 // Customer-facing filter groups only. Product characteristics retain their full labels.
+type CoatingFilterLabel = 'Позолота' | 'Посеребрение';
+
+function getCoatingFilterLabel(material: string): CoatingFilterLabel | undefined {
+  const value = material.trim().normalize('NFC').replace(/\s+/gu, ' ').toLocaleLowerCase('ru-RU');
+  if (value === 'позолота') return 'Позолота';
+  if (/^посеребрение(?:\s+\d+)?$/u.test(value) || value === 'серебряное покрытие') {
+    return 'Посеребрение';
+  }
+  return undefined;
+}
+
 export function getMaterialFilterOptions(materials: string[]): string[] {
-  const labels = materials.flatMap(material => {
+  const values = materials.map(material => material.trim()).filter(Boolean);
+  const baseMaterials = values.filter(material => !getCoatingFilterLabel(material));
+
+  if (values.length > 0 && baseMaterials.length === 0) {
+    return ['Металл'];
+  }
+
+  const hasCoating = baseMaterials.length < values.length;
+  const specificBaseMaterials = baseMaterials.filter(material => !/^металл$/i.test(material));
+  const filterMaterials = hasCoating && specificBaseMaterials.length > 0
+    ? specificBaseMaterials
+    : baseMaterials;
+
+  const labels = filterMaterials.flatMap(material => {
     const value = material.trim();
     if (/^акрил$/i.test(value)) return [];
-    if (/^(?:позолота|посеребрение(?:\s+100)?)$/i.test(value)) return [];
     if (/^(?:хрусталь|хрустальное\s+стекло)$/i.test(value)) return ['Хрусталь', 'Стекло'];
     if (/^(?:нержавеющая\s+)?сталь(?:\s+\d+(?:\/\d+)?)?$/i.test(value)) return ['Сталь'];
     if (/^(?:глазурованная\s+)?керамика$/i.test(value)) return ['Керамика'];
@@ -11,19 +34,15 @@ export function getMaterialFilterOptions(materials: string[]): string[] {
     if (/^розовое\s+дерево$/i.test(value)) return ['Дерево'];
     if (/^(?:двп|ламинированное\s+покрытие|пробка)$/i.test(value)) return ['Дерево'];
     if (/^витрофарфор$/i.test(value)) return ['Фарфор'];
-    if (/^посеребрение(?:\s+100)?$/i.test(value)) return ['Посеребрение'];
     return [value];
   });
   return [...new Set(labels)];
 }
 
 export function getCoatingFilterOptions(materials: string[]): string[] {
-  const coatings = materials.flatMap(material => {
-    const value = material.trim();
-    if (/^позолота$/i.test(value)) return ['Позолота'];
-    if (/^посеребрение(?:\s+100)?$/i.test(value)) return ['Посеребрение'];
-    return [];
-  });
+  const coatings = materials
+    .map(getCoatingFilterLabel)
+    .filter((coating): coating is CoatingFilterLabel => coating !== undefined);
   return [...new Set(coatings)].sort((first, second) =>
     first.localeCompare(second, 'ru-RU', { sensitivity: 'base' }),
   );

@@ -36,3 +36,9 @@ Keep “Позолота” and “Посеребрение” out of the custom
 **Why:** The user clarified that gilding and silver plating are finishes, not materials.
 
 **How to apply:** Normalize the filter facets and matching separately; retain the existing full product-characteristic values unless the user asks to change them.
+
+For products whose only recorded material is a plating finish, also match the general “Металл” material filter. If a primary material is recorded with a finish, match the primary material and finish, but not the general “Металл” filter.
+
+**Why:** The user requested automatic classification without manually editing each product, and specified that porcelain, glass, crystal, or another stated base material must remain distinct from a metal-only finish.
+
+**How to apply:** Infer “Металл” only when every recorded material value is a recognized finish. Keep product characteristic wording unchanged; normalize “Посеребрение” variants and “Серебряное покрытие” only in filter logic.
