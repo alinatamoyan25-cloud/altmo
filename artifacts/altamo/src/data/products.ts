@@ -143,9 +143,13 @@ import villeroyBurgenlandRedSugarBowl150SG001PrimaryPhoto from '@assets/IMG_1632
 import villeroyBurgenlandRedSugarBowl150SG001DetailPhoto from '@assets/IMG_1583_1796726797154.jpeg';
 import villeroyBurgenlandRedSugarBowl150SG001AdditionalPhoto from '@assets/IMG_1558_1796726797154.jpeg';
 import villeroyBurgenlandRedBowl16Photo from '@assets/IMG_1634_1796727013170.jpeg';
+import villeroyBurgenlandRedCandlestickAdditionalPhoto from '@assets/IMG_1594_1796732181598.jpeg';
 import villeroyBurgenlandRedSaladBowlSB024PrimaryPhoto from '@assets/IMG_1600_1796727050177.jpeg';
 import villeroyBurgenlandRedSaladBowlSB024DetailPhoto from '@assets/IMG_1574_1796727050177.jpeg';
 import villeroyBurgenlandRedSaladBowlSB024AdditionalPhoto from '@assets/IMG_1589_1796727050177.jpeg';
+import villeroyBurgenlandRedSnackPlatePL003PrimaryPhoto from '@assets/IMG_1636_1796732776086.jpeg';
+import villeroyBurgenlandRedSnackPlatePL003DetailPhoto from '@assets/IMG_1597_1796732776086.jpeg';
+import villeroyBurgenlandRedSnackPlatePL003AdditionalPhoto from '@assets/IMG_1556_1796732969752.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -7618,6 +7622,7 @@ const products: Product[] = [
       villeroyBurgenlandRedCandlestickTeapotPhoto,
       villeroyBurgenlandRedCandlestickLifestylePhoto,
       villeroyBurgenlandRedCandlestickDetailPhoto,
+      villeroyBurgenlandRedCandlestickAdditionalPhoto,
     ],
   },
   {
@@ -7707,10 +7712,10 @@ const products: Product[] = [
   },
   {
     id: '336',
-    name: 'Набор из 6 тарелок · Burgenland',
+    name: 'Набор из 6 десертных тарелок · Burgenland',
     brand: 'VILLEROY & BOCH',
     series: 'Burgenland',
-    catalogHighlight: '6 предметов',
+    catalogHighlight: 'Ø 19 см',
     category: 'Посуда',
     subcategory: 'Наборы',
     price: 30590,
@@ -8081,6 +8086,27 @@ const products: Product[] = [
       villeroyBurgenlandRedSaladBowlSB024AdditionalPhoto,
     ],
   },
+  {
+    id: '354',
+    name: 'Закусочная тарелка · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'PL-003',
+    diameter: '21 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 31870,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedSnackPlatePL003PrimaryPhoto,
+      villeroyBurgenlandRedSnackPlatePL003DetailPhoto,
+      villeroyBurgenlandRedSnackPlatePL003AdditionalPhoto,
+    ],
+  },
 ];
 
 const swapProductPositions = (firstProductId: string, secondProductId: string) => {
@@ -8117,11 +8143,13 @@ swapProductPositions('317', '313');
 swapProductPositions('316', '313');
 swapProductPositions('314', '315');
 swapProductPositions('316', '313');
-swapProductPositions('324', '325');
 swapProductPositions('328', '329');
 swapProductPositions('330', '331');
 swapProductPositions('333', '323');
 swapProductPositions('333', '335');
+swapProductPositions('339', '340');
+swapProductPositions('341', '346');
+swapProductPositions('344', '345');
 
 // Temporary estimates requested for items that had no usable price.
 const temporaryEstimatedPrices: Record<string, number> = {

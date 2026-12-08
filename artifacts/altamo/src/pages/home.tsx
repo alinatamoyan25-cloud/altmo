@@ -116,7 +116,10 @@ function SlideIn({
 // ─── Home Page ───────────────────────────────────────────────────────────────
 
 export default function Home() {
-  const featuredProducts = publicProducts.slice(0, 4);
+  const featuredProducts = [
+    ...publicProducts.slice(0, 4),
+    ...publicProducts.filter(product => product.id === '331'),
+  ];
 
   // Hero parallax
   const heroRef = useRef(null);
