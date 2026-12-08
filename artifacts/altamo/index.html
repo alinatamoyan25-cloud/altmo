@@ -12,12 +12,52 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ALTAMO" />
     <meta name="twitter:description" content="ALTAMO — built on Replit. Update this description to reflect the app." />
+    <link rel="preload" as="image" href="/images/altamo-eye-loader.webp" fetchpriority="high" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      #altamo-initial-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        display: grid;
+        place-items: center;
+        padding:
+          env(safe-area-inset-top)
+          env(safe-area-inset-right)
+          env(safe-area-inset-bottom)
+          env(safe-area-inset-left);
+        background: #F3EEE5;
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 220ms ease, visibility 0s linear 220ms;
+      }
+      #altamo-initial-loader.is-dismissed {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      #altamo-initial-loader img {
+        display: block;
+        width: clamp(124px, 40vw, 180px);
+        max-width: calc(100vw - 48px);
+        max-height: 40vh;
+        height: auto;
+        object-fit: contain;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #altamo-initial-loader {
+          transition: none;
+        }
+      }
+    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   </head>
   <body>
+    <div id="altamo-initial-loader" aria-hidden="true">
+      <img src="/images/altamo-eye-loader.webp" alt="" fetchpriority="high" />
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

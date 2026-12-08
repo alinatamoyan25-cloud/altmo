@@ -146,6 +146,7 @@ export default function Home() {
             playsInline
             className="w-full h-full object-cover"
             style={{ objectPosition: 'center center' }}
+            poster="/images/hero2-poster.webp"
           >
             <source src="/hero2.mp4" type="video/mp4" />
           </video>

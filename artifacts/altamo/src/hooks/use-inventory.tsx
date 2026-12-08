@@ -14,6 +14,14 @@ type InventoryContextValue = InventoryStatus & {
 
 const InventoryContext = createContext<InventoryContextValue | undefined>(undefined);
 
+function dismissInitialLoader() {
+  document.getElementById("altamo-initial-loader")?.classList.add("is-dismissed");
+}
+
+function revealInitialLoader() {
+  document.getElementById("altamo-initial-loader")?.classList.remove("is-dismissed");
+}
+
 async function readJson<T>(response: Response): Promise<T> {
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -53,13 +61,25 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
     void refresh();
   }, [refresh]);
 
+  useEffect(() => {
+    if (ready || error) {
+      dismissInitialLoader();
+    }
+  }, [ready, error]);
+
   if (error && !ready) {
     return (
       <main className="min-h-screen flex items-center justify-center bg-[#F3EEE5] px-6 text-center">
         <div className="max-w-md">
           <p className="font-serif text-2xl mb-4">Проверка наличия временно недоступна</p>
           <p className="text-sm text-muted-foreground mb-6">{error}</p>
-          <button className="underline underline-offset-4" onClick={() => void refresh()}>
+          <button
+            className="underline underline-offset-4"
+            onClick={() => {
+              revealInitialLoader();
+              void refresh();
+            }}
+          >
             Повторить
           </button>
         </div>
@@ -68,11 +88,7 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
   }
 
   if (!ready) {
-    return (
-      <main className="min-h-screen flex items-center justify-center bg-[#F3EEE5]">
-        <p className="font-serif text-xl text-muted-foreground">Проверяем наличие товаров…</p>
-      </main>
-    );
+    return null;
   }
 
   return (
