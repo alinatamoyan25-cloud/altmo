@@ -876,6 +876,9 @@ import royalCutleryVp010PrimaryPhoto from '@assets/IMG_1490_1796597505547.jpeg';
 import royalCutleryVp010OpenCasePhoto from '@assets/IMG_1467_1796597505547.jpeg';
 import royalCutleryVp010DetailPhoto from '@assets/IMG_1464_1796597505547.jpeg';
 import royalCutleryVp010CasePhoto from '@assets/IMG_1478_1796597505547.jpeg';
+import ts002TeaSetPrimaryPhoto from '@assets/IMG_1832_1796742255106.jpeg';
+import ts002TeaSetDetailPhoto from '@assets/IMG_1318_1796742255106.jpeg';
+import ts002TeaSetOverheadPhoto from '@assets/IMG_1333_1796742255106.jpeg';
 
 export type Product = {
   id: string;
@@ -8465,6 +8468,32 @@ const products: Product[] = [
     images: [
       rosenthalBlueSnackPlateSetPrimaryPhoto,
       rosenthalBlueSnackPlateSetDetailPhoto,
+    ],
+  },
+  {
+    id: '370',
+    name: 'Чайный набор',
+    brand: '',
+    article: 'TS-002',
+    catalogHighlight: '4 предмета',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 3716,
+    material: 'Посеребрение',
+    color: ['Серебристый'],
+    collection: '',
+    country: '',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Поднос, молочник, сахарница и щипцы для сахара' },
+      { label: 'Поднос', value: '24 × 16,4 см' },
+      { label: 'Молочник', value: '160 мл' },
+      { label: 'Сахарница', value: '180 мл' },
+    ],
+    images: [
+      ts002TeaSetPrimaryPhoto,
+      ts002TeaSetDetailPhoto,
+      ts002TeaSetOverheadPhoto,
     ],
   },
 ];
