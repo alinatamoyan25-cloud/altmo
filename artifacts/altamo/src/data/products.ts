@@ -118,6 +118,8 @@ import villeroyBurgenlandRedTeapotWarmerOverheadPhoto from '@assets/IMG_1572_179
 import villeroyBurgenlandRedTeaPairTP002PrimaryPhoto from '@assets/IMG_1588_1796724383021.jpeg';
 import villeroyBurgenlandRedTeaPairTP002DetailPhoto from '@assets/IMG_1595_1796724383021.jpeg';
 import villeroyBurgenlandRedTeaPairTP002ArrangementPhoto from '@assets/IMG_1623_1796724383021.jpeg';
+import villeroyBurgenlandRedServingDishDS001PrimaryPhoto from '@assets/IMG_1587_1796725470388.jpeg';
+import villeroyBurgenlandRedServingDishDS001DetailPhoto from '@assets/IMG_1626_1796725470388.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -7825,6 +7827,27 @@ const products: Product[] = [
       villeroyBurgenlandRedTeaPairTP002PrimaryPhoto,
       villeroyBurgenlandRedTeaPairTP002DetailPhoto,
       villeroyBurgenlandRedTeaPairTP002ArrangementPhoto,
+    ],
+  },
+  {
+    id: '343',
+    name: 'Сервировочное блюдо · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'DS-001',
+    length: '26 см',
+    width: '17 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 28640,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedServingDishDS001PrimaryPhoto,
+      villeroyBurgenlandRedServingDishDS001DetailPhoto,
     ],
   },
 ];
