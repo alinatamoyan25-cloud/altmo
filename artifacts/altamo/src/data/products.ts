@@ -184,6 +184,8 @@ import rosenthalBlueDeepPastryPlateDetailPhoto from '@assets/IMG_1337_1796739034
 import rosenthalBlueSugarBowlPrimaryPhoto from '@assets/IMG_1811_1796739171607.jpeg';
 import rosenthalBlueSugarBowlDetailPhoto from '@assets/IMG_1795_1796739171607.jpeg';
 import rosenthalBlueSugarBowlContextPhoto from '@assets/IMG_1841_1796739171607.jpeg';
+import rosenthalBlueTeaPot13LPrimaryPhoto from '@assets/IMG_1831_1796739271491.jpeg';
+import rosenthalBlueTeaPot13LDetailPhoto from '@assets/IMG_1846_1796739271491.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -8407,6 +8409,25 @@ const products: Product[] = [
       rosenthalBlueSugarBowlPrimaryPhoto,
       rosenthalBlueSugarBowlDetailPhoto,
       rosenthalBlueSugarBowlContextPhoto,
+    ],
+  },
+  {
+    id: '368',
+    name: 'Чайник',
+    brand: 'Rosenthal',
+    volume: '1,3 л',
+    height: '18 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: 8500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровый чайник Rosenthal.',
+    images: [
+      rosenthalBlueTeaPot13LPrimaryPhoto,
+      rosenthalBlueTeaPot13LDetailPhoto,
     ],
   },
 ];
