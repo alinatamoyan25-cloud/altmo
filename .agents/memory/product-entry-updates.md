@@ -153,3 +153,9 @@ Do not ask the user for stock quantities while they are preparing a separate inv
 **Why:** the user asked not to be prompted for quantities because they will provide a separate table.
 
 **How to apply:** When adding products before that table is provided, add the catalog details without assigning stock. Once the table arrives, match exact product identifiers and measurements before updating inventory.
+
+When the user says they will provide article numbers at the end of a product upload batch, leave articles unset on the new cards until that list arrives.
+
+**Why:** The user said they will send the article numbers together at the end.
+
+**How to apply:** Do not ask for or invent an article during that upload sequence; match and assign the codes when the user provides the final list.

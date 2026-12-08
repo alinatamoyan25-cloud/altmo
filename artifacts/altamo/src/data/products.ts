@@ -162,6 +162,15 @@ import rosenthalMariaTeaPairTP028DetailPhoto from '@assets/IMG_1800_179673772909
 import rosenthalMariaTeaPairTP028SaucerPhoto from '@assets/IMG_1362_1796737729096.jpeg';
 import rosenthalMariaTeaPairTP028SidePhoto from '@assets/IMG_1334_1796737729096.jpeg';
 import rosenthalMariaTeaPairTP028InteriorPhoto from '@assets/IMG_1350_1796737729096.jpeg';
+import rosenthalRosetteSnackPlateBluePrimaryPhoto from '@assets/IMG_1347_1796737827561.jpeg';
+import rosenthalRosetteSnackPlateBlueDetailPhoto from '@assets/IMG_1332_1796737827561.jpeg';
+import rosenthalBlueCandlestickPrimaryPhoto from '@assets/IMG_1835_1796738024095.jpeg';
+import rosenthalBlueCandlestickContextPhoto from '@assets/IMG_1841_1796738024095.jpeg';
+import rosenthalBlueCandlestickSidePhoto from '@assets/IMG_1321_1796738024095.jpeg';
+import rosenthalBlueCakePlatePrimaryPhoto from '@assets/IMG_1803_1796738147055.jpeg';
+import rosenthalBlueTeaPotPrimaryPhoto from '@assets/IMG_1816_1796738242721.jpeg';
+import rosenthalBlueTeaPotDetailPhoto from '@assets/IMG_1846_1796738242721.jpeg';
+import rosenthalBlueTeaPotSidePhoto from '@assets/IMG_1801_1796738242721.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -8217,6 +8226,78 @@ const products: Product[] = [
       rosenthalMariaTeaPairTP028SaucerPhoto,
       rosenthalMariaTeaPairTP028SidePhoto,
       rosenthalMariaTeaPairTP028InteriorPhoto,
+    ],
+  },
+  {
+    id: '359',
+    name: 'Закусочная тарелка',
+    brand: 'Rosenthal',
+    diameter: '20 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 4500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровая закусочная тарелка Rosenthal.',
+    images: [
+      rosenthalRosetteSnackPlateBluePrimaryPhoto,
+      rosenthalRosetteSnackPlateBlueDetailPhoto,
+    ],
+  },
+  {
+    id: '360',
+    name: 'Подсвечник',
+    brand: 'Rosenthal',
+    height: '6 см',
+    category: 'Посуда',
+    subcategory: 'Подсвечники',
+    price: 3500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровый подсвечник, которому найдётся место и на обеденном столе, и рядом с любимыми книгами.',
+    images: [
+      rosenthalBlueCandlestickPrimaryPhoto,
+      rosenthalBlueCandlestickContextPhoto,
+      rosenthalBlueCandlestickSidePhoto,
+    ],
+  },
+  {
+    id: '361',
+    name: 'Тортовница',
+    brand: 'Rosenthal',
+    diameter: '31 см',
+    category: 'Посуда',
+    subcategory: 'Тортницы',
+    price: 7500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровая тортовница Rosenthal.',
+    images: [rosenthalBlueCakePlatePrimaryPhoto],
+  },
+  {
+    id: '362',
+    name: 'Чайник',
+    brand: 'Rosenthal',
+    volume: '1 л',
+    height: '19 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: 7500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровый чайник Rosenthal.',
+    images: [
+      rosenthalBlueTeaPotPrimaryPhoto,
+      rosenthalBlueTeaPotDetailPhoto,
+      rosenthalBlueTeaPotSidePhoto,
     ],
   },
 ];
