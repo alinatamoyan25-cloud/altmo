@@ -68,6 +68,9 @@ import villeroyBurgenlandRedSaladBowlDetailPhoto from '@assets/IMG_1566_17966340
 import villeroyBurgenlandRedTeapotPrimaryPhoto from '@assets/IMG_1598_1796646753728.jpeg';
 import villeroyBurgenlandRedTeapotDetailPhoto from '@assets/IMG_1585_1796646753728.jpeg';
 import villeroyBurgenlandRedTeapotAdditionalPhoto from '@assets/IMG_1599_1796646753728.jpeg';
+import villeroyBurgenlandRedSauceboatPrimaryPhoto from '@assets/IMG_1613_1796714828010.jpeg';
+import villeroyBurgenlandRedSauceboatDetailPhoto from '@assets/IMG_1625_1796714828010.jpeg';
+import villeroyBurgenlandRedSauceboatAdditionalPhoto from '@assets/IMG_1626_1796714828010.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -7371,6 +7374,27 @@ const products: Product[] = [
       villeroyBurgenlandRedTeapotPrimaryPhoto,
       villeroyBurgenlandRedTeapotDetailPhoto,
       villeroyBurgenlandRedTeapotAdditionalPhoto,
+    ],
+  },
+  {
+    id: '324',
+    name: 'Соусник · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'SA-002',
+    volume: '400 мл',
+    category: 'Посуда',
+    subcategory: 'Соусники',
+    price: 34812,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedSauceboatPrimaryPhoto,
+      villeroyBurgenlandRedSauceboatDetailPhoto,
+      villeroyBurgenlandRedSauceboatAdditionalPhoto,
     ],
   },
 ];
