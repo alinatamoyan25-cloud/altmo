@@ -171,6 +171,8 @@ import rosenthalBlueCakePlatePrimaryPhoto from '@assets/IMG_1803_1796738147055.j
 import rosenthalBlueTeaPotPrimaryPhoto from '@assets/IMG_1816_1796738242721.jpeg';
 import rosenthalBlueTeaPotDetailPhoto from '@assets/IMG_1846_1796738242721.jpeg';
 import rosenthalBlueTeaPotSidePhoto from '@assets/IMG_1801_1796738242721.jpeg';
+import rosenthalBlueTeaWarmerPrimaryPhoto from '@assets/IMG_1359_1796738482489.jpeg';
+import rosenthalBlueTeaWarmerContextPhoto from '@assets/IMG_1846_1796738482489.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -8298,6 +8300,25 @@ const products: Product[] = [
       rosenthalBlueTeaPotPrimaryPhoto,
       rosenthalBlueTeaPotDetailPhoto,
       rosenthalBlueTeaPotSidePhoto,
+    ],
+  },
+  {
+    id: '363',
+    name: 'Подогреватель для чайника',
+    brand: 'Rosenthal',
+    diameter: '12 см',
+    height: '6 см',
+    category: 'Посуда',
+    subcategory: 'Подставки для чайников',
+    price: 3500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровый подогреватель для чайника Rosenthal.',
+    images: [
+      rosenthalBlueTeaWarmerPrimaryPhoto,
+      rosenthalBlueTeaWarmerContextPhoto,
     ],
   },
 ];
