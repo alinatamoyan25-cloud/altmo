@@ -885,6 +885,8 @@ import antreDishSD001PrimaryPhoto from '@assets/IMG_1809_1796743119403.jpeg';
 import antreDishSD001DetailPhoto from '@assets/IMG_1824_1796743119403.jpeg';
 import antreDishSD001ArrangementPhoto from '@assets/IMG_1341_1796743119403.jpeg';
 import antreDishSD001AdditionalPhoto from '@assets/IMG_1325_1796743119403.jpeg';
+import dessertForkSetVP005PrimaryPhoto from '@assets/IMG_1810_1796743407030.jpeg';
+import dessertForkSetVP005AdditionalPhoto from '@assets/IMG_1326_1796743407030.jpeg';
 
 export type Product = {
   id: string;
@@ -8541,6 +8543,29 @@ const products: Product[] = [
       antreDishSD001DetailPhoto,
       antreDishSD001ArrangementPhoto,
       antreDishSD001AdditionalPhoto,
+    ],
+  },
+  {
+    id: '373',
+    name: 'Десертные вилки в оригинальной коробке',
+    brand: 'Breuker & Adolphs',
+    series: 'Hildesheimer Rose',
+    article: 'VP-005',
+    catalogHighlight: '6 предметов',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 3064,
+    material: 'Посеребрение 90',
+    color: ['Серебристый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: '6 десертных вилок и коробка' },
+    ],
+    images: [
+      dessertForkSetVP005PrimaryPhoto,
+      dessertForkSetVP005AdditionalPhoto,
     ],
   },
 ];
