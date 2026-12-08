@@ -186,6 +186,8 @@ import rosenthalBlueSugarBowlDetailPhoto from '@assets/IMG_1795_1796739171607.jp
 import rosenthalBlueSugarBowlContextPhoto from '@assets/IMG_1841_1796739171607.jpeg';
 import rosenthalBlueTeaPot13LPrimaryPhoto from '@assets/IMG_1831_1796739271491.jpeg';
 import rosenthalBlueTeaPot13LDetailPhoto from '@assets/IMG_1846_1796739271491.jpeg';
+import rosenthalBlueSnackPlateSetPrimaryPhoto from '@assets/IMG_1332_1796739442209.jpeg';
+import rosenthalBlueSnackPlateSetDetailPhoto from '@assets/IMG_1347_1796739442209.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -8428,6 +8430,29 @@ const products: Product[] = [
     images: [
       rosenthalBlueTeaPot13LPrimaryPhoto,
       rosenthalBlueTeaPot13LDetailPhoto,
+    ],
+  },
+  {
+    id: '369',
+    name: 'Набор из 6 закусочных тарелок',
+    brand: 'Rosenthal',
+    diameter: '20 см',
+    catalogHighlight: '6 предметов · Ø 20 см',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 18000,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    customMeasurements: [
+      { label: 'Состав набора', value: '6 закусочных тарелок' },
+      { label: 'Диаметр тарелки', value: '20 см' },
+    ],
+    description: 'Набор из шести фарфоровых закусочных тарелок Rosenthal.',
+    images: [
+      rosenthalBlueSnackPlateSetPrimaryPhoto,
+      rosenthalBlueSnackPlateSetDetailPhoto,
     ],
   },
 ];
