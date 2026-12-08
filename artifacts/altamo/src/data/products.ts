@@ -155,6 +155,7 @@ import villeroyBurgenlandRedButterCheeseDishDS003DetailPhoto from '@assets/IMG_1
 import villeroyBurgenlandRedButterCheeseDishDS003AdditionalPhoto from '@assets/IMG_1577_1796733308556.jpeg';
 import villeroyBurgenlandRedServingDishDS003PrimaryPhoto from '@assets/IMG_1626_1796733407669.jpeg';
 import villeroyBurgenlandRedServingDishDS003DetailPhoto from '@assets/IMG_1587_1796733552485.jpeg';
+import rosenthalMariaServingDishPrimaryPhoto from '@assets/IMG_1319_1796736809871.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -2143,7 +2144,7 @@ const products: Product[] = [
   },
   {
     id: '76',
-    name: 'Молочник · Maria White',
+    name: 'Молочник · Maria',
     brand: 'Rosenthal',
     article: 'MJ-026',
     volume: '180 мл',
@@ -2153,7 +2154,7 @@ const products: Product[] = [
     price: null,
     material: 'Фарфор',
     color: ['Белый'],
-    collection: 'Maria White',
+    collection: 'Maria',
     country: 'Германия',
     description: 'Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу.',
     images: [
@@ -2163,7 +2164,7 @@ const products: Product[] = [
   },
   {
     id: '77',
-    name: 'Пашотница · Maria White',
+    name: 'Пашотница · Maria',
     brand: 'Rosenthal',
     article: 'CH-010',
     height: '6 см',
@@ -2172,7 +2173,7 @@ const products: Product[] = [
     price: null,
     material: 'Фарфор',
     color: ['Белый'],
-    collection: 'Maria White',
+    collection: 'Maria',
     country: 'Германия',
     description: 'Для неспешных завтраков с яйцом всмятку и хрустящими тостами со сливочным маслом.',
     images: [
@@ -2183,7 +2184,7 @@ const products: Product[] = [
   },
   {
     id: '78',
-    name: 'Рулетница · Maria White',
+    name: 'Рулетница · Maria',
     brand: 'Rosenthal',
     article: 'DS-045',
     length: '36 см',
@@ -2193,9 +2194,9 @@ const products: Product[] = [
     price: null,
     material: 'Фарфор',
     color: ['Белый'],
-    collection: 'Maria White',
+    collection: 'Maria',
     country: 'Германия',
-    description: 'Фарфоровая рулетница Rosenthal из серии Maria White.',
+    description: 'Фарфоровая рулетница Rosenthal из серии Maria.',
     images: [
       rosenthalMariaWhiteRouladePrimaryPhoto,
       rosenthalMariaWhiteRouladeDetailPhoto,
@@ -2204,7 +2205,7 @@ const products: Product[] = [
   },
   {
     id: '88',
-    name: 'Пиала · Maria White',
+    name: 'Пиала · Maria',
     brand: 'Rosenthal',
     article: 'BV-011',
     diameter: '14 см',
@@ -2213,7 +2214,7 @@ const products: Product[] = [
     price: 3000,
     material: 'Фарфор',
     color: ['Белый'],
-    collection: 'Maria White',
+    collection: 'Maria',
     country: 'Германия',
     description: 'В такой пиале хочется подавать даже самые простые десерты — например, садовые ягоды со сливками.',
     images: [
@@ -2223,7 +2224,7 @@ const products: Product[] = [
   },
   {
     id: '80',
-    name: 'Тортница · Maria White',
+    name: 'Тортница · Maria',
     brand: 'Rosenthal',
     article: 'TRT-006',
     diameter: '29 см',
@@ -2232,9 +2233,9 @@ const products: Product[] = [
     price: null,
     material: 'Фарфор',
     color: ['Белый'],
-    collection: 'Maria White',
+    collection: 'Maria',
     country: 'Германия',
-    description: 'Фарфоровая тортница Rosenthal из серии Maria White.',
+    description: 'Фарфоровая тортница Rosenthal из серии Maria.',
     images: [
       rosenthalMariaWhiteCakeStandPrimaryPhoto,
       rosenthalMariaWhiteCakeStandDetailPhoto,
@@ -2243,7 +2244,7 @@ const products: Product[] = [
   },
   {
     id: '79',
-    name: 'Чайник · Maria White',
+    name: 'Чайник · Maria',
     brand: 'Rosenthal',
     article: 'TK-028',
     volume: '850 мл',
@@ -2253,9 +2254,9 @@ const products: Product[] = [
     price: null,
     material: 'Фарфор',
     color: ['Белый'],
-    collection: 'Maria White',
+    collection: 'Maria',
     country: 'Германия',
-    description: 'Фарфоровый чайник Rosenthal из серии Maria White.',
+    description: 'Фарфоровый чайник Rosenthal из серии Maria.',
     images: [
       rosenthalMariaWhiteTeaPotPrimaryPhoto,
       rosenthalMariaWhiteTeaPotDetailPhoto,
@@ -2263,7 +2264,7 @@ const products: Product[] = [
   },
   {
     id: '82',
-    name: 'Сахарница · Maria White',
+    name: 'Сахарница · Maria',
     brand: 'Rosenthal',
     article: 'SG-025',
     volume: '350 мл',
@@ -2273,7 +2274,7 @@ const products: Product[] = [
     price: null,
     material: 'Фарфор',
     color: ['Белый'],
-    collection: 'Maria White',
+    collection: 'Maria',
     country: 'Германия',
     description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
     images: [
@@ -2294,9 +2295,9 @@ const products: Product[] = [
     price: 9000,
     material: 'Фарфор',
     color: ['Белый'],
-    collection: 'Maria White',
+    collection: 'Maria',
     country: 'Германия',
-    description: 'Глубокое фарфоровое блюдо Rosenthal из серии Maria White.',
+    description: 'Глубокое фарфоровое блюдо Rosenthal из серии Maria.',
     images: [
       rosenthalMariaWhiteDeepDish33PrimaryPhoto,
       rosenthalMariaWhiteDeepDish33DetailPhoto,
@@ -2313,14 +2314,14 @@ const products: Product[] = [
     price: null,
     material: 'Фарфор',
     color: ['Белый'],
-    collection: 'Maria White',
+    collection: 'Maria',
     country: 'Германия',
-    description: 'Фарфоровая тарелка Rosenthal из серии Maria White.',
+    description: 'Фарфоровая тарелка Rosenthal из серии Maria.',
     images: [rosenthalMariaWhitePlate20PrimaryPhoto],
   },
   {
     id: '90',
-    name: 'Шкатулка · Maria White',
+    name: 'Шкатулка · Maria',
     brand: 'Rosenthal',
     article: 'BX-004',
     height: '6 см',
@@ -2329,9 +2330,9 @@ const products: Product[] = [
     price: 8500,
     material: 'Фарфор',
     color: ['Белый'],
-    collection: 'Maria White',
+    collection: 'Maria',
     country: 'Германия',
-    description: 'Фарфоровая шкатулка Rosenthal из серии Maria White. Фарфоровая ёмкость с крышкой для сахарозаменителя или хранения украшений.',
+    description: 'Фарфоровая шкатулка Rosenthal из серии Maria. Фарфоровая ёмкость с крышкой для сахарозаменителя или хранения украшений.',
     images: [
       rosenthalMariaWhiteTrinketBoxPrimaryPhoto,
       rosenthalMariaWhiteTrinketBoxDetailPhoto,
@@ -2339,7 +2340,7 @@ const products: Product[] = [
   },
   {
     id: '86',
-    name: 'Салатник · Maria White',
+    name: 'Салатник · Maria',
     brand: 'Rosenthal',
     article: 'SB-025',
     length: '26 см',
@@ -2349,7 +2350,7 @@ const products: Product[] = [
     price: null,
     material: 'Фарфор',
     color: ['Белый'],
-    collection: 'Maria White',
+    collection: 'Maria',
     country: 'Германия',
     description: 'Большой квадратный салатник для семейных застолий, к которым начинают готовиться с самого утра.',
     images: [
@@ -2359,7 +2360,7 @@ const products: Product[] = [
   },
   {
     id: '87',
-    name: 'Пиала · Maria White',
+    name: 'Пиала · Maria',
     brand: 'Rosenthal',
     article: 'BV-012',
     diameter: '15 см',
@@ -2368,7 +2369,7 @@ const products: Product[] = [
     price: 3000,
     material: 'Фарфор',
     color: ['Белый'],
-    collection: 'Maria White',
+    collection: 'Maria',
     country: 'Германия',
     description: 'В такой пиале хочется подавать даже самые простые десерты — например, садовые ягоды со сливками.',
     images: [
@@ -2379,7 +2380,7 @@ const products: Product[] = [
   },
   {
     id: '81',
-    name: 'Чайная пара · Maria White',
+    name: 'Чайная пара · Maria',
     brand: 'Rosenthal',
     article: 'TP-030',
     volume: '200 мл',
@@ -2389,9 +2390,9 @@ const products: Product[] = [
     price: null,
     material: 'Фарфор',
     color: ['Белый'],
-    collection: 'Maria White',
+    collection: 'Maria',
     country: 'Германия',
-    description: 'Фарфоровая чайная пара Rosenthal из серии Maria White.',
+    description: 'Фарфоровая чайная пара Rosenthal из серии Maria.',
     images: [
       rosenthalMariaWhiteTeaPairPrimaryPhoto,
       rosenthalMariaWhiteTeaPairDetailPhoto,
@@ -2400,7 +2401,7 @@ const products: Product[] = [
   },
   {
     id: '89',
-    name: 'Солонки · Maria White',
+    name: 'Солонки · Maria',
     brand: 'Rosenthal',
     article: 'SP-006',
     height: '5 см',
@@ -2409,7 +2410,7 @@ const products: Product[] = [
     price: 5500,
     material: 'Фарфор',
     color: ['Белый'],
-    collection: 'Maria White',
+    collection: 'Maria',
     country: 'Германия',
     description: 'Редкая пара для соли и перца, которую хочется оставлять на столе даже после обеда.',
     images: [
@@ -2429,9 +2430,9 @@ const products: Product[] = [
     price: null,
     material: 'Фарфор',
     color: ['Белый'],
-    collection: 'Maria White',
+    collection: 'Maria',
     country: 'Германия',
-    description: 'Фарфоровое блюдо Rosenthal из серии Maria White.',
+    description: 'Фарфоровое блюдо Rosenthal из серии Maria.',
     images: [
       rosenthalMariaWhiteDish27PrimaryPhoto,
       rosenthalMariaWhiteRouladeDetailPhoto,
@@ -2450,9 +2451,9 @@ const products: Product[] = [
     price: 9000,
     material: 'Фарфор',
     color: ['Белый'],
-    collection: 'Maria White',
+    collection: 'Maria',
     country: 'Германия',
-    description: 'Глубокое фарфоровое блюдо Rosenthal из серии Maria White.',
+    description: 'Глубокое фарфоровое блюдо Rosenthal из серии Maria.',
     images: [
       rosenthalMariaWhiteDeepDishPrimaryPhoto,
       rosenthalMariaWhiteDeepDishDetailPhoto,
@@ -2460,7 +2461,7 @@ const products: Product[] = [
   },
   {
     id: '91',
-    name: 'Розетка · Maria White',
+    name: 'Розетка · Maria',
     brand: 'Rosenthal',
     article: 'ROZ-007',
     diameter: '9 см',
@@ -2469,9 +2470,9 @@ const products: Product[] = [
     price: 3000,
     material: 'Фарфор',
     color: ['Белый'],
-    collection: 'Maria White',
+    collection: 'Maria',
     country: 'Германия',
-    description: 'Фарфоровая розетка Rosenthal из серии Maria White.',
+    description: 'Фарфоровая розетка Rosenthal из серии Maria.',
     images: [
       rosenthalMariaWhiteRosettePrimaryPhoto,
       rosenthalMariaWhiteRosetteDetailPhoto,
@@ -2480,7 +2481,7 @@ const products: Product[] = [
   },
   {
     id: '83',
-    name: 'Масленка · Maria White',
+    name: 'Масленка · Maria',
     brand: 'Rosenthal',
     article: 'MS-003',
     length: '21 см',
@@ -2490,9 +2491,9 @@ const products: Product[] = [
     price: null,
     material: 'Фарфор',
     color: ['Белый'],
-    collection: 'Maria White',
+    collection: 'Maria',
     country: 'Германия',
-    description: 'Фарфоровая масленка Rosenthal из серии Maria White.',
+    description: 'Фарфоровая масленка Rosenthal из серии Maria.',
     images: [
       rosenthalMariaWhiteButterDishReplacementPrimaryPhoto,
       rosenthalMariaWhiteButterDishReplacementDetailPhoto,
@@ -8168,6 +8169,22 @@ const products: Product[] = [
       villeroyBurgenlandRedServingDishDS003PrimaryPhoto,
       villeroyBurgenlandRedServingDishDS003DetailPhoto,
     ],
+  },
+  {
+    id: '357',
+    name: 'Сервировочное блюдо · Maria',
+    brand: 'Rosenthal',
+    series: 'Maria',
+    diameter: '28 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 12500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: 'Сервировочное блюдо Rosenthal из серии Maria.',
+    images: [rosenthalMariaServingDishPrimaryPhoto],
   },
 ];
 

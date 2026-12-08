@@ -26,3 +26,4 @@
 - [Поля описаний ALTAMO](product-description-placement.md) — краткий текст над покупкой, текст о предмете после неё, история коллекции отдельным блоком; пустое скрывать
 - [Красный Fasan](red-fasan-product-characteristics.md) — для красного Fasan указывать Villeroy & Boch, серию Fasan, Германию, витрофарфор и красный с молочным цвета
 - [Красный Burgenland](red-burgenland-characteristics.md) — новым красным предметам серии добавлять согласованные характеристики Villeroy & Boch, Германии, витрофарфора, молочного и красного цветов
+- [Rosenthal Maria](rosenthal-maria-sequence.md) — последующие загрузки относятся к мануфактуре Rosenthal и серии Maria
