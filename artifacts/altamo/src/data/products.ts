@@ -7253,8 +7253,8 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     images: [
-      villeroyOldLuxembourgMilkJug180PrimaryPhoto,
       villeroyOldLuxembourgMilkJug180DetailPhoto,
+      villeroyOldLuxembourgMilkJug180PrimaryPhoto,
       villeroyOldLuxembourgMilkJug180LifestylePhoto,
     ],
   },
@@ -7503,8 +7503,8 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     images: [
-      villeroyBurgenlandRedSoupTureenPrimaryPhoto,
       villeroyBurgenlandRedSoupTureenLifestylePhoto,
+      villeroyBurgenlandRedSoupTureenPrimaryPhoto,
     ],
   },
   {
@@ -7610,7 +7610,7 @@ const products: Product[] = [
   },
   {
     id: '334',
-    name: 'Набор из 6 кофейных пар · Burgenland',
+    name: 'Набор кофейных пар в оригинальной коробке',
     brand: 'VILLEROY & BOCH',
     series: 'Burgenland',
     catalogHighlight: '6 предметов',
@@ -7626,8 +7626,8 @@ const products: Product[] = [
       { label: 'Состав набора', value: '6 кофейных пар, оригинальная заводская коробка' },
     ],
     images: [
-      villeroyBurgenlandRedCoffeePairSetLabelPhoto,
       villeroyBurgenlandRedCoffeePairSetPrimaryPhoto,
+      villeroyBurgenlandRedCoffeePairSetLabelPhoto,
       villeroyBurgenlandRedCoffeePairSetBoxPhoto,
     ],
   },
@@ -7687,6 +7687,10 @@ reorderProductSlots(['290', '288', '291', '289']);
 swapProductPositions('317', '313');
 swapProductPositions('316', '313');
 swapProductPositions('314', '315');
+swapProductPositions('316', '313');
+swapProductPositions('324', '325');
+swapProductPositions('328', '329');
+swapProductPositions('330', '331');
 
 // Temporary estimates requested for items that had no usable price.
 const temporaryEstimatedPrices: Record<string, number> = {
