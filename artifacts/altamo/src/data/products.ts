@@ -157,6 +157,11 @@ import villeroyBurgenlandRedServingDishDS003PrimaryPhoto from '@assets/IMG_1626_
 import villeroyBurgenlandRedServingDishDS003DetailPhoto from '@assets/IMG_1587_1796733552485.jpeg';
 import rosenthalMariaServingDishPrimaryPhoto from '@assets/IMG_1319_1796736809871.jpeg';
 import rosenthalMariaServingDishDetailPhoto from '@assets/IMG_1833_1796737521862.jpeg';
+import rosenthalMariaTeaPairTP028PrimaryPhoto from '@assets/IMG_1841_1796737729096.jpeg';
+import rosenthalMariaTeaPairTP028DetailPhoto from '@assets/IMG_1800_1796737729096.jpeg';
+import rosenthalMariaTeaPairTP028SaucerPhoto from '@assets/IMG_1362_1796737729096.jpeg';
+import rosenthalMariaTeaPairTP028SidePhoto from '@assets/IMG_1334_1796737729096.jpeg';
+import rosenthalMariaTeaPairTP028InteriorPhoto from '@assets/IMG_1350_1796737729096.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -8188,6 +8193,30 @@ const products: Product[] = [
     images: [
       rosenthalMariaServingDishPrimaryPhoto,
       rosenthalMariaServingDishDetailPhoto,
+    ],
+  },
+  {
+    id: '358',
+    name: 'Чайная пара · Maria',
+    brand: 'Rosenthal',
+    series: 'Maria',
+    article: 'TP-028',
+    volume: '200 мл',
+    saucerDiameter: '14 см',
+    category: 'Посуда',
+    subcategory: 'Чайные пары',
+    price: 8500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровая чайная пара Rosenthal из серии Maria.',
+    images: [
+      rosenthalMariaTeaPairTP028PrimaryPhoto,
+      rosenthalMariaTeaPairTP028DetailPhoto,
+      rosenthalMariaTeaPairTP028SaucerPhoto,
+      rosenthalMariaTeaPairTP028SidePhoto,
+      rosenthalMariaTeaPairTP028InteriorPhoto,
     ],
   },
 ];
