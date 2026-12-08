@@ -97,6 +97,8 @@ import villeroyBurgenlandRedCoffeePairSetPrimaryPhoto from '@assets/IMG_1617_179
 import villeroyBurgenlandRedCoffeePairSetBoxPhoto from '@assets/IMG_1592_1796716781591.jpeg';
 import villeroyBurgenlandRedSugarBowlPrimaryPhoto from '@assets/IMG_1591_1796717022571.jpeg';
 import villeroyBurgenlandRedSugarBowlDetailPhoto from '@assets/IMG_1605_1796717022571.jpeg';
+import villeroyBurgenlandRedDessertPlateSetPrimaryPhoto from '@assets/IMG_1621_1796723172873.jpeg';
+import villeroyBurgenlandRedDessertPlateSetDetailPhoto from '@assets/IMG_1636_1796723197892.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -7604,8 +7606,8 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     images: [
-      villeroyBurgenlandRedSaladBowl19x19PrimaryPhoto,
       villeroyBurgenlandRedSaladBowl19x19DetailPhoto,
+      villeroyBurgenlandRedSaladBowl19x19PrimaryPhoto,
     ],
   },
   {
@@ -7652,6 +7654,29 @@ const products: Product[] = [
       villeroyBurgenlandRedSugarBowlDetailPhoto,
     ],
   },
+  {
+    id: '336',
+    name: 'Набор из 6 тарелок · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    catalogHighlight: '6 предметов',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 30590,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: '6 десертных тарелок' },
+      { label: 'Десертная тарелка', value: 'Ø 19 см' },
+    ],
+    images: [
+      villeroyBurgenlandRedDessertPlateSetPrimaryPhoto,
+      villeroyBurgenlandRedDessertPlateSetDetailPhoto,
+    ],
+  },
 ];
 
 const swapProductPositions = (firstProductId: string, secondProductId: string) => {
@@ -7691,6 +7716,8 @@ swapProductPositions('316', '313');
 swapProductPositions('324', '325');
 swapProductPositions('328', '329');
 swapProductPositions('330', '331');
+swapProductPositions('333', '323');
+swapProductPositions('333', '335');
 
 // Temporary estimates requested for items that had no usable price.
 const temporaryEstimatedPrices: Record<string, number> = {
