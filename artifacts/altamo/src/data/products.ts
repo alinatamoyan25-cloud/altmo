@@ -99,6 +99,9 @@ import villeroyBurgenlandRedSugarBowlPrimaryPhoto from '@assets/IMG_1591_1796717
 import villeroyBurgenlandRedSugarBowlDetailPhoto from '@assets/IMG_1605_1796717022571.jpeg';
 import villeroyBurgenlandRedDessertPlateSetPrimaryPhoto from '@assets/IMG_1621_1796723172873.jpeg';
 import villeroyBurgenlandRedDessertPlateSetDetailPhoto from '@assets/IMG_1636_1796723197892.jpeg';
+import villeroyBurgenlandRedButterAndCheeseDishPrimaryPhoto from '@assets/IMG_1551_1796723483217.jpeg';
+import villeroyBurgenlandRedButterAndCheeseDishDetailPhoto from '@assets/IMG_1565_1796723483217.jpeg';
+import villeroyBurgenlandRedButterAndCheeseDishAdditionalPhoto from '@assets/IMG_1577_1796723483217.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -7675,6 +7678,28 @@ const products: Product[] = [
     images: [
       villeroyBurgenlandRedDessertPlateSetPrimaryPhoto,
       villeroyBurgenlandRedDessertPlateSetDetailPhoto,
+    ],
+  },
+  {
+    id: '337',
+    name: 'Блюдо для масла и сыра · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'DS-004',
+    length: '19 см',
+    width: '16 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 34875,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedButterAndCheeseDishPrimaryPhoto,
+      villeroyBurgenlandRedButterAndCheeseDishDetailPhoto,
+      villeroyBurgenlandRedButterAndCheeseDishAdditionalPhoto,
     ],
   },
 ];
