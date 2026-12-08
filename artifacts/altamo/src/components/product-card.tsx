@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { useShop } from '@/hooks/use-shop';
 import { useInventory } from '@/hooks/use-inventory';
 import { Button } from './ui/button';
-import { getPrimaryProductMeasurement, getProductDisplayName, getProductSeries, type Product } from '@/data/products';
+import { getCountryNameInEnglish, getPrimaryProductMeasurement, getProductDisplayName, getProductSeries, type Product } from '@/data/products';
 
 type ProductCardProps = {
   product: Product;
@@ -13,6 +13,7 @@ type ProductCardProps = {
   featured?: boolean;
   inHorizontalScroller?: boolean;
   mobileEditorial?: boolean;
+  showCountryWhenBrandMissing?: boolean;
 };
 
 export function ProductCard({
@@ -21,6 +22,7 @@ export function ProductCard({
   featured = false,
   inHorizontalScroller = false,
   mobileEditorial = false,
+  showCountryWhenBrandMissing = false,
 }: ProductCardProps) {
   const { wishlist, toggleWishlist, addToCart } = useShop();
   const { soldOutIds } = useInventory();
@@ -32,7 +34,10 @@ export function ProductCard({
   const primaryMeasurement = getPrimaryProductMeasurement(product);
   const series = getProductSeries(product);
   const cardName = getProductDisplayName(product);
-  const cardBrand = series ? [product.brand, series].filter(Boolean).join(' · ') : product.brand;
+  const cardMetadataParts = product.brand
+    ? [product.brand, series]
+    : [showCountryWhenBrandMissing ? getCountryNameInEnglish(product.country) : '', series];
+  const cardMetadata = cardMetadataParts.filter(Boolean).join(' · ');
 
   const formatPrice = (price: number) =>
     new Intl.NumberFormat('ru-RU', {
@@ -175,9 +180,9 @@ export function ProductCard({
       </div>
 
       <div className={`flex flex-col ${mobileEditorial ? 'gap-0.5 md:gap-1' : 'gap-1'} px-1`}>
-        {cardBrand && (
+        {cardMetadata && (
           <span className="text-[10px] uppercase tracking-[0.08em] opacity-70">
-            {cardBrand}
+            {cardMetadata}
           </span>
         )}
         <Link href={`/product/${product.id}`}>

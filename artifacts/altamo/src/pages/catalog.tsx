@@ -827,6 +827,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                       key={product.id}
                       product={product}
                       mobileCatalog
+                      showCountryWhenBrandMissing
                       featured={
                         activeQuickCategory === 'rarities'
                         && catalogView === 'compact'

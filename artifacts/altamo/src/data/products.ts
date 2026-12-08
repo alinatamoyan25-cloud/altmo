@@ -887,6 +887,28 @@ import antreDishSD001ArrangementPhoto from '@assets/IMG_1341_1796743119403.jpeg'
 import antreDishSD001AdditionalPhoto from '@assets/IMG_1325_1796743119403.jpeg';
 import dessertForkSetVP005PrimaryPhoto from '@assets/IMG_1810_1796743407030.jpeg';
 import dessertForkSetVP005AdditionalPhoto from '@assets/IMG_1326_1796743407030.jpeg';
+import coffeeSetTS003PrimaryPhoto from '@assets/IMG_1815_1796743582316.jpeg';
+import coffeeSetTS003ArrangementPhoto from '@assets/IMG_1346_1796743582316.jpeg';
+import coffeeSetTS003DetailPhoto from '@assets/IMG_1331_1796743582316.jpeg';
+import tischfeinTrayTR002PrimaryPhoto from '@assets/IMG_1329_1796743909180.jpeg';
+import tischfeinTrayTR002DetailPhoto from '@assets/IMG_1828_1796743909180.jpeg';
+import tischfeinTrayTR002AdditionalPhoto from '@assets/IMG_1844_1796743909180.jpeg';
+import tischfeinTrayTR001PrimaryPhoto from '@assets/IMG_1828_1796744140993.jpeg';
+import tischfeinTrayTR001DetailPhoto from '@assets/IMG_1829_1796744140994.jpeg';
+import aperitifSetSH001PrimaryPhoto from '@assets/IMG_1322_1796744498625.jpeg';
+import aperitifSetSH001DetailPhoto from '@assets/IMG_1804_1796744498625.jpeg';
+import aperitifSetSH001CloseupPhoto from '@assets/IMG_1320_1796744498625.jpeg';
+import aperitifSetSH001AdditionalPhoto from '@assets/IMG_1834_1796744498625.jpeg';
+import miniatureSugarBowlSP007PrimaryPhoto from '@assets/IMG_1352_1796744868993.jpeg';
+import miniatureSugarBowlSP007DetailPhoto from '@assets/IMG_1368_1796744868993.jpeg';
+import coffeeSetTS001PrimaryPhoto from '@assets/IMG_1361_1796745047628.jpeg';
+import coffeeSetTS001ArrangementPhoto from '@assets/IMG_1817_1796745047628.jpeg';
+import coffeeSetTS001DetailPhoto from '@assets/IMG_1802_1796745047628.jpeg';
+import iceBucketIB001MainPhoto from '@assets/IMG_1797_1796745190399.jpeg';
+import iceBucketIB001LidPhoto from '@assets/IMG_1812_1796745190399.jpeg';
+import iceBucketIB001TopDetailPhoto from '@assets/IMG_1355_1796745190399.jpeg';
+import iceBucketIB001WithCaviarPhoto from '@assets/IMG_1827_1796745190399.jpeg';
+import iceBucketIB001InteriorPhoto from '@assets/IMG_1842_1796745190399.jpeg';
 
 export type Product = {
   id: string;
@@ -966,6 +988,20 @@ export function getProductSeries(product: Product) {
   return product.collection && product.collection !== 'Винтажная коллекция'
     ? product.collection.replace(/Maria[-\s]+Theresia/giu, 'Maria Theresia')
     : '';
+}
+
+const countryNamesInEnglish: Record<string, string> = {
+  'англия': 'England',
+  'великобритания': 'United Kingdom',
+  'германия': 'Germany',
+  'нидерланды': 'Netherlands',
+  'чехия': 'Czech Republic',
+  'швеция': 'Sweden',
+  'франция': 'France',
+};
+
+export function getCountryNameInEnglish(country: string) {
+  return countryNamesInEnglish[country.trim().toLocaleLowerCase('ru-RU')] ?? '';
 }
 
 export function getProductDisplayName(product: Product) {
@@ -8566,6 +8602,169 @@ const products: Product[] = [
     images: [
       dessertForkSetVP005PrimaryPhoto,
       dessertForkSetVP005AdditionalPhoto,
+    ],
+  },
+  {
+    id: '374',
+    name: 'Кофейный набор',
+    brand: '',
+    article: 'TS-003',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 37737,
+    material: 'Посеребрение',
+    color: ['Серебристый'],
+    collection: '',
+    country: '',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Кофейник, молочник и сахарница' },
+      { label: 'Кофейник', value: '90 мл · 14 см' },
+      { label: 'Молочник', value: '60 мл' },
+      { label: 'Сахарница', value: '60 мл' },
+    ],
+    images: [
+      coffeeSetTS003PrimaryPhoto,
+      coffeeSetTS003ArrangementPhoto,
+      coffeeSetTS003DetailPhoto,
+    ],
+  },
+  {
+    id: '375',
+    name: 'Поднос',
+    brand: 'Tischfein',
+    article: 'TR-002',
+    length: '32 см',
+    width: '18 см',
+    category: 'Посуда',
+    subcategory: 'Подносы',
+    price: 38368,
+    material: 'Нержавеющая сталь 18/10',
+    color: ['Серебристый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      tischfeinTrayTR002PrimaryPhoto,
+      tischfeinTrayTR002DetailPhoto,
+      tischfeinTrayTR002AdditionalPhoto,
+    ],
+  },
+  {
+    id: '376',
+    name: 'Поднос',
+    brand: 'Tischfein',
+    article: 'TR-001',
+    length: '22 см',
+    width: '12 см',
+    category: 'Посуда',
+    subcategory: 'Подносы',
+    price: 3041,
+    material: 'Нержавеющая сталь 18/10',
+    color: ['Серебристый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      tischfeinTrayTR001PrimaryPhoto,
+      tischfeinTrayTR001DetailPhoto,
+    ],
+  },
+  {
+    id: '377',
+    name: 'Набор для аперитива',
+    brand: '',
+    article: 'SH-001',
+    catalogHighlight: '7 предметов',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 49023,
+    material: 'Посеребрение',
+    color: ['Серебристый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: '6 рюмок и поднос' },
+      { label: 'Рюмки', value: '45 мл' },
+      { label: 'Поднос', value: '23 × 15 см' },
+    ],
+    images: [
+      aperitifSetSH001PrimaryPhoto,
+      aperitifSetSH001DetailPhoto,
+      aperitifSetSH001CloseupPhoto,
+      aperitifSetSH001AdditionalPhoto,
+    ],
+  },
+  {
+    id: '378',
+    name: 'Миниатюрная сахарница со щипцами',
+    brand: '',
+    article: 'SP-007',
+    volume: '15 мл',
+    diameter: '5 см',
+    height: '5 см',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: 24200,
+    material: ['Хрусталь', 'Посеребрение'],
+    color: ['Прозрачный', 'Серебристый'],
+    collection: '',
+    country: 'Германия',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    images: [
+      miniatureSugarBowlSP007PrimaryPhoto,
+      miniatureSugarBowlSP007DetailPhoto,
+    ],
+  },
+  {
+    id: '379',
+    name: 'Кофейный набор',
+    brand: '',
+    article: 'TS-001',
+    catalogHighlight: '4 предмета',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 34264,
+    material: ['Фарфор', 'Серебряное покрытие'],
+    color: ['Серебристый', 'Молочный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Кофейник, молочник, сахарница и кофейная пара' },
+      { label: 'Кофейник', value: '530 мл · 17,5 см' },
+      { label: 'Молочник', value: '130 мл · 7,5 см' },
+      { label: 'Сахарница', value: '220 мл · 10 см' },
+      { label: 'Кофейная пара', value: 'чашка 70 мл · блюдце Ø 11 см' },
+    ],
+    images: [
+      coffeeSetTS001PrimaryPhoto,
+      coffeeSetTS001ArrangementPhoto,
+      coffeeSetTS001DetailPhoto,
+    ],
+  },
+  {
+    id: '380',
+    name: 'Ведёрко для льда',
+    brand: 'Alpadur',
+    article: 'IB-001',
+    volume: '1 л',
+    height: '17 см',
+    category: 'Посуда',
+    subcategory: 'Ведёрки для льда',
+    price: 35048,
+    material: 'Посеребрение 100',
+    color: ['Серебристый'],
+    collection: '',
+    country: 'Испания',
+    description: '',
+    images: [
+      iceBucketIB001MainPhoto,
+      iceBucketIB001LidPhoto,
+      iceBucketIB001TopDetailPhoto,
+      iceBucketIB001WithCaviarPhoto,
+      iceBucketIB001InteriorPhoto,
     ],
   },
 ];
