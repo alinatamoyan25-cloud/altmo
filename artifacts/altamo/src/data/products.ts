@@ -879,6 +879,8 @@ import royalCutleryVp010CasePhoto from '@assets/IMG_1478_1796597505547.jpeg';
 import ts002TeaSetPrimaryPhoto from '@assets/IMG_1832_1796742255106.jpeg';
 import ts002TeaSetDetailPhoto from '@assets/IMG_1318_1796742255106.jpeg';
 import ts002TeaSetOverheadPhoto from '@assets/IMG_1333_1796742255106.jpeg';
+import silverTableKnifeVP009PrimaryPhoto from '@assets/IMG_1808_1796742925430.jpeg';
+import silverTableKnifeVP009DetailPhoto from '@assets/IMG_1823_1796742925430.jpeg';
 
 export type Product = {
   id: string;
@@ -8494,6 +8496,25 @@ const products: Product[] = [
       ts002TeaSetPrimaryPhoto,
       ts002TeaSetDetailPhoto,
       ts002TeaSetOverheadPhoto,
+    ],
+  },
+  {
+    id: '371',
+    name: 'Столовый нож',
+    brand: '',
+    article: 'VP-009',
+    length: '23 см',
+    category: 'Посуда',
+    subcategory: 'Ножи',
+    price: 34114,
+    material: 'Посеребрение',
+    color: ['Серебристый'],
+    collection: '',
+    country: '',
+    description: '',
+    images: [
+      silverTableKnifeVP009PrimaryPhoto,
+      silverTableKnifeVP009DetailPhoto,
     ],
   },
 ];
