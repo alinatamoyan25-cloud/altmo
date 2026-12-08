@@ -85,7 +85,6 @@ import villeroyBurgenlandRedSnackDish23x14Photo from '@assets/IMG_1602_179671610
 import villeroyBurgenlandRedCoffeePairPrimaryPhoto from '@assets/IMG_1633_1796716258170.jpeg';
 import villeroyBurgenlandRedCoffeePairDetailPhoto from '@assets/IMG_1557_1796716258170.jpeg';
 import villeroyBurgenlandRedCoffeePairLifestylePhoto from '@assets/IMG_1571_1796716258170.jpeg';
-import villeroyBurgenlandRedCandlestickPrimaryPhoto from '@assets/IMG_1594_1796716404680.jpeg';
 import villeroyBurgenlandRedCandlestickTeapotPhoto from '@assets/IMG_1598_1796716404680.jpeg';
 import villeroyBurgenlandRedCandlestickLifestylePhoto from '@assets/IMG_1609_1796716404680.jpeg';
 import villeroyBurgenlandRedCandlestickDetailPhoto from '@assets/IMG_1607_1796716404680.jpeg';
@@ -7563,10 +7562,9 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровый подсвечник, одинаково уместный на накрытом к ужину столе и на комоде среди любимых вещей.',
     images: [
-      villeroyBurgenlandRedCandlestickPrimaryPhoto,
-      villeroyBurgenlandRedCandlestickDetailPhoto,
-      villeroyBurgenlandRedCandlestickLifestylePhoto,
       villeroyBurgenlandRedCandlestickTeapotPhoto,
+      villeroyBurgenlandRedCandlestickLifestylePhoto,
+      villeroyBurgenlandRedCandlestickDetailPhoto,
     ],
   },
   {
@@ -7628,8 +7626,8 @@ const products: Product[] = [
       { label: 'Состав набора', value: '6 кофейных пар, оригинальная заводская коробка' },
     ],
     images: [
-      villeroyBurgenlandRedCoffeePairSetPrimaryPhoto,
       villeroyBurgenlandRedCoffeePairSetLabelPhoto,
+      villeroyBurgenlandRedCoffeePairSetPrimaryPhoto,
       villeroyBurgenlandRedCoffeePairSetBoxPhoto,
     ],
   },

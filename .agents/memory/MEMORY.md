@@ -1,5 +1,5 @@
 - [ALTAMO Brand Fonts](brand-fonts.md) — пользователь предпочла прежнюю типографику сайта; правила брендбука и отдельные требования к письмам
-- [ALTAMO Product Photo Fidelity](product-photo-fidelity.md) — сохранять исходное разрешение фото товаров при обрезке, не уменьшать без согласования
+- [ALTAMO Product Photo Fidelity](product-photo-fidelity.md) — сохранять порядок присланных фото и исходное разрешение при отображении
 - [ALTAMO Product Entry Updates](product-entry-updates.md) — менять только тип товара и сообщённую меру; не менять остальные поля или придумывать цены
 - [ALTAMO Product Colors](product-colors.md) — хранить и фильтровать каждый цвет отдельно; не объединять разные цвета в одну настройку
 - [ALTAMO Product Materials](product-materials.md) — «Витрофарфор» отображается в фильтре «Фарфор»
