@@ -21,3 +21,4 @@ export * from "./product-inventory";
 export * from "./inventory-bundles";
 export * from "./product-copy";
 export * from "./product-filter-colors";
+export * from "./product-articles";

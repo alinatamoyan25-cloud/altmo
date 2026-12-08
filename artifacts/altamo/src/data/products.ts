@@ -912,6 +912,11 @@ import iceBucketIB001InteriorPhoto from '@assets/IMG_1842_1796745190399.jpeg';
 import miniatureShotGlassesSetPrimaryPhoto from '@assets/IMG_1349_1796745502447.jpeg';
 import miniatureShotGlassesSetSidePhoto from '@assets/IMG_1365_1796745502447.jpeg';
 import miniatureShotGlassesSetDetailPhoto from '@assets/IMG_1336_1796745502447.jpeg';
+import eggCupsSetEG006PrimaryPhoto from '@assets/IMG_1806_1796745865348.jpeg';
+import eggCupsSetEG006StackedPhoto from '@assets/IMG_1367_1796745865348.jpeg';
+import eggCupsSetEG006TopPhoto from '@assets/IMG_1338_1796745865348.jpeg';
+import eggCupsSetEG006TrayPhoto from '@assets/IMG_1821_1796745865348.jpeg';
+import eggCupsSetEG006DetailPhoto from '@assets/IMG_1353_1796745865348.jpeg';
 
 export type Product = {
   id: string;
@@ -8774,6 +8779,7 @@ const products: Product[] = [
     id: '381',
     name: 'Набор миниатюрных рюмок',
     brand: '',
+    article: 'SH-002',
     catalogHighlight: '3 предмета',
     category: 'Посуда',
     subcategory: 'Наборы',
@@ -8791,6 +8797,32 @@ const products: Product[] = [
       miniatureShotGlassesSetPrimaryPhoto,
       miniatureShotGlassesSetSidePhoto,
       miniatureShotGlassesSetDetailPhoto,
+    ],
+  },
+  {
+    id: '382',
+    name: 'Набор пашотниц',
+    brand: '',
+    article: 'EG-006',
+    catalogHighlight: '4 предмета',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 12682,
+    material: 'Нержавеющая сталь',
+    color: ['Серебристый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: '4 пашотницы' },
+      { label: 'Пашотницы', value: '30 мл · Ø 5 см · высота 5 см' },
+    ],
+    images: [
+      eggCupsSetEG006PrimaryPhoto,
+      eggCupsSetEG006StackedPhoto,
+      eggCupsSetEG006TopPhoto,
+      eggCupsSetEG006TrayPhoto,
+      eggCupsSetEG006DetailPhoto,
     ],
   },
 ];

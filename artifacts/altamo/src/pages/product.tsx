@@ -11,11 +11,20 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@/components/ui/tooltip';
 import { Heart } from 'lucide-react';
 import { useGetProductCopies } from '@workspace/api-client-react';
+import { useQuery } from '@tanstack/react-query';
 
 export default function ProductDetail({ params }: { params: { id: string } }) {
   const [, setLocation] = useLocation();
   const [activeImg, setActiveImg] = useState(0);
   const productCopiesQuery = useGetProductCopies();
+  const productArticleQuery = useQuery({
+    queryKey: ['product-article', params.id],
+    queryFn: async () => {
+      const response = await fetch(`/api/product-articles/${encodeURIComponent(params.id)}`);
+      if (!response.ok) throw new Error('Не удалось загрузить артикул товара');
+      return response.json() as Promise<{ item: { article: string } | null }>;
+    },
+  });
   const product = publicProducts.find(p => p.id === params.id);
   const { addToCart, toggleWishlist, wishlist } = useShop();
   const { singleCopyIds, soldOutIds } = useInventory();
@@ -47,6 +56,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
   const savedCopy = productCopiesQuery.data?.items.find(item => item.productId === product.id);
   const { shortDescription, itemDescription, collectionDescription } = resolveProductCopy(product, savedCopy);
   const productMeasurements = getProductMeasurements(product);
+  const article = productArticleQuery.data?.item?.article ?? product.article;
   const compositionLabels = new Set(['Состав набора', 'В составе']);
   const setComposition = productMeasurements.filter(measurement => compositionLabels.has(measurement.label));
   const setComponents = product.setComponents ?? [];
@@ -244,10 +254,10 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                     <span>{product.country}</span>
                   </div>
                 )}
-                {product.article && (
+                {article && (
                   <div className="flex justify-between border-b border-border/50 pb-2">
                     <span className="text-muted-foreground">Артикул</span>
-                    <span>{product.article}</span>
+                    <span>{article}</span>
                   </div>
                 )}
                 <div className="flex items-start gap-2 pt-3 pl-3 border-l-2 border-border">
