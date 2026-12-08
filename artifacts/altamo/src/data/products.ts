@@ -74,6 +74,30 @@ import villeroyBurgenlandRedSauceboatAdditionalPhoto from '@assets/IMG_1626_1796
 import villeroyBurgenlandRedSaltCellarsPrimaryPhoto from '@assets/IMG_1603_1796715182876.jpeg';
 import villeroyBurgenlandRedSaltCellarsDetailPhoto from '@assets/IMG_1590_1796715182876.jpeg';
 import villeroyBurgenlandRedSaltCellarsAdditionalPhoto from '@assets/IMG_1616_1796715279114.jpeg';
+import villeroyBurgenlandRedPoachedEggCupSetPrimaryPhoto from '@assets/IMG_1555_1796715414406.jpeg';
+import villeroyBurgenlandRedPoachedEggCupSetDetailPhoto from '@assets/IMG_1638_1796715414406.jpeg';
+import villeroyBurgenlandRedDinnerPlate25PrimaryPhoto from '@assets/IMG_1618_1796715767572.jpeg';
+import villeroyBurgenlandRedDinnerPlate25LifestylePhoto from '@assets/IMG_1571_1796715767572.jpeg';
+import villeroyBurgenlandRedDinnerPlate25DetailPhoto from '@assets/IMG_1556_1796715767572.jpeg';
+import villeroyBurgenlandRedSoupTureenPrimaryPhoto from '@assets/IMG_1615_1796715886987.jpeg';
+import villeroyBurgenlandRedSoupTureenLifestylePhoto from '@assets/IMG_1623_1796715886987.jpeg';
+import villeroyBurgenlandRedSnackDish23x14Photo from '@assets/IMG_1602_1796716108504.jpeg';
+import villeroyBurgenlandRedCoffeePairPrimaryPhoto from '@assets/IMG_1633_1796716258170.jpeg';
+import villeroyBurgenlandRedCoffeePairDetailPhoto from '@assets/IMG_1557_1796716258170.jpeg';
+import villeroyBurgenlandRedCoffeePairLifestylePhoto from '@assets/IMG_1571_1796716258170.jpeg';
+import villeroyBurgenlandRedCandlestickPrimaryPhoto from '@assets/IMG_1594_1796716404680.jpeg';
+import villeroyBurgenlandRedCandlestickTeapotPhoto from '@assets/IMG_1598_1796716404680.jpeg';
+import villeroyBurgenlandRedCandlestickLifestylePhoto from '@assets/IMG_1609_1796716404680.jpeg';
+import villeroyBurgenlandRedCandlestickDetailPhoto from '@assets/IMG_1607_1796716404680.jpeg';
+import villeroyBurgenlandRedHotPlateStandPrimaryPhoto from '@assets/IMG_1601_1796716501840.jpeg';
+import villeroyBurgenlandRedHotPlateStandLifestylePhoto from '@assets/IMG_1627_1796716501840.jpeg';
+import villeroyBurgenlandRedSaladBowl19x19PrimaryPhoto from '@assets/IMG_1564_1796716663402.jpeg';
+import villeroyBurgenlandRedSaladBowl19x19DetailPhoto from '@assets/IMG_1589_1796716663402.jpeg';
+import villeroyBurgenlandRedCoffeePairSetLabelPhoto from '@assets/IMG_1604_1796716781591.jpeg';
+import villeroyBurgenlandRedCoffeePairSetPrimaryPhoto from '@assets/IMG_1617_1796716781591.jpeg';
+import villeroyBurgenlandRedCoffeePairSetBoxPhoto from '@assets/IMG_1592_1796716781591.jpeg';
+import villeroyBurgenlandRedSugarBowlPrimaryPhoto from '@assets/IMG_1591_1796717022571.jpeg';
+import villeroyBurgenlandRedSugarBowlDetailPhoto from '@assets/IMG_1605_1796717022571.jpeg';
 import teaPairDetailPhoto from '@assets/IMG_9101_1795251964414.jpeg';
 import teapotDetailPhoto from '@assets/IMG_9103_1795251964414.jpeg';
 import sugarBowlDetailPhoto from '@assets/IMG_9106_1795268103386.jpeg';
@@ -7418,6 +7442,216 @@ const products: Product[] = [
       villeroyBurgenlandRedSaltCellarsPrimaryPhoto,
       villeroyBurgenlandRedSaltCellarsDetailPhoto,
       villeroyBurgenlandRedSaltCellarsAdditionalPhoto,
+    ],
+  },
+  {
+    id: '326',
+    name: 'Набор из 12 пашотниц · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    catalogHighlight: '12 предметов',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 31806,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: '12 пашотниц, оригинальная заводская коробка' },
+      { label: 'Пашотница', value: '5 см' },
+    ],
+    images: [
+      villeroyBurgenlandRedPoachedEggCupSetPrimaryPhoto,
+      villeroyBurgenlandRedPoachedEggCupSetDetailPhoto,
+    ],
+  },
+  {
+    id: '327',
+    name: 'Обеденная тарелка · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'PL-001',
+    diameter: '25 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 36500,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedDinnerPlate25PrimaryPhoto,
+      villeroyBurgenlandRedDinnerPlate25LifestylePhoto,
+      villeroyBurgenlandRedDinnerPlate25DetailPhoto,
+    ],
+  },
+  {
+    id: '328',
+    name: 'Супница · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'TU-001',
+    volume: '1.8 л',
+    category: 'Посуда',
+    subcategory: 'Супницы',
+    price: 24932,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedSoupTureenPrimaryPhoto,
+      villeroyBurgenlandRedSoupTureenLifestylePhoto,
+    ],
+  },
+  {
+    id: '329',
+    name: 'Закусочное блюдо · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'DS-041',
+    length: '23 см',
+    width: '14 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 27940,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [villeroyBurgenlandRedSnackDish23x14Photo],
+  },
+  {
+    id: '330',
+    name: 'Кофейная пара · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'TP-003',
+    volume: '185 мл',
+    saucerDiameter: '15 см',
+    category: 'Посуда',
+    subcategory: 'Кофейные пары',
+    price: 36740,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedCoffeePairPrimaryPhoto,
+      villeroyBurgenlandRedCoffeePairDetailPhoto,
+      villeroyBurgenlandRedCoffeePairLifestylePhoto,
+    ],
+  },
+  {
+    id: '331',
+    name: 'Подсвечник · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    height: '12 см',
+    category: 'Посуда',
+    subcategory: 'Подсвечники',
+    price: 28310,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: 'Фарфоровый подсвечник, одинаково уместный на накрытом к ужину столе и на комоде среди любимых вещей.',
+    images: [
+      villeroyBurgenlandRedCandlestickPrimaryPhoto,
+      villeroyBurgenlandRedCandlestickDetailPhoto,
+      villeroyBurgenlandRedCandlestickLifestylePhoto,
+      villeroyBurgenlandRedCandlestickTeapotPhoto,
+    ],
+  },
+  {
+    id: '332',
+    name: 'Подставка под горячее · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    length: '16 см',
+    width: '16 см',
+    category: 'Посуда',
+    subcategory: 'Подставки под горячее',
+    price: 23630,
+    material: ['Витрофарфор', 'Металл'],
+    color: ['Молочный', 'Красный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedHotPlateStandPrimaryPhoto,
+      villeroyBurgenlandRedHotPlateStandLifestylePhoto,
+    ],
+  },
+  {
+    id: '333',
+    name: 'Салатник · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'SB-001',
+    length: '19 см',
+    width: '19 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: 39415,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBurgenlandRedSaladBowl19x19PrimaryPhoto,
+      villeroyBurgenlandRedSaladBowl19x19DetailPhoto,
+    ],
+  },
+  {
+    id: '334',
+    name: 'Набор из 6 кофейных пар · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    catalogHighlight: '6 предметов',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 47250,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: '6 кофейных пар, оригинальная заводская коробка' },
+    ],
+    images: [
+      villeroyBurgenlandRedCoffeePairSetPrimaryPhoto,
+      villeroyBurgenlandRedCoffeePairSetLabelPhoto,
+      villeroyBurgenlandRedCoffeePairSetBoxPhoto,
+    ],
+  },
+  {
+    id: '335',
+    name: 'Сахарница · Burgenland',
+    brand: 'VILLEROY & BOCH',
+    series: 'Burgenland',
+    article: 'SG-002',
+    volume: '230 мл',
+    height: '10 см',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: 28370,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    images: [
+      villeroyBurgenlandRedSugarBowlPrimaryPhoto,
+      villeroyBurgenlandRedSugarBowlDetailPhoto,
     ],
   },
 ];
