@@ -917,6 +917,29 @@ import eggCupsSetEG006StackedPhoto from '@assets/IMG_1367_1796745865348.jpeg';
 import eggCupsSetEG006TopPhoto from '@assets/IMG_1338_1796745865348.jpeg';
 import eggCupsSetEG006TrayPhoto from '@assets/IMG_1821_1796745865348.jpeg';
 import eggCupsSetEG006DetailPhoto from '@assets/IMG_1353_1796745865348.jpeg';
+import wolffTrayTR004PrimaryPhoto from '@assets/IMG_1843_1796775876876.jpeg';
+import wolffTrayTR004DetailPhoto from '@assets/IMG_1345_1796775876876.jpeg';
+import wolffTrayTR004AdditionalPhoto from '@assets/IMG_1327_1796775941481.jpeg';
+import trayTR003PrimaryPhoto from '@assets/IMG_1343_1796776200381.jpeg';
+import trayTR003DetailPhoto from '@assets/IMG_1330_1796776200381.jpeg';
+import trayTR003ArrangementPhoto from '@assets/IMG_1806_1796776200381.jpeg';
+import trayTR003AdditionalPhoto from '@assets/IMG_1799_1796776200381.jpeg';
+import wmfStrasbergServingBowlPrimaryPhoto from '@assets/IMG_1825_1796776310708.jpeg';
+import wmfStrasbergServingBowlContextPhoto from '@assets/IMG_1346_1796776310708.jpeg';
+import wmfStrasbergServingBowlAdditionalPhoto from '@assets/IMG_1342_1796776310708.jpeg';
+import bwksCoffeeSetTS004PrimaryPhoto from '@assets/IMG_1348_1796776586944.jpeg';
+import bwksCoffeeSetTS004DetailPhoto from '@assets/IMG_1363_1796776586944.jpeg';
+import sardineDishDS048PrimaryPhoto from '@assets/IMG_1813_1796776901586.jpeg';
+import sardineDishDS048DetailPhoto from '@assets/IMG_1798_1796776901586.jpeg';
+import alfraAlessiTrayTR008PrimaryPhoto from '@assets/IMG_1364_1796777201301.jpeg';
+import alfraAlessiTrayTR008ContextPhoto from '@assets/IMG_1841_1796777201301.jpeg';
+import alfraAlessiTrayTR008DetailPhoto from '@assets/IMG_1808_1796777201301.jpeg';
+import wirthsChildrenCutleryVP006PrimaryPhoto from '@assets/IMG_1356_1796777316289.jpeg';
+import wirthsChildrenCutleryVP006DetailPhoto from '@assets/IMG_1340_1796777316289.jpeg';
+import wirthsChildrenCutleryVP006ArrangementPhoto from '@assets/IMG_1324_1796777316289.jpeg';
+import wirthsChildrenCutleryVP006BoxPhoto from '@assets/IMG_1796_1796777316289.jpeg';
+import trayTR005PrimaryPhoto from '@assets/IMG_1323_1796777481833.jpeg';
+import trayTR005DetailPhoto from '@assets/IMG_1339_1796777481834.jpeg';
 
 export type Product = {
   id: string;
@@ -8305,6 +8328,7 @@ const products: Product[] = [
     id: '359',
     name: 'Закусочная тарелка',
     brand: 'Rosenthal',
+    series: 'Maria',
     article: 'PL-055',
     diameter: '20 см',
     category: 'Посуда',
@@ -8324,6 +8348,7 @@ const products: Product[] = [
     id: '360',
     name: 'Подсвечник',
     brand: 'Rosenthal',
+    series: 'Maria',
     article: 'CH-008',
     height: '6 см',
     category: 'Посуда',
@@ -8344,6 +8369,7 @@ const products: Product[] = [
     id: '361',
     name: 'Тортовница',
     brand: 'Rosenthal',
+    series: 'Maria',
     article: 'TRT-005',
     diameter: '31 см',
     category: 'Посуда',
@@ -8360,6 +8386,7 @@ const products: Product[] = [
     id: '362',
     name: 'Чайник',
     brand: 'Rosenthal',
+    series: 'Maria',
     article: 'TK-025',
     volume: '1 л',
     height: '19 см',
@@ -8381,6 +8408,7 @@ const products: Product[] = [
     id: '363',
     name: 'Подогреватель для чайника',
     brand: 'Rosenthal',
+    series: 'Maria',
     article: 'TRV-007',
     diameter: '12 см',
     height: '6 см',
@@ -8401,6 +8429,7 @@ const products: Product[] = [
     id: '364',
     name: 'Розетка',
     brand: 'Rosenthal',
+    series: 'Maria',
     article: 'ROZ-006',
     diameter: '10 см',
     category: 'Посуда',
@@ -8421,6 +8450,7 @@ const products: Product[] = [
     id: '365',
     name: 'Молочник',
     brand: 'Rosenthal',
+    series: 'Maria',
     article: 'MJ-025',
     volume: '180 мл',
     height: '10 см',
@@ -8442,6 +8472,7 @@ const products: Product[] = [
     id: '366',
     name: 'Глубокая пирожковая тарелка',
     brand: 'Rosenthal',
+    series: 'Maria',
     article: 'PL-056',
     diameter: '15 см',
     category: 'Посуда',
@@ -8461,6 +8492,7 @@ const products: Product[] = [
     id: '367',
     name: 'Сахарница',
     brand: 'Rosenthal',
+    series: 'Maria',
     article: 'SG-023',
     volume: '350 мл',
     height: '11 см',
@@ -8482,6 +8514,7 @@ const products: Product[] = [
     id: '368',
     name: 'Чайник',
     brand: 'Rosenthal',
+    series: 'Maria',
     article: 'TK-026',
     volume: '1,3 л',
     height: '18 см',
@@ -8502,6 +8535,7 @@ const products: Product[] = [
     id: '369',
     name: 'Набор из 6 закусочных тарелок',
     brand: 'Rosenthal',
+    series: 'Maria',
     article: 'SET-010',
     diameter: '20 см',
     catalogHighlight: '6 предметов · Ø 20 см',
@@ -8823,6 +8857,187 @@ const products: Product[] = [
       eggCupsSetEG006TopPhoto,
       eggCupsSetEG006TrayPhoto,
       eggCupsSetEG006DetailPhoto,
+    ],
+  },
+  {
+    id: '383',
+    name: 'Поднос',
+    brand: 'Wolff',
+    article: 'TR-004',
+    length: '21 см',
+    width: '14 см',
+    category: 'Посуда',
+    subcategory: 'Подносы',
+    price: 6148,
+    material: 'Посеребрение',
+    color: ['Серебристый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      wolffTrayTR004PrimaryPhoto,
+      wolffTrayTR004DetailPhoto,
+      wolffTrayTR004AdditionalPhoto,
+    ],
+  },
+  {
+    id: '384',
+    name: 'Поднос',
+    brand: '',
+    article: 'TR-003',
+    length: '24 см',
+    width: '18 см',
+    category: 'Посуда',
+    subcategory: 'Подносы',
+    price: 21052,
+    material: 'Нержавеющая сталь',
+    color: ['Серебристый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      trayTR003PrimaryPhoto,
+      trayTR003DetailPhoto,
+      trayTR003ArrangementPhoto,
+      trayTR003AdditionalPhoto,
+    ],
+  },
+  {
+    id: '385',
+    name: 'Сервировочная чаша в оригинальной коробке',
+    brand: 'WMF',
+    series: 'Strasberg',
+    article: 'DS-047',
+    length: '19 см',
+    width: '19 см',
+    category: 'Посуда',
+    subcategory: 'Чаши',
+    price: 31837,
+    material: 'Нержавеющая сталь',
+    color: ['Серебристый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Сервировочная чаша, коробка' },
+    ],
+    images: [
+      wmfStrasbergServingBowlPrimaryPhoto,
+      wmfStrasbergServingBowlContextPhoto,
+      wmfStrasbergServingBowlAdditionalPhoto,
+    ],
+  },
+  {
+    id: '386',
+    name: 'Кофейный набор',
+    brand: 'BWKS',
+    article: 'TS-004',
+    catalogHighlight: '3 предмета',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 32930,
+    material: 'Посеребрение',
+    color: ['Серебристый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Поднос, молочник и сахарница' },
+      { label: 'Молочник', value: '100 мл' },
+      { label: 'Сахарница', value: '120 мл' },
+    ],
+    images: [
+      bwksCoffeeSetTS004PrimaryPhoto,
+      bwksCoffeeSetTS004DetailPhoto,
+    ],
+  },
+  {
+    id: '387',
+    name: 'Блюдо для сардин с сервировочной вилкой',
+    brand: 'WMF (вилочка)',
+    article: 'DS-048',
+    catalogHighlight: '2 предмета',
+    length: '25 см',
+    width: '12 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 38660,
+    material: 'Нержавеющая сталь 18/10',
+    color: ['Серебристый'],
+    collection: '',
+    country: 'Франция, Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Блюдо для сардин и вилочка' },
+    ],
+    images: [
+      sardineDishDS048PrimaryPhoto,
+      sardineDishDS048DetailPhoto,
+    ],
+  },
+  {
+    id: '388',
+    name: 'Поднос',
+    brand: 'Alfra Alessi',
+    article: 'TR-008',
+    length: '45 см',
+    width: '35 см',
+    category: 'Посуда',
+    subcategory: 'Подносы',
+    price: 21885,
+    material: 'Нержавеющая сталь 18/10',
+    color: ['Серебристый'],
+    collection: '',
+    country: 'Италия',
+    description: '',
+    images: [
+      alfraAlessiTrayTR008PrimaryPhoto,
+      alfraAlessiTrayTR008ContextPhoto,
+      alfraAlessiTrayTR008DetailPhoto,
+    ],
+  },
+  {
+    id: '389',
+    name: 'Набор детских столовых приборов в оригинальной коробке',
+    brand: 'Wirths Bestecke',
+    article: 'VP-006',
+    catalogHighlight: '3 предмета',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 27328,
+    material: 'Посеребрение',
+    color: ['Серебристый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Вилка, ложка, нож, заводская коробка' },
+    ],
+    images: [
+      wirthsChildrenCutleryVP006PrimaryPhoto,
+      wirthsChildrenCutleryVP006DetailPhoto,
+      wirthsChildrenCutleryVP006ArrangementPhoto,
+      wirthsChildrenCutleryVP006BoxPhoto,
+    ],
+  },
+  {
+    id: '390',
+    name: 'Поднос',
+    brand: '',
+    article: 'TR-005',
+    length: '20 см',
+    width: '14 см',
+    category: 'Посуда',
+    subcategory: 'Подносы',
+    price: 35823,
+    material: 'Металл',
+    color: ['Серебристый'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      trayTR005PrimaryPhoto,
+      trayTR005DetailPhoto,
     ],
   },
 ];
