@@ -116,6 +116,14 @@ For all Thomas Ivory items, store the manufacturer as “Thomas” and the serie
 
 **How to apply:** Update existing and future Thomas Ivory entries with `brand: Thomas` and `series: Ivory`; do not combine these values in the manufacturer field.
 
+## Red Burgenland inventory workbook
+
+Use `attached_assets/Основной_1796934777340.xlsx`, sheet `Burgenland (красный)`, as the user's continuing reference for red Burgenland articles, quantities, and prices. Read article from column A, retail price only from “ТВОЯ ЦЕНА, ₽” (column E), and quantity from column F. Match against existing catalog items before updating; do not infer or overwrite ambiguous values.
+
+**Why:** the user supplied the Excel workbook to reduce transcription mistakes and said they will return to it for future updates.
+
+**How to apply:** Reopen the workbook and check the specified sheet when handling red Burgenland inventory. Flag any mismatch between a workbook article and the catalog instead of silently normalizing it.
+
 Store a product's stated series separately from its collection, with the characteristic label “Серия”.
 
 **Why:** the user explicitly provides series names as distinct product attributes.
