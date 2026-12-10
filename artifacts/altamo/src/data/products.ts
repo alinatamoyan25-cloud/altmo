@@ -4411,7 +4411,7 @@ const products: Product[] = [
   {
     id: '179',
     name: 'Ваза',
-    brand: 'Jäger & Co',
+    brand: 'Waldershof',
     article: 'VZ-018',
     height: '32 см',
     customMeasurements: [{ label: 'Декор', value: 'Blaue Rose' }],
@@ -4424,7 +4424,7 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     shortDescription: '',
-    itemDescription: 'Особенный экземпляр в нашей коллекции — ваза уже не существующей баварской мануфактуры Jäger & Co. Прекрасное приобретение для дома, в котором роскошные букеты являются не атрибутом торжества, а красивой повседневной привычкой.',
+    itemDescription: 'Особенный экземпляр в нашей коллекции — ваза Waldershof. Прекрасное приобретение для дома, в котором роскошные букеты являются не атрибутом торжества, а красивой повседневной привычкой.',
     collectionDescription: '',
     images: [
       jaegerBlaueRoseVasePrimaryPhoto,
