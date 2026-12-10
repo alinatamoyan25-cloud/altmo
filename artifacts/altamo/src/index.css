@@ -33,6 +33,55 @@
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 
+.wishlist-heart-icon {
+  position: relative;
+  display: block;
+  flex: none;
+}
+
+.wishlist-heart-split-left,
+.wishlist-heart-split-right {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation-duration: 350ms;
+  animation-timing-function: cubic-bezier(0.22, 0.65, 0.3, 1);
+  animation-fill-mode: forwards;
+  pointer-events: none;
+}
+
+.wishlist-heart-split-left {
+  clip-path: inset(0 50% 0 0);
+  animation-name: wishlist-heart-split-left;
+}
+
+.wishlist-heart-split-right {
+  clip-path: inset(0 0 0 50%);
+  animation-name: wishlist-heart-split-right;
+}
+
+@keyframes wishlist-heart-split-left {
+  to {
+    opacity: 0;
+    transform: translateX(-1.5px);
+  }
+}
+
+@keyframes wishlist-heart-split-right {
+  to {
+    opacity: 0;
+    transform: translateX(1.5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wishlist-heart-split-left,
+  .wishlist-heart-split-right {
+    animation-duration: 1ms;
+  }
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

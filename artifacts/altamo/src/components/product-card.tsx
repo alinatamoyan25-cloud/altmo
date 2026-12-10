@@ -1,10 +1,10 @@
 import React from 'react';
 import { Link } from 'wouter';
-import { Heart } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useShop } from '@/hooks/use-shop';
 import { useInventory } from '@/hooks/use-inventory';
 import { Button } from './ui/button';
+import { WishlistButton } from '@/components/wishlist-button';
 import { getCountryNameInEnglish, getPrimaryProductMeasurement, getProductDisplayName, getProductSeries, type Product } from '@/data/products';
 
 type ProductCardProps = {
@@ -159,14 +159,13 @@ export function ProductCard({
           </div>
         )}
 
-        <Button
-          variant="ghost"
-          size="icon"
+        <WishlistButton
+          isWishlisted={isWishlisted}
+          onToggle={() => toggleWishlist(product.id)}
           className="absolute top-3 right-3 glass rounded-full w-9 h-9 text-white/80 hover:text-white transition-all duration-300 z-10"
-          onClick={() => toggleWishlist(product.id)}
-        >
-          <Heart className={`h-4 w-4 ${isWishlisted ? 'fill-white text-white' : ''}`} />
-        </Button>
+          iconSizeClassName="h-4 w-4"
+          activeIconClassName="fill-white text-white"
+        />
 
         <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-400 ease-out z-10">
           <Button

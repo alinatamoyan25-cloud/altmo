@@ -9,9 +9,9 @@ import { useInventory } from '@/hooks/use-inventory';
 import { PhotoRequestDialog } from '@/components/photo-request-dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@/components/ui/tooltip';
-import { Heart } from 'lucide-react';
 import { useGetProductCopies } from '@workspace/api-client-react';
 import { useQuery } from '@tanstack/react-query';
+import { WishlistButton } from '@/components/wishlist-button';
 
 export default function ProductDetail({ params }: { params: { id: string } }) {
   const [, setLocation] = useLocation();
@@ -146,14 +146,15 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 >
                   {isSoldOut ? 'Товар продан' : product.price === null ? 'Цена уточняется' : 'Добавить в корзину'}
                 </Button>
-                <Button 
+                <WishlistButton
+                  isWishlisted={isWishlisted}
+                  onToggle={() => toggleWishlist(product.id)}
                   variant="outline"
-                  size="icon"
                   className="h-14 w-14 rounded-none border-border hover:bg-muted"
-                  onClick={() => toggleWishlist(product.id)}
-                >
-                  <Heart className={`h-5 w-5 ${isWishlisted ? 'fill-primary text-primary' : ''}`} />
-                </Button>
+                  iconSizeClassName="h-5 w-5"
+                  activeIconClassName="fill-primary text-primary"
+                  inactiveIconClassName="text-foreground"
+                />
               </div>
               <PhotoRequestDialog product={product} productTitle={productTitle} />
             </div>
