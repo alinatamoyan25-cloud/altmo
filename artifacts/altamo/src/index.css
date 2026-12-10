@@ -39,16 +39,27 @@
   flex: none;
 }
 
+.wishlist-heart-outline,
+.wishlist-heart-whole,
 .wishlist-heart-split-left,
 .wishlist-heart-split-right {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  animation-duration: 350ms;
+  transform-origin: center;
+  animation-duration: 750ms;
   animation-timing-function: cubic-bezier(0.22, 0.65, 0.3, 1);
   animation-fill-mode: forwards;
   pointer-events: none;
+}
+
+.wishlist-heart-outline {
+  animation-name: wishlist-heart-outline;
+}
+
+.wishlist-heart-whole {
+  animation-name: wishlist-heart-whole;
 }
 
 .wishlist-heart-split-left {
@@ -61,21 +72,87 @@
   animation-name: wishlist-heart-split-right;
 }
 
-@keyframes wishlist-heart-split-left {
-  to {
+@keyframes wishlist-heart-outline {
+  0%,
+  82% {
     opacity: 0;
-    transform: translateX(-1.5px);
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes wishlist-heart-whole {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  22%,
+  30% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+
+  38%,
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes wishlist-heart-split-left {
+  0%,
+  30% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+
+  37% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+
+  48% {
+    opacity: 1;
+    transform: scale(1.18) translateX(-1px) rotate(-2deg);
+  }
+
+  83%,
+  100% {
+    opacity: 0;
+    transform: scale(1.18) translateX(-3.5px) rotate(-8deg);
   }
 }
 
 @keyframes wishlist-heart-split-right {
-  to {
+  0%,
+  30% {
     opacity: 0;
-    transform: translateX(1.5px);
+    transform: scale(1.18);
+  }
+
+  37% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+
+  48% {
+    opacity: 1;
+    transform: scale(1.18) translateX(1px) rotate(2deg);
+  }
+
+  83%,
+  100% {
+    opacity: 0;
+    transform: scale(1.18) translateX(3.5px) rotate(8deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .wishlist-heart-outline,
+  .wishlist-heart-whole,
   .wishlist-heart-split-left,
   .wishlist-heart-split-right {
     animation-duration: 1ms;

@@ -12,7 +12,7 @@ type WishlistButtonProps = {
   inactiveIconClassName?: string;
 };
 
-const removalDurationMs = 350;
+const removalDurationMs = 750;
 
 export function WishlistButton({
   isWishlisted,
@@ -67,11 +67,14 @@ export function WishlistButton({
       <span className={`wishlist-heart-icon ${iconSizeClassName}`} aria-hidden="true">
         <Heart
           className={`absolute inset-0 h-full w-full ${
-            isWishlisted && !isRemoving ? activeIconClassName : inactiveIconClassName
+            isRemoving ? `wishlist-heart-outline ${inactiveIconClassName}` : (
+              isWishlisted ? activeIconClassName : inactiveIconClassName
+            )
           }`}
         />
         {isRemoving && (
           <>
+            <Heart className={`wishlist-heart-whole ${activeIconClassName}`} />
             <Heart className={`wishlist-heart-split-left ${activeIconClassName}`} />
             <Heart className={`wishlist-heart-split-right ${activeIconClassName}`} />
           </>
