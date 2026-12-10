@@ -8094,7 +8094,7 @@ const products: Product[] = [
     name: 'Молочник · Burgenland',
     brand: 'VILLEROY & BOCH',
     series: 'Burgenland',
-    article: 'ML-001',
+    article: 'MJ-001',
     volume: '200 мл',
     height: '7 см',
     category: 'Посуда',
