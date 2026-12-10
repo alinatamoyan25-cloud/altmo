@@ -12,7 +12,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ALTAMO" />
     <meta name="twitter:description" content="ALTAMO — built on Replit. Update this description to reflect the app." />
-    <link rel="preload" as="image" href="/images/altamo-eye-loader.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/altamo92-loader.png" fetchpriority="high" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <style>
       #altamo-initial-loader {
@@ -26,7 +26,7 @@
           env(safe-area-inset-right)
           env(safe-area-inset-bottom)
           env(safe-area-inset-left);
-        background: #F3EEE5;
+        background: #000000;
         opacity: 1;
         visibility: visible;
         transition: opacity 220ms ease, visibility 0s linear 220ms;
@@ -38,9 +38,10 @@
       }
       #altamo-initial-loader img {
         display: block;
-        width: clamp(124px, 40vw, 180px);
-        max-width: calc(100vw - 48px);
-        max-height: 40vh;
+        width: min(82vw, 760px);
+        max-width: calc(100vw - 32px);
+        max-height: calc(100vh - 48px);
+        max-height: calc(100dvh - 48px);
         height: auto;
         object-fit: contain;
       }
@@ -56,7 +57,7 @@
   </head>
   <body>
     <div id="altamo-initial-loader" aria-hidden="true">
-      <img src="/images/altamo-eye-loader.webp" alt="" fetchpriority="high" />
+      <img src="/images/altamo92-loader.png" alt="" fetchpriority="high" />
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

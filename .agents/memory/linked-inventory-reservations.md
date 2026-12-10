@@ -10,3 +10,9 @@ Checkout reserves components atomically and reduces their available counts. Canc
 **Why:** Missing component counts must not create unlimited kit availability, a user-provided maximum is not the same as a physical count, and a recipe can change after checkout without changing which items that order reserved.
 
 **How to apply:** Keep kit availability and checkout validation server-side. Treat a stated maximum number of sets separately from pieces per set; never infer physical component counts from a bundle cap. Preserve order allocation records for the full reservation lifecycle.
+
+For red Burgenland, `PL-064` is a set of six `PL-002` plates, capped at three sets. Calculate set availability from the standalone plate stock and do not store a separate set stock count.
+
+**Why:** The user specified the six-piece composition and maximum availability to prevent overselling and double-counting.
+
+**How to apply:** A `PL-064` order must reserve six `PL-002` plates per set. A standalone `PL-002` sale must immediately reduce the number of available `PL-064` sets.
