@@ -4388,8 +4388,8 @@ const products: Product[] = [
   {
     id: '178',
     name: 'Интерьерная ваза · Delft Blue',
-    brand: 'Royal Delft',
-    series: 'Delft Blue',
+    brand: 'Petrus Regout',
+    series: 'Delfts',
     article: 'VZ-017',
     height: '31 см',
     category: 'Декор',
@@ -4401,7 +4401,7 @@ const products: Product[] = [
     country: 'Нидерланды',
     description: '',
     shortDescription: '',
-    itemDescription: 'Почти четыре столетия назад в Нидерландах зародилась история Royal Delft — мануфактуры, чьи изделия со временем стали неотъемлемой частью европейской интерьерной культуры. Эту вазу легко представить на старинном комоде под большим зеркалом в золочёной раме, в доме, обстановка которого складывалась годами, а не за один визит к дизайнеру.',
+    itemDescription: 'Эту вазу легко представить на старинном комоде под большим зеркалом в золочёной раме, в доме, обстановка которого складывалась годами, а не за один визит к дизайнеру.',
     collectionDescription: '',
     images: [
       royalDelftDelftBlueVasePrimaryPhoto,
