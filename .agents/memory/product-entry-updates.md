@@ -118,7 +118,7 @@ For all Thomas Ivory items, store the manufacturer as “Thomas” and the serie
 
 ## Red Burgenland inventory workbook
 
-Use `attached_assets/Основной_1796934777340.xlsx`, sheet `Burgenland (красный)`, as the user's continuing reference for red Burgenland articles, quantities, and prices. Read article from column A, retail price only from “ТВОЯ ЦЕНА, ₽” (column E), and quantity from column F. Match against existing catalog items before updating; do not infer or overwrite ambiguous values.
+Use `attached_assets/Основной_1796934777340.xlsx`, sheet `Burgenland (красный)`, as the user's continuing reference for red Burgenland articles, quantities, and prices. Read article from column A, retail price only from “ТВОЯ ЦЕНА, ₽” (column E), and quantity from column F. Treat Cyrillic `ТР-002` in the sheet and Latin `TP-002` in the catalog as the same article per the user; preserve the catalog's current spelling unless asked to change it. Match against existing catalog items before updating; do not infer or overwrite ambiguous values.
 
 **Why:** the user supplied the Excel workbook to reduce transcription mistakes and said they will return to it for future updates.
 
