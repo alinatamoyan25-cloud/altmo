@@ -718,6 +718,8 @@ import villeroyRusticanaBowlBv004Photo2 from '@assets/IMG_1149_1796500314769.jpe
 import villeroyRusticanaCakePlate32PrimaryPhoto from '@assets/IMG_1113_1796500354940.jpeg';
 import villeroyRusticanaCakePlate32Photo2 from '@assets/IMG_1101_1796500354940.jpeg';
 import villeroyRusticanaCakePlate32Photo3 from '@assets/IMG_1108_1796500354940.jpeg';
+import villeroyRusticanaServingDishDs051PrimaryPhoto from '@assets/IMG_1115_1796967120323.jpeg';
+import villeroyRusticanaServingDishDs051DetailPhoto from '@assets/IMG_1114_1796967120323.jpeg';
 import seltmannWeidenAndreaDinnerPlatePrimaryPhoto from '@assets/IMG_1180_1796564256277.jpeg';
 import seltmannWeidenAndreaDinnerPlateDetailPhoto from '@assets/IMG_1188_1796554804119.jpeg';
 import seltmannWeidenAndreaSaladBowlPrimaryPhoto from '@assets/IMG_1188_1796554910915.jpeg';
@@ -4156,7 +4158,7 @@ const products: Product[] = [
     series: 'Flamingo',
     article: 'GL-003',
     volume: '150 мл',
-    catalogHighlight: '6 предметов',
+    catalogHighlight: 'Ø 20 см',
     customMeasurements: [
       { label: 'Состав набора', value: '6 бокалов для шампанского и игристых вин, оригинальная коробка' },
     ],
@@ -6124,11 +6126,32 @@ const products: Product[] = [
     description: '',
     customMeasurements: [
       { label: 'Состав набора', value: '6 десертных тарелок' },
-      { label: 'Десертная тарелка', value: 'Ø 20 см' },
+      { label: 'Диаметр', value: 'Ø 20 см' },
     ],
     images: [
       villeroyRusticanaDinnerPlateDetailPhoto,
       villeroyRusticanaDessertPlatePl009PrimaryPhoto,
+    ],
+  },
+  {
+    id: '305',
+    name: 'Сервировочное блюдо',
+    brand: 'VILLEROY & BOCH',
+    series: 'Rusticana',
+    article: 'DS-051',
+    length: '36 см',
+    width: '24 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 11500,
+    material: 'Фарфор',
+    color: ['Молочный', 'Красный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyRusticanaServingDishDs051PrimaryPhoto,
+      villeroyRusticanaServingDishDs051DetailPhoto,
     ],
   },
   {
