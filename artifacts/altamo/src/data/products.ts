@@ -1091,17 +1091,18 @@ export function getProductMeasurementSummary(product: Product) {
 
 export function getPrimaryProductMeasurement(product: Product) {
   const isButterDish = /масленк|блюдо для масла/i.test(`${product.name} ${product.subcategory}`);
+  const withoutDiameterSymbol = (value: string) => value.replace(/Ø\s*/gu, '');
 
-  if (product.catalogHighlight) return product.catalogHighlight;
-  if (product.subcategory === 'Этажерки' && product.height) return product.height;
-  if (isButterDish && product.length) return product.length;
-  if (product.volume) return formatVolumeForDisplay(product.volume);
-  if (product.diameter) return product.diameter;
-  if (product.length) return product.length;
-  if (product.saucerDiameter) return product.saucerDiameter;
-  if (product.height) return product.height;
-  if (product.width) return product.width;
-  return product.dimensions ?? '';
+  if (product.catalogHighlight) return withoutDiameterSymbol(product.catalogHighlight);
+  if (product.subcategory === 'Этажерки' && product.height) return withoutDiameterSymbol(product.height);
+  if (isButterDish && product.length) return withoutDiameterSymbol(product.length);
+  if (product.volume) return withoutDiameterSymbol(formatVolumeForDisplay(product.volume));
+  if (product.diameter) return withoutDiameterSymbol(product.diameter);
+  if (product.length) return withoutDiameterSymbol(product.length);
+  if (product.saucerDiameter) return withoutDiameterSymbol(product.saucerDiameter);
+  if (product.height) return withoutDiameterSymbol(product.height);
+  if (product.width) return withoutDiameterSymbol(product.width);
+  return withoutDiameterSymbol(product.dimensions ?? '');
 }
 
 const products: Product[] = [
@@ -6134,7 +6135,7 @@ const products: Product[] = [
     ],
   },
   {
-    id: '305',
+    id: '391',
     name: 'Сервировочное блюдо',
     brand: 'VILLEROY & BOCH',
     series: 'Rusticana',
@@ -9207,27 +9208,27 @@ const temporaryEstimatedPrices: Record<string, number> = {
   '119': 7500,
   '120': 12500,
   '121': 17400,
-  '122': 7700,
-  '123': 6400,
-  '124': 18500,
-  '125': 11100,
-  '126': 19000,
-  '127': 20000,
-  '128': 19300,
-  '129': 13900,
-  '130': 5400,
-  '131': 11800,
-  '132': 7200,
-  '133': 17100,
-  '134': 17000,
-  '135': 13600,
-  '136': 13500,
-  '137': 15300,
-  '138': 13300,
-  '139': 19100,
-  '140': 13700,
-  '141': 17900,
-  '142': 9300,
+  '122': 5500,
+  '123': 5500,
+  '124': 2800,
+  '125': 12000,
+  '126': 12500,
+  '127': 17000,
+  '128': 4800,
+  '129': 25000,
+  '130': 4700,
+  '131': 5000,
+  '132': 6700,
+  '133': 11500,
+  '134': 12500,
+  '135': 8000,
+  '136': 3000,
+  '137': 5000,
+  '138': 4500,
+  '139': 3500,
+  '140': 9200,
+  '141': 4000,
+  '142': 16800,
 };
 
 for (const product of products) {

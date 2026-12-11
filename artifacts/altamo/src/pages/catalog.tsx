@@ -160,7 +160,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   const selectedCollectionDescriptionParagraphs = selectedCollectionDescription
     ? splitDescriptionParagraphs(selectedCollectionDescription)
     : [];
-  const collectionDescriptionTextClass = 'space-y-2 text-sm font-serif italic font-light leading-[1.55] text-[#6F6454]';
+  const collectionDescriptionTextClass = 'space-y-2 text-sm font-serif italic font-light leading-[1.55] text-[#504532]';
 
   useEffect(() => {
     setExpandedCollectionDescriptionName(null);
