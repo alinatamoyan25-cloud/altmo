@@ -3692,7 +3692,7 @@ const products: Product[] = [
   {
     id: '147',
     name: 'Шкатулка',
-    brand: '',
+    brand: 'Rudolf Kammer',
     article: 'BX-003',
     height: '7 см',
     category: 'Посуда',
