@@ -4056,7 +4056,7 @@ const products: Product[] = [
   {
     id: '164',
     name: 'Набор рамок для фото',
-    brand: '',
+    brand: 'Randolff',
     article: 'DEC-004',
     catalogHighlight: '3 предмета',
     height: '13 см',
