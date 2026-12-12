@@ -44,3 +44,12 @@ test("an explicitly listed metal material remains in the Metal filter", () => {
     ["Металл"],
   );
 });
+
+test("vitreous porcelain products appear under Porcelain only", () => {
+  assert.deepEqual(getMaterialFilterOptions(["Витрофарфор"]), ["Фарфор"]);
+  assert.deepEqual(
+    getMaterialFilterOptions(["Витрофарфор", "Металл"]),
+    ["Фарфор", "Металл"],
+  );
+  assert.ok(!getMaterialFilterOptions(["Витрофарфор"]).includes("Витрофарфор"));
+});

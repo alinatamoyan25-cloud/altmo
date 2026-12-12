@@ -9066,6 +9066,23 @@ const products: Product[] = [
   },
 ];
 
+for (const product of products) {
+  if (
+    product.brand !== 'VILLEROY & BOCH' ||
+    (product.collection !== 'Burgenland' && product.series !== 'Burgenland')
+  ) {
+    continue;
+  }
+
+  if (Array.isArray(product.material)) {
+    product.material = product.material.map(material =>
+      /^фарфор$/i.test(material.trim()) ? 'Витрофарфор' : material,
+    );
+  } else if (/^фарфор$/i.test(product.material.trim())) {
+    product.material = 'Витрофарфор';
+  }
+}
+
 const swapProductPositions = (firstProductId: string, secondProductId: string) => {
   const firstIndex = products.findIndex(product => product.id === firstProductId);
   const secondIndex = products.findIndex(product => product.id === secondProductId);
