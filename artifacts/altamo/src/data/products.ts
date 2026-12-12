@@ -5586,7 +5586,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: '',
     country: 'Германия',
-    description: '',
+    description: 'Антикварное сервировочное блюдо с ажурными ручками, созданное немецкой мануфактурой Bremer & Liebmann на рубеже XIX–XX веков. Украшено традиционным подглазурным декором Indisch Blau — «соломенный цветок». Предназначено для подачи домашней выпечки и фруктов.',
     images: [
       handledServingDishPrimaryPhoto,
       handledServingDishDetailPhoto,
