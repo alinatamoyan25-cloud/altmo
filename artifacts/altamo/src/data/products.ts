@@ -5575,7 +5575,7 @@ const products: Product[] = [
   {
     id: '229',
     name: 'Блюдо с ручками',
-    brand: '',
+    brand: 'Bremer & Liebmann',
     article: 'DS-035',
     length: '28 см',
     width: '22 см',
