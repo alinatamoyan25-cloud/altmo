@@ -5554,7 +5554,7 @@ const products: Product[] = [
   },
   {
     id: '228',
-    name: 'Сахарница',
+    name: 'Баночка - сахарница',
     brand: 'Schumann',
     series: 'Dresden',
     article: 'JAR-002',
