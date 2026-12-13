@@ -1110,10 +1110,11 @@ const products: Product[] = [
     id: '10',
     name: 'Чайная пара · Burgenland',
     brand: 'VILLEROY & BOCH',
-    volume: '250 мл',
+    article: 'TP-004',
+    volume: '185 мл',
     category: 'Посуда',
     subcategory: 'Чайные пары',
-    price: 0,
+    price: 5500,
     material: 'Фарфор',
     color: ['Молочный', 'Зелёный'],
     collection: 'Винтажная коллекция',
@@ -9135,7 +9136,6 @@ swapProductPositions('344', '345');
 
 // Temporary estimates requested for items that had no usable price.
 const temporaryEstimatedPrices: Record<string, number> = {
-  '10': 6000,
   '19': 12000,
   '20': 7500,
   '21': 9000,
