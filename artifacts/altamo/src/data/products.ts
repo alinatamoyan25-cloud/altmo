@@ -7994,7 +7994,7 @@ const products: Product[] = [
     name: 'Чайная пара · Burgenland',
     brand: 'VILLEROY & BOCH',
     series: 'Burgenland',
-    article: 'TP-002',
+    article: 'ТР-002',
     volume: '180 мл',
     category: 'Посуда',
     subcategory: 'Чайные пары',

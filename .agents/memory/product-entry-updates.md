@@ -118,11 +118,11 @@ For all Thomas Ivory items, store the manufacturer as “Thomas” and the serie
 
 ## Burgenland and Rusticana inventory workbook
 
-Use `attached_assets/Основной_1796934777340.xlsx` as the user's continuing reference for red Burgenland (`Burgenland (красный)`), blue Burgenland (`Burgenland (голубой)`), and Rusticana (`Rusticana`) articles, quantities, and prices. Read article from column A, retail price only from “ТВОЯ ЦЕНА, ₽” (column E), and quantity from column F. Treat Cyrillic `ТР-002` in the red Burgenland sheet and Latin `TP-002` in the catalog as the same article per the user; preserve the catalog's current spelling unless asked to change it. Match against existing catalog items before updating; do not infer or overwrite ambiguous values.
+Use the latest workbook the user uploads as the continuing inventory source. For the current workbook, `attached_assets/Основной_1797167909185.xlsx`, process only the sheet the user names, then stop and wait for the next sheet request. Transfer the article from column A exactly, character for character; read the retail price only from “ТВОЯ ЦЕНА, ₽” (column E), and quantity from column F, treating a blank quantity cell as 1. Match against existing catalog items using product name, manufacturer, series, item type, and measurements. Do not modify names or any other product fields, create or delete products, or update other sheets. If matching is uncertain, ask the user before changing anything.
 
-**Why:** the user supplied the Excel workbook to reduce transcription mistakes and said they will return to it for future updates.
+**Why:** the user supplied a workbook for repeated inventory updates and explicitly set a one-sheet-at-a-time workflow with exact article copying.
 
-**How to apply:** Reopen the workbook and check the appropriate Burgenland or Rusticana sheet when handling inventory updates. Flag any mismatch between a workbook article and the catalog instead of silently normalizing it.
+**How to apply:** Reopen the latest workbook and process only the named sheet. After applying its rows, compare every article, price, and quantity back to the workbook, check for duplicate articles and incorrect matches, report unresolved items, and wait for the user's next sheet name. Do not normalize Latin/Cyrillic characters.
 
 Store a product's stated series separately from its collection, with the characteristic label “Серия”.
 
