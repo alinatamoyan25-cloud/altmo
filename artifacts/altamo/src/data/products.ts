@@ -8890,7 +8890,7 @@ const products: Product[] = [
   {
     id: '380',
     name: 'Ведёрко для льда',
-    brand: 'Alpadur',
+    brand: 'Pedro Durán',
     article: 'IB-001',
     volume: '1 л',
     height: '17 см',
@@ -8900,6 +8900,7 @@ const products: Product[] = [
     material: 'Посеребрение 100',
     color: ['Серебристый'],
     collection: '',
+    series: 'Alpadur',
     country: 'Испания',
     description: '',
     images: [
