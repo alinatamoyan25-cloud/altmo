@@ -8796,7 +8796,7 @@ const products: Product[] = [
   {
     id: '375',
     name: 'Поднос',
-    brand: 'Tischfein',
+    brand: 'WMF',
     article: 'TR-002',
     length: '32 см',
     width: '18 см',
@@ -8817,7 +8817,7 @@ const products: Product[] = [
   {
     id: '376',
     name: 'Поднос',
-    brand: 'Tischfein',
+    brand: 'WMF',
     article: 'TR-001',
     length: '22 см',
     width: '12 см',
