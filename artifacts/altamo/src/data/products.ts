@@ -257,6 +257,11 @@ import fasanSauceboatLifestylePhoto from '@assets/IMG_9052_1795384007491.jpeg';
 import fasanSugarBowl100PrimaryPhoto from '@assets/IMG_9203_1795384303788.jpeg';
 import fasanSugarBowl100DetailPhoto from '@assets/IMG_9206_1795384303788.jpeg';
 import fasanSugarBowl100LifestylePhoto from '@assets/IMG_9205_1795384303788.jpeg';
+import fasanGreenSugarBowl200PrimaryPhoto from '@assets/IMG_2056_1797228080402.webp';
+import fasanGreenSugarBowl200LifestylePhoto from '@assets/IMG_2053_1797228080402.webp';
+import fasanGreenSugarBowl200DetailPhoto from '@assets/IMG_2055_1797228080402.webp';
+import fasanSugarBowlUpdatedPrimaryPhoto from '@assets/IMG_2054_1797228201709.webp';
+import fasanSugarBowlUpdatedDetailPhoto from '@assets/IMG_2057_1797228201709.webp';
 import fasanPlatter27PrimaryPhoto from '@assets/IMG_9261_1795384495721.jpeg';
 import fasanPlatter27DetailPhoto from '@assets/IMG_9262_1795384495721.jpeg';
 import fasanPlatter27LifestylePhoto from '@assets/IMG_9235_1795384495721.jpeg';
@@ -1402,7 +1407,11 @@ const products: Product[] = [
     collection: 'Fasan',
     country: 'Германия',
     description: 'Самая маленькая сахарница коллекции — для нескольких кусочков тростникового сахара к утреннему кофе.',
-    images: [fasanSugarBowlPrimaryPhoto, fasanSugarBowlDetailPhoto, fasanSugarBowlAdditionalPhoto],
+    images: [
+      fasanSugarBowlUpdatedPrimaryPhoto,
+      fasanSugarBowlUpdatedDetailPhoto,
+      fasanSugarBowlAdditionalPhoto,
+    ],
   },
   {
     id: '28',
@@ -1684,6 +1693,26 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Небольшое блюдо с фигурными краями для сливочного масла к свежему хлебу, любимых сыров и лёгких закусок.',
     images: [fasanButterDish20DetailPhoto, fasanButterDish20PrimaryPhoto, fasanButterDish20LifestylePhoto],
+  },
+  {
+    id: '392',
+    name: 'Сахарница · Fasan',
+    brand: 'VILLEROY & BOCH',
+    article: 'SG-005',
+    volume: '200 мл',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: 4800,
+    material: 'Фарфор',
+    color: ['Молочный', 'Зелёный'],
+    collection: 'Fasan',
+    country: 'Германия',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    images: [
+      fasanGreenSugarBowl200PrimaryPhoto,
+      fasanGreenSugarBowl200LifestylePhoto,
+      fasanGreenSugarBowl200DetailPhoto,
+    ],
   },
   {
     id: '45',
