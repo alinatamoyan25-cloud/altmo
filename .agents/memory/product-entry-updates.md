@@ -75,11 +75,11 @@ Every product's characteristics must include color, material, and country. If th
 
 **How to apply:** Populate color, material, and country for every new product. Infer omitted color and material from reliable product evidence; use Germany as the country default unless another country is specified.
 
-For sets, show the item count the user provides on the catalog card before it is opened, using a value such as “8 предметов”. Keep that count consistent with the user's latest instruction.
+For sets, show the item count the user provides on the catalog card only when the product name does not already state the quantity. If the name includes a quantity, show the product's diameter, volume, or another available characteristic in the short catalog line instead of repeating the count.
 
-**Why:** the user asked for the stated number of set pieces to form the visible catalog characteristic.
+**Why:** the user asked to avoid repeating a quantity in the short catalog line when it already appears in the product name.
 
-**How to apply:** Use the user's explicit set count as `catalogHighlight`; do not replace it with a count inferred from listed components.
+**How to apply:** When a set name does not include a quantity, use the user's explicit set count as `catalogHighlight`; do not infer it from listed components. When the name does include a quantity, use an explicitly available measurement or other product characteristic instead. Never invent a missing value.
 
 Measurement fields by product type:
 - Teapots: volume and height.

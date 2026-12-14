@@ -1097,8 +1097,24 @@ export function getProductMeasurementSummary(product: Product) {
 export function getPrimaryProductMeasurement(product: Product) {
   const isButterDish = /масленк|блюдо для масла/i.test(`${product.name} ${product.subcategory}`);
   const withoutDiameterSymbol = (value: string) => value.replace(/Ø\s*/gu, '');
+  const titleIncludesQuantity =
+    /(?:набор\s+из|комплект\s+из)\s*\d+|\b\d+\s*(?:предмет\w*|шт\.?|штук|тарел\w*|бокал\w*|розет\w*|пашотниц\w*|пиал\w*|чаш\w*|прибор\w*|вилок|рюмок|пар\w*)/iu.test(
+      product.name,
+    );
+  const isQuantityOnly = (value: string) =>
+    /^\d+\s*(?:предмет(?:а|ов)?|шт\.?|штук|пар(?:ы)?|тарелок|бокалов|розеток|пашотниц|пиал|чашек|приборов|вилок|рюмок)$/iu.test(
+      value.trim(),
+    );
 
-  if (product.catalogHighlight) return withoutDiameterSymbol(product.catalogHighlight);
+  if (product.catalogHighlight) {
+    if (!titleIncludesQuantity) return withoutDiameterSymbol(product.catalogHighlight);
+
+    const characteristicHighlight = product.catalogHighlight
+      .split(/\s*[·|]\s*/u)
+      .filter((value) => !isQuantityOnly(value))
+      .join(' · ');
+    if (characteristicHighlight) return withoutDiameterSymbol(characteristicHighlight);
+  }
   if (product.subcategory === 'Этажерки' && product.height) return withoutDiameterSymbol(product.height);
   if (isButterDish && product.length) return withoutDiameterSymbol(product.length);
   if (product.volume) return withoutDiameterSymbol(formatVolumeForDisplay(product.volume));
@@ -1107,7 +1123,13 @@ export function getPrimaryProductMeasurement(product: Product) {
   if (product.saucerDiameter) return withoutDiameterSymbol(product.saucerDiameter);
   if (product.height) return withoutDiameterSymbol(product.height);
   if (product.width) return withoutDiameterSymbol(product.width);
-  return withoutDiameterSymbol(product.dimensions ?? '');
+  if (product.dimensions) return withoutDiameterSymbol(product.dimensions);
+
+  const customCharacteristic = product.customMeasurements?.find(
+    ({ label, value }) =>
+      !/состав|в составе|количество/iu.test(label) && !isQuantityOnly(value),
+  );
+  return withoutDiameterSymbol(customCharacteristic?.value ?? '');
 }
 
 const products: Product[] = [
@@ -5434,7 +5456,7 @@ const products: Product[] = [
     brand: 'Kahla',
     series: 'Zwiebelmuster',
     article: 'DEC-020',
-    catalogHighlight: '14 предметов',
+    catalogHighlight: '7 предметов',
     height: '36 см',
     width: '45 см',
     category: 'Посуда',
@@ -5560,9 +5582,8 @@ const products: Product[] = [
     description: '',
     customMeasurements: [{ label: 'В составе', value: '6 розеток' }],
     images: [
-      winterlingBlaueRoseRosetteSetPrimaryPhoto,
-      winterlingBlaueRoseRosetteSetDetailPhoto,
       winterlingBlaueRoseRosetteSetAdditionalPhoto,
+      winterlingBlaueRoseRosetteSetDetailPhoto,
     ],
   },
   {
@@ -5591,7 +5612,7 @@ const products: Product[] = [
     name: 'Набор из 3 розеток',
     brand: 'Kahla',
     article: 'ROZ-004',
-    catalogHighlight: '3 предмета',
+    catalogHighlight: '13 см',
     diameter: '13 см',
     category: 'Посуда',
     subcategory: 'Розетки',
@@ -6193,7 +6214,7 @@ const products: Product[] = [
     brand: 'VILLEROY & BOCH',
     series: 'Rusticana',
     article: 'SET-004',
-    catalogHighlight: '6 предметов',
+    catalogHighlight: '20 см',
     category: 'Посуда',
     subcategory: 'Наборы',
     price: 18000,
@@ -6678,7 +6699,7 @@ const products: Product[] = [
     brand: 'VILLEROY & BOCH',
     series: 'Valeria',
     article: 'SET-006',
-    catalogHighlight: '6 предметов · Ø 15 см',
+    catalogHighlight: '15 см',
     category: 'Посуда',
     subcategory: 'Наборы',
     price: 32870,
@@ -7723,7 +7744,7 @@ const products: Product[] = [
     brand: 'VILLEROY & BOCH',
     series: 'Burgenland',
     article: 'EG-SET001',
-    catalogHighlight: '12 предметов',
+    catalogHighlight: '5 см',
     category: 'Посуда',
     subcategory: 'Наборы',
     price: 27000,
@@ -8639,7 +8660,7 @@ const products: Product[] = [
     series: 'Maria',
     article: 'SET-010',
     diameter: '20 см',
-    catalogHighlight: '6 предметов · Ø 20 см',
+    catalogHighlight: '20 см',
     category: 'Посуда',
     subcategory: 'Наборы',
     price: 18000,
