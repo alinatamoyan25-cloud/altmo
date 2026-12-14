@@ -8862,7 +8862,7 @@ const products: Product[] = [
   },
   {
     id: '379',
-    name: 'Кофейный набор',
+    name: 'Кофейный набор из фарфора с серебряным покрытием',
     brand: '',
     article: 'TS-001',
     catalogHighlight: '4 предмета',
