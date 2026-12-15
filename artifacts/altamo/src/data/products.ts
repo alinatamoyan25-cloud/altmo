@@ -987,6 +987,12 @@ import seltmannWeidenChinaBlauTeapotWarmerTrv005ContextPhoto from '@assets/IMG_2
 import seltmannWeidenChinaBlauSauceboatSa012PrimaryPhoto from '@assets/IMG_2143_1797367035028.jpeg';
 import seltmannWeidenChinaBlauSauceboatSa012DetailPhoto from '@assets/IMG_2147_1797367035028.jpeg';
 import seltmannWeidenChinaBlauSauceboatSa012ContextPhoto from '@assets/IMG_2136_1797367035028.jpeg';
+import seltmannWeidenChinaBlauDessertPlatePl047PrimaryPhoto from '@assets/IMG_2183_1797367174241.jpeg';
+import seltmannWeidenChinaBlauDessertPlatePl047DetailPhoto from '@assets/IMG_2165_1797367174241.jpeg';
+import seltmannWeidenChinaBlauDessertPlatePl047ContextPhoto from '@assets/IMG_2110_1797367174241.jpeg';
+import seltmannWeidenChinaBlauSoupTureenTu014PrimaryPhoto from '@assets/IMG_2164_1797367304228.jpeg';
+import seltmannWeidenChinaBlauSoupTureenTu014TopPhoto from '@assets/IMG_2162_1797367304228.jpeg';
+import seltmannWeidenChinaBlauSoupTureenTu014DetailPhoto from '@assets/IMG_2163_1797367304228.jpeg';
 
 export type Product = {
   id: string;
@@ -9525,6 +9531,48 @@ const products: Product[] = [
       seltmannWeidenChinaBlauSauceboatSa012PrimaryPhoto,
       seltmannWeidenChinaBlauSauceboatSa012DetailPhoto,
       seltmannWeidenChinaBlauSauceboatSa012ContextPhoto,
+    ],
+  },
+  {
+    id: '408',
+    name: 'Десертная тарелка',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'PL-047',
+    diameter: '19 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 3000,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
+    images: [
+      seltmannWeidenChinaBlauDessertPlatePl047PrimaryPhoto,
+      seltmannWeidenChinaBlauDessertPlatePl047DetailPhoto,
+      seltmannWeidenChinaBlauDessertPlatePl047ContextPhoto,
+    ],
+  },
+  {
+    id: '409',
+    name: 'Супница',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'TU-014',
+    volume: '2.5 л',
+    category: 'Посуда',
+    subcategory: 'Супницы',
+    price: 21000,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenChinaBlauSoupTureenTu014PrimaryPhoto,
+      seltmannWeidenChinaBlauSoupTureenTu014TopPhoto,
+      seltmannWeidenChinaBlauSoupTureenTu014DetailPhoto,
     ],
   },
 ];
