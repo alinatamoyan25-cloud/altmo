@@ -9,8 +9,16 @@ When the user adds product TT-011, set only its “О товаре” descriptio
 
 Особую коллекционную ценность представляет историческое происхождение трио: оно принадлежит наследию ныне не существующей немецкой мануфактуры, а его возраст составляет не менее 69 лет
 
-Do not change the product name, characteristics, price, or other product data when applying this description.
+Save these product details for TT-011:
+- Manufacturer: Moschendorf
+- Country: Germany
+- Series: China Blau
+- Approximate dating: mid-20th century, no later than 1957
+- Volume: 200 ml
+- Saucer diameters: 14 / 18 cm
+
+Do not change product data beyond the fields and description the user specified.
 
 **Why:** The user explicitly provided this copy for the future TT-011 card and asked to preserve the two-paragraph structure.
 
-**How to apply:** When TT-011 is added, verify the manufacturer is Moschendorf and series is China Blau, then set only the item description to these two paragraphs.
+**How to apply:** When TT-011 is added, assign the specified article, manufacturer, country, series, dating, volume, and saucer diameters, and set the item description to these two paragraphs. Preserve all other product details.
