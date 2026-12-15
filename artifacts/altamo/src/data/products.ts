@@ -964,6 +964,8 @@ import seltmannWeidenChinaBlauBowlDetailPhoto from '@assets/IMG_2165_17973625450
 import seltmannWeidenChinaBlauBouillonPairPrimaryPhoto from '@assets/IMG_2141_1797362857144.jpeg';
 import seltmannWeidenChinaBlauBouillonPairContextPhoto from '@assets/IMG_2118_1797362857144.jpeg';
 import seltmannWeidenChinaBlauBouillonPairDetailPhoto from '@assets/IMG_2140_1797362857144.jpeg';
+import seltmannWeidenChinaBlauServingDishPrimaryPhoto from '@assets/IMG_2116_1797363078968.jpeg';
+import seltmannWeidenChinaBlauServingDishDetailPhoto from '@assets/IMG_2168_1797363078968.jpeg';
 
 export type Product = {
   id: string;
@@ -9316,6 +9318,27 @@ const products: Product[] = [
       seltmannWeidenChinaBlauBouillonPairPrimaryPhoto,
       seltmannWeidenChinaBlauBouillonPairContextPhoto,
       seltmannWeidenChinaBlauBouillonPairDetailPhoto,
+    ],
+  },
+  {
+    id: '399',
+    name: 'Сервировочное блюдо',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'DS-036',
+    length: '31 см',
+    width: '21 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 9000,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenChinaBlauServingDishPrimaryPhoto,
+      seltmannWeidenChinaBlauServingDishDetailPhoto,
     ],
   },
 ];
