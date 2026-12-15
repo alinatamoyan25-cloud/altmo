@@ -961,6 +961,9 @@ import seltmannWeidenChinaBlauCoffeeSetArrangementPhoto from '@assets/IMG_2121_1
 import seltmannWeidenChinaBlauCoffeeSetCreamerPhoto from '@assets/IMG_2120_1797362208434.jpeg';
 import seltmannWeidenChinaBlauBowlPrimaryPhoto from '@assets/IMG_2166_1797362545091.jpeg';
 import seltmannWeidenChinaBlauBowlDetailPhoto from '@assets/IMG_2165_1797362545091.jpeg';
+import seltmannWeidenChinaBlauBouillonPairPrimaryPhoto from '@assets/IMG_2141_1797362857144.jpeg';
+import seltmannWeidenChinaBlauBouillonPairContextPhoto from '@assets/IMG_2118_1797362857144.jpeg';
+import seltmannWeidenChinaBlauBouillonPairDetailPhoto from '@assets/IMG_2140_1797362857144.jpeg';
 
 export type Product = {
   id: string;
@@ -9291,6 +9294,28 @@ const products: Product[] = [
     images: [
       seltmannWeidenChinaBlauBowlPrimaryPhoto,
       seltmannWeidenChinaBlauBowlDetailPhoto,
+    ],
+  },
+  {
+    id: '398',
+    name: 'Бульонная пара',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'BP-005',
+    volume: '300 мл',
+    saucerDiameter: '16 см',
+    category: 'Посуда',
+    subcategory: 'Супницы',
+    price: 5000,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenChinaBlauBouillonPairPrimaryPhoto,
+      seltmannWeidenChinaBlauBouillonPairContextPhoto,
+      seltmannWeidenChinaBlauBouillonPairDetailPhoto,
     ],
   },
 ];
