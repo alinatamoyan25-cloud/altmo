@@ -966,6 +966,9 @@ import seltmannWeidenChinaBlauBouillonPairContextPhoto from '@assets/IMG_2118_17
 import seltmannWeidenChinaBlauBouillonPairDetailPhoto from '@assets/IMG_2140_1797362857144.jpeg';
 import seltmannWeidenChinaBlauServingDishPrimaryPhoto from '@assets/IMG_2116_1797363078968.jpeg';
 import seltmannWeidenChinaBlauServingDishDetailPhoto from '@assets/IMG_2168_1797363078968.jpeg';
+import seltmannWeidenChinaBlauDessertPlatePrimaryPhoto from '@assets/IMG_2179_1797364927681.jpeg';
+import seltmannWeidenChinaBlauDessertPlateContextPhoto from '@assets/IMG_2110_1797364927681.jpeg';
+import seltmannWeidenChinaBlauDessertPlateDetailPhoto from '@assets/IMG_2165_1797364927681.jpeg';
 
 export type Product = {
   id: string;
@@ -9339,6 +9342,27 @@ const products: Product[] = [
     images: [
       seltmannWeidenChinaBlauServingDishPrimaryPhoto,
       seltmannWeidenChinaBlauServingDishDetailPhoto,
+    ],
+  },
+  {
+    id: '400',
+    name: 'Десертная тарелка',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'PL-043',
+    diameter: '17 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 3000,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
+    images: [
+      seltmannWeidenChinaBlauDessertPlatePrimaryPhoto,
+      seltmannWeidenChinaBlauDessertPlateContextPhoto,
+      seltmannWeidenChinaBlauDessertPlateDetailPhoto,
     ],
   },
 ];

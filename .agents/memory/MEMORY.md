@@ -33,3 +33,4 @@
 - [Будущее блюдо DS-038](pending-ds-038.md) — C. H. Tuppack, China Blau, Германия, 1919–1944, 21 × 13 см
 - [Будущая тарелка PL-049](pending-pl-049.md) — C. H. Tuppack, China Blau, Германия, 1919–1944, диаметр 17 см
 - [Будущая тарелка Askania PL-044](pending-askania-china-blau.md) — пирожковая, China Blau, Германия, 14 см, цена 3 500 ₽
+- [Сборка ALTAMO](vite-build-env.md) — локальный production build требует передать `PORT` и `BASE_PATH`
