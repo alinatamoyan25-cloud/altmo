@@ -982,6 +982,8 @@ import seltmannWeidenChinaBlauServingDishDs037Photo from '@assets/IMG_2169_17973
 import seltmannWeidenChinaBlauSugarBowlSg022PrimaryPhoto from '@assets/IMG_2142_1797366703108.jpeg';
 import seltmannWeidenChinaBlauSugarBowlSg022DetailPhoto from '@assets/IMG_2146_1797366703108.jpeg';
 import seltmannWeidenChinaBlauSugarBowlSg022ContextPhoto from '@assets/IMG_2136_1797366703108.jpeg';
+import seltmannWeidenChinaBlauTeapotWarmerTrv005PrimaryPhoto from '@assets/IMG_2144_1797366832765.jpeg';
+import seltmannWeidenChinaBlauTeapotWarmerTrv005ContextPhoto from '@assets/IMG_2108_1797366832765.jpeg';
 
 export type Product = {
   id: string;
@@ -9480,6 +9482,25 @@ const products: Product[] = [
       seltmannWeidenChinaBlauSugarBowlSg022PrimaryPhoto,
       seltmannWeidenChinaBlauSugarBowlSg022DetailPhoto,
       seltmannWeidenChinaBlauSugarBowlSg022ContextPhoto,
+    ],
+  },
+  {
+    id: '406',
+    name: 'Подогреватель для чайника',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'TRV-005',
+    category: 'Посуда',
+    subcategory: 'Подставки для чайников',
+    price: 11500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenChinaBlauTeapotWarmerTrv005PrimaryPhoto,
+      seltmannWeidenChinaBlauTeapotWarmerTrv005ContextPhoto,
     ],
   },
 ];
