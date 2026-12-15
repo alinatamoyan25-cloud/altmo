@@ -116,13 +116,19 @@ For all Thomas Ivory items, store the manufacturer as “Thomas” and the serie
 
 **How to apply:** Update existing and future Thomas Ivory entries with `brand: Thomas` and `series: Ivory`; do not combine these values in the manufacturer field.
 
-## Burgenland and Rusticana inventory workbook
+## Current ALTAMO inventory workbook
 
-Use the latest workbook the user uploads as the continuing inventory source. For the current workbook, `attached_assets/Основной_1797167909185.xlsx`, process only the sheet the user names, then stop and wait for the next sheet request. Transfer the article from column A exactly, character for character; read the retail price only from “ТВОЯ ЦЕНА, ₽” (column E), and quantity from column F, treating a blank quantity cell as 1. Match against existing catalog items using product name, manufacturer, series, item type, and measurements. Do not modify names or any other product fields, create or delete products, or update other sheets. If matching is uncertain, ask the user before changing anything.
+Use `attached_assets/Основной_1797320161362.xlsx` as the continuing inventory source until the user uploads a replacement. Process only the sheet the user names, then stop and wait for the next sheet request. Copy the article from column A exactly, character for character; read prices only from column E, “ТВОЯ ЦЕНА, ₽”; read stock quantity from column F, treating a blank quantity as 1. Use names and other columns only to identify a unique existing product. Do not change names, photos, characteristics, or unrelated fields, create or delete products, or update other sheets. Store product articles and prices in the catalog code and quantities in `product_inventory`. If matching is uncertain, ask before changing anything.
 
-**Why:** the user supplied a workbook for repeated inventory updates and explicitly set a one-sheet-at-a-time workflow with exact article copying.
+**Why:** the user set this workbook as the source of truth until it is replaced and specified the allowed fields and price column.
 
-**How to apply:** Reopen the latest workbook and process only the named sheet. After applying its rows, compare every article, price, and quantity back to the workbook, check for duplicate articles and incorrect matches, report unresolved items, and wait for the user's next sheet name. Do not normalize Latin/Cyrillic characters.
+**How to apply:** Process the requested tab only, preserve article characters exactly, and verify every article, price, and quantity against that tab. Check for duplicate articles and unresolved matches, report them, and wait for the next sheet request.
+
+This workbook has invalid style XML that causes the standard `openpyxl` loader to fail even though worksheet values are readable.
+
+**Why:** the workbook's font-family style value exceeds `openpyxl`'s allowed range.
+
+**How to apply:** Use the workbook relationships to locate the requested worksheet and read only its XML with shared strings; do not load embedded photos or unrelated sheets.
 
 Store a product's stated series separately from its collection, with the characteristic label “Серия”.
 
