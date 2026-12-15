@@ -28,3 +28,4 @@
 - [Красный Fasan](red-fasan-product-characteristics.md) — для красного Fasan указывать Villeroy & Boch, серию Fasan, Германию, витрофарфор и красный с молочным цвета
 - [Красный Burgenland](red-burgenland-characteristics.md) — новым красным предметам серии добавлять согласованные характеристики Villeroy & Boch, Германии, витрофарфора, молочного и красного цветов
 - [Rosenthal Maria](rosenthal-maria-sequence.md) — последующие загрузки относятся к мануфактуре Rosenthal и серии Maria
+- [Moschendorf China Blau TT-011](moschendorf-tt-011-description.md) — сохранить два абзаца описания и применить к карточке при добавлении
