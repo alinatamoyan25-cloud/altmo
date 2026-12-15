@@ -32,3 +32,4 @@
 - [Будущий молочник MJ-024](pending-mj-024.md) — Santa Clara, China Blau, Испания, 600 мл, высота 14 см
 - [Будущее блюдо DS-038](pending-ds-038.md) — C. H. Tuppack, China Blau, Германия, 1919–1944, 21 × 13 см
 - [Будущая тарелка PL-049](pending-pl-049.md) — C. H. Tuppack, China Blau, Германия, 1919–1944, диаметр 17 см
+- [Будущая тарелка Askania](pending-askania-china-blau.md) — пирожковая, China Blau, Германия, 14 см, цена 3 500 ₽
