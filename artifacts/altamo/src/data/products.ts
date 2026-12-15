@@ -947,6 +947,9 @@ import wirthsChildrenCutleryVP006ArrangementPhoto from '@assets/IMG_1324_1796777
 import wirthsChildrenCutleryVP006BoxPhoto from '@assets/IMG_1796_1796777316289.jpeg';
 import trayTR005PrimaryPhoto from '@assets/IMG_1323_1796777481833.jpeg';
 import trayTR005DetailPhoto from '@assets/IMG_1339_1796777481834.jpeg';
+import seltmannWeidenChinaBlauTeapotPrimaryPhoto from '@assets/IMG_2107_1797344332299.jpeg';
+import seltmannWeidenChinaBlauTeapotContextPhoto from '@assets/IMG_2106_1797344332299.jpeg';
+import seltmannWeidenChinaBlauTeapotDetailPhoto from '@assets/IMG_2108_1797344332299.jpeg';
 
 export type Product = {
   id: string;
@@ -9165,6 +9168,28 @@ const products: Product[] = [
     images: [
       trayTR005PrimaryPhoto,
       trayTR005DetailPhoto,
+    ],
+  },
+  {
+    id: '393',
+    name: 'Чайник',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'TK-021',
+    volume: '800 мл',
+    height: '18 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: 12500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenChinaBlauTeapotPrimaryPhoto,
+      seltmannWeidenChinaBlauTeapotContextPhoto,
+      seltmannWeidenChinaBlauTeapotDetailPhoto,
     ],
   },
 ];
