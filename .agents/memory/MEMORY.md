@@ -29,3 +29,4 @@
 - [Красный Burgenland](red-burgenland-characteristics.md) — новым красным предметам серии добавлять согласованные характеристики Villeroy & Boch, Германии, витрофарфора, молочного и красного цветов
 - [Rosenthal Maria](rosenthal-maria-sequence.md) — последующие загрузки относятся к мануфактуре Rosenthal и серии Maria
 - [Moschendorf China Blau TT-011](moschendorf-tt-011-description.md) — сохранить два абзаца описания и применить к карточке при добавлении
+- [Будущий молочник MJ-024](pending-mj-024.md) — Santa Clara, China Blau, Испания, 600 мл, высота 14 см
