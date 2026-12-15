@@ -950,6 +950,9 @@ import trayTR005DetailPhoto from '@assets/IMG_1339_1796777481834.jpeg';
 import seltmannWeidenChinaBlauTeapotPrimaryPhoto from '@assets/IMG_2107_1797344332299.jpeg';
 import seltmannWeidenChinaBlauTeapotContextPhoto from '@assets/IMG_2106_1797344332299.jpeg';
 import seltmannWeidenChinaBlauTeapotDetailPhoto from '@assets/IMG_2108_1797344332299.jpeg';
+import seltmannWeidenChinaBlauCoffeePairPrimaryPhoto from '@assets/IMG_2173_1797345286326.jpeg';
+import seltmannWeidenChinaBlauCoffeePairBasePhoto from '@assets/IMG_2134_1797345286326.jpeg';
+import seltmannWeidenChinaBlauCoffeePairSidePhoto from '@assets/IMG_2133_1797345286326.jpeg';
 
 export type Product = {
   id: string;
@@ -9190,6 +9193,28 @@ const products: Product[] = [
       seltmannWeidenChinaBlauTeapotPrimaryPhoto,
       seltmannWeidenChinaBlauTeapotContextPhoto,
       seltmannWeidenChinaBlauTeapotDetailPhoto,
+    ],
+  },
+  {
+    id: '394',
+    name: 'Кофейная пара',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'EP-005',
+    volume: '130 мл',
+    saucerDiameter: '13 см',
+    category: 'Посуда',
+    subcategory: 'Кофейные пары',
+    price: 5500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenChinaBlauCoffeePairPrimaryPhoto,
+      seltmannWeidenChinaBlauCoffeePairBasePhoto,
+      seltmannWeidenChinaBlauCoffeePairSidePhoto,
     ],
   },
 ];
