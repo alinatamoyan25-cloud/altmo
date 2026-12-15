@@ -1012,6 +1012,17 @@ import seltmannWeidenChinaBlauDessertPlatePl048DetailPhoto from '@assets/IMG_216
 import moschendorfChinaBlauTrioTt011PrimaryPhoto from '@assets/IMG_2193_1797369199521.jpeg';
 import moschendorfChinaBlauTrioTt011DetailPhoto from '@assets/IMG_2125_1797369199521.jpeg';
 import moschendorfChinaBlauTrioTt011ContextPhoto from '@assets/IMG_2132_1797369199521.jpeg';
+import cHTuppackChinaBlauServingDishDs038PrimaryPhoto from '@assets/IMG_2165_1797369467819.jpeg';
+import cHTuppackChinaBlauServingDishDs038DetailPhoto from '@assets/IMG_2170_1797369467819.jpeg';
+import cHTuppackChinaBlauServingDishDs038ContextPhoto from '@assets/IMG_2171_1797369467819.jpeg';
+import cHTuppackChinaBlauDessertPlatePl049PrimaryPhoto from '@assets/IMG_2115_1797369600772.jpeg';
+import cHTuppackChinaBlauDessertPlatePl049DetailPhoto from '@assets/IMG_2110_1797369600772.jpeg';
+import cHTuppackChinaBlauDessertPlatePl049ContextPhoto from '@assets/IMG_2109_1797369600772.jpeg';
+import winterlingChinaBlauTeapotTk023PrimaryPhoto from '@assets/IMG_2159_1797369834644.jpeg';
+import winterlingChinaBlauTeapotTk023ContextPhoto from '@assets/IMG_2106_1797369834644.jpeg';
+import winterlingChinaBlauMilkJugMj022PrimaryPhoto from '@assets/IMG_2174_1797369992678.jpeg';
+import winterlingChinaBlauMilkJugMj022DetailPhoto from '@assets/IMG_2119_1797369992678.jpeg';
+import winterlingChinaBlauMilkJugMj022ContextPhoto from '@assets/IMG_2118_1797369992678.jpeg';
 
 export type Product = {
   id: string;
@@ -9758,6 +9769,100 @@ const products: Product[] = [
       moschendorfChinaBlauTrioTt011PrimaryPhoto,
       moschendorfChinaBlauTrioTt011DetailPhoto,
       moschendorfChinaBlauTrioTt011ContextPhoto,
+    ],
+  },
+  {
+    id: '417',
+    name: 'Сервировочное блюдо',
+    brand: 'C. H. Tuppack',
+    series: 'China Blau',
+    article: 'DS-038',
+    length: '21 см',
+    width: '13 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 7500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    filterColors: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    customMeasurements: [{ label: 'Датировка', value: '1919–1944' }],
+    description: '',
+    itemDescription: 'Антикварное фарфоровое блюдо немецкой мануфактуры C. H. Tuppack первой половины XX века. Оригинальный декор China Blau, вдохновлённый искусством Востока, и фестончатый край. Коллекционный предмет для подачи десертов, выпечки и закусок.',
+    images: [
+      cHTuppackChinaBlauServingDishDs038PrimaryPhoto,
+      cHTuppackChinaBlauServingDishDs038DetailPhoto,
+      cHTuppackChinaBlauServingDishDs038ContextPhoto,
+    ],
+  },
+  {
+    id: '418',
+    name: 'Десертная тарелка',
+    brand: 'C. H. Tuppack',
+    series: 'China Blau',
+    article: 'PL-049',
+    diameter: '17 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 4000,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    filterColors: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    customMeasurements: [{ label: 'Датировка', value: '1919–1944' }],
+    description: '',
+    itemDescription: 'Антикварная тарелка немецкой мануфактуры C. H. Tuppack, известной своими оригинальными изделиями серии China Blau. Особую коллекционную ценность предмету придаёт его принадлежность к исторической мануфактуре, прекратившей своё существование в 1945 году и больше не возобновлявшей производство.',
+    images: [
+      cHTuppackChinaBlauDessertPlatePl049PrimaryPhoto,
+      cHTuppackChinaBlauDessertPlatePl049DetailPhoto,
+      cHTuppackChinaBlauDessertPlatePl049ContextPhoto,
+    ],
+  },
+  {
+    id: '419',
+    name: 'Чайник',
+    brand: 'Winterling',
+    series: 'China Blau',
+    article: 'TK-023',
+    volume: '2 л',
+    height: '26 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: 12000,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    filterColors: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      winterlingChinaBlauTeapotTk023PrimaryPhoto,
+      winterlingChinaBlauTeapotTk023ContextPhoto,
+    ],
+  },
+  {
+    id: '420',
+    name: 'Молочник',
+    brand: 'Winterling',
+    series: 'China Blau',
+    article: 'MJ-022',
+    volume: '160 мл',
+    height: '8 см',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: 4300,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    filterColors: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      winterlingChinaBlauMilkJugMj022PrimaryPhoto,
+      winterlingChinaBlauMilkJugMj022DetailPhoto,
+      winterlingChinaBlauMilkJugMj022ContextPhoto,
     ],
   },
 ];
