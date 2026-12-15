@@ -953,6 +953,9 @@ import seltmannWeidenChinaBlauTeapotDetailPhoto from '@assets/IMG_2108_179734433
 import seltmannWeidenChinaBlauCoffeePairPrimaryPhoto from '@assets/IMG_2173_1797345286326.jpeg';
 import seltmannWeidenChinaBlauCoffeePairBasePhoto from '@assets/IMG_2134_1797345286326.jpeg';
 import seltmannWeidenChinaBlauCoffeePairSidePhoto from '@assets/IMG_2133_1797345286326.jpeg';
+import seltmannWeidenChinaBlauDeepPlatePrimaryPhoto from '@assets/IMG_2177_1797361569886.jpeg';
+import seltmannWeidenChinaBlauDeepPlateDetailPhoto from '@assets/IMG_2171_1797361569886.jpeg';
+import seltmannWeidenChinaBlauDeepPlateArrangementPhoto from '@assets/IMG_2180_1797361569886.jpeg';
 
 export type Product = {
   id: string;
@@ -9215,6 +9218,27 @@ const products: Product[] = [
       seltmannWeidenChinaBlauCoffeePairPrimaryPhoto,
       seltmannWeidenChinaBlauCoffeePairBasePhoto,
       seltmannWeidenChinaBlauCoffeePairSidePhoto,
+    ],
+  },
+  {
+    id: '395',
+    name: 'Глубокая обеденная тарелка',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'PL-040',
+    diameter: '23 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 3300,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenChinaBlauDeepPlatePrimaryPhoto,
+      seltmannWeidenChinaBlauDeepPlateDetailPhoto,
+      seltmannWeidenChinaBlauDeepPlateArrangementPhoto,
     ],
   },
 ];
