@@ -118,11 +118,17 @@ For all Thomas Ivory items, store the manufacturer as “Thomas” and the serie
 
 ## Current ALTAMO inventory workbook
 
-Use `attached_assets/Основной_1797320161362.xlsx` as the continuing inventory source until the user uploads a replacement. Process only the sheet the user names, then stop and wait for the next sheet request. Copy the article from column A exactly, character for character; read prices only from column E, “ТВОЯ ЦЕНА, ₽”; read stock quantity from column F, treating a blank quantity as 1. Use names and other columns only to identify a unique existing product. Do not change names, photos, characteristics, or unrelated fields, create or delete products, or update other sheets. Store product articles and prices in the catalog code and quantities in `product_inventory`. If matching is uncertain, ask before changing anything.
+Use `attached_assets/Основной_1797320161362.xlsx` as the continuing inventory source until the user uploads a replacement. Process only the sheet the user names, then stop and wait for the next sheet request. Copy the article from column A exactly, character for character; read prices only from column E, “ТВОЯ ЦЕНА, ₽”; read stock quantity from column F, treating a blank quantity as 1. Use names and other columns only to identify a unique existing product. Do not change names, photos, characteristics, or unrelated fields, create or delete products, or update other sheets. Store product articles and prices in the catalog code and quantities in `product_inventory`. Check that no temporary price override supersedes the workbook price. If matching is uncertain, ask before changing anything.
 
 **Why:** the user set this workbook as the source of truth until it is replaced and specified the allowed fields and price column.
 
 **How to apply:** Process the requested tab only, preserve article characters exactly, and verify every article, price, and quantity against that tab. Check for duplicate articles and unresolved matches, report them, and wait for the next sheet request.
+
+The catalog has a temporary price override map that can take precedence over an item's `price` field.
+
+**Why:** an old override caused the preview to display a different price from the workbook value.
+
+**How to apply:** When updating a workbook price, check the final effective catalog price and update any applicable override too.
 
 This workbook has invalid style XML that causes the standard `openpyxl` loader to fail even though worksheet values are readable.
 
