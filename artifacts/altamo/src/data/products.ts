@@ -956,6 +956,9 @@ import seltmannWeidenChinaBlauCoffeePairSidePhoto from '@assets/IMG_2133_1797345
 import seltmannWeidenChinaBlauDeepPlatePrimaryPhoto from '@assets/IMG_2177_1797361569886.jpeg';
 import seltmannWeidenChinaBlauDeepPlateDetailPhoto from '@assets/IMG_2171_1797361569886.jpeg';
 import seltmannWeidenChinaBlauDeepPlateArrangementPhoto from '@assets/IMG_2180_1797361569886.jpeg';
+import seltmannWeidenChinaBlauCoffeeSetPrimaryPhoto from '@assets/IMG_2187_1797362208434.jpeg';
+import seltmannWeidenChinaBlauCoffeeSetArrangementPhoto from '@assets/IMG_2121_1797362208434.jpeg';
+import seltmannWeidenChinaBlauCoffeeSetCreamerPhoto from '@assets/IMG_2120_1797362208434.jpeg';
 
 export type Product = {
   id: string;
@@ -9239,6 +9242,33 @@ const products: Product[] = [
       seltmannWeidenChinaBlauDeepPlatePrimaryPhoto,
       seltmannWeidenChinaBlauDeepPlateDetailPhoto,
       seltmannWeidenChinaBlauDeepPlateArrangementPhoto,
+    ],
+  },
+  {
+    id: '396',
+    name: 'Кофейный набор',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'SET-001',
+    catalogHighlight: '3 предмета',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 13000,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Сахарница, молочник и сервировочное блюдо' },
+      { label: 'Сахарница', value: '150 мл' },
+      { label: 'Молочник', value: '100 мл' },
+      { label: 'Сервировочное блюдо', value: '17 × 12 см' },
+    ],
+    description: '',
+    images: [
+      seltmannWeidenChinaBlauCoffeeSetPrimaryPhoto,
+      seltmannWeidenChinaBlauCoffeeSetArrangementPhoto,
+      seltmannWeidenChinaBlauCoffeeSetCreamerPhoto,
     ],
   },
 ];
