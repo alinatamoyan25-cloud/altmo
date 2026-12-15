@@ -979,6 +979,9 @@ import seltmannWeidenChinaBlauSaladBowlSb019PrimaryPhoto from '@assets/IMG_2112_
 import seltmannWeidenChinaBlauSaladBowlSb019DetailPhoto from '@assets/IMG_2165_1797366265996.jpeg';
 import seltmannWeidenChinaBlauSaladBowlSb019ContextPhoto from '@assets/IMG_2167_1797366265996.jpeg';
 import seltmannWeidenChinaBlauServingDishDs037Photo from '@assets/IMG_2169_1797366450328.jpeg';
+import seltmannWeidenChinaBlauSugarBowlSg022PrimaryPhoto from '@assets/IMG_2142_1797366703108.jpeg';
+import seltmannWeidenChinaBlauSugarBowlSg022DetailPhoto from '@assets/IMG_2146_1797366703108.jpeg';
+import seltmannWeidenChinaBlauSugarBowlSg022ContextPhoto from '@assets/IMG_2136_1797366703108.jpeg';
 
 export type Product = {
   id: string;
@@ -9457,6 +9460,27 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     images: [seltmannWeidenChinaBlauServingDishDs037Photo],
+  },
+  {
+    id: '405',
+    name: 'Сахарница',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'SG-022',
+    volume: '200 мл',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: 4500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    images: [
+      seltmannWeidenChinaBlauSugarBowlSg022PrimaryPhoto,
+      seltmannWeidenChinaBlauSugarBowlSg022DetailPhoto,
+      seltmannWeidenChinaBlauSugarBowlSg022ContextPhoto,
+    ],
   },
 ];
 
