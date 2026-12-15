@@ -1009,6 +1009,9 @@ import seltmannWeidenChinaBlauTeapotTk020DetailPhoto from '@assets/IMG_2157_1797
 import seltmannWeidenChinaBlauDessertPlatePl048PrimaryPhoto from '@assets/IMG_2184_1797368551961.jpeg';
 import seltmannWeidenChinaBlauDessertPlatePl048ContextPhoto from '@assets/IMG_2110_1797368551961.jpeg';
 import seltmannWeidenChinaBlauDessertPlatePl048DetailPhoto from '@assets/IMG_2165_1797368551961.jpeg';
+import moschendorfChinaBlauTrioTt011PrimaryPhoto from '@assets/IMG_2193_1797369199521.jpeg';
+import moschendorfChinaBlauTrioTt011DetailPhoto from '@assets/IMG_2125_1797369199521.jpeg';
+import moschendorfChinaBlauTrioTt011ContextPhoto from '@assets/IMG_2132_1797369199521.jpeg';
 
 export type Product = {
   id: string;
@@ -9722,6 +9725,39 @@ const products: Product[] = [
       seltmannWeidenChinaBlauDessertPlatePl048PrimaryPhoto,
       seltmannWeidenChinaBlauDessertPlatePl048ContextPhoto,
       seltmannWeidenChinaBlauDessertPlatePl048DetailPhoto,
+    ],
+  },
+  {
+    id: '416',
+    name: 'Чайное трио',
+    brand: 'Moschendorf',
+    series: 'China Blau',
+    article: 'TT-011',
+    volume: '200 мл',
+    saucerDiameter: '14 / 18 см',
+    category: 'Посуда',
+    subcategory: 'Трио',
+    price: 15400,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    filterColors: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    customMeasurements: [
+      { label: 'Состав набора', value: 'Чашка, блюдце и десертная тарелка' },
+      { label: 'Датировка', value: 'Середина XX века, не позднее 1957 года' },
+    ],
+    setComponents: [
+      { label: 'Чашка', value: '200 мл' },
+      { label: 'Блюдце', value: 'Ø 14 см' },
+      { label: 'Десертная тарелка', value: 'Ø 18 см' },
+    ],
+    description: '',
+    itemDescription: 'Коллекционное чайное трио баварской мануфактуры Moschendorf, основанной в 1878 году и окончательно прекратившей производство в 1957 году. С 1909 по 1929 год в наблюдательный совет мануфактуры входил Филипп Розенталь — основатель Rosenthal.\n\nОсобую коллекционную ценность представляет историческое происхождение трио: оно принадлежит наследию ныне не существующей немецкой мануфактуры, а его возраст составляет не менее 69 лет',
+    images: [
+      moschendorfChinaBlauTrioTt011PrimaryPhoto,
+      moschendorfChinaBlauTrioTt011DetailPhoto,
+      moschendorfChinaBlauTrioTt011ContextPhoto,
     ],
   },
 ];
