@@ -984,6 +984,9 @@ import seltmannWeidenChinaBlauSugarBowlSg022DetailPhoto from '@assets/IMG_2146_1
 import seltmannWeidenChinaBlauSugarBowlSg022ContextPhoto from '@assets/IMG_2136_1797366703108.jpeg';
 import seltmannWeidenChinaBlauTeapotWarmerTrv005PrimaryPhoto from '@assets/IMG_2144_1797366832765.jpeg';
 import seltmannWeidenChinaBlauTeapotWarmerTrv005ContextPhoto from '@assets/IMG_2108_1797366832765.jpeg';
+import seltmannWeidenChinaBlauSauceboatSa012PrimaryPhoto from '@assets/IMG_2143_1797367035028.jpeg';
+import seltmannWeidenChinaBlauSauceboatSa012DetailPhoto from '@assets/IMG_2147_1797367035028.jpeg';
+import seltmannWeidenChinaBlauSauceboatSa012ContextPhoto from '@assets/IMG_2136_1797367035028.jpeg';
 
 export type Product = {
   id: string;
@@ -9501,6 +9504,27 @@ const products: Product[] = [
     images: [
       seltmannWeidenChinaBlauTeapotWarmerTrv005PrimaryPhoto,
       seltmannWeidenChinaBlauTeapotWarmerTrv005ContextPhoto,
+    ],
+  },
+  {
+    id: '407',
+    name: 'Соусник',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'SA-012',
+    volume: '500 мл',
+    category: 'Посуда',
+    subcategory: 'Соусники',
+    price: 6000,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenChinaBlauSauceboatSa012PrimaryPhoto,
+      seltmannWeidenChinaBlauSauceboatSa012DetailPhoto,
+      seltmannWeidenChinaBlauSauceboatSa012ContextPhoto,
     ],
   },
 ];
