@@ -959,6 +959,8 @@ import seltmannWeidenChinaBlauDeepPlateArrangementPhoto from '@assets/IMG_2180_1
 import seltmannWeidenChinaBlauCoffeeSetPrimaryPhoto from '@assets/IMG_2187_1797362208434.jpeg';
 import seltmannWeidenChinaBlauCoffeeSetArrangementPhoto from '@assets/IMG_2121_1797362208434.jpeg';
 import seltmannWeidenChinaBlauCoffeeSetCreamerPhoto from '@assets/IMG_2120_1797362208434.jpeg';
+import seltmannWeidenChinaBlauBowlPrimaryPhoto from '@assets/IMG_2166_1797362545091.jpeg';
+import seltmannWeidenChinaBlauBowlDetailPhoto from '@assets/IMG_2165_1797362545091.jpeg';
 
 export type Product = {
   id: string;
@@ -9269,6 +9271,26 @@ const products: Product[] = [
       seltmannWeidenChinaBlauCoffeeSetPrimaryPhoto,
       seltmannWeidenChinaBlauCoffeeSetArrangementPhoto,
       seltmannWeidenChinaBlauCoffeeSetCreamerPhoto,
+    ],
+  },
+  {
+    id: '397',
+    name: 'Пиала',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'BV-040',
+    diameter: '13 см',
+    category: 'Посуда',
+    subcategory: 'Пиалы',
+    price: 3200,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenChinaBlauBowlPrimaryPhoto,
+      seltmannWeidenChinaBlauBowlDetailPhoto,
     ],
   },
 ];
