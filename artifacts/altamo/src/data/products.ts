@@ -969,6 +969,9 @@ import seltmannWeidenChinaBlauServingDishDetailPhoto from '@assets/IMG_2168_1797
 import seltmannWeidenChinaBlauDessertPlatePrimaryPhoto from '@assets/IMG_2179_1797364927681.jpeg';
 import seltmannWeidenChinaBlauDessertPlateContextPhoto from '@assets/IMG_2110_1797364927681.jpeg';
 import seltmannWeidenChinaBlauDessertPlateDetailPhoto from '@assets/IMG_2165_1797364927681.jpeg';
+import seltmannWeidenChinaBlauMilkJugPrimaryPhoto from '@assets/IMG_2226_1797365270130.png';
+import seltmannWeidenChinaBlauMilkJugContextPhoto from '@assets/IMG_2119_1797365270130.jpeg';
+import seltmannWeidenChinaBlauMilkJugDetailPhoto from '@assets/IMG_2118_1797365270130.jpeg';
 
 export type Product = {
   id: string;
@@ -9363,6 +9366,28 @@ const products: Product[] = [
       seltmannWeidenChinaBlauDessertPlatePrimaryPhoto,
       seltmannWeidenChinaBlauDessertPlateContextPhoto,
       seltmannWeidenChinaBlauDessertPlateDetailPhoto,
+    ],
+  },
+  {
+    id: '401',
+    name: 'Молочник',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'MJ-020',
+    volume: '300 мл',
+    height: '10 см',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: 4500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenChinaBlauMilkJugPrimaryPhoto,
+      seltmannWeidenChinaBlauMilkJugContextPhoto,
+      seltmannWeidenChinaBlauMilkJugDetailPhoto,
     ],
   },
 ];
