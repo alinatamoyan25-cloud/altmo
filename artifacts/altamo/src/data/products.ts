@@ -972,6 +972,9 @@ import seltmannWeidenChinaBlauDessertPlateDetailPhoto from '@assets/IMG_2165_179
 import seltmannWeidenChinaBlauMilkJugPrimaryPhoto from '@assets/IMG_2226_1797365270130.png';
 import seltmannWeidenChinaBlauMilkJugContextPhoto from '@assets/IMG_2119_1797365270130.jpeg';
 import seltmannWeidenChinaBlauMilkJugDetailPhoto from '@assets/IMG_2118_1797365270130.jpeg';
+import seltmannWeidenChinaBlauTeapotTk019PrimaryPhoto from '@assets/IMG_2106_1797365484782.jpeg';
+import seltmannWeidenChinaBlauTeapotTk019DetailPhoto from '@assets/IMG_2152_1797365484782.jpeg';
+import seltmannWeidenChinaBlauTeapotTk019ContextPhoto from '@assets/IMG_2104_1797365484782.jpeg';
 
 export type Product = {
   id: string;
@@ -9388,6 +9391,28 @@ const products: Product[] = [
       seltmannWeidenChinaBlauMilkJugPrimaryPhoto,
       seltmannWeidenChinaBlauMilkJugContextPhoto,
       seltmannWeidenChinaBlauMilkJugDetailPhoto,
+    ],
+  },
+  {
+    id: '402',
+    name: 'Чайник',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'TK-019',
+    volume: '1.2 л',
+    height: '16 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: 12000,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenChinaBlauTeapotTk019PrimaryPhoto,
+      seltmannWeidenChinaBlauTeapotTk019DetailPhoto,
+      seltmannWeidenChinaBlauTeapotTk019ContextPhoto,
     ],
   },
 ];
