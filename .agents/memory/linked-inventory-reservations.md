@@ -22,3 +22,9 @@ For red Burgenland, `PL-064` is a set of six `PL-002` plates, capped at three se
 **Why:** The user specified the six-piece composition and maximum availability to prevent overselling and double-counting.
 
 **How to apply:** A `PL-064` order must reserve six `PL-002` plates per set. A standalone `PL-002` sale must immediately reduce the number of available `PL-064` sets.
+
+В отчётах по таблицам также указывать найденные связи между артикулами: артикул комплекта, артикулы компонентов и количество каждого компонента. Если связей не найдено или они не менялись, явно сообщать об этом.
+
+**Why:** Пользователь попросила включать информацию о связках в отчёты, чтобы состав комплектов и учёт общих остатков были видны при проверке.
+
+**How to apply:** После обработки листа перечислять подтверждённые связи и изменения. Не выводить связи из названия или неоднозначных примечаний без подтверждения.
