@@ -11,6 +11,12 @@ Checkout reserves components atomically and reduces their available counts. Canc
 
 **How to apply:** Keep kit availability and checkout validation server-side. Treat a stated maximum number of sets separately from pieces per set; never infer physical component counts from a bundle cap. Preserve order allocation records for the full reservation lifecycle.
 
+On the Rosenthal “Розенталь разное” sheet, `ROZ-002` is one complete set containing one each of `ROZ-015`, `ROZ-010`, `ROZ-011`, `ROZ-012`, `ROZ-013`, and `ROZ-014`. The sheet's `ROZ-12` is a typo for the existing article `ROZ-012`. The bundle-to-component links are configured in `product_bundle_components`.
+
+**Why:** The user specified that standalone rosettes and the six-piece set share the same physical items, so selling either form must reduce availability in the other.
+
+**How to apply:** Keep all six component links at one piece each. Checkout must reserve the individual component rows for a set order, and standalone sales must reduce the calculated set availability. Do not change prices or product characteristics while maintaining this relationship.
+
 For red Burgenland, `PL-064` is a set of six `PL-002` plates, capped at three sets. Calculate set availability from the standalone plate stock and do not store a separate set stock count.
 
 **Why:** The user specified the six-piece composition and maximum availability to prevent overselling and double-counting.
