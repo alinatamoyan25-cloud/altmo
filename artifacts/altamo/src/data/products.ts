@@ -975,6 +975,10 @@ import seltmannWeidenChinaBlauMilkJugDetailPhoto from '@assets/IMG_2118_17973652
 import seltmannWeidenChinaBlauTeapotTk019PrimaryPhoto from '@assets/IMG_2106_1797365484782.jpeg';
 import seltmannWeidenChinaBlauTeapotTk019DetailPhoto from '@assets/IMG_2152_1797365484782.jpeg';
 import seltmannWeidenChinaBlauTeapotTk019ContextPhoto from '@assets/IMG_2104_1797365484782.jpeg';
+import seltmannWeidenChinaBlauSaladBowlSb019PrimaryPhoto from '@assets/IMG_2112_1797366265996.jpeg';
+import seltmannWeidenChinaBlauSaladBowlSb019DetailPhoto from '@assets/IMG_2165_1797366265996.jpeg';
+import seltmannWeidenChinaBlauSaladBowlSb019ContextPhoto from '@assets/IMG_2167_1797366265996.jpeg';
+import seltmannWeidenChinaBlauServingDishDs037Photo from '@assets/IMG_2169_1797366450328.jpeg';
 
 export type Product = {
   id: string;
@@ -9414,6 +9418,45 @@ const products: Product[] = [
       seltmannWeidenChinaBlauTeapotTk019DetailPhoto,
       seltmannWeidenChinaBlauTeapotTk019ContextPhoto,
     ],
+  },
+  {
+    id: '403',
+    name: 'Салатник',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'SB-019',
+    diameter: '23 см',
+    category: 'Посуда',
+    subcategory: 'Салатники',
+    price: 8000,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenChinaBlauSaladBowlSb019PrimaryPhoto,
+      seltmannWeidenChinaBlauSaladBowlSb019DetailPhoto,
+      seltmannWeidenChinaBlauSaladBowlSb019ContextPhoto,
+    ],
+  },
+  {
+    id: '404',
+    name: 'Сервировочное блюдо',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'DS-037',
+    length: '28 см',
+    width: '18 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 7200,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [seltmannWeidenChinaBlauServingDishDs037Photo],
   },
 ];
 
