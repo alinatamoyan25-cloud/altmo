@@ -993,6 +993,22 @@ import seltmannWeidenChinaBlauDessertPlatePl047ContextPhoto from '@assets/IMG_21
 import seltmannWeidenChinaBlauSoupTureenTu014PrimaryPhoto from '@assets/IMG_2164_1797367304228.jpeg';
 import seltmannWeidenChinaBlauSoupTureenTu014TopPhoto from '@assets/IMG_2162_1797367304228.jpeg';
 import seltmannWeidenChinaBlauSoupTureenTu014DetailPhoto from '@assets/IMG_2163_1797367304228.jpeg';
+import seltmannWeidenChinaBlauSnackPlatePl041PrimaryPhoto from '@assets/IMG_2178_1797367511640.jpeg';
+import seltmannWeidenChinaBlauSnackPlatePl041DetailPhoto from '@assets/IMG_2165_1797367511640.jpeg';
+import seltmannWeidenChinaBlauSnackPlatePl041ContextPhoto from '@assets/IMG_2110_1797367511640.jpeg';
+import seltmannWeidenChinaBlauTeaPairTp024PrimaryPhoto from '@assets/IMG_2189_1797367884000.jpeg';
+import seltmannWeidenChinaBlauTeaPairTp024DetailPhoto from '@assets/IMG_2118_1797367884000.jpeg';
+import seltmannWeidenChinaBlauMilkJugMj021PrimaryPhoto from '@assets/IMG_2119_1797368126311.jpeg';
+import seltmannWeidenChinaBlauMilkJugMj021DetailPhoto from '@assets/IMG_2236_1797368126311.jpeg';
+import seltmannWeidenChinaBlauMilkJugMj021ContextPhoto from '@assets/IMG_2118_1797368126311.jpeg';
+import seltmannWeidenChinaBlauBowlBv009PrimaryPhoto from '@assets/IMG_2167_1797368299263.jpeg';
+import seltmannWeidenChinaBlauBowlBv009DetailPhoto from '@assets/IMG_2165_1797368299263.jpeg';
+import seltmannWeidenChinaBlauTeapotTk020PrimaryPhoto from '@assets/IMG_2158_1797368447906.jpeg';
+import seltmannWeidenChinaBlauTeapotTk020ContextPhoto from '@assets/IMG_2105_1797368447906.jpeg';
+import seltmannWeidenChinaBlauTeapotTk020DetailPhoto from '@assets/IMG_2157_1797368447906.jpeg';
+import seltmannWeidenChinaBlauDessertPlatePl048PrimaryPhoto from '@assets/IMG_2184_1797368551961.jpeg';
+import seltmannWeidenChinaBlauDessertPlatePl048ContextPhoto from '@assets/IMG_2110_1797368551961.jpeg';
+import seltmannWeidenChinaBlauDessertPlatePl048DetailPhoto from '@assets/IMG_2165_1797368551961.jpeg';
 
 export type Product = {
   id: string;
@@ -9575,7 +9591,164 @@ const products: Product[] = [
       seltmannWeidenChinaBlauSoupTureenTu014DetailPhoto,
     ],
   },
+  {
+    id: '410',
+    name: 'Закусочная тарелка',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'PL-041',
+    diameter: '20 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 2800,
+    material: ['Фарфор', 'Позолота'],
+    materialDisplay: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    customMeasurements: [{ label: 'Покрытие', value: 'Позолота' }],
+    description: '',
+    images: [
+      seltmannWeidenChinaBlauSnackPlatePl041PrimaryPhoto,
+      seltmannWeidenChinaBlauSnackPlatePl041DetailPhoto,
+      seltmannWeidenChinaBlauSnackPlatePl041ContextPhoto,
+    ],
+  },
+  {
+    id: '411',
+    name: 'Чайная пара',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'TP-024',
+    volume: '180 мл',
+    saucerDiameter: '14 см',
+    category: 'Посуда',
+    subcategory: 'Чайные пары',
+    price: 4500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenChinaBlauTeaPairTp024PrimaryPhoto,
+      seltmannWeidenChinaBlauTeaPairTp024DetailPhoto,
+    ],
+  },
+  {
+    id: '412',
+    name: 'Молочник',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'MJ-021',
+    volume: '250 мл',
+    height: '11 см',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: 4300,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    filterColors: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenChinaBlauMilkJugMj021PrimaryPhoto,
+      seltmannWeidenChinaBlauMilkJugMj021DetailPhoto,
+      seltmannWeidenChinaBlauMilkJugMj021ContextPhoto,
+    ],
+  },
+  {
+    id: '413',
+    name: 'Пиала',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'BV-009',
+    diameter: '16 см',
+    category: 'Посуда',
+    subcategory: 'Пиалы',
+    price: 3500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    filterColors: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenChinaBlauBowlBv009PrimaryPhoto,
+      seltmannWeidenChinaBlauBowlBv009DetailPhoto,
+    ],
+  },
+  {
+    id: '414',
+    name: 'Заварочный чайник',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'TK-020',
+    volume: '800 мл',
+    height: '14 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: 9800,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    filterColors: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      seltmannWeidenChinaBlauTeapotTk020PrimaryPhoto,
+      seltmannWeidenChinaBlauTeapotTk020ContextPhoto,
+      seltmannWeidenChinaBlauTeapotTk020DetailPhoto,
+    ],
+  },
+  {
+    id: '415',
+    name: 'Десертная тарелка',
+    brand: 'Seltmann Weiden',
+    series: 'China Blau',
+    article: 'PL-048',
+    diameter: '19 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 3000,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    filterColors: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
+    images: [
+      seltmannWeidenChinaBlauDessertPlatePl048PrimaryPhoto,
+      seltmannWeidenChinaBlauDessertPlatePl048ContextPhoto,
+      seltmannWeidenChinaBlauDessertPlatePl048DetailPhoto,
+    ],
+  },
 ];
+
+for (const product of products) {
+  if (product.brand !== 'Seltmann Weiden' || getProductSeries(product) !== 'China Blau') {
+    continue;
+  }
+
+  const existingMaterials = getProductMaterials(product);
+  if (!product.materialDisplay) {
+    product.materialDisplay = existingMaterials.join(', ');
+  }
+  if (!existingMaterials.some(material => material.trim() === 'Позолота')) {
+    product.material = [...existingMaterials, 'Позолота'];
+  }
+
+  const hasGoldCoatingCharacteristic = product.customMeasurements?.some(
+    measurement => measurement.label === 'Покрытие' && measurement.value === 'Позолота',
+  );
+  if (!hasGoldCoatingCharacteristic) {
+    product.customMeasurements = [
+      ...(product.customMeasurements ?? []),
+      { label: 'Покрытие', value: 'Позолота' },
+    ];
+  }
+}
 
 for (const product of products) {
   if (

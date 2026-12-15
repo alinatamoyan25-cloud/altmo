@@ -49,4 +49,5 @@ export const productPhotoFilterColors: Readonly<Record<string, readonly string[]
   "407": ["Золотой"],
   "408": ["Золотой"],
   "409": ["Золотой"],
+  "410": ["Золотой"],
 };
