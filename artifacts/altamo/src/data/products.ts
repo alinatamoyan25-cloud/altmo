@@ -1068,6 +1068,8 @@ import hutschenreutherBlueOnionSnackPlatePl032Photo from '@assets/IMG_0662_17974
 import paltPorcelainAshtrayAs002Photo from '@assets/IMG_2321_1797418903322.jpeg';
 import jamRosetteRoz008PrimaryPhoto from '@assets/IMG_1470_1797419121982.jpeg';
 import jamRosetteRoz008DetailPhoto from '@assets/IMG_1483_1797419121982.jpeg';
+import villeroyBochArtemisShotSetPrimaryPhoto from '@assets/IMG_9696_1797419438621.jpeg';
+import villeroyBochArtemisShotSetDetailPhoto from '@assets/IMG_9694_1797419438621.jpeg';
 
 export type Product = {
   id: string;
@@ -10305,6 +10307,26 @@ const products: Product[] = [
     country: 'Россия',
     description: '',
     images: [jamRosetteRoz008PrimaryPhoto, jamRosetteRoz008DetailPhoto],
+  },
+  {
+    id: '439',
+    name: 'Набор из 6 стопок',
+    brand: 'VILLEROY & BOCH',
+    series: 'Artemis',
+    article: 'SH-004',
+    volume: '50 мл',
+    height: '6 см',
+    catalogHighlight: '50 мл',
+    category: 'Посуда',
+    subcategory: 'Наборы',
+    price: 6500,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Чёрный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    customMeasurements: [{ label: 'Состав набора', value: '6 стопок' }],
+    images: [villeroyBochArtemisShotSetPrimaryPhoto, villeroyBochArtemisShotSetDetailPhoto],
   },
 ];
 
