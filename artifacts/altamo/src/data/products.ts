@@ -1070,6 +1070,9 @@ import jamRosetteRoz008PrimaryPhoto from '@assets/IMG_1470_1797419121982.jpeg';
 import jamRosetteRoz008DetailPhoto from '@assets/IMG_1483_1797419121982.jpeg';
 import villeroyBochArtemisShotSetPrimaryPhoto from '@assets/IMG_9696_1797419438621.jpeg';
 import villeroyBochArtemisShotSetDetailPhoto from '@assets/IMG_9694_1797419438621.jpeg';
+import krautheimVaseVz002PrimaryPhoto from '@assets/0_IMG_2336_1797421222732.png';
+import krautheimVaseVz002DetailPhoto from '@assets/1_IMG_2335_1797421222732.png';
+import krautheimVaseVz002MarkPhoto from '@assets/0_IMG_0827_1797421247811.jpeg';
 
 export type Product = {
   id: string;
@@ -10327,6 +10330,27 @@ const products: Product[] = [
     description: '',
     customMeasurements: [{ label: 'Состав набора', value: '6 стопок' }],
     images: [villeroyBochArtemisShotSetPrimaryPhoto, villeroyBochArtemisShotSetDetailPhoto],
+  },
+  {
+    id: '440',
+    name: 'Ваза',
+    brand: 'Krautheim',
+    article: 'VZ-002',
+    height: '30 см',
+    catalogHighlight: '30 см',
+    category: 'Декор',
+    subcategory: 'Вазы',
+    price: 18000,
+    material: 'Фарфор',
+    color: ['Молочный', 'Многоцветный', 'Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      krautheimVaseVz002PrimaryPhoto,
+      krautheimVaseVz002DetailPhoto,
+      krautheimVaseVz002MarkPhoto,
+    ],
   },
 ];
 
