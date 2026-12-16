@@ -1023,6 +1023,9 @@ import winterlingChinaBlauTeapotTk023ContextPhoto from '@assets/IMG_2106_1797369
 import winterlingChinaBlauMilkJugMj022PrimaryPhoto from '@assets/IMG_2174_1797369992678.jpeg';
 import winterlingChinaBlauMilkJugMj022DetailPhoto from '@assets/IMG_2119_1797369992678.jpeg';
 import winterlingChinaBlauMilkJugMj022ContextPhoto from '@assets/IMG_2118_1797369992678.jpeg';
+import kronesterChinaBlauDessertPlatePl045PrimaryPhoto from '@assets/IMG_2181_1797404974212.jpeg';
+import kronesterChinaBlauDessertPlatePl045DetailPhoto from '@assets/IMG_2110_1797404974212.jpeg';
+import kronesterChinaBlauDessertPlatePl045ContextPhoto from '@assets/IMG_2165_1797404974212.jpeg';
 
 export type Product = {
   id: string;
@@ -9863,6 +9866,28 @@ const products: Product[] = [
       winterlingChinaBlauMilkJugMj022PrimaryPhoto,
       winterlingChinaBlauMilkJugMj022DetailPhoto,
       winterlingChinaBlauMilkJugMj022ContextPhoto,
+    ],
+  },
+  {
+    id: '421',
+    name: 'Десертная тарелка',
+    brand: 'J. Kronester',
+    series: 'China Blau',
+    article: 'PL-045',
+    diameter: '20 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 2800,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    filterColors: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
+    images: [
+      kronesterChinaBlauDessertPlatePl045PrimaryPhoto,
+      kronesterChinaBlauDessertPlatePl045DetailPhoto,
+      kronesterChinaBlauDessertPlatePl045ContextPhoto,
     ],
   },
 ];
