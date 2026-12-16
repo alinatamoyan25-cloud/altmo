@@ -1026,6 +1026,9 @@ import winterlingChinaBlauMilkJugMj022ContextPhoto from '@assets/IMG_2118_179736
 import kronesterChinaBlauDessertPlatePl045PrimaryPhoto from '@assets/IMG_2181_1797404974212.jpeg';
 import kronesterChinaBlauDessertPlatePl045DetailPhoto from '@assets/IMG_2110_1797404974212.jpeg';
 import kronesterChinaBlauDessertPlatePl045ContextPhoto from '@assets/IMG_2165_1797404974212.jpeg';
+import kronesterChinaBlauMilkJugMj023PrimaryPhoto from '@assets/IMG_2175_1797405353953.jpeg';
+import kronesterChinaBlauMilkJugMj023DetailPhoto from '@assets/IMG_2119_1797405353953.jpeg';
+import kronesterChinaBlauMilkJugMj023ContextPhoto from '@assets/IMG_2118_1797405353953.jpeg';
 
 export type Product = {
   id: string;
@@ -9888,6 +9891,29 @@ const products: Product[] = [
       kronesterChinaBlauDessertPlatePl045PrimaryPhoto,
       kronesterChinaBlauDessertPlatePl045DetailPhoto,
       kronesterChinaBlauDessertPlatePl045ContextPhoto,
+    ],
+  },
+  {
+    id: '422',
+    name: 'Молочник',
+    brand: 'J. Kronester',
+    series: 'China Blau',
+    article: 'MJ-023',
+    volume: '160 мл',
+    height: '9 см',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: 4200,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    filterColors: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      kronesterChinaBlauMilkJugMj023PrimaryPhoto,
+      kronesterChinaBlauMilkJugMj023DetailPhoto,
+      kronesterChinaBlauMilkJugMj023ContextPhoto,
     ],
   },
 ];
