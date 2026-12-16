@@ -1032,6 +1032,9 @@ import kronesterChinaBlauMilkJugMj023ContextPhoto from '@assets/IMG_2118_1797405
 import chinaBlauTeaPairTp026PrimaryPhoto from '@assets/IMG_2191_1797405854277.jpeg';
 import chinaBlauTeaPairTp026DetailPhoto from '@assets/IMG_2119_1797405854277.jpeg';
 import chinaBlauTeaPairTp026ContextPhoto from '@assets/IMG_2118_1797405854277.jpeg';
+import askaniaChinaBlauPastryPlatePl044PrimaryPhoto from '@assets/IMG_2180_1797406167868.jpeg';
+import askaniaChinaBlauPastryPlatePl044DetailPhoto from '@assets/IMG_2165_1797406167868.jpeg';
+import askaniaChinaBlauPastryPlatePl044ContextPhoto from '@assets/IMG_2110_1797406167868.jpeg';
 
 export type Product = {
   id: string;
@@ -9940,6 +9943,30 @@ const products: Product[] = [
       chinaBlauTeaPairTp026PrimaryPhoto,
       chinaBlauTeaPairTp026DetailPhoto,
       chinaBlauTeaPairTp026ContextPhoto,
+    ],
+  },
+  {
+    id: '424',
+    name: 'Пирожковая тарелка',
+    brand: 'Askania',
+    series: 'China Blau',
+    article: 'PL-044',
+    diameter: '14 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 4000,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    filterColors: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    customMeasurements: [{ label: 'Датировка', value: '1924–1932' }],
+    description: '',
+    itemDescription: 'Серия China Blau и история немецкой фарфоровой фабрики Рослау стали темой отдельной музейной выставки в Германии. Эта тарелка — коллекционный предмет с почти вековой историей, произведённый в межвоенный период, до закрытия фабрики в 1932 году на фоне Великой депрессии.',
+    images: [
+      askaniaChinaBlauPastryPlatePl044PrimaryPhoto,
+      askaniaChinaBlauPastryPlatePl044DetailPhoto,
+      askaniaChinaBlauPastryPlatePl044ContextPhoto,
     ],
   },
 ];
