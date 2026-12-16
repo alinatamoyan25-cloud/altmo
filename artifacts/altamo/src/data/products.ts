@@ -1064,6 +1064,7 @@ import hutschenreutherBlueOnionDinnerPlatePl031Photo from '@assets/IMG_0654_1797
 import hutschenreutherBlueOnionDessertPlatePl033PrimaryPhoto from '@assets/IMG_0652_1797416626537.jpeg';
 import hutschenreutherBlueOnionDessertPlatePl033DetailPhoto from '@assets/IMG_0653_1797416626537.jpeg';
 import hutschenreutherBlueOnionDessertPlatePl033ContextPhoto from '@assets/IMG_0661_1797416626537.jpeg';
+import hutschenreutherBlueOnionSnackPlatePl032Photo from '@assets/IMG_0662_1797416733716.jpeg';
 
 export type Product = {
   id: string;
@@ -10253,6 +10254,23 @@ const products: Product[] = [
       hutschenreutherBlueOnionDessertPlatePl033ContextPhoto,
     ],
   },
+  {
+    id: '436',
+    name: 'Закусочная тарелка',
+    brand: 'Hutschenreuther',
+    series: 'Blue Onion',
+    article: 'PL-032',
+    diameter: '20 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 4000,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [hutschenreutherBlueOnionSnackPlatePl032Photo],
+  },
 ];
 
 for (const product of products) {
@@ -10495,6 +10513,33 @@ if (andreaProducts.length > 0 && firstRusticanaIndex >= 0) {
   productsWithoutAndrea.splice(firstRusticanaIndex, 0, ...andreaProducts);
   publicProductCatalog.splice(0, publicProductCatalog.length, ...productsWithoutAndrea);
 }
+
+const recentHutschenreutherBlueOnionIds = ['432', '433', '434', '435', 'PL-033', '436'];
+const recentHutschenreutherBlueOnionProducts = recentHutschenreutherBlueOnionIds.map(productId => {
+  const product = publicProductCatalog.find(item => item.id === productId);
+  if (!product) throw new Error(`Cannot place missing Blue Onion product: ${productId}`);
+  return product;
+});
+const productsOutsideRecentBlueOnionGroup = publicProductCatalog.filter(
+  product => !recentHutschenreutherBlueOnionIds.includes(product.id),
+);
+const lastExistingBlueOnionIndex = productsOutsideRecentBlueOnionGroup.findIndex(
+  product => product.id === '121',
+);
+if (lastExistingBlueOnionIndex < 0) {
+  throw new Error('Cannot place new Blue Onion products after the existing series group');
+}
+productsOutsideRecentBlueOnionGroup.splice(
+  lastExistingBlueOnionIndex + 1,
+  0,
+  ...recentHutschenreutherBlueOnionProducts,
+);
+publicProductCatalog.splice(
+  0,
+  publicProductCatalog.length,
+  ...productsOutsideRecentBlueOnionGroup,
+);
+
 export const publicProducts = publicProductCatalog;
 
 export default products;
