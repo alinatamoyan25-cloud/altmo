@@ -1060,6 +1060,7 @@ import hutschenreutherBlueOnionServingDishDs031DetailPhoto from '@assets/IMG_065
 import hutschenreutherBlueOnionServingDishDs031ContextPhoto from '@assets/IMG_0660_1797415394885.jpeg';
 import hutschenreutherBlueOnionDinnerPlatePl030PrimaryPhoto from '@assets/IMG_0659_1797416209584.jpeg';
 import hutschenreutherBlueOnionDinnerPlatePl030ContextPhoto from '@assets/IMG_0651_1797416209584.jpeg';
+import hutschenreutherBlueOnionDinnerPlatePl031Photo from '@assets/IMG_0654_1797416477152.jpeg';
 
 export type Product = {
   id: string;
@@ -10193,7 +10194,7 @@ const products: Product[] = [
   },
   {
     id: '434',
-    name: 'Обеденная тарелка',
+    name: 'Глубокая обеденная тарелка',
     brand: 'Hutschenreuther',
     series: 'Blue Onion',
     article: 'PL-030',
@@ -10210,6 +10211,23 @@ const products: Product[] = [
       hutschenreutherBlueOnionDinnerPlatePl030PrimaryPhoto,
       hutschenreutherBlueOnionDinnerPlatePl030ContextPhoto,
     ],
+  },
+  {
+    id: '435',
+    name: 'Обеденная тарелка',
+    brand: 'Hutschenreuther',
+    series: 'Blue Onion',
+    article: 'PL-031',
+    diameter: '26 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 5500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [hutschenreutherBlueOnionDinnerPlatePl031Photo],
   },
 ];
 
