@@ -1035,6 +1035,9 @@ import chinaBlauTeaPairTp026ContextPhoto from '@assets/IMG_2118_1797405854277.jp
 import askaniaChinaBlauPastryPlatePl044PrimaryPhoto from '@assets/IMG_2180_1797406167868.jpeg';
 import askaniaChinaBlauPastryPlatePl044DetailPhoto from '@assets/IMG_2165_1797406167868.jpeg';
 import askaniaChinaBlauPastryPlatePl044ContextPhoto from '@assets/IMG_2110_1797406167868.jpeg';
+import winterlingChinaBlauTeapotTk022PrimaryPhoto from '@assets/IMG_2160_1797410207058.jpeg';
+import winterlingChinaBlauTeapotTk022DetailPhoto from '@assets/IMG_2105_1797410207058.jpeg';
+import winterlingChinaBlauTeapotTk022ContextPhoto from '@assets/IMG_2104_1797410207058.jpeg';
 
 export type Product = {
   id: string;
@@ -9967,6 +9970,29 @@ const products: Product[] = [
       askaniaChinaBlauPastryPlatePl044PrimaryPhoto,
       askaniaChinaBlauPastryPlatePl044DetailPhoto,
       askaniaChinaBlauPastryPlatePl044ContextPhoto,
+    ],
+  },
+  {
+    id: '425',
+    name: 'Чайник',
+    brand: 'Winterling',
+    series: 'China Blau',
+    article: 'TK-022',
+    volume: '1,2 л',
+    height: '25 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: 12000,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    filterColors: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      winterlingChinaBlauTeapotTk022PrimaryPhoto,
+      winterlingChinaBlauTeapotTk022DetailPhoto,
+      winterlingChinaBlauTeapotTk022ContextPhoto,
     ],
   },
 ];
