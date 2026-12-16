@@ -1061,6 +1061,9 @@ import hutschenreutherBlueOnionServingDishDs031ContextPhoto from '@assets/IMG_06
 import hutschenreutherBlueOnionDinnerPlatePl030PrimaryPhoto from '@assets/IMG_0659_1797416209584.jpeg';
 import hutschenreutherBlueOnionDinnerPlatePl030ContextPhoto from '@assets/IMG_0651_1797416209584.jpeg';
 import hutschenreutherBlueOnionDinnerPlatePl031Photo from '@assets/IMG_0654_1797416477152.jpeg';
+import hutschenreutherBlueOnionDessertPlatePl033PrimaryPhoto from '@assets/IMG_0652_1797416626537.jpeg';
+import hutschenreutherBlueOnionDessertPlatePl033DetailPhoto from '@assets/IMG_0653_1797416626537.jpeg';
+import hutschenreutherBlueOnionDessertPlatePl033ContextPhoto from '@assets/IMG_0661_1797416626537.jpeg';
 
 export type Product = {
   id: string;
@@ -10228,6 +10231,27 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     images: [hutschenreutherBlueOnionDinnerPlatePl031Photo],
+  },
+  {
+    id: 'PL-033',
+    name: 'Десертная тарелка',
+    brand: 'Hutschenreuther',
+    series: 'Blue Onion',
+    article: 'PL-033',
+    diameter: '19 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 4000,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      hutschenreutherBlueOnionDessertPlatePl033PrimaryPhoto,
+      hutschenreutherBlueOnionDessertPlatePl033DetailPhoto,
+      hutschenreutherBlueOnionDessertPlatePl033ContextPhoto,
+    ],
   },
 ];
 

@@ -3,10 +3,10 @@ name: Pending Blue Onion kit components
 description: Exact article, stock, and kit composition provided for a Blue Onion plate not yet in the catalog.
 ---
 
-The Blue Onion tea trio is article `TT-015` and consists of one tea pair `TP-018` plus one plate `PL-033`. The tea pair is catalog product `121` with available stock 9. `TT-015` is configured to consume one product `121` and one inventory-only component keyed by article `PL-033`, with stock 6; its calculated availability is 6 kits. The plate has no catalog card yet. Do not invent its product measurements or photos before the user adds it.
+The Blue Onion tea trio is article `TT-015` (catalog product `105`) and consists of one tea pair `TP-018` (catalog product `121`) plus one dessert plate `PL-033`. The tea pair has stock 9; the plate has stock 6. The plate's catalog product ID is also `PL-033`, so its standalone stock row remains the same component row used by `TT-015`. The trio's calculated availability is 6 kits.
 
-When the plate is added, assign article `PL-033` and make its catalog product use the existing stock key, or migrate the `PL-033` inventory row and bundle link to the new product ID so kit and standalone sales share one stock count.
+Keep the dessert plate's catalog ID and article as `PL-033`. Do not create a separate numeric stock key or duplicate the six pieces.
 
-**Why:** the user supplied the exact recipe and counts, confirmed the plate is not yet in the catalog, and asked to calculate six kits using an inventory-only component now.
+**Why:** the user specified that standalone dessert plates and the tea trio share the same six physical plates, so selling either must reduce availability in the other.
 
-**How to apply:** Keep the article-only stock key attached to `TT-015`; when the catalog card is added, ensure individual plate purchases decrement the same six units.
+**How to apply:** Preserve `PL-033` as both the dessert plate's product ID and the kit component ID. When changing either ID, update the inventory row and bundle link together so both sales paths use one stock count.
