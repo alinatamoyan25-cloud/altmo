@@ -1065,6 +1065,7 @@ import hutschenreutherBlueOnionDessertPlatePl033PrimaryPhoto from '@assets/IMG_0
 import hutschenreutherBlueOnionDessertPlatePl033DetailPhoto from '@assets/IMG_0653_1797416626537.jpeg';
 import hutschenreutherBlueOnionDessertPlatePl033ContextPhoto from '@assets/IMG_0661_1797416626537.jpeg';
 import hutschenreutherBlueOnionSnackPlatePl032Photo from '@assets/IMG_0662_1797416733716.jpeg';
+import paltPorcelainAshtrayAs002Photo from '@assets/IMG_2321_1797418903322.jpeg';
 
 export type Product = {
   id: string;
@@ -10270,6 +10271,22 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     images: [hutschenreutherBlueOnionSnackPlatePl032Photo],
+  },
+  {
+    id: '437',
+    name: 'Пепельница',
+    brand: 'P.A.L.T.',
+    article: 'AS-002',
+    diameter: '8 см',
+    category: 'Посуда',
+    subcategory: 'Пепельницы',
+    price: 4700,
+    material: 'Фарфор',
+    color: ['Белый', 'Многоцветный'],
+    collection: '',
+    country: 'Чехословакия',
+    description: '',
+    images: [paltPorcelainAshtrayAs002Photo],
   },
 ];
 
