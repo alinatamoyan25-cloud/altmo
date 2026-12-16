@@ -23,6 +23,12 @@ For red Burgenland, `PL-064` is a set of six `PL-002` plates, capped at three se
 
 **How to apply:** A `PL-064` order must reserve six `PL-002` plates per set. A standalone `PL-002` sale must immediately reduce the number of available `PL-064` sets.
 
+`TP-SET003` is an independent boxed set; its stock does not share or derive from standalone `TP-003` coffee pairs.
+
+**Why:** The user explicitly clarified that `TP-SET003` is independent.
+
+**How to apply:** Keep `TP-SET003` as its own inventory count and do not create a bundle link to `TP-003`.
+
 В отчётах по таблицам также указывать найденные связи между артикулами: артикул комплекта, артикулы компонентов и количество каждого компонента. Если связей не найдено или они не менялись, явно сообщать об этом.
 
 **Why:** Пользователь попросила включать информацию о связках в отчёты, чтобы состав комплектов и учёт общих остатков были видны при проверке.

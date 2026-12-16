@@ -37,7 +37,7 @@ When matching a user's inventory table to existing products, use product type, a
 
 **Why:** the user asked to match the Sanssouci inventory rows by size and photo because their names may differ from catalog titles, while avoiding guesses.
 
-**How to apply:** Search the entire catalog by type, measurements, and photos—not only by collection or exact title—before deciding a row has no existing item. Assign only values present in the table and missing from the uniquely matched item. If a likely match already has another article, do not overwrite it or create a duplicate; ask which card the user means. When the row has no quantity, leave inventory unchanged.
+**How to apply:** Search the entire catalog by type, measurements, and photos—not only by collection or exact title—before deciding a row has no existing item. Assign only values present in the table and missing from the uniquely matched item. If a likely match already has another article, do not overwrite it or create a duplicate; ask which card the user means. When the row has no quantity, leave inventory unchanged. Apply an explicit user-directed correction to a specific existing article or stock value when they identify the intended correction.
 
 Repeated names and measurements may represent distinct product variants, such as a deep plate and a flat plate with the same diameter. Keep their article rows separate; use the product form or other identifying details to match each article, and do not collapse them or assign the codes by guess.
 
@@ -118,7 +118,7 @@ For all Thomas Ivory items, store the manufacturer as “Thomas” and the serie
 
 ## Current ALTAMO inventory workbook
 
-Use `attached_assets/Основной_1797439579766.xlsx` as the current inventory source until the user uploads a replacement. Process sheets in workbook order, four at a time; report each batch under the exact sheet names and wait for confirmation before continuing. Copy articles from column A exactly; read prices only from column E, “ТВОЯ ЦЕНА, ₽”, and quantities from column F. Assign an article only when it is missing. Do not change names, characteristics, descriptions, photos, or other product data; do not create cards. Match using sheet, manufacturer, series, item type, appearance, and all measurements, allowing ordinary rounding. Do not guess ambiguous matches; leave those rows unchanged and continue with the rest. For bundles, verify existing component links and calculated availability without double-counting.
+Use `attached_assets/Основной_1797439579766.xlsx` as the current inventory source until the user uploads a replacement. Process sheets in workbook order, four at a time; report each batch under the exact sheet names and wait for confirmation before continuing. Copy articles from column A exactly; read prices only from column E, “ТВОЯ ЦЕНА, ₽”, and quantities from column F. Assign an article only when it is missing. Do not change names, characteristics, descriptions, photos, or other product data; do not create cards, unless the user explicitly authorizes a specific correction. Match using sheet, manufacturer, series, item type, appearance, and all measurements, allowing ordinary rounding. Do not guess ambiguous matches; leave those rows unchanged and continue with the rest. For bundles, verify existing component links and calculated availability without double-counting.
 
 **Why:** the user set this workbook as the source of truth and specified the allowed fields, the four-sheet processing batches, and the confirmation gate.
 
