@@ -1038,6 +1038,21 @@ import askaniaChinaBlauPastryPlatePl044ContextPhoto from '@assets/IMG_2110_17974
 import winterlingChinaBlauTeapotTk022PrimaryPhoto from '@assets/IMG_2160_1797410207058.jpeg';
 import winterlingChinaBlauTeapotTk022DetailPhoto from '@assets/IMG_2105_1797410207058.jpeg';
 import winterlingChinaBlauTeapotTk022ContextPhoto from '@assets/IMG_2104_1797410207058.jpeg';
+import chinaBlauDessertPlatePl046PrimaryPhoto from '@assets/IMG_2182_1797410997718.jpeg';
+import chinaBlauDessertPlatePl046ContextPhoto from '@assets/IMG_2165_1797410997718.jpeg';
+import winterlingChinaBlauTeaPairTp025PrimaryPhoto from '@assets/IMG_2190_1797411322805.jpeg';
+import winterlingChinaBlauTeaPairTp025ContextPhoto from '@assets/IMG_2118_1797411322805.jpeg';
+import santaClaraChinaBlauMilkJugMj024PrimaryPhoto from '@assets/IMG_2176_1797411404566.jpeg';
+import santaClaraChinaBlauMilkJugMj024DetailPhoto from '@assets/IMG_2119_1797411404566.jpeg';
+import santaClaraChinaBlauMilkJugMj024ContextPhoto from '@assets/IMG_2118_1797411404566.jpeg';
+import winterlingChinaBlauTeapotTk024PrimaryPhoto from '@assets/IMG_2161_1797411556659.jpeg';
+import winterlingChinaBlauTeapotTk024DetailPhoto from '@assets/IMG_2105_1797411556659.jpeg';
+import winterlingChinaBlauTeapotTk024ContextPhoto from '@assets/IMG_2104_1797411556659.jpeg';
+import winterlingChinaBlauTeapotWarmerTrv006PrimaryPhoto from '@assets/IMG_2148_1797411854308.jpeg';
+import winterlingChinaBlauTeapotWarmerTrv006DetailPhoto from '@assets/IMG_2160_1797411854308.jpeg';
+import winterlingChinaBlauTeapotWarmerTrv006ContextPhoto from '@assets/IMG_2135_1797411854308.jpeg';
+import jKronesterChinaBlauTeaPairTp027PrimaryPhoto from '@assets/tp-027_1797411955218.jpeg';
+import jKronesterChinaBlauTeaPairTp027ContextPhoto from '@assets/IMG_2118_1797411955218.jpeg';
 
 export type Product = {
   id: string;
@@ -9993,6 +10008,138 @@ const products: Product[] = [
       winterlingChinaBlauTeapotTk022PrimaryPhoto,
       winterlingChinaBlauTeapotTk022DetailPhoto,
       winterlingChinaBlauTeapotTk022ContextPhoto,
+    ],
+  },
+  {
+    id: '426',
+    name: 'Десертная тарелка',
+    brand: '',
+    series: 'China Blau',
+    article: 'PL-046',
+    diameter: '19 см',
+    category: 'Посуда',
+    subcategory: 'Тарелки',
+    price: 2800,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    filterColors: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
+    images: [
+      chinaBlauDessertPlatePl046PrimaryPhoto,
+      chinaBlauDessertPlatePl046ContextPhoto,
+    ],
+  },
+  {
+    id: '427',
+    name: 'Чайная пара',
+    brand: 'Winterling',
+    series: 'China Blau',
+    article: 'TP-025',
+    volume: '200 мл',
+    saucerDiameter: '15 см',
+    category: 'Посуда',
+    subcategory: 'Чайные пары',
+    price: 5000,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    filterColors: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      winterlingChinaBlauTeaPairTp025PrimaryPhoto,
+      winterlingChinaBlauTeaPairTp025ContextPhoto,
+    ],
+  },
+  {
+    id: '428',
+    name: 'Молочник',
+    brand: 'Santa Clara',
+    series: 'China Blau',
+    article: 'MJ-024',
+    volume: '600 мл',
+    height: '14 см',
+    category: 'Посуда',
+    subcategory: 'Молочники',
+    price: 5500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    filterColors: ['Золотой'],
+    collection: '',
+    country: 'Испания',
+    description: '',
+    images: [
+      santaClaraChinaBlauMilkJugMj024PrimaryPhoto,
+      santaClaraChinaBlauMilkJugMj024DetailPhoto,
+      santaClaraChinaBlauMilkJugMj024ContextPhoto,
+    ],
+  },
+  {
+    id: '429',
+    name: 'Чайник',
+    brand: 'Winterling',
+    series: 'China Blau',
+    article: 'TK-024',
+    volume: '2 л',
+    height: '26 см',
+    category: 'Посуда',
+    subcategory: 'Чайники',
+    price: 12000,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    filterColors: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      winterlingChinaBlauTeapotTk024PrimaryPhoto,
+      winterlingChinaBlauTeapotTk024DetailPhoto,
+      winterlingChinaBlauTeapotTk024ContextPhoto,
+    ],
+  },
+  {
+    id: '430',
+    name: 'Подогреватель для чайника',
+    brand: 'Winterling',
+    series: 'China Blau',
+    article: 'TRV-006',
+    category: 'Посуда',
+    subcategory: 'Подставки для чайников',
+    price: 11500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    filterColors: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      winterlingChinaBlauTeapotWarmerTrv006PrimaryPhoto,
+      winterlingChinaBlauTeapotWarmerTrv006DetailPhoto,
+      winterlingChinaBlauTeapotWarmerTrv006ContextPhoto,
+    ],
+  },
+  {
+    id: '431',
+    name: 'Чайная пара',
+    brand: 'J. Kronester',
+    series: 'China Blau',
+    article: 'TP-027',
+    volume: '180 мл',
+    saucerDiameter: '14 см',
+    category: 'Посуда',
+    subcategory: 'Чайные пары',
+    price: 4800,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    filterColors: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      jKronesterChinaBlauTeaPairTp027PrimaryPhoto,
+      jKronesterChinaBlauTeaPairTp027ContextPhoto,
     ],
   },
 ];
