@@ -1053,6 +1053,11 @@ import winterlingChinaBlauTeapotWarmerTrv006DetailPhoto from '@assets/IMG_2160_1
 import winterlingChinaBlauTeapotWarmerTrv006ContextPhoto from '@assets/IMG_2135_1797411854308.jpeg';
 import jKronesterChinaBlauTeaPairTp027PrimaryPhoto from '@assets/tp-027_1797411955218.jpeg';
 import jKronesterChinaBlauTeaPairTp027ContextPhoto from '@assets/IMG_2118_1797411955218.jpeg';
+import hutschenreutherBlueOnionSugarBowlSg017PrimaryPhoto from '@assets/IMG_0663_1797415231234.jpeg';
+import hutschenreutherBlueOnionSugarBowlSg017ContextPhoto from '@assets/IMG_0647_1797415231234.jpeg';
+import hutschenreutherBlueOnionServingDishDs031PrimaryPhoto from '@assets/IMG_0650_1797415394884.jpeg';
+import hutschenreutherBlueOnionServingDishDs031DetailPhoto from '@assets/IMG_0658_1797415394885.jpeg';
+import hutschenreutherBlueOnionServingDishDs031ContextPhoto from '@assets/IMG_0660_1797415394885.jpeg';
 
 export type Product = {
   id: string;
@@ -10140,6 +10145,48 @@ const products: Product[] = [
     images: [
       jKronesterChinaBlauTeaPairTp027PrimaryPhoto,
       jKronesterChinaBlauTeaPairTp027ContextPhoto,
+    ],
+  },
+  {
+    id: '432',
+    name: 'Сахарница',
+    brand: 'Hutschenreuther',
+    series: 'Blue Onion',
+    article: 'SG-017',
+    volume: '130 мл',
+    category: 'Посуда',
+    subcategory: 'Сахарницы',
+    price: 6500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      hutschenreutherBlueOnionSugarBowlSg017PrimaryPhoto,
+      hutschenreutherBlueOnionSugarBowlSg017ContextPhoto,
+    ],
+  },
+  {
+    id: '433',
+    name: 'Сервировочное блюдо',
+    brand: 'Hutschenreuther',
+    series: 'Blue Onion',
+    article: 'DS-031',
+    length: '35 см',
+    width: '23 см',
+    category: 'Посуда',
+    subcategory: 'Блюда',
+    price: 16500,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      hutschenreutherBlueOnionServingDishDs031PrimaryPhoto,
+      hutschenreutherBlueOnionServingDishDs031DetailPhoto,
+      hutschenreutherBlueOnionServingDishDs031ContextPhoto,
     ],
   },
 ];
