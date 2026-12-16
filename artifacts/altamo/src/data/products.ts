@@ -1066,6 +1066,8 @@ import hutschenreutherBlueOnionDessertPlatePl033DetailPhoto from '@assets/IMG_06
 import hutschenreutherBlueOnionDessertPlatePl033ContextPhoto from '@assets/IMG_0661_1797416626537.jpeg';
 import hutschenreutherBlueOnionSnackPlatePl032Photo from '@assets/IMG_0662_1797416733716.jpeg';
 import paltPorcelainAshtrayAs002Photo from '@assets/IMG_2321_1797418903322.jpeg';
+import jamRosetteRoz008PrimaryPhoto from '@assets/IMG_1470_1797419121982.jpeg';
+import jamRosetteRoz008DetailPhoto from '@assets/IMG_1483_1797419121982.jpeg';
 
 export type Product = {
   id: string;
@@ -10287,6 +10289,22 @@ const products: Product[] = [
     country: 'Чехословакия',
     description: '',
     images: [paltPorcelainAshtrayAs002Photo],
+  },
+  {
+    id: '438',
+    name: 'Розетка',
+    brand: '',
+    article: 'ROZ-008',
+    diameter: '10 см',
+    category: 'Посуда',
+    subcategory: 'Розетки',
+    price: 3800,
+    material: 'Стекло',
+    color: ['Розовый'],
+    collection: '',
+    country: 'Россия',
+    description: '',
+    images: [jamRosetteRoz008PrimaryPhoto, jamRosetteRoz008DetailPhoto],
   },
 ];
 
