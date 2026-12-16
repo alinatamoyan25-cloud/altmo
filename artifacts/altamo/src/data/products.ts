@@ -1029,6 +1029,9 @@ import kronesterChinaBlauDessertPlatePl045ContextPhoto from '@assets/IMG_2165_17
 import kronesterChinaBlauMilkJugMj023PrimaryPhoto from '@assets/IMG_2175_1797405353953.jpeg';
 import kronesterChinaBlauMilkJugMj023DetailPhoto from '@assets/IMG_2119_1797405353953.jpeg';
 import kronesterChinaBlauMilkJugMj023ContextPhoto from '@assets/IMG_2118_1797405353953.jpeg';
+import chinaBlauTeaPairTp026PrimaryPhoto from '@assets/IMG_2191_1797405854277.jpeg';
+import chinaBlauTeaPairTp026DetailPhoto from '@assets/IMG_2119_1797405854277.jpeg';
+import chinaBlauTeaPairTp026ContextPhoto from '@assets/IMG_2118_1797405854277.jpeg';
 
 export type Product = {
   id: string;
@@ -9914,6 +9917,29 @@ const products: Product[] = [
       kronesterChinaBlauMilkJugMj023PrimaryPhoto,
       kronesterChinaBlauMilkJugMj023DetailPhoto,
       kronesterChinaBlauMilkJugMj023ContextPhoto,
+    ],
+  },
+  {
+    id: '423',
+    name: 'Чайная пара',
+    brand: '',
+    series: 'China Blau',
+    article: 'TP-026',
+    volume: '160 мл',
+    saucerDiameter: '14 см',
+    category: 'Посуда',
+    subcategory: 'Чайные пары',
+    price: 4600,
+    material: 'Фарфор',
+    color: ['Белый', 'Синий'],
+    filterColors: ['Золотой'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      chinaBlauTeaPairTp026PrimaryPhoto,
+      chinaBlauTeaPairTp026DetailPhoto,
+      chinaBlauTeaPairTp026ContextPhoto,
     ],
   },
 ];
