@@ -118,23 +118,17 @@ For all Thomas Ivory items, store the manufacturer as “Thomas” and the serie
 
 ## Current ALTAMO inventory workbook
 
-Use `attached_assets/Основной_1797342928136.xlsx` as the continuing inventory source until the user uploads a replacement. Process only the sheet the user names, then stop and wait for the next sheet request. Copy the article from column A exactly, character for character; read prices only from column E, “ТВОЯ ЦЕНА, ₽”; read stock quantity from column F, treating a blank quantity as 1. Use names and other columns only to identify a unique existing product. Do not change names, photos, characteristics, or unrelated fields, create or delete products, or update other sheets. Store product articles and prices in the catalog code and quantities in `product_inventory`. Check that no temporary price override supersedes the workbook price. If matching is uncertain, ask before changing anything.
+Use `attached_assets/Основной_1797439579766.xlsx` as the current inventory source until the user uploads a replacement. Process sheets in workbook order, four at a time; report each batch under the exact sheet names and wait for confirmation before continuing. Copy articles from column A exactly; read prices only from column E, “ТВОЯ ЦЕНА, ₽”, and quantities from column F. Assign an article only when it is missing. Do not change names, characteristics, descriptions, photos, or other product data; do not create cards. Match using sheet, manufacturer, series, item type, appearance, and all measurements, allowing ordinary rounding. Do not guess ambiguous matches; leave those rows unchanged and continue with the rest. For bundles, verify existing component links and calculated availability without double-counting.
 
-**Why:** the user set this workbook as the source of truth until it is replaced and specified the allowed fields and price column.
+**Why:** the user set this workbook as the source of truth and specified the allowed fields, the four-sheet processing batches, and the confirmation gate.
 
-**How to apply:** Process the requested tab only, preserve article characters exactly, and verify every article, price, and quantity against that tab. Check for duplicate articles and unresolved matches, report them, and wait for the next sheet request.
+**How to apply:** For each batch, report updated cards, unresolved rows, absent cards, and linked-stock issues separately by sheet. Recheck every article, price, and quantity against the source; never fill a blank price or quantity by guessing. Search the entire catalog for “Лист26” rows. On “China Blau разное”, verify existing articles and leave uncertain codes unassigned.
 
 The catalog has a temporary price override map that can take precedence over an item's `price` field.
 
 **Why:** an old override caused the preview to display a different price from the workbook value.
 
 **How to apply:** When updating a workbook price, check the final effective catalog price and update any applicable override too.
-
-This workbook has invalid style XML that causes the standard `openpyxl` loader to fail even though worksheet values are readable.
-
-**Why:** the workbook's font-family style value exceeds `openpyxl`'s allowed range.
-
-**How to apply:** Use the workbook relationships to locate the requested worksheet and read only its XML with shared strings; do not load embedded photos or unrelated sheets.
 
 Store a product's stated series separately from its collection, with the characteristic label “Серия”.
 
