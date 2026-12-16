@@ -34,6 +34,7 @@ export function ProductCard({
   const primaryMeasurement = getPrimaryProductMeasurement(product);
   const series = getProductSeries(product);
   const cardName = getProductDisplayName(product);
+  const [loadedImageIndexes, setLoadedImageIndexes] = React.useState(() => new Set([0]));
   const cardMetadataParts = product.brand
     ? [product.brand, series]
     : [showCountryWhenBrandMissing ? getCountryNameInEnglish(product.country) : '', series];
@@ -46,8 +47,12 @@ export function ProductCard({
       maximumFractionDigits: 0,
     }).format(price);
   const priceLabel = product.price === null ? 'Цена уточняется' : formatPrice(product.price);
+  const selectImage = (index: number) => {
+    setLoadedImageIndexes(current => current.has(index) ? current : new Set([...current, index]));
+    setImageIndex(index);
+  };
   const moveImage = (direction: -1 | 1) => {
-    setImageIndex(current => Math.max(0, Math.min(product.images.length - 1, current + direction)));
+    selectImage(Math.max(0, Math.min(product.images.length - 1, imageIndex + direction)));
   };
 
   return (
@@ -117,7 +122,7 @@ export function ProductCard({
                 style={{ width: `${100 / product.images.length}%` }}
               >
                 <img
-                  src={index === imageIndex ? image : undefined}
+                  src={loadedImageIndexes.has(index) ? image : undefined}
                   alt=""
                   draggable={false}
                   loading="lazy"
@@ -146,7 +151,7 @@ export function ProductCard({
                 onClick={event => {
                   event.preventDefault();
                   event.stopPropagation();
-                  setImageIndex(index);
+                  selectImage(index);
                 }}
               >
                 <span
