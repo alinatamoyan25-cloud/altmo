@@ -104,9 +104,6 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 ))}
               </div>
             )}
-            <div className="flex justify-end">
-              <PhotoRequestDialog product={product} productTitle={productTitle} />
-            </div>
           </div>
 
           {/* Details */}
@@ -129,10 +126,17 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 Не удалось загрузить сохранённые тексты. Показаны исходные описания карточки.
               </p>
             )}
-            <div className="mb-5 text-left text-3xl font-semibold md:mb-6 md:text-4xl">
-              {isSoldOut ? 'Продан' : product.price === null ? 'Цена уточняется' : formatPrice(product.price)}
+            <div className="mb-3 flex items-baseline justify-between gap-4 md:mb-4">
+              <div className="text-left text-3xl font-semibold md:text-4xl">
+                {isSoldOut ? 'Продан' : product.price === null ? 'Цена уточняется' : formatPrice(product.price)}
+              </div>
+              {isSingleCopy && !isSoldOut && (
+                <p className="text-right text-xs font-light leading-tight tracking-[0.05em] text-muted-foreground">
+                  В единственном экземпляре
+                </p>
+              )}
             </div>
-            <div className="mb-10 md:mb-14">
+            <div className="mb-8 md:mb-12">
               <div className="flex gap-4">
                 <Button 
                   className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 rounded-none uppercase tracking-widest text-xs h-14"
@@ -151,11 +155,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   inactiveIconClassName="text-foreground"
                 />
               </div>
-              {isSingleCopy && !isSoldOut && (
-                <p className="mt-3 text-center text-xs font-light leading-tight tracking-[0.05em] text-muted-foreground">
-                  В единственном экземпляре
-                </p>
-              )}
+              <PhotoRequestDialog product={product} productTitle={productTitle} />
             </div>
             {itemDescription && (
               <section className="mb-10" aria-labelledby="product-item-description-title">
