@@ -13,9 +13,9 @@ import keyholePlatesImg from '@assets/66a1acd36dde2b9954603d1fabb9c401badd09f4_1
 import platesCollectionImg from '@assets/8c27f3e260a41a3a3362919afe04c61d1e3be61a_1783679793164.webp';
 
 // Homepage product cutouts supplied by the user
-import vaseCutoutImg from '@assets/ALTAMO_vase_1797523287816.png';
-import eggCutoutImg from '@assets/ALTAMO_egg_1797523287816.png';
-import tureenCutoutImg from '@assets/ALTAMO_tureen_1797523287816.png';
+import vaseCutoutImg from '@assets/ALTAMO_vase_1797523890306.png';
+import tureenCutoutImg from '@assets/ALTAMO_tureen_1797523890306.png';
+import eggCutoutImg from '@assets/ALTAMO_egg_1797523890306.png';
 
 // Cutlery
 import forkImg from '@assets/7adead752b0c6e15c55e21a2b62200b527e06a60_1783679793164.webp';
@@ -429,27 +429,27 @@ export default function Home() {
 
       {/* ── VASES GALLERY ────────────────────────────────────────────────── */}
       <section className="bg-[#080808] py-0 border-t border-white/5">
-        <div className="grid grid-cols-3 gap-2 md:gap-0">
+        <div className="grid grid-cols-1 md:grid-cols-3">
           {[
             {
               src: vaseCutoutImg,
               id: 144,
-              label: 'Ваза Thomas Ivory Art Deco',
+              title: 'Ваза • Thomas Ivory',
               delay: 0,
-            },
-            {
-              src: eggCutoutImg,
-              id: 147,
-              label: 'Шкатулка-яйцо Rudolf Kammer',
-              delay: 0.12,
             },
             {
               src: tureenCutoutImg,
               id: 73,
-              label: 'Супница Rosenthal Pompadour',
+              title: 'Супница • Rosenthal',
+              delay: 0.12,
+            },
+            {
+              src: eggCutoutImg,
+              id: 147,
+              title: 'Шкатулка • Rudolf Kammer',
               delay: 0.24,
             },
-          ].map(({ src, id, label, delay }) => (
+          ].map(({ src, id, title, delay }) => (
             <motion.div
               key={id}
               className="relative"
@@ -460,17 +460,22 @@ export default function Home() {
             >
               <Link
                 href={`/product/${id}`}
-                aria-label={label}
+                aria-label={title}
                 data-testid={`home-featured-product-${id}`}
-                className="group relative block aspect-[4/5] overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
+                className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
               >
-                <motion.img
-                  src={src}
-                  alt=""
-                  className="absolute inset-0 h-full w-full object-contain p-1 md:p-4"
-                  whileHover={{ scale: 1.03 }}
-                  transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-                />
+                <div className="relative aspect-[3/4] overflow-hidden">
+                  <motion.img
+                    src={src}
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-contain p-2 md:p-4"
+                    whileHover={{ scale: 1.03 }}
+                    transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+                  />
+                </div>
+                <h3 className="px-8 py-6 font-serif text-2xl text-white">
+                  {title}
+                </h3>
               </Link>
             </motion.div>
           ))}
