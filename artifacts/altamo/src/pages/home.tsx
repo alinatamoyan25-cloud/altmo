@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import { Layout } from '@/components/layout';
 import { ProductCard } from '@/components/product-card';
-import { publicProducts } from '@/data/products';
+import { getProductColors, getProductSeries, publicProducts } from '@/data/products';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 import { ArrowRight } from 'lucide-react';
@@ -113,13 +113,17 @@ function SlideIn({
   );
 }
 
+// Toggle to restore the editorial sections between "Выбор куратора" and "О нас"
+const SHOW_HOMEPAGE_EDITORIAL_SECTIONS = false;
+
 // ─── Home Page ───────────────────────────────────────────────────────────────
 
 export default function Home() {
-  const featuredProducts = [
-    ...publicProducts.slice(0, 4),
-    ...publicProducts.filter(product => product.id === '331'),
-  ];
+  const featuredProducts = publicProducts.filter(
+    product =>
+      getProductSeries(product) === 'Burgenland' &&
+      getProductColors(product).includes('Синий'),
+  );
 
   // Hero parallax
   const heroRef = useRef(null);
@@ -300,10 +304,10 @@ export default function Home() {
       </section>
 
       {/* ── FEATURED PRODUCTS ────────────────────────────────────────────── */}
-      <section className="bg-[#11100F] py-10 text-[#F2EDE2] md:py-[67.2px]">
+      <section className="bg-[#11100F] py-20 text-[#F2EDE2] md:py-32">
         <div className="container mx-auto px-4">
           <FadeUp>
-            <div className="mb-6 text-center md:mb-8 md:text-left">
+            <div className="mb-10 text-center md:mb-12 md:text-left">
               <h2 className="font-serif text-[27.5px] italic md:text-[40.8px]">Выбор куратора</h2>
             </div>
           </FadeUp>
@@ -316,13 +320,13 @@ export default function Home() {
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px 0px' }}
-                transition={{ duration: 0.8, delay: i * 0.12, ease: [0.25, 0.1, 0.25, 1] }}
+                transition={{ duration: 0.8, delay: Math.min(i, 5) * 0.08, ease: [0.25, 0.1, 0.25, 1] }}
               >
                 <ProductCard product={product} inHorizontalScroller mobileEditorial curatorGallery />
               </motion.div>
             ))}
           </div>
-          <div className="mt-4 flex justify-center md:mt-3 md:justify-end">
+          <div className="mt-8 flex justify-center md:mt-8 md:justify-end">
             <Link
               href="/catalog"
               className="inline-flex items-center text-[#F2EDE2] transition-opacity hover:opacity-60"
@@ -336,7 +340,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── FULL-BLEED EDITORIAL: PLATES ─────────────────────────────────── */}
+      {SHOW_HOMEPAGE_EDITORIAL_SECTIONS && (
+        <>
+          {/* ── FULL-BLEED EDITORIAL: PLATES ─────────────────────────────────── */}
       <section className="relative h-[75vh] min-h-[500px] overflow-hidden flex items-center justify-center">
         <FadeIn className="absolute inset-0 z-0">
           <img
@@ -547,6 +553,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+        </>
+      )}
 
       {/* ── BRAND STORY ──────────────────────────────────────────────────── */}
       <section className="bg-background py-12 md:py-28">
