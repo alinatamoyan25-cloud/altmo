@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
+import { ArrowRight } from "lucide-react";
 import { Layout } from "@/components/layout";
 import { LegalContent } from "@/lib/legal-markdown";
 import { paymentDeliveryTabs } from "@/data/payment-delivery-tabs";
@@ -59,16 +60,33 @@ export default function PaymentDelivery() {
           </TabsContent>
         </Tabs>
 
-        <p className="mt-10 border-t border-border pt-6 text-sm text-muted-foreground">
-          <Link href="/returns" className="underline underline-offset-4 hover:text-foreground">Условия возврата и обмена</Link>
-        </p>
-        <nav aria-label="Юридические документы" className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-border pt-6 text-xs text-muted-foreground">
-          <Link href="/offer" className="underline underline-offset-4 hover:text-foreground">Публичная оферта</Link>
-          <Link href="/returns" className="underline underline-offset-4 hover:text-foreground">Возврат и обмен</Link>
-          <Link href="/contacts" className="underline underline-offset-4 hover:text-foreground">Контакты и реквизиты</Link>
-          {import.meta.env.DEV && (
-            <Link href="/privacy" className="underline underline-offset-4 hover:text-foreground">Проект политики персональных данных</Link>
-          )}
+        <nav aria-label="Покупателям" className="mt-12 max-w-sm md:mt-14">
+          <h2 className="mb-4 font-sans text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+            Покупателям
+          </h2>
+          <div className="flex flex-col gap-2.5">
+            {[
+              { href: "/returns", label: "Условия возврата и обмена" },
+              { href: "/offer", label: "Публичная оферта" },
+              { href: "/contacts", label: "Контакты и реквизиты" },
+              ...(import.meta.env.DEV
+                ? [{ href: "/privacy", label: "Политика обработки персональных данных" }]
+                : []),
+            ].map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className="group flex items-center justify-between gap-4 py-1 font-serif text-[15px] leading-snug text-foreground/85 no-underline transition-colors hover:text-foreground"
+              >
+                <span>{label}</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 shrink-0 text-muted-foreground/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-foreground"
+                  strokeWidth={1.25}
+                  aria-hidden="true"
+                />
+              </Link>
+            ))}
+          </div>
         </nav>
       </article>
     </Layout>
