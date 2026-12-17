@@ -76,7 +76,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
 
   return (
     <Layout>
-      <div className="container mx-auto px-4 py-12">
+      <div className="container mx-auto px-4 py-12 product-detail-page">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-12 lg:gap-24">
           {/* Image Gallery */}
           <div className="space-y-4">
@@ -108,22 +108,22 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
           </div>
 
           {/* Details */}
-          <div className="flex flex-col pt-4 md:pt-8">
+          <div className="flex flex-col pt-4 md:pt-8 product-detail-copy">
             {(product.brand || productSeries) && (
-              <span className="uppercase tracking-[0.08em] text-xs text-muted-foreground mb-4">
+              <span className="product-detail-manufacturer uppercase tracking-[0.08em] text-xs text-muted-foreground mb-4">
                 {[product.brand, productSeries].filter(Boolean).join(' · ')}
               </span>
             )}
-            <h1 className="font-serif text-3xl md:text-5xl mb-4 md:mb-6 leading-tight">{productTitle}</h1>
+            <h1 className="product-detail-title font-serif text-3xl md:text-5xl mb-4 md:mb-6 leading-tight">{productTitle}</h1>
             {measurementSummary && (
-              <span className="text-xs tracking-[0.15em] text-muted-foreground mb-4">{measurementSummary}</span>
+              <span className="product-detail-measurements text-xs tracking-[0.15em] text-muted-foreground mb-4">{measurementSummary}</span>
             )}
-            <div className="text-2xl font-medium mb-4 md:mb-8">
+            <div className="product-detail-price text-2xl font-medium mb-4 md:mb-8">
               {isSoldOut ? 'Продан' : product.price === null ? 'Цена уточняется' : formatPrice(product.price)}
             </div>
 
             {shortDescription && (
-              <p className="text-foreground/80 leading-relaxed font-light mb-10">
+              <p className="product-short-description text-foreground/80 leading-relaxed font-light mb-10">
                 {shortDescription}
               </p>
             )}
@@ -132,9 +132,9 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 Не удалось загрузить сохранённые тексты. Показаны исходные описания карточки.
               </p>
             )}
-            <div className="mb-8 md:mb-12">
+            <div className="product-detail-buy-block mb-8 md:mb-12">
               {isSingleCopy && !isSoldOut && (
-                <p className="mb-3 text-xs font-light tracking-[0.12em] text-muted-foreground">
+                <p className="product-single-copy-note mb-3 text-xs font-light tracking-[0.12em] text-muted-foreground">
                   В единственном экземпляре
                 </p>
               )}
@@ -159,7 +159,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
               <PhotoRequestDialog product={product} productTitle={productTitle} />
             </div>
             {itemDescription && (
-              <section className="mb-10" aria-labelledby="product-item-description-title">
+              <section className="product-item-description mb-10" aria-labelledby="product-item-description-title">
                 <h2 id="product-item-description-title" className="font-serif text-2xl mb-3">
                   О предмете
                 </h2>
@@ -170,20 +170,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 </div>
               </section>
             )}
-            {collectionDescription && (
-              <section className="mb-10" aria-labelledby="product-collection-description-title">
-                <h2 id="product-collection-description-title" className="font-serif text-2xl mb-3">
-                  {collectionName ? `О коллекции ${collectionName}` : 'О коллекции'}
-                </h2>
-                <div className="space-y-4 text-sm leading-7 font-light text-muted-foreground">
-                  {splitDescriptionParagraphs(collectionDescription).map((paragraph, index) => (
-                    <p key={index}>{paragraph}</p>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            <Tabs defaultValue="attributes" className="w-full">
+            <Tabs defaultValue="attributes" className="product-detail-tabs w-full">
               <TabsList className="w-full justify-start rounded-none border-b border-border h-auto p-0 bg-transparent mb-8">
                 <TabsTrigger value="attributes" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-0 pb-4 mr-8 uppercase tracking-widest text-xs">Характеристики</TabsTrigger>
                 <TabsTrigger value="delivery" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-0 pb-4 uppercase tracking-widest text-xs">Доставка</TabsTrigger>
@@ -283,6 +270,18 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 <p>Доставка по Москве: 1-2 рабочих дня.<br/>Доставка по России: 3-7 рабочих дней.</p>
               </TabsContent>
             </Tabs>
+            {collectionDescription && (
+              <section className="product-collection-section mb-10" aria-labelledby="product-collection-description-title">
+                <h2 id="product-collection-description-title" className="product-collection-title font-serif text-2xl mb-3">
+                  {collectionName ? `О коллекции ${collectionName}` : 'О коллекции'}
+                </h2>
+                <div className="product-collection-copy space-y-4 text-sm leading-7 font-light text-muted-foreground">
+                  {splitDescriptionParagraphs(collectionDescription).map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
         </div>
       </div>
