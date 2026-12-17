@@ -115,6 +115,9 @@ export function HolidayDeliveryPopup() {
               <p className="holiday-delivery-emphasis" data-testid="text-holiday-delivery-emphasis">
                 Даже 31 декабря и 1 января!
               </p>
+              <p className="holiday-delivery-signature" data-testid="text-holiday-delivery-signature">
+                С любовью, ALTAMO
+              </p>
               <Link
                 href="/payment-delivery?tab=delivery"
                 className="holiday-delivery-link"
