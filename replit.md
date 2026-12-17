@@ -63,3 +63,4 @@ The Express server exposes health, inventory/order management, and product-copy 
 ## Project documentation
 
 - [Будущее размещение ALTAMO в России](docs/russian-hosting-requirements.md) — предварительно согласованный вариант, технические требования и границы дальнейших работ. Сверяться перед обсуждением или выполнением переноса.
+- [Временная пауза продажи подарочных карт](docs/gift-cards-temporary-pause.md) — как возобновить интерфейс продажи и что проверить перед запуском.

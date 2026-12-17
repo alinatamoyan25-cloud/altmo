@@ -2,14 +2,8 @@ import { useEffect } from "react";
 import { Link } from "wouter";
 import { Layout } from "@/components/layout";
 import { LegalContent } from "@/lib/legal-markdown";
-import { publicLegalDocuments } from "@/data/public-legal-documents";
+import { paymentDeliveryTabs } from "@/data/payment-delivery-tabs";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-
-const deliveryStart = publicLegalDocuments.payment.findIndex(
-  (block) => block.type === "heading" && block.text.startsWith("Доставка по Москве"),
-);
-const paymentContent = publicLegalDocuments.payment.slice(0, deliveryStart);
-const deliveryContent = publicLegalDocuments.payment.slice(deliveryStart);
 
 export default function PaymentDelivery() {
   useEffect(() => {
@@ -20,7 +14,7 @@ export default function PaymentDelivery() {
       metaDescription.name = "description";
       document.head.append(metaDescription);
     }
-    metaDescription.content = "Условия онлайн-оплаты, доставки и самовывоза заказов ALTAMO.";
+    metaDescription.content = "Условия доставки, оплаты и возврата заказов ALTAMO.";
   }, []);
 
   return (
@@ -36,16 +30,22 @@ export default function PaymentDelivery() {
             <TabsTrigger value="delivery" className="mr-8 rounded-none bg-transparent px-0 pb-4 pt-0 text-xs font-normal uppercase tracking-widest text-muted-foreground shadow-none data-[state=active]:bg-transparent data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-none">
               Доставка
             </TabsTrigger>
-            <TabsTrigger value="payment" className="rounded-none bg-transparent px-0 pb-4 pt-0 text-xs font-normal uppercase tracking-widest text-muted-foreground shadow-none data-[state=active]:bg-transparent data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-none">
+            <TabsTrigger value="payment" className="mr-8 rounded-none bg-transparent px-0 pb-4 pt-0 text-xs font-normal uppercase tracking-widest text-muted-foreground shadow-none data-[state=active]:bg-transparent data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-none">
               Оплата
+            </TabsTrigger>
+            <TabsTrigger value="returns" className="rounded-none bg-transparent px-0 pb-4 pt-0 text-xs font-normal uppercase tracking-widest text-muted-foreground shadow-none data-[state=active]:bg-transparent data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-none">
+              Возврат
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="delivery" className="mt-0">
-            <LegalContent blocks={deliveryContent} sectionDividers />
+            <LegalContent blocks={paymentDeliveryTabs.delivery} sectionDividers />
           </TabsContent>
           <TabsContent value="payment" className="mt-0">
-            <LegalContent blocks={paymentContent} />
+            <LegalContent blocks={paymentDeliveryTabs.payment} />
+          </TabsContent>
+          <TabsContent value="returns" className="mt-0">
+            <LegalContent blocks={paymentDeliveryTabs.returns} />
           </TabsContent>
         </Tabs>
 

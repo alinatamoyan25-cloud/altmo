@@ -3,6 +3,7 @@ import { Layout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 
 const denominations = [10000, 25000, 50000, 100000];
+const giftCardSalesPaused = true; // Temporary pause. See docs/gift-cards-temporary-pause.md.
 
 export default function GiftCards() {
   const [selected, setSelected] = useState(denominations[1]);
@@ -20,36 +21,46 @@ export default function GiftCards() {
                 <div className="font-serif text-2xl tracking-widest">ALTAMO</div>
                 <div className="flex justify-between items-end">
                   <div className="text-sm uppercase tracking-widest opacity-80">Gift Card</div>
-                  <div className="font-medium text-xl">{formatPrice(selected)}</div>
+                   {!giftCardSalesPaused && (
+                     <div className="font-medium text-xl">{formatPrice(selected)}</div>
+                   )}
                 </div>
              </div>
           </div>
 
           <div>
-            <h1 className="font-serif text-4xl mb-6">Подарочная карта</h1>
-            <p className="text-foreground/80 font-light leading-relaxed mb-10">
-              Идеальный подарок для ценителей. Карта позволяет получателю самостоятельно выбрать предмет из коллекции ALTAMO, который гармонично дополнит его интерьер. Доступна в электронном формате или в виде физической карты в подарочном конверте с сургучной печатью.
-            </p>
-
-            <div className="mb-8">
-              <span className="text-xs uppercase tracking-widest text-muted-foreground mb-4 block">Номинал</span>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                {denominations.map(val => (
-                  <Button
-                    key={val}
-                    variant={selected === val ? 'default' : 'outline'}
-                    onClick={() => setSelected(val)}
-                    className={`rounded-none h-14 font-medium ${selected === val ? 'bg-primary text-primary-foreground' : 'border-border'}`}
-                  >
-                    {val / 1000}k
-                  </Button>
-                ))}
-              </div>
+            <h1 className="font-serif text-4xl mb-6">Подарочная карта ALTAMO</h1>
+            <div className="text-foreground/80 font-light leading-relaxed mb-10 space-y-4">
+              <p>Подарить возможность выбора — особое проявление внимания.</p>
+              <p>
+                Совсем скоро вы сможете преподнести подарочную карту ALTAMO, предоставив её обладателю возможность самостоятельно выбрать предмет с историей.
+              </p>
+              <p>Скоро в продаже.</p>
             </div>
 
-            <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-none uppercase tracking-widest text-xs h-14">
-              В корзину — {formatPrice(selected)}
-            </Button>
+            {!giftCardSalesPaused && (
+              <>
+                <div className="mb-8">
+                  <span className="text-xs uppercase tracking-widest text-muted-foreground mb-4 block">Номинал</span>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    {denominations.map(val => (
+                      <Button
+                        key={val}
+                        variant={selected === val ? 'default' : 'outline'}
+                        onClick={() => setSelected(val)}
+                        className={`rounded-none h-14 font-medium ${selected === val ? 'bg-primary text-primary-foreground' : 'border-border'}`}
+                      >
+                        {val / 1000}k
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+
+                <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-none uppercase tracking-widest text-xs h-14">
+                  В корзину — {formatPrice(selected)}
+                </Button>
+              </>
+            )}
           </div>
         </div>
       </div>

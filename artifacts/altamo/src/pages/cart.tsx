@@ -9,6 +9,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Link } from 'wouter';
 import { Trash2, Plus, Minus, ArrowRight } from 'lucide-react';
 import { useInventory } from '@/hooks/use-inventory';
+import { calculateDeliveryCost, type DeliveryMethod } from '@/lib/delivery-cost';
 
 export default function Cart() {
   const { cart, updateQuantity, removeFromCart, clearCart, canIncreaseQuantity, quantityIsAllowed, isCheckingQuantity } = useShop();
@@ -18,6 +19,7 @@ export default function Cart() {
   const [submitting, setSubmitting] = useState(false);
   const [orderId, setOrderId] = useState('');
   const [additionalPhotosRequested, setAdditionalPhotosRequested] = useState(false);
+  const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>('mkad');
   const idempotencyKey = useRef<string | null>(null);
 
   useEffect(() => {
@@ -32,8 +34,9 @@ export default function Cart() {
   const hasUnpricedItems = cartItems.some(item => item.product.price === null);
   const hasUnavailableItems = cartItems.some(item => !quantityIsAllowed(item.id) || soldOutIds.includes(item.id));
   const subtotal = cartItems.reduce((acc, item) => acc + (item.product.price ?? 0) * item.quantity, 0);
-  const delivery = subtotal > 50000 ? 0 : 1500;
-  const total = subtotal + delivery;
+  const delivery = calculateDeliveryCost(subtotal, deliveryMethod);
+  const total = delivery === null ? null : subtotal + delivery;
+  const isTestReservationMode = import.meta.env.DEV;
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(price);
@@ -41,6 +44,14 @@ export default function Cart() {
 
   const handleCheckout = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isTestReservationMode) {
+      setCheckoutError('Оформление временно недоступно: онлайн-оплата ещё не подключена.');
+      return;
+    }
+    if (delivery === null) {
+      setCheckoutError('Сначала согласуйте стоимость и срок доставки.');
+      return;
+    }
     setSubmitting(true);
     setCheckoutError('');
     try {
@@ -79,9 +90,9 @@ export default function Cart() {
           <div className="w-24 h-24 bg-primary text-primary-foreground rounded-full flex items-center justify-center mx-auto mb-8">
             <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
           </div>
-          <h1 className="font-serif text-4xl mb-6">Заказ оформлен</h1>
+          <h1 className="font-serif text-4xl mb-6">Тестовый резерв создан</h1>
           <p className="text-muted-foreground font-light mb-12 text-lg">
-            Благодарим за доверие к ALTAMO. Товары зарезервированы за вашим заказом.
+            Наличие проверено, товары зарезервированы. Оплата не производилась — онлайн-платёж ещё не подключён.
           </p>
           {orderId && (
             <p data-testid="text-order-reference" className="mb-8 text-sm text-muted-foreground">
@@ -200,35 +211,122 @@ export default function Cart() {
                   </div>
 
                   <div className="space-y-6">
-                    <h3 className="font-serif text-2xl border-b border-border pb-4">Доставка</h3>
-                    <div className="space-y-6">
-                      <div className="space-y-2">
-                        <Label htmlFor="city" className="text-xs uppercase tracking-widest text-muted-foreground">Город *</Label>
-                        <Input id="city" required defaultValue="Москва" className="rounded-none h-12 bg-transparent border-border" />
+                    <h3 className="font-serif text-2xl border-b border-border pb-4">Способ получения</h3>
+                    <fieldset className="space-y-3" data-testid="fieldset-delivery-method">
+                      <legend className="sr-only">Выберите способ получения заказа</legend>
+                      <label className="flex cursor-pointer items-start gap-3 border border-border p-4 hover:bg-muted/50">
+                        <input
+                          type="radio"
+                          name="deliveryMethod"
+                          value="mkad"
+                          checked={deliveryMethod === 'mkad'}
+                          onChange={() => setDeliveryMethod('mkad')}
+                          data-testid="radio-delivery-mkad"
+                          className="mt-1 accent-primary"
+                        />
+                        <span>
+                          <span className="block font-medium">Курьер по Москве в пределах МКАД</span>
+                          <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
+                            От 8 000 ₽ за товары — бесплатно; менее 8 000 ₽ — 490 ₽.
+                          </span>
+                        </span>
+                      </label>
+                      <label className="flex cursor-pointer items-start gap-3 border border-border p-4 hover:bg-muted/50">
+                        <input
+                          type="radio"
+                          name="deliveryMethod"
+                          value="pickup"
+                          checked={deliveryMethod === 'pickup'}
+                          onChange={() => setDeliveryMethod('pickup')}
+                          data-testid="radio-delivery-pickup"
+                          className="mt-1 accent-primary"
+                        />
+                        <span>
+                          <span className="block font-medium">Самовывоз — бесплатно</span>
+                          <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
+                            По предварительному звонку. Москва, Садовническая ул., д. 51, стр. 1. Только выдача оплаченных заказов, шоурум не предусмотрен.
+                          </span>
+                        </span>
+                      </label>
+                      <label className="flex cursor-pointer items-start gap-3 border border-border p-4 hover:bg-muted/50">
+                        <input
+                          type="radio"
+                          name="deliveryMethod"
+                          value="outside_mkad"
+                          checked={deliveryMethod === 'outside_mkad'}
+                          onChange={() => setDeliveryMethod('outside_mkad')}
+                          data-testid="radio-delivery-outside-mkad"
+                          className="mt-1 accent-primary"
+                        />
+                        <span>
+                          <span className="block font-medium">Доставка за МКАД</span>
+                          <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
+                            Стоимость и сроки согласуем индивидуально до оплаты.
+                          </span>
+                        </span>
+                      </label>
+                      <label className="flex cursor-pointer items-start gap-3 border border-border p-4 hover:bg-muted/50">
+                        <input
+                          type="radio"
+                          name="deliveryMethod"
+                          value="russia_cdek"
+                          checked={deliveryMethod === 'russia_cdek'}
+                          onChange={() => setDeliveryMethod('russia_cdek')}
+                          data-testid="radio-delivery-cdek"
+                          className="mt-1 accent-primary"
+                        />
+                        <span>
+                          <span className="block font-medium">Доставка по России · СДЭК</span>
+                          <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
+                            По тарифам СДЭК; стоимость и сроки согласуем до оплаты.
+                          </span>
+                        </span>
+                      </label>
+                    </fieldset>
+
+                    {deliveryMethod === 'mkad' && (
+                      <div className="space-y-6">
+                        <div className="space-y-2">
+                          <Label htmlFor="city" className="text-xs uppercase tracking-widest text-muted-foreground">Город *</Label>
+                          <Input id="city" required defaultValue="Москва" className="rounded-none h-12 bg-transparent border-border" />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="address" className="text-xs uppercase tracking-widest text-muted-foreground">Улица, дом, квартира *</Label>
+                          <Input id="address" required className="rounded-none h-12 bg-transparent border-border" />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="comment" className="text-xs uppercase tracking-widest text-muted-foreground">Комментарий курьеру</Label>
+                          <Input id="comment" className="rounded-none h-12 bg-transparent border-border" />
+                        </div>
+                        <p className="text-xs italic leading-relaxed text-muted-foreground">
+                          21 и 28 декабря 2026 года, 11 января 2027 года — доставка на следующий день; в эти даты возможна индивидуальная договорённость.
+                        </p>
                       </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="address" className="text-xs uppercase tracking-widest text-muted-foreground">Улица, дом, квартира *</Label>
-                        <Input id="address" required className="rounded-none h-12 bg-transparent border-border" />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="comment" className="text-xs uppercase tracking-widest text-muted-foreground">Комментарий курьеру</Label>
-                        <Input id="comment" className="rounded-none h-12 bg-transparent border-border" />
-                      </div>
-                    </div>
+                    )}
+
+                    {deliveryMethod === 'outside_mkad' || deliveryMethod === 'russia_cdek' ? (
+                      <p className="border-l border-border pl-4 text-sm leading-relaxed text-muted-foreground">
+                        Сумма доставки пока не рассчитана, поэтому оформить и оплатить этот способ онлайн нельзя. Согласуйте стоимость и срок до оплаты через{" "}
+                        <Link href="/contacts" className="underline underline-offset-2 hover:text-foreground">контакты ALTAMO</Link>.
+                      </p>
+                    ) : null}
                   </div>
-                  
-                  <div className="space-y-6">
+
+                  <div className="space-y-4">
                     <h3 className="font-serif text-2xl border-b border-border pb-4">Оплата</h3>
-                    <div className="space-y-4">
-                      <label className="flex items-center space-x-3 border border-border p-4 cursor-pointer hover:bg-muted/50 transition-colors">
-                        <input type="radio" name="payment" value="card" className="accent-primary" defaultChecked />
-                        <span className="font-light">Оплата картой онлайн</span>
-                      </label>
-                      <label className="flex items-center space-x-3 border border-border p-4 cursor-pointer hover:bg-muted/50 transition-colors">
-                        <input type="radio" name="payment" value="courier" className="accent-primary" />
-                        <span className="font-light">Оплата курьеру при получении</span>
-                      </label>
-                    </div>
+                    <p className="text-sm leading-relaxed text-foreground/80">
+                      100% предоплата онлайн через ЮKassa. Оплата курьеру и при самовывозе не предусмотрена.
+                    </p>
+                    {isTestReservationMode && (
+                      <p className="border border-[#a58a57]/40 bg-[#a58a57]/10 p-4 text-xs leading-relaxed text-foreground">
+                        Тестовый режим: ЮKassa ещё не подключена. Подтверждение проверяет наличие и создаёт только резерв — деньги не списываются.
+                      </p>
+                    )}
+                    {!isTestReservationMode && (
+                      <p className="border border-border bg-muted/40 p-4 text-xs leading-relaxed text-muted-foreground">
+                        Оформление станет доступно после подключения онлайн-оплаты ЮKassa.
+                      </p>
+                    )}
                   </div>
                   <div className="border-t border-border pt-6 text-xs leading-relaxed text-muted-foreground">
                     Перед оформлением заказа ознакомьтесь с{" "}
@@ -273,12 +371,24 @@ export default function Cart() {
                     <span>{formatPrice(subtotal)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Доставка</span>
-                    <span>{delivery === 0 ? 'Бесплатно' : formatPrice(delivery)}</span>
+                    <span className="text-muted-foreground">
+                      {deliveryMethod === 'pickup'
+                        ? 'Самовывоз'
+                        : deliveryMethod === 'mkad'
+                          ? 'Доставка по МКАД'
+                          : 'Доставка'}
+                    </span>
+                    <span className="text-right">
+                      {delivery === null
+                        ? 'Стоимость согласуется до оплаты'
+                        : delivery === 0
+                          ? 'Бесплатно'
+                          : formatPrice(delivery)}
+                    </span>
                   </div>
                   <div className="border-t border-border pt-4 mt-4 flex justify-between font-serif text-2xl text-foreground">
                     <span>Итого</span>
-                    <span>{formatPrice(total)}</span>
+                    <span>{total === null ? 'После расчёта' : formatPrice(total)}</span>
                   </div>
                 </div>
 
@@ -319,10 +429,16 @@ export default function Cart() {
                   <Button 
                     form="checkout-form"
                     type="submit"
-                    disabled={submitting || hasUnavailableItems}
+                    disabled={submitting || hasUnavailableItems || delivery === null || !isTestReservationMode}
                     className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-none h-14 uppercase tracking-widest text-xs"
                   >
-                    {submitting ? 'Проверяем наличие…' : 'Подтвердить и оплатить'}
+                    {submitting
+                      ? 'Проверяем наличие…'
+                      : delivery === null
+                        ? 'Сначала согласуйте доставку'
+                        : isTestReservationMode
+                          ? 'Проверить и зарезервировать'
+                          : 'Оплата пока недоступна'}
                   </Button>
                 )}
                 {checkoutError && (
