@@ -9,7 +9,7 @@ import {
   DialogPortal,
   DialogTitle,
 } from "@/components/ui/dialog";
-import logoBlack from "@assets/logo_black_nobg_1783694481163.webp";
+import logoWhite from "@assets/logo_white_1783689786646.webp";
 import "./holiday-delivery-popup.css";
 
 /**
@@ -90,7 +90,7 @@ export function HolidayDeliveryPopup() {
         >
           <div className="holiday-delivery-frame">
             <div className="holiday-delivery-topline">
-              <img className="holiday-delivery-logo" src={logoBlack} alt="ALTAMO" />
+              <img className="holiday-delivery-logo" src={logoWhite} alt="ALTAMO" />
             </div>
             <DialogPrimitive.Close
               className="holiday-delivery-close"
