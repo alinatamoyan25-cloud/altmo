@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { Layout } from "@/components/layout";
 import { LegalContent } from "@/lib/legal-markdown";
@@ -6,6 +6,13 @@ import { paymentDeliveryTabs } from "@/data/payment-delivery-tabs";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function PaymentDelivery() {
+  const [activeTab, setActiveTab] = useState(() => {
+    const requestedTab = new URLSearchParams(window.location.search).get("tab");
+    return requestedTab === "delivery" || requestedTab === "payment" || requestedTab === "returns"
+      ? requestedTab
+      : "delivery";
+  });
+
   useEffect(() => {
     document.title = "Оплата и доставка — ALTAMO";
     let metaDescription = document.querySelector<HTMLMetaElement>('meta[name="description"]');
@@ -15,6 +22,9 @@ export default function PaymentDelivery() {
       document.head.append(metaDescription);
     }
     metaDescription.content = "Условия доставки, оплаты и возврата заказов ALTAMO.";
+    const selectDeliveryTab = () => setActiveTab("delivery");
+    window.addEventListener("altamo:select-delivery-tab", selectDeliveryTab);
+    return () => window.removeEventListener("altamo:select-delivery-tab", selectDeliveryTab);
   }, []);
 
   return (
@@ -25,7 +35,7 @@ export default function PaymentDelivery() {
           <h1 className="font-serif text-4xl leading-tight md:text-5xl">Оплата и доставка</h1>
         </header>
 
-        <Tabs defaultValue="delivery" className="w-full">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="mb-8 h-auto w-full justify-start rounded-none border-b border-border bg-transparent p-0">
             <TabsTrigger value="delivery" className="mr-8 rounded-none bg-transparent px-0 pb-4 pt-0 text-xs font-normal uppercase tracking-widest text-muted-foreground shadow-none data-[state=active]:bg-transparent data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-none">
               Доставка
