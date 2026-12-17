@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useLocation } from 'wouter';
 import { Layout } from '@/components/layout';
-import { getProductColors, getProductDisplayName, getProductMaterials, getProductMeasurementSummary, getProductMeasurements, getProductSeries, publicProducts } from '@/data/products';
+import { getProductColors, getProductDisplayName, getProductMaterials, getProductMeasurements, getProductSeries, publicProducts } from '@/data/products';
 import { resolveProductCopy, splitDescriptionParagraphs } from '@/data/product-copy';
 import { Button } from '@/components/ui/button';
 import { useShop } from '@/hooks/use-shop';
@@ -47,7 +47,6 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
   const isSoldOut = soldOutIds.includes(product.id);
   const mainImage = product.images[0];
   const thumbImages = product.images;
-  const measurementSummary = getProductMeasurementSummary(product);
   const productSeries = getProductSeries(product);
   const productTitle = getProductDisplayName(product);
   const collectionName = product.collection && product.collection !== 'Винтажная коллекция'
@@ -110,14 +109,11 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
           {/* Details */}
           <div className="flex flex-col pt-4 md:pt-8">
             {(product.brand || productSeries) && (
-              <span className="uppercase tracking-[0.08em] text-xs text-muted-foreground mb-4">
+              <span className="uppercase tracking-[0.08em] text-[0.68rem] text-muted-foreground mb-4">
                 {[product.brand, productSeries].filter(Boolean).join(' · ')}
               </span>
             )}
             <h1 className="font-serif text-3xl md:text-5xl mb-4 md:mb-6 leading-tight">{productTitle}</h1>
-            {measurementSummary && (
-              <span className="text-xs tracking-[0.15em] text-muted-foreground mb-4">{measurementSummary}</span>
-            )}
             <div className="text-2xl font-medium mb-4 md:mb-8">
               {isSoldOut ? 'Продан' : product.price === null ? 'Цена уточняется' : formatPrice(product.price)}
             </div>
@@ -134,7 +130,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
             )}
             <div className="mb-8 md:mb-12">
               {isSingleCopy && !isSoldOut && (
-                <p className="mb-3 text-xs font-light tracking-[0.12em] text-muted-foreground">
+                <p className="mb-2 text-[0.68rem] font-light leading-tight tracking-[0.08em] text-muted-foreground">
                   В единственном экземпляре
                 </p>
               )}
@@ -163,7 +159,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 <h2 id="product-item-description-title" className="font-serif text-2xl mb-3">
                   О предмете
                 </h2>
-                <div className="space-y-4 text-sm leading-7 font-light text-muted-foreground">
+                <div className="space-y-4 text-sm leading-[1.8] font-light text-muted-foreground">
                   {itemDescription.split(/\n\s*\n/u).map((paragraph, index) => (
                     <p key={index}>{paragraph}</p>
                   ))}
@@ -175,7 +171,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 <h2 id="product-collection-description-title" className="font-serif text-2xl mb-3">
                   {collectionName ? `О коллекции ${collectionName}` : 'О коллекции'}
                 </h2>
-                <div className="space-y-4 text-sm leading-7 font-light text-muted-foreground">
+                <div className="space-y-4 text-sm leading-[1.8] font-light text-muted-foreground">
                   {splitDescriptionParagraphs(collectionDescription).map((paragraph, index) => (
                     <p key={index}>{paragraph}</p>
                   ))}
