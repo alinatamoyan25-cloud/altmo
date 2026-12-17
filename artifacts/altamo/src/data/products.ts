@@ -10643,6 +10643,32 @@ publicProductCatalog.splice(
   ...productsOutsideRecentBlueOnionGroup,
 );
 
+const getInclusiveCatalogBlock = (startProductId: string, endProductId: string, label: string) => {
+  const startIndex = publicProductCatalog.findIndex(product => product.id === startProductId);
+  const endIndex = publicProductCatalog.findIndex(product => product.id === endProductId);
+  if (startIndex < 0 || endIndex < startIndex) {
+    throw new Error(`Cannot reorder catalog block: ${label}`);
+  }
+  return publicProductCatalog.slice(startIndex, endIndex + 1);
+};
+
+const requestedCatalogBlocks = [
+  getInclusiveCatalogBlock('76', '97', 'Rosenthal Maria to Edelstein trio'),
+  getInclusiveCatalogBlock('63', '71', 'Rosenthal Parzival to Pompadour deep plate'),
+  getInclusiveCatalogBlock('98', '104', 'Winterling Gold Rim'),
+  getInclusiveCatalogBlock('105', '436', 'Hutschenreuther Blue Onion'),
+  getInclusiveCatalogBlock('122', '143', 'Villeroy & Boch Burgenland Blue'),
+];
+const requestedCatalogProducts = requestedCatalogBlocks.flat();
+const requestedCatalogProductIds = new Set(requestedCatalogProducts.map(product => product.id));
+if (requestedCatalogProductIds.size !== requestedCatalogProducts.length) {
+  throw new Error('Catalog priority blocks overlap');
+}
+export const catalogProducts = [
+  ...requestedCatalogProducts,
+  ...publicProductCatalog.filter(product => !requestedCatalogProductIds.has(product.id)),
+];
+
 export const publicProducts = publicProductCatalog;
 
 export default products;

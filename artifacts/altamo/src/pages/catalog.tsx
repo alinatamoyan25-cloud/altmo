@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'wouter';
 import { Layout } from '@/components/layout';
 import { ProductCard } from '@/components/product-card';
-import { getProductFilterColors, getProductMaterials, getProductSeries, publicProducts, type Product } from '@/data/products';
+import { catalogProducts, getProductFilterColors, getProductMaterials, getProductSeries, type Product } from '@/data/products';
 import { collectionDescriptions } from '@/data/collections';
 import { splitDescriptionParagraphs } from '@/data/product-copy';
 import { Button } from '@/components/ui/button';
@@ -134,23 +134,23 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     if (b) setSelectedBrands([decodeURIComponent(b)]);
   }, []);
 
-  const allBrands    = [...new Set(publicProducts.map(p => p.brand))]
+  const allBrands    = [...new Set(catalogProducts.map(p => p.brand))]
     .filter(brand => Boolean(brand))
     .sort((first, second) => first.localeCompare(second, 'ru-RU', { sensitivity: 'base' }));
-  const allCollections = [...new Set(publicProducts.map(getProductSeries))]
+  const allCollections = [...new Set(catalogProducts.map(getProductSeries))]
     .filter(Boolean)
     .sort((first, second) => first.localeCompare(second, 'ru-RU', { sensitivity: 'base' }));
   const visibleCollections = allCollections.filter(collection =>
     collection.toLocaleLowerCase('ru-RU').includes(seriesSearch.trim().toLocaleLowerCase('ru-RU')),
   );
-  const allProductMaterials = publicProducts.flatMap(getProductMaterials);
+  const allProductMaterials = catalogProducts.flatMap(getProductMaterials);
   const allMaterials = sortMaterialFilterOptions([
-    ...new Set(publicProducts.flatMap(product => getMaterialFilterOptions(getProductMaterials(product)))),
+    ...new Set(catalogProducts.flatMap(product => getMaterialFilterOptions(getProductMaterials(product)))),
   ]);
   const allCoatings = getCoatingFilterOptions(allProductMaterials);
   const filterColorsFor = (product: Product) => getProductFilterColors(product, filterColorsByProductId.get(product.id));
-  const allColors = sortProductFilterColors([...new Set(publicProducts.flatMap(filterColorsFor))]);
-  const allCountries = [...new Set(publicProducts.map(p => p.country).filter(Boolean))];
+  const allColors = sortProductFilterColors([...new Set(catalogProducts.flatMap(filterColorsFor))]);
+  const allCountries = [...new Set(catalogProducts.map(p => p.country).filter(Boolean))];
   const selectedCollectionName = selectedCollections.length === 1 ? selectedCollections[0] : null;
   const isCollectionDescriptionExpanded = selectedCollectionName !== null
     && expandedCollectionDescriptionName === selectedCollectionName;
@@ -289,7 +289,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     }
   }
 
-  const filteredProducts = publicProducts.filter(p => {
+  const filteredProducts = catalogProducts.filter(p => {
     if (selectedCategories.length > 0) {
       const matchesAnySelectedCategory = selectedCategories.some(slug => {
         const category = catalogCategories.find(option => option.slug === slug);

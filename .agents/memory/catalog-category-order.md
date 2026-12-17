@@ -20,3 +20,9 @@ For the current product-series order, place the complete Seltmann Weiden Andrea 
 **Why:** The user changed the earlier placement and confirmed that Andrea should sit directly before Rusticana.
 
 **How to apply:** When adjusting catalog order, move Andrea as a group before the first Rusticana item without changing the internal order of either series.
+
+In the general catalog, place these blocks first in this order: Rosenthal Maria white milk jug through the Edelstein coffee trio; Rosenthal Parzival teapot through the Pompadour deep dinner plate; Winterling Gold Rim; Hutschenreuther Blue Onion; Villeroy & Boch Burgenland Blue. Preserve each block's current internal order and leave all other products in their current order.
+
+**Why:** The user specified this exact block order and asked not to change any other product data or ordering.
+
+**How to apply:** Scope this priority order to the general catalog; keep the homepage and other product views in their existing order.
