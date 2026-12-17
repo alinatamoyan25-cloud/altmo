@@ -518,3 +518,59 @@ mtime_ms = 1796625295608
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/7557feb1-7948-4721-ae44-9cd9488690c5/b53d9e9a-4e6b-471d-88dc-889a499a9246"
 storage_version_token = "1796625525935516"
 content_type = "image/png"
+
+[[outputs]]
+id = "vOPQdSgHr95hxvduiD8tr"
+uri = "file://generated-artifacts/product-header-exploration/current.jpg"
+type = "image"
+title = "Текущая композиция"
+description = "Скриншот исходной шапки товара для сравнения."
+logical_id = "cd424ce8-d80d-4450-9f61-cce532ba092f"
+content_hash = "sha256:58b077a4ac95f6c65462f4acc3ffdccd0be91c1e1294c88c9b9bd3e0c0926636"
+size = 36265
+mtime_ms = 1797508071600
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/cd424ce8-d80d-4450-9f61-cce532ba092f/95637b1a-4401-4d62-8bed-2fb71c8f86d8"
+storage_version_token = "1797508080206481"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "nGg3oHlMAFEheTTzycDM3"
+uri = "file://generated-artifacts/product-header-exploration/editorial-price-rail.jpg"
+type = "image"
+title = "Вариант 1 — цена отдельной колонкой"
+description = "Редакционная композиция с отдельной зоной покупки."
+logical_id = "efb5ef83-adc9-402f-8ee8-de1ec42d2e64"
+content_hash = "sha256:d8fefe96591313999c111c7e2d77cb2122fedd341888528a9c1914b77b114b7f"
+size = 35321
+mtime_ms = 1797508071610
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/efb5ef83-adc9-402f-8ee8-de1ec42d2e64/eca583db-13f2-4071-a545-375a98ed788e"
+storage_version_token = "1797508081590342"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "SK5bahzw9BB-TUdADNAxz"
+uri = "file://generated-artifacts/product-header-exploration/provenance-led.jpg"
+type = "image"
+title = "Вариант 2 — акцент на происхождении"
+description = "Мануфактура и серия выступают подписью коллекционного предмета."
+logical_id = "eae87057-254b-41c1-a94c-bbd852c66cab"
+content_hash = "sha256:3c7aef37678c4fadfdbc50273b5919ac8dce2cdf95467e622c9c5d662c618f72"
+size = 38102
+mtime_ms = 1797508071626
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/eae87057-254b-41c1-a94c-bbd852c66cab/24b81738-76ba-438f-9084-d427af14aa14"
+storage_version_token = "1797508082917904"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "5ZRQiu21IHCGMNAQmhWvD"
+uri = "file://generated-artifacts/product-header-exploration/collector-folio.jpg"
+type = "image"
+title = "Вариант 3 — коллекционный ярлык"
+description = "Асимметричная композиция с раздельными зонами товара и покупки."
+logical_id = "2df6a44e-ae63-4fb4-b9ef-d1ddec984812"
+content_hash = "sha256:24ac24457d33622b8489a7e86f16ff3769cf06c5154a4b801260c8e6c0d62087"
+size = 33428
+mtime_ms = 1797508071639
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/2df6a44e-ae63-4fb4-b9ef-d1ddec984812/bdf04cfe-3ecb-415d-865a-d5f8c7b3f7a9"
+storage_version_token = "1797508084208386"
+content_type = "image/jpeg"
