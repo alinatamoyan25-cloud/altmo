@@ -290,6 +290,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   }
 
   const filteredProducts = catalogProducts.filter(p => {
+    if (activeQuickCategory === 'rarities') return false;
     if (selectedCategories.length > 0) {
       const matchesAnySelectedCategory = selectedCategories.some(slug => {
         const category = catalogCategories.find(option => option.slug === slug);

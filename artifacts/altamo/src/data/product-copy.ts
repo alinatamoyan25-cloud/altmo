@@ -7,6 +7,12 @@ const rosenthalMariaWhiteCollectionDescription = [
   "В Rosenthal Maria White мы увидели отражение её характера — сочетание женственности, строгости и достоинства. Белоснежный фарфор на её столе столь же выразителен, как нить жемчуга на чёрном шёлке.",
 ].join("\n\n");
 
+const redBurgenlandCollectionDescription = [
+  "Красный Burgenland с его пасторальными сюжетами и почти приторной семейной идиллией невольно напомнил нам мир «Анны Карениной». Мы представили этот безупречный сервиз на семейном столе героев романа.",
+  "В своей съёмке нам захотелось столкнуть эту идиллию с безумием человеческих страстей. Приоткрыть двери благополучного дома и показать его таким, каким его знают лишь собственные обитатели.",
+  "Ведь фамильные вещи дороги нам не потому, что наша жизнь безупречна, а потому, что они становятся её частью.",
+].join("\n\n");
+
 export type ProductCopyFields = {
   shortDescription: string;
   itemDescription: string;
@@ -20,6 +26,9 @@ export function getDefaultProductCopy(product: Product): ProductCopyFields {
     && productSeries === "Maria"
     && product.color.length === 1
     && product.color[0] === "Белый";
+  const isRedVilleroyBurgenland = product.brand === "VILLEROY & BOCH"
+    && productSeries === "Burgenland"
+    && product.color.includes("Красный");
   const collectionName = product.collection && product.collection !== "Винтажная коллекция"
     ? product.collection
     : productSeries;
@@ -29,9 +38,11 @@ export function getDefaultProductCopy(product: Product): ProductCopyFields {
     itemDescription: product.itemDescription ?? (isInteriorCollectible ? product.description : ""),
     collectionDescription:
       product.collectionDescription?.trim()
-      || (isWhiteRosenthalMaria
-        ? rosenthalMariaWhiteCollectionDescription
-        : collectionDescriptions[collectionName] || ""),
+      || (isRedVilleroyBurgenland
+        ? redBurgenlandCollectionDescription
+        : isWhiteRosenthalMaria
+          ? rosenthalMariaWhiteCollectionDescription
+          : collectionDescriptions[collectionName] || ""),
   };
 }
 
