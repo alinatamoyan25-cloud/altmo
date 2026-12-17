@@ -174,7 +174,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 <h2 id="product-collection-description-title" className="font-serif text-2xl mb-3">
                   {collectionName ? `О коллекции ${collectionName}` : 'О коллекции'}
                 </h2>
-                <div className="space-y-4 text-sm leading-[1.8] font-light text-muted-foreground">
+                <div className="space-y-4 text-sm leading-[1.8] font-light text-muted-foreground font-serif italic">
                   {splitDescriptionParagraphs(collectionDescription).map((paragraph, index) => (
                     <p key={index}>{paragraph}</p>
                   ))}
