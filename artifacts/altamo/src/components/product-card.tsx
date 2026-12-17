@@ -40,7 +40,9 @@ export function ProductCard({
   const cardMetadataParts = product.brand
     ? [product.brand, series]
     : [showCountryWhenBrandMissing ? getCountryNameInEnglish(product.country) : '', series];
-  const cardMetadata = cardMetadataParts.filter(Boolean).join(' · ');
+  const cardMetadata = curatorGallery
+    ? product.brand || ''
+    : cardMetadataParts.filter(Boolean).join(' · ');
 
   const formatPrice = (price: number) =>
     new Intl.NumberFormat('ru-RU', {
@@ -66,7 +68,7 @@ export function ProductCard({
       transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
     >
       <div
-        className={`relative overflow-hidden ${curatorGallery ? 'aspect-[4/5]' : 'aspect-[3/4] rounded-2xl'}`}
+        className={`relative overflow-hidden ${curatorGallery ? 'aspect-[2/3] rounded-md' : 'aspect-[3/4] rounded-2xl'}`}
         style={{
           backgroundColor: curatorGallery ? '#11100F' : '#F3EEE5',
           ...(curatorGallery ? {} : { outline: '1px solid rgba(80, 69, 50, 0.10)' }),
@@ -129,7 +131,7 @@ export function ProductCard({
                   draggable={false}
                   loading="lazy"
                   decoding="async"
-                  className="absolute inset-0 h-full w-full object-contain"
+                  className={`absolute inset-0 h-full w-full ${curatorGallery ? 'object-cover' : 'object-contain'}`}
                 />
               </div>
             )) : (
@@ -199,7 +201,7 @@ export function ProductCard({
           <h3
             data-testid={`product-name-${product.id}`}
             className={`font-serif cursor-pointer hover:opacity-70 transition-opacity leading-snug break-words ${
-              curatorGallery ? 'text-[16px] text-[#F2EDE2]' : 'text-lg'
+              curatorGallery ? 'text-[13px] text-[#F2EDE2]' : 'text-lg'
             }`}
           >
             {cardName}

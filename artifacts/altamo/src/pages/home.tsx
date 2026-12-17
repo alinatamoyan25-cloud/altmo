@@ -326,15 +326,12 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
-          <div className="mt-8 flex justify-center md:mt-8 md:justify-end">
+          <div className="mt-10 flex justify-center md:mt-10 md:justify-end">
             <Link
               href="/catalog"
-              className="inline-flex items-center text-[#F2EDE2] transition-opacity hover:opacity-60"
+              className="inline-flex items-center justify-center border border-[#F2EDE2]/45 bg-transparent px-6 py-2.5 font-sans text-[10px] font-normal uppercase tracking-[0.2em] text-[#F2EDE2] transition-colors hover:border-[#F2EDE2] hover:bg-[#F2EDE2]/10"
             >
-              <span className="font-serif text-lg normal-case tracking-normal underline decoration-[0.5px] underline-offset-4 md:font-[inherit] md:text-[10px] md:uppercase md:tracking-[0.2em] md:no-underline">
-                Все поступления
-              </span>
-              <ArrowRight className="hidden h-3.5 w-3.5 md:block" strokeWidth={1.2} aria-hidden="true" />
+              Смотреть коллекцию
             </Link>
           </div>
         </div>

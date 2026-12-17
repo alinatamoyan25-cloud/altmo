@@ -54,17 +54,20 @@
   place-items: center;
   border: none;
   border-radius: 0;
+  outline: none;
+  box-shadow: none;
   background: transparent;
   color: rgba(243, 238, 229, 0.65);
   cursor: pointer;
   transition: color 180ms ease, opacity 180ms ease;
 }
 
-.holiday-delivery-close:hover {
+.holiday-delivery-close:hover,
+.holiday-delivery-close:focus-visible {
   color: #f3eee5;
+  outline: none;
 }
 
-.holiday-delivery-close:focus-visible,
 .holiday-delivery-link:focus-visible {
   outline: 1px solid rgba(243, 238, 229, 0.75);
   outline-offset: 4px;
@@ -97,10 +100,10 @@
 .holiday-delivery-copy {
   margin: 14px auto 0;
   max-width: 360px;
-  color: rgba(243, 238, 229, 0.8);
+  color: rgba(243, 238, 229, 0.9);
   font-family: 'Forum', serif;
   font-size: 16px;
-  line-height: 1.58;
+  line-height: 1.42;
 }
 
 .holiday-delivery-emphasis {
@@ -114,23 +117,25 @@
 }
 
 .holiday-delivery-link {
-  display: inline-block;
-  padding: 0 0 4px;
-  border: none;
-  border-bottom: 1px solid rgba(243, 238, 229, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border: 1px solid rgba(243, 238, 229, 0.45);
+  background: transparent;
   color: #f3eee5;
   font-family: 'Montserrat', sans-serif;
   font-size: 10px;
   font-weight: 400;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-decoration: none;
   text-transform: uppercase;
-  transition: border-color 180ms ease, opacity 180ms ease;
+  transition: border-color 180ms ease, background-color 180ms ease;
 }
 
 .holiday-delivery-link:hover {
-  border-bottom-color: #f3eee5;
-  opacity: 0.82;
+  border-color: #f3eee5;
+  background: rgba(243, 238, 229, 0.1);
 }
 
 @keyframes holiday-dialog-in {

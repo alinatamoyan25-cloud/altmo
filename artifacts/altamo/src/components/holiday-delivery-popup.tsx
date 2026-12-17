@@ -87,6 +87,7 @@ export function HolidayDeliveryPopup() {
           className="holiday-delivery-dialog"
           data-testid="dialog-holiday-delivery"
           aria-describedby="holiday-delivery-description"
+          onOpenAutoFocus={(event) => event.preventDefault()}
         >
           <div className="holiday-delivery-frame">
             <div className="holiday-delivery-topline">
