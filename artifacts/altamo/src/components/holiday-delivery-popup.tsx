@@ -13,14 +13,21 @@ import logoWhite from "@assets/logo_white_1783689786646.webp";
 import "./holiday-delivery-popup.css";
 
 /**
- * Holiday promotion switch: set to false after New Year to disable this popup.
+ * Same-day delivery popup switch.
  * Keeping the component mounted preserves its entry timer during route changes.
  */
 export const HOLIDAY_DELIVERY_POPUP_ENABLED = true;
 
-const DISMISSAL_KEY = "altamo-holiday-delivery-dismissed-at-v7";
+const DISMISSAL_KEY = "altamo-holiday-delivery-dismissed-at-v8";
 const DISMISSAL_TTL = 24 * 60 * 60 * 1000;
 const ENTRY_DELAY = 12 * 1000;
+// 2 January 2027, 00:00 Moscow time (UTC+3)
+const HOLIDAY_DATES_CUTOFF_MSK = Date.parse("2027-01-02T00:00:00+03:00");
+const MAX_SAFE_TIMEOUT = 24 * 60 * 60 * 1000;
+
+function isBeforeHolidayDatesCutoff() {
+  return Date.now() < HOLIDAY_DATES_CUTOFF_MSK;
+}
 
 function isRestrictedRoute(path: string) {
   const normalizedPath = path.split("?")[0].replace(/\/+$/, "") || "/";
@@ -45,6 +52,7 @@ export function HolidayDeliveryPopup() {
   const [location] = useLocation();
   const [timerElapsed, setTimerElapsed] = useState(false);
   const [open, setOpen] = useState(false);
+  const [showHolidayDates, setShowHolidayDates] = useState(isBeforeHolidayDatesCutoff);
   const hasShownRef = useRef(false);
 
   useEffect(() => {
@@ -54,6 +62,20 @@ export function HolidayDeliveryPopup() {
   }, []);
 
   useEffect(() => {
+    if (!showHolidayDates) return;
+    const remaining = HOLIDAY_DATES_CUTOFF_MSK - Date.now();
+    if (remaining <= 0) {
+      setShowHolidayDates(false);
+      return;
+    }
+    if (remaining <= MAX_SAFE_TIMEOUT) {
+      const timer = window.setTimeout(() => setShowHolidayDates(false), remaining);
+      return () => window.clearTimeout(timer);
+    }
+    return undefined;
+  }, [showHolidayDates]);
+
+  useEffect(() => {
     if (!HOLIDAY_DELIVERY_POPUP_ENABLED || !timerElapsed) return;
     if (isRestrictedRoute(location)) {
       setOpen(false);
@@ -61,6 +83,7 @@ export function HolidayDeliveryPopup() {
     }
     if (!hasShownRef.current && !wasRecentlyDismissed()) {
       hasShownRef.current = true;
+      setShowHolidayDates(isBeforeHolidayDatesCutoff());
       setOpen(true);
     }
   }, [location, timerElapsed]);
@@ -79,7 +102,10 @@ export function HolidayDeliveryPopup() {
   return (
     <Dialog open={open} onOpenChange={(nextOpen) => {
       if (!nextOpen) dismiss();
-      else setOpen(true);
+      else {
+        setShowHolidayDates(isBeforeHolidayDatesCutoff());
+        setOpen(true);
+      }
     }}>
       <DialogPortal>
         <DialogOverlay className="holiday-delivery-overlay" />
@@ -103,21 +129,22 @@ export function HolidayDeliveryPopup() {
 
             <div className="holiday-delivery-content">
               <DialogTitle className="holiday-delivery-title" data-testid="text-holiday-delivery-heading">
-                Доставка день в день
+                Доставка сегодня
               </DialogTitle>
               <DialogDescription
                 id="holiday-delivery-description"
                 className="holiday-delivery-copy"
                 data-testid="text-holiday-delivery-body"
               >
-                Мы знаем, как легко в предновогодней суете не успеть выбрать подарки для самых близких. Поэтому мы с радостью придём вам на помощь и доставим ваш подарок по Москве в день заказа.
+                Выберите подарок для близких —
+                <br />
+                о доставке по Москве позаботимся мы.
               </DialogDescription>
-              <p className="holiday-delivery-emphasis" data-testid="text-holiday-delivery-emphasis">
-                Даже 31 декабря и 1 января!
-              </p>
-              <p className="holiday-delivery-signature" data-testid="text-holiday-delivery-signature">
-                С любовью, ALTAMO
-              </p>
+              {showHolidayDates && (
+                <p className="holiday-delivery-emphasis" data-testid="text-holiday-delivery-emphasis">
+                  Даже 31 декабря и 1 января!
+                </p>
+              )}
               <Link
                 href="/payment-delivery?tab=delivery"
                 className="holiday-delivery-link"
