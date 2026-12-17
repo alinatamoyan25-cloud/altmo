@@ -278,8 +278,59 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 </div>
               </TabsContent>
               <TabsContent value="delivery" className="text-sm font-light leading-relaxed text-foreground/80">
-                <p className="mb-4">Мы осуществляем бережную доставку антикварных и хрупких предметов специализированными курьерскими службами с полной страховкой груза.</p>
-                <p>Доставка по Москве: 1-2 рабочих дня.<br/>Доставка по России: 3-7 рабочих дней.</p>
+                <div className="space-y-6">
+                  <section aria-labelledby="delivery-moscow-title" className="space-y-4">
+                    <h3 id="delivery-moscow-title" className="font-serif text-base font-medium text-foreground">
+                      Доставка по Москве в пределах МКАД
+                    </h3>
+                    <div>
+                      <p className="mb-2 font-medium text-foreground">Стоимость</p>
+                      <ul className="list-disc space-y-1 pl-5">
+                        <li>От 8 000 ₽ — бесплатно.</li>
+                        <li>Менее 8 000 ₽ — 490 ₽.</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <p className="mb-2 font-medium text-foreground">Сроки</p>
+                      <ul className="list-disc space-y-1 pl-5">
+                        <li>До 15:00 — в день заказа.</li>
+                        <li>После 15:00 — на следующий день либо в тот же день по согласованию.</li>
+                        <li>Срочная и вечерняя доставка — по согласованию.</li>
+                      </ul>
+                    </div>
+                    <p className="text-xs italic leading-relaxed text-muted-foreground">
+                      21 и 28 декабря, 11 января — доставка на следующий день. В указанные даты доставка возможна по индивидуальной договорённости.
+                    </p>
+                  </section>
+
+                  <section aria-labelledby="delivery-pickup-title" className="space-y-3 border-t border-border pt-6">
+                    <h3 id="delivery-pickup-title" className="font-serif text-base font-medium text-foreground">
+                      Самовывоз
+                    </h3>
+                    <p><span className="font-medium text-foreground">Стоимость:</span> бесплатно.</p>
+                    <p><span className="font-medium text-foreground">Сроки:</span> по предварительному звонку.</p>
+                    <p><span className="font-medium text-foreground">Адрес:</span> Москва, Садовническая ул., д. 51, стр. 1.</p>
+                    <p className="text-xs leading-relaxed text-muted-foreground">
+                      Только выдача предварительно оплаченных заказов. Шоурум не предусмотрен.
+                    </p>
+                  </section>
+
+                  <section aria-labelledby="delivery-outside-title" className="space-y-3 border-t border-border pt-6">
+                    <h3 id="delivery-outside-title" className="font-serif text-base font-medium text-foreground">
+                      Доставка за МКАД
+                    </h3>
+                    <p><span className="font-medium text-foreground">Стоимость:</span> рассчитывается индивидуально.</p>
+                    <p><span className="font-medium text-foreground">Сроки:</span> по согласованию.</p>
+                  </section>
+
+                  <section aria-labelledby="delivery-russia-title" className="space-y-3 border-t border-border pt-6">
+                    <h3 id="delivery-russia-title" className="font-serif text-base font-medium text-foreground">
+                      Доставка по России · СДЭК
+                    </h3>
+                    <p><span className="font-medium text-foreground">Стоимость:</span> по тарифам СДЭК.</p>
+                    <p><span className="font-medium text-foreground">Сроки:</span> рассчитываются индивидуально при оформлении заказа.</p>
+                  </section>
+                </div>
               </TabsContent>
             </Tabs>
           </div>
