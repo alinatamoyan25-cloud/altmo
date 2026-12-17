@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -93,9 +94,14 @@ export function PhotoRequestDialog({ product, productTitle }: PhotoRequestDialog
         <button
           type="button"
           data-testid={`link-request-photos-${product.id}`}
-          className="mt-4 w-fit text-sm text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
+          className="group mt-4 inline-flex w-fit items-center gap-2 text-sm text-muted-foreground no-underline transition-colors hover:text-foreground"
         >
-          Запросить дополнительные фото
+          <span>Запросить дополнительные фото</span>
+          <ArrowRight
+            className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+            strokeWidth={1.25}
+            aria-hidden="true"
+          />
         </button>
       </DialogTrigger>
       <DialogContent className="max-h-[90vh] max-w-md overflow-y-auto rounded-xl p-5 sm:p-6">

@@ -69,8 +69,8 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
   );
   const productMaterialText = product.materialDisplay ?? getProductMaterials(product).join(', ');
 
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(price);
+  const formatPriceNumber = (price: number) => {
+    return new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 }).format(price);
   };
 
   return (
@@ -108,15 +108,15 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
 
           {/* Details */}
           <div className="flex flex-col pt-4 md:pt-8">
-            <div className="mb-9 md:mb-10">
+            <div className="mb-4 md:mb-5">
               {(product.brand || productSeries) && (
                 <span className="mb-4 block text-[0.68rem] uppercase tracking-[0.1em] text-muted-foreground md:mb-5">
                   {[product.brand, productSeries].filter(Boolean).join(' · ')}
                 </span>
               )}
-              <h1 className="mb-5 font-serif text-3xl leading-tight md:mb-6 md:text-5xl">{productTitle}</h1>
+              <h1 className="font-serif text-3xl leading-tight md:text-5xl">{productTitle}</h1>
               {shortDescription && (
-                <p className="font-light leading-[1.55] text-foreground/80">
+                <p className="mt-3 font-light leading-[1.55] text-foreground/80 md:mt-4">
                   {shortDescription}
                 </p>
               )}
@@ -127,8 +127,17 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
               </p>
             )}
             <div className="mb-3 flex items-baseline justify-between gap-4 md:mb-4">
-              <div className="text-left text-3xl font-semibold md:text-4xl">
-                {isSoldOut ? 'Продан' : product.price === null ? 'Цена уточняется' : formatPrice(product.price)}
+              <div className="text-left text-[26px] font-normal tracking-tight md:text-[31px]">
+                {isSoldOut ? (
+                  'Продан'
+                ) : product.price === null ? (
+                  'Цена уточняется'
+                ) : (
+                  <>
+                    {formatPriceNumber(product.price)}
+                    <span className="ml-1.5 font-sans text-[0.78em] font-light">₽</span>
+                  </>
+                )}
               </div>
               {isSingleCopy && !isSoldOut && (
                 <p className="text-right text-xs font-light leading-tight tracking-[0.05em] text-muted-foreground">
@@ -139,7 +148,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
             <div className="mb-8 md:mb-12">
               <div className="flex gap-4">
                 <Button 
-                  className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 rounded-none uppercase tracking-widest text-xs h-14"
+                  className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 rounded-none uppercase tracking-widest text-xs h-12"
                   disabled={product.price === null || isSoldOut}
                   onClick={() => addToCart(product.id)}
                 >
@@ -149,7 +158,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   isWishlisted={isWishlisted}
                   onToggle={() => toggleWishlist(product.id)}
                   variant="outline"
-                  className="h-14 w-14 rounded-none border-border hover:bg-muted"
+                  className="h-12 w-12 rounded-none border-border hover:bg-muted"
                   iconSizeClassName="h-5 w-5"
                   activeIconClassName="fill-primary text-primary"
                   inactiveIconClassName="text-foreground"

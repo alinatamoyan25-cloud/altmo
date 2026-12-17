@@ -5,6 +5,7 @@ import { useShop } from '@/hooks/use-shop';
 import { useInventory } from '@/hooks/use-inventory';
 import { Button } from './ui/button';
 import { WishlistButton } from '@/components/wishlist-button';
+import { rememberCatalogProductClick } from '@/components/scroll-restoration';
 import { getCountryNameInEnglish, getPrimaryProductMeasurement, getProductDisplayName, getProductSeries, type Product } from '@/data/products';
 
 type ProductCardProps = {
@@ -65,6 +66,7 @@ export function ProductCard({
 
   return (
     <motion.div
+      data-catalog-product-id={mobileCatalog ? product.id : undefined}
       className={`group flex flex-col gap-4 ${featured ? 'col-span-full' : ''}`}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -105,7 +107,10 @@ export function ProductCard({
             imageSwipeStart.current = null;
           }}
           onClickCapture={event => {
-            if (!suppressImageClick.current) return;
+            if (!suppressImageClick.current) {
+              if (mobileCatalog) rememberCatalogProductClick(product.id);
+              return;
+            }
             event.preventDefault();
             event.stopPropagation();
             suppressImageClick.current = false;
@@ -209,7 +214,12 @@ export function ProductCard({
             {cardMetadata}
           </span>
         )}
-        <Link href={`/product/${product.id}`}>
+        <Link
+          href={`/product/${product.id}`}
+          onClick={() => {
+            if (mobileCatalog) rememberCatalogProductClick(product.id);
+          }}
+        >
           <h3
             data-testid={`product-name-${product.id}`}
             className={`font-serif cursor-pointer hover:opacity-70 transition-opacity leading-snug break-words ${

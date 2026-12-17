@@ -23,6 +23,7 @@ import OwnerInventory from "@/pages/owner-inventory";
 import { ContactsAndRequisites, PublicOffer, ReturnsAndExchanges } from "@/pages/legal-documents";
 import PhotoRequestConsent from "@/pages/photo-request-consent";
 import HolidayDeliveryPopup from "@/components/holiday-delivery-popup";
+import { ScrollRestoration } from "@/components/scroll-restoration";
 
 const PrivacyPolicyDraft = import.meta.env.DEV
   ? lazy(() => import("@/pages/privacy-policy-draft"))
@@ -67,6 +68,7 @@ function App() {
         <ShopProvider>
           <TooltipProvider>
             <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+              <ScrollRestoration />
               <HolidayDeliveryPopup />
               <Router />
             </WouterRouter>

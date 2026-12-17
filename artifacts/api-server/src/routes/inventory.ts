@@ -80,8 +80,15 @@ function validQuantity(value: unknown): value is number {
   return Number.isSafeInteger(value) && Number(value) >= 0 && Number(value) <= 10000;
 }
 
+const ensuredSingleCopyDefaultsPromise = db
+  .insert(productInventory)
+  .values({ productId: "68", quantity: 1 })
+  .onConflictDoNothing()
+  .catch(() => undefined);
+
 router.get("/inventory/status", async (_req, res, next) => {
   try {
+    await ensuredSingleCopyDefaultsPromise;
     const [stockRows, componentRows, limitRows] = await Promise.all([
       db.select().from(productInventory),
       db.select().from(productBundleComponents),

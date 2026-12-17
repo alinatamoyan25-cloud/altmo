@@ -53,6 +53,64 @@ const catalogCategories: CatalogCategory[] = [
 
 const catalogViewStorageKey = 'altamo-catalog-view-preference';
 
+type SavedCatalogState = {
+  search: string;
+  isSearchOpen: boolean;
+  quickCategoryOverride: 'all' | 'dishes' | 'decor' | 'rarities' | null;
+  sort: string;
+  selectedCategories: string[];
+  selectedBrands: string[];
+  selectedCollections: string[];
+  seriesSearch: string;
+  selectedMaterials: string[];
+  selectedCoatings: string[];
+  selectedColors: string[];
+  selectedCountries: string[];
+  minPrice: string;
+  maxPrice: string;
+  expandedCollectionDescriptionName: string | null;
+};
+
+function readStringArray(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
+}
+
+function loadSavedCatalogState(storageKey: string): Partial<SavedCatalogState> {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = window.sessionStorage.getItem(storageKey);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    if (!parsed || typeof parsed !== 'object') return {};
+    const quick = parsed.quickCategoryOverride;
+    return {
+      search: typeof parsed.search === 'string' ? parsed.search : '',
+      isSearchOpen: Boolean(parsed.isSearchOpen),
+      quickCategoryOverride:
+        quick === 'all' || quick === 'dishes' || quick === 'decor' || quick === 'rarities'
+          ? quick
+          : null,
+      sort: typeof parsed.sort === 'string' ? parsed.sort : 'newest',
+      selectedCategories: readStringArray(parsed.selectedCategories),
+      selectedBrands: readStringArray(parsed.selectedBrands),
+      selectedCollections: readStringArray(parsed.selectedCollections),
+      seriesSearch: typeof parsed.seriesSearch === 'string' ? parsed.seriesSearch : '',
+      selectedMaterials: readStringArray(parsed.selectedMaterials),
+      selectedCoatings: readStringArray(parsed.selectedCoatings),
+      selectedColors: readStringArray(parsed.selectedColors),
+      selectedCountries: readStringArray(parsed.selectedCountries),
+      minPrice: typeof parsed.minPrice === 'string' ? parsed.minPrice : '',
+      maxPrice: typeof parsed.maxPrice === 'string' ? parsed.maxPrice : '',
+      expandedCollectionDescriptionName:
+        typeof parsed.expandedCollectionDescriptionName === 'string'
+          ? parsed.expandedCollectionDescriptionName
+          : null,
+    };
+  } catch {
+    return {};
+  }
+}
+
 function matchesCatalogCategory(product: Product, category: CatalogCategory) {
   const matchesSubcategory = category.subcategories.some(
     subcategory => subcategory.toLowerCase() === product.subcategory.toLowerCase(),
@@ -97,26 +155,83 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     [filterColorsQuery.data],
   );
   const [, setLocation]                            = useLocation();
-  const [search, setSearch]                       = useState('');
-  const [isSearchOpen, setIsSearchOpen]           = useState(false);
-  const [isFiltersOpen, setIsFiltersOpen]         = useState(false);
-  const [quickCategoryOverride, setQuickCategoryOverride] = useState<'all' | 'dishes' | 'decor' | 'rarities' | null>(null);
-  const [sort, setSort]                           = useState('newest');
-  const [catalogView, setCatalogView]             = useState<CatalogView>(getInitialCatalogView);
   const categoryFilter                            = params?.category ? decodeURIComponent(params.category) : null;
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
-  const [selectedBrands, setSelectedBrands]       = useState<string[]>([]);
-  const [selectedCollections, setSelectedCollections] = useState<string[]>([]);
-  const [seriesSearch, setSeriesSearch]           = useState('');
-  const [selectedMaterials, setSelectedMaterials] = useState<string[]>([]);
-  const [selectedCoatings, setSelectedCoatings]   = useState<string[]>([]);
-  const [selectedColors, setSelectedColors]       = useState<string[]>([]);
-  const [selectedCountries, setSelectedCountries] = useState<string[]>([]);
-  const [minPrice, setMinPrice]                   = useState('');
-  const [maxPrice, setMaxPrice]                   = useState('');
-  const [expandedCollectionDescriptionName, setExpandedCollectionDescriptionName] = useState<string | null>(null);
+  const catalogStateStorageKey                    = `altamo-catalog-state-v1:${categoryFilter ?? 'all'}`;
+  const initialSavedState                         = useMemo(
+    () => loadSavedCatalogState(catalogStateStorageKey),
+    [catalogStateStorageKey],
+  );
+  const [search, setSearch]                       = useState(() => initialSavedState.search ?? '');
+  const [isSearchOpen, setIsSearchOpen]           = useState(() => initialSavedState.isSearchOpen ?? false);
+  const [isFiltersOpen, setIsFiltersOpen]         = useState(false);
+  const [quickCategoryOverride, setQuickCategoryOverride] = useState<'all' | 'dishes' | 'decor' | 'rarities' | null>(
+    () => initialSavedState.quickCategoryOverride ?? null,
+  );
+  const [sort, setSort]                           = useState(() => initialSavedState.sort ?? 'newest');
+  const [catalogView, setCatalogView]             = useState<CatalogView>(getInitialCatalogView);
+  const [selectedCategories, setSelectedCategories] = useState<string[]>(() => initialSavedState.selectedCategories ?? []);
+  const [selectedBrands, setSelectedBrands]       = useState<string[]>(() => {
+    if (typeof window !== 'undefined') {
+      const b = new URLSearchParams(window.location.search).get('brand');
+      if (b) return [decodeURIComponent(b)];
+    }
+    return initialSavedState.selectedBrands ?? [];
+  });
+  const [selectedCollections, setSelectedCollections] = useState<string[]>(() => initialSavedState.selectedCollections ?? []);
+  const [seriesSearch, setSeriesSearch]           = useState(() => initialSavedState.seriesSearch ?? '');
+  const [selectedMaterials, setSelectedMaterials] = useState<string[]>(() => initialSavedState.selectedMaterials ?? []);
+  const [selectedCoatings, setSelectedCoatings]   = useState<string[]>(() => initialSavedState.selectedCoatings ?? []);
+  const [selectedColors, setSelectedColors]       = useState<string[]>(() => initialSavedState.selectedColors ?? []);
+  const [selectedCountries, setSelectedCountries] = useState<string[]>(() => initialSavedState.selectedCountries ?? []);
+  const [minPrice, setMinPrice]                   = useState(() => initialSavedState.minPrice ?? '');
+  const [maxPrice, setMaxPrice]                   = useState(() => initialSavedState.maxPrice ?? '');
+  const [expandedCollectionDescriptionName, setExpandedCollectionDescriptionName] = useState<string | null>(
+    () => initialSavedState.expandedCollectionDescriptionName ?? null,
+  );
   const [isCollectionDescriptionExpandable, setIsCollectionDescriptionExpandable] = useState(false);
   const collectionDescriptionMeasureRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    try {
+      const snapshot: SavedCatalogState = {
+        search,
+        isSearchOpen,
+        quickCategoryOverride,
+        sort,
+        selectedCategories,
+        selectedBrands,
+        selectedCollections,
+        seriesSearch,
+        selectedMaterials,
+        selectedCoatings,
+        selectedColors,
+        selectedCountries,
+        minPrice,
+        maxPrice,
+        expandedCollectionDescriptionName,
+      };
+      window.sessionStorage.setItem(catalogStateStorageKey, JSON.stringify(snapshot));
+    } catch {
+      // Ignore storage errors.
+    }
+  }, [
+    catalogStateStorageKey,
+    search,
+    isSearchOpen,
+    quickCategoryOverride,
+    sort,
+    selectedCategories,
+    selectedBrands,
+    selectedCollections,
+    seriesSearch,
+    selectedMaterials,
+    selectedCoatings,
+    selectedColors,
+    selectedCountries,
+    minPrice,
+    maxPrice,
+    expandedCollectionDescriptionName,
+  ]);
   const selectedCatalogCategory = catalogCategories.find(category => category.slug === categoryFilter);
   const activeQuickCategory = selectedCategories.length > 0
     ? null
@@ -163,7 +278,9 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   const collectionDescriptionTextClass = 'space-y-2 text-sm font-serif italic font-light leading-[1.55] text-[#504532]';
 
   useEffect(() => {
-    setExpandedCollectionDescriptionName(null);
+    setExpandedCollectionDescriptionName(current =>
+      current === selectedCollectionName ? current : null,
+    );
     setIsCollectionDescriptionExpandable(false);
 
     const measureElement = collectionDescriptionMeasureRef.current;

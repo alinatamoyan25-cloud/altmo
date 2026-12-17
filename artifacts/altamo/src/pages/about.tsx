@@ -97,8 +97,6 @@ const values = [
 // ─── About Page ───────────────────────────────────────────────────────────────
 
 export default function About() {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
-
   const heroRef = useRef(null);
   const { scrollYProgress: heroScroll } = useScroll({
     target: heroRef,
