@@ -18,7 +18,7 @@ import "./holiday-delivery-popup.css";
  */
 export const HOLIDAY_DELIVERY_POPUP_ENABLED = true;
 
-const DISMISSAL_KEY = "altamo-holiday-delivery-dismissed-at-v5";
+const DISMISSAL_KEY = "altamo-holiday-delivery-dismissed-at-v7";
 const DISMISSAL_TTL = 24 * 60 * 60 * 1000;
 const ENTRY_DELAY = 12 * 1000;
 
@@ -115,9 +115,9 @@ export function HolidayDeliveryPopup() {
               <p className="holiday-delivery-emphasis" data-testid="text-holiday-delivery-emphasis">
                 Даже 31 декабря и 1 января!
               </p>
-            </div>
-
-            <div className="holiday-delivery-footer">
+              <p className="holiday-delivery-signature" data-testid="text-holiday-delivery-signature">
+                С любовью, ALTAMO
+              </p>
               <Link
                 href="/payment-delivery?tab=delivery"
                 className="holiday-delivery-link"
@@ -129,9 +129,6 @@ export function HolidayDeliveryPopup() {
               >
                 Условия доставки
               </Link>
-              <p className="holiday-delivery-signature" data-testid="text-holiday-delivery-signature">
-                С любовью, ALTAMO
-              </p>
             </div>
           </div>
         </DialogPrimitive.Content>
