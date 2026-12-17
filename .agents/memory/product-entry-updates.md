@@ -9,6 +9,14 @@ For ALTAMO catalog updates, change only fields the user provides or explicitly a
 
 **How to apply:** When adding a new product with no explicit price, select a random amount within the inclusive range. If the user supplied a price, use it instead; never retroactively change an existing product's price under this default.
 
+## Описания товаров
+
+Не генерируй и не дополняй описания товаров самостоятельно. Добавляй и меняй тексты только по прямому запросу пользователя. Сохраняй предоставленные пользователем описания без изменений; если авторство существующего текста неясно, не удаляй его до подтверждения.
+
+**Why:** пользовательница попросила в дальнейшем не создавать описания товаров самостоятельно и не удалять тексты с неясным происхождением без подтверждения.
+
+**How to apply:** При добавлении, редактировании или очистке описаний каталога используй только предоставленные пользователем тексты; сомнительные тексты оставляй без изменений до её подтверждения.
+
 Until the user provides updated copy, use this exact description for every sugar bowl product, existing or new: “Для подачи сахара и маленьких сладостей к утреннему кофе или чаю”.
 
 **Why:** the user asked to apply this description automatically to all sugar bowls.

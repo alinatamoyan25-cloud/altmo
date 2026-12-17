@@ -2,6 +2,11 @@ import type { Product } from "@/data/products";
 import { getProductSeries } from "@/data/products";
 import { collectionDescriptions } from "@/data/collections";
 
+const rosenthalMariaWhiteCollectionDescription = [
+  "Героиня этой съёмки носит жемчуг с мужской белой рубашкой, предпочитает сложные ароматы и обустраивает свой дом с той же взыскательностью, с какой собирает гардероб. Ей близка роскошь, которую узнают по деталям.",
+  "В Rosenthal Maria White мы увидели отражение её характера — сочетание женственности, строгости и достоинства. Белоснежный фарфор на её столе столь же выразителен, как нить жемчуга на чёрном шёлке.",
+].join("\n\n");
+
 export type ProductCopyFields = {
   shortDescription: string;
   itemDescription: string;
@@ -11,6 +16,10 @@ export type ProductCopyFields = {
 export function getDefaultProductCopy(product: Product): ProductCopyFields {
   const isInteriorCollectible = product.category === "Декор" || product.subcategory === "Вазы";
   const productSeries = getProductSeries(product);
+  const isWhiteRosenthalMaria = product.brand === "Rosenthal"
+    && productSeries === "Maria"
+    && product.color.length === 1
+    && product.color[0] === "Белый";
   const collectionName = product.collection && product.collection !== "Винтажная коллекция"
     ? product.collection
     : productSeries;
@@ -19,7 +28,10 @@ export function getDefaultProductCopy(product: Product): ProductCopyFields {
     shortDescription: product.shortDescription ?? (isInteriorCollectible ? "" : product.description),
     itemDescription: product.itemDescription ?? (isInteriorCollectible ? product.description : ""),
     collectionDescription:
-      product.collectionDescription?.trim() || collectionDescriptions[collectionName] || "",
+      product.collectionDescription?.trim()
+      || (isWhiteRosenthalMaria
+        ? rosenthalMariaWhiteCollectionDescription
+        : collectionDescriptions[collectionName] || ""),
   };
 }
 

@@ -99,11 +99,11 @@ function formatInlineText(text: string): ReactNode[] {
       return <a key={index} href={part} className="underline underline-offset-4 hover:opacity-70">{part}</a>;
     }
     if (/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/u.test(part)) {
-      return <a key={index} href={`mailto:${part}`} className="underline underline-offset-4 hover:opacity-70">{part}</a>;
+      return <a key={index} href={`mailto:${part}`} className="whitespace-nowrap underline underline-offset-4 hover:opacity-70">{part}</a>;
     }
     if (part.startsWith("+7")) {
       const digits = part.replace(/\D/gu, "");
-      return <a key={index} href={`tel:+${digits}`} className="underline underline-offset-4 hover:opacity-70">{part}</a>;
+      return <a key={index} href={`tel:+${digits}`} className="whitespace-nowrap underline underline-offset-4 hover:opacity-70">{part}</a>;
     }
     return part.split("\n").flatMap((line, lineIndex, allLines) =>
       lineIndex < allLines.length - 1

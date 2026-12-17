@@ -265,7 +265,8 @@ export function PhotoRequestDialog({ product, productTitle }: PhotoRequestDialog
                     data-testid="status-photo-request-not-sent"
                     className="rounded-lg border border-border bg-muted/50 px-3 py-2 text-xs leading-relaxed text-foreground"
                   >
-                    Запрос не отправлен: отправка ещё не подключена. Настройка SMTP корпоративной почты для info@altamo.store будет выполнена при переносе сайта.
+                    Запрос не отправлен: отправка ещё не подключена. Настройка SMTP корпоративной почты для{" "}
+                    <span className="whitespace-nowrap">info@altamo.store</span> будет выполнена при переносе сайта.
                   </p>
                 )}
 
