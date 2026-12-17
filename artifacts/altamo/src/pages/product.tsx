@@ -183,9 +183,9 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
             )}
 
             <Tabs defaultValue="attributes" className="w-full">
-              <TabsList className="w-full justify-start rounded-none border-b border-border h-auto p-0 bg-transparent mb-8">
-                <TabsTrigger value="attributes" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-0 pb-4 mr-8 uppercase tracking-widest text-xs">Характеристики</TabsTrigger>
-                <TabsTrigger value="delivery" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-0 pb-4 uppercase tracking-widest text-xs">Доставка</TabsTrigger>
+              <TabsList className="mb-8 h-auto w-full justify-start rounded-none border-b border-border bg-transparent p-0">
+                <TabsTrigger value="attributes" className="mr-8 rounded-none bg-transparent px-0 pb-4 pt-0 text-xs font-normal uppercase tracking-widest text-muted-foreground shadow-none data-[state=active]:bg-transparent data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-none">Характеристики</TabsTrigger>
+                <TabsTrigger value="delivery" className="rounded-none bg-transparent px-0 pb-4 pt-0 text-xs font-normal uppercase tracking-widest text-muted-foreground shadow-none data-[state=active]:bg-transparent data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-none">Доставка</TabsTrigger>
               </TabsList>
               <TabsContent value="attributes" className="text-sm font-light space-y-4">
                 {setComposition.map(measurement => (
