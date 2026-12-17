@@ -10663,11 +10663,21 @@ const getMatchingCatalogBlock = (
   return block;
 };
 
+const productsMovedOutOfVaseFrameBlock = new Set(['144', '146', '159', '160', '161', '162']);
+const vaseToPhotoFramesBlockWithoutMovedProducts = getInclusiveCatalogBlock(
+  '144',
+  '164',
+  'Thomas Ivory vase to 3-piece photo frame set',
+).filter(product => !productsMovedOutOfVaseFrameBlock.has(product.id));
+
 const requestedCatalogBlocks = [
-  getInclusiveCatalogBlock('76', '97', 'Rosenthal Maria to Edelstein trio'),
+  getInclusiveCatalogBlock('76', '96', 'Rosenthal Maria through Burgenland PL-060'),
+  getInclusiveCatalogBlock('144', '144', 'Thomas Ivory vase VZ-007'),
+  getInclusiveCatalogBlock('97', '97', 'Edelstein coffee trio'),
   getInclusiveCatalogBlock('63', '71', 'Rosenthal Parzival to Pompadour deep plate'),
   getInclusiveCatalogBlock('98', '104', 'Winterling Gold Rim'),
   getInclusiveCatalogBlock('105', '436', 'Hutschenreuther Blue Onion'),
+  getInclusiveCatalogBlock('159', '162', 'Dessert tongs to 21 cm cake server'),
   getInclusiveCatalogBlock('122', '143', 'Villeroy & Boch Burgenland Blue'),
   getInclusiveCatalogBlock('165', '177', 'Boudoir set to Jaeger & Co vase VZ-010'),
   getInclusiveCatalogBlock('183', '213', 'Rosenthal Sanssouci PL-014 to DS-015'),
@@ -10694,6 +10704,14 @@ const requestedCatalogBlocks = [
     product => product.brand === 'VILLEROY & BOCH'
       && getProductSeries(product) === 'Burgenland'
       && getProductColors(product).includes('Красный'),
+  ),
+  getInclusiveCatalogBlock('146', '146', 'Alt-Mettlach table lamp'),
+  vaseToPhotoFramesBlockWithoutMovedProducts,
+  getMatchingCatalogBlock(
+    'Villeroy & Boch Burgenland green',
+    product => product.brand === 'VILLEROY & BOCH'
+      && getProductSeries(product) === 'Burgenland'
+      && getProductColors(product).includes('Зелёный'),
   ),
 ];
 const requestedCatalogProducts = requestedCatalogBlocks.flat();
