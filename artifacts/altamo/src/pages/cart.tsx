@@ -9,6 +9,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Link } from 'wouter';
 import { Trash2, Plus, Minus, ArrowRight } from 'lucide-react';
 import { useInventory } from '@/hooks/use-inventory';
+import { apiUrl } from '@/lib/api-url';
 import { calculateDeliveryCost, type DeliveryMethod } from '@/lib/delivery-cost';
 
 export default function Cart() {
@@ -56,7 +57,7 @@ export default function Cart() {
     setCheckoutError('');
     try {
       idempotencyKey.current ??= crypto.randomUUID();
-      const response = await fetch('/api/inventory/checkout', {
+      const response = await fetch(apiUrl('/api/inventory/checkout'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

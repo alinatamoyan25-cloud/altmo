@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import products from "@/data/products";
 import { useInventory } from "@/hooks/use-inventory";
+import { apiCredentials, apiUrl } from "@/lib/api-url";
 import { LogOut, Save } from "lucide-react";
 import { InventoryBundleManager, type BundleConfig } from "./inventory-bundle-manager";
 import { InventoryOrdersManager } from "./inventory-orders-manager";
@@ -35,8 +36,8 @@ export default function OwnerInventory() {
   const [loggingIn, setLoggingIn] = useState(false);
 
   const loadInventory = useCallback(async () => {
-    const response = await fetch("/api/inventory/owner", {
-      credentials: "same-origin",
+    const response = await fetch(apiUrl("/api/inventory/owner"), {
+      credentials: apiCredentials(),
       cache: "no-store",
     });
     if (response.status === 401) {
@@ -77,10 +78,10 @@ export default function OwnerInventory() {
     setLoggingIn(true);
     setMessage("");
     try {
-      const response = await fetch("/api/inventory/owner/login", {
+      const response = await fetch(apiUrl("/api/inventory/owner/login"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        credentials: "same-origin",
+        credentials: apiCredentials(),
         body: JSON.stringify({ password }),
       });
       await readResponse<{ authenticated: boolean }>(response);
@@ -108,10 +109,10 @@ export default function OwnerInventory() {
     setBusyId(productId);
     setMessage("");
     try {
-      const response = await fetch(`/api/inventory/owner/${encodeURIComponent(productId)}`, {
+      const response = await fetch(apiUrl(`/api/inventory/owner/${encodeURIComponent(productId)}`), {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        credentials: "same-origin",
+        credentials: apiCredentials(),
         body: JSON.stringify({ quantity }),
       });
       const data = await readResponse<{ item: InventoryRow }>(response);
@@ -126,9 +127,9 @@ export default function OwnerInventory() {
   };
 
   const handleLogout = async () => {
-    await fetch("/api/inventory/owner/logout", {
+    await fetch(apiUrl("/api/inventory/owner/logout"), {
       method: "POST",
-      credentials: "same-origin",
+      credentials: apiCredentials(),
     }).catch(() => undefined);
     setAuthenticated(false);
     setQuantities({});

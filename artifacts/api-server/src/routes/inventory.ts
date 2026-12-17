@@ -56,22 +56,34 @@ export const requireOwner: RequestHandler = (req, res, next) => {
   next();
 };
 
+function resolveOwnerCookiePolicy() {
+  const rawSameSite = (process.env.COOKIE_SAMESITE ?? "").toLowerCase();
+  const sameSite: "strict" | "lax" | "none" =
+    rawSameSite === "none" || rawSameSite === "lax" || rawSameSite === "strict"
+      ? rawSameSite
+      : "strict";
+  const secure = sameSite === "none" ? true : process.env.NODE_ENV === "production";
+  return { sameSite, secure };
+}
+
 function setOwnerCookie(res: Parameters<RequestHandler>[1], expiresAt: string) {
   const token = `${expiresAt}.${sessionSignature(expiresAt)}`;
+  const { sameSite, secure } = resolveOwnerCookiePolicy();
   res.cookie(ownerCookieName, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
+    secure,
+    sameSite,
     path: "/api",
     maxAge: sessionDurationSeconds * 1000,
   });
 }
 
 function clearOwnerCookie(res: Parameters<RequestHandler>[1]) {
+  const { sameSite, secure } = resolveOwnerCookiePolicy();
   res.clearCookie(ownerCookieName, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
+    secure,
+    sameSite,
     path: "/api",
   });
 }

@@ -1,0 +1,78 @@
+import { check, index, integer, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { inventoryOrders } from "./inventory-bundles";
+
+/**
+ * Customer personal data and order financial/delivery records.
+ * Populated ONLY on the Russian production server when ENABLE_PII_COLLECTION=true.
+ */
+export const orderCustomerDetails = pgTable(
+  "order_customer_details",
+  {
+    orderId: uuid("order_id")
+      .primaryKey()
+      .references(() => inventoryOrders.id, { onDelete: "cascade" }),
+    fullName: text("full_name").notNull(),
+    phone: text("phone").notNull(),
+    email: text("email").notNull(),
+    deliveryMethod: text("delivery_method").notNull(),
+    deliveryCity: text("delivery_city").notNull(),
+    deliveryAddress: text("delivery_address").notNull(),
+    deliveryCostRub: integer("delivery_cost_rub").notNull(),
+    itemsSubtotalRub: integer("items_subtotal_rub").notNull(),
+    totalAmountRub: integer("total_amount_rub").notNull(),
+    paymentProvider: text("payment_provider").notNull().default("yookassa"),
+    paymentStatus: text("payment_status").notNull().default("pending"),
+    externalPaymentId: text("external_payment_id"),
+    shippingProvider: text("shipping_provider"),
+    externalShipmentId: text("external_shipment_id"),
+    consentAcceptedAt: timestamp("consent_accepted_at", { withTimezone: true }).notNull(),
+    consentPolicyVersion: text("consent_policy_version").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("order_customer_details_created_at_idx").on(table.createdAt),
+    check("order_customer_details_delivery_cost_nonnegative", sql`${table.deliveryCostRub} >= 0`),
+    check("order_customer_details_subtotal_positive", sql`${table.itemsSubtotalRub} > 0`),
+    check("order_customer_details_total_positive", sql`${table.totalAmountRub} > 0`),
+    check(
+      "order_customer_details_payment_status_valid",
+      sql`${table.paymentStatus} IN ('pending', 'waiting_for_capture', 'succeeded', 'canceled', 'refunded')`,
+    ),
+  ],
+);
+
+/**
+ * Customer requests for additional product photos.
+ * Populated ONLY on the Russian production server when ENABLE_PII_COLLECTION=true.
+ */
+export const photoRequests = pgTable(
+  "photo_requests",
+  {
+    id: uuid("id").primaryKey(),
+    productId: text("product_id").notNull(),
+    productArticle: text("product_article"),
+    customerName: text("customer_name").notNull(),
+    contactMethod: text("contact_method").notNull(),
+    contactValue: text("contact_value").notNull(),
+    message: text("message"),
+    consentAcceptedAt: timestamp("consent_accepted_at", { withTimezone: true }).notNull(),
+    consentPolicyVersion: text("consent_policy_version").notNull(),
+    status: text("status").notNull().default("new"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("photo_requests_created_at_idx").on(table.createdAt),
+    check(
+      "photo_requests_contact_method_valid",
+      sql`${table.contactMethod} IN ('phone', 'email')`,
+    ),
+    check(
+      "photo_requests_status_valid",
+      sql`${table.status} IN ('new', 'replied', 'closed')`,
+    ),
+  ],
+);
+
+export type OrderCustomerDetails = typeof orderCustomerDetails.$inferSelect;
+export type PhotoRequest = typeof photoRequests.$inferSelect;

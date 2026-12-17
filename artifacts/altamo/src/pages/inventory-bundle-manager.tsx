@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { Product } from "@/data/products";
+import { apiCredentials, apiUrl } from "@/lib/api-url";
 import { Plus, Save, Trash2 } from "lucide-react";
 
 export type BundleComponent = {
@@ -107,10 +108,10 @@ export function InventoryBundleManager({ products, bundles, onSaved }: Props) {
     setMessage("");
     try {
       await readResponse<{ bundle: BundleConfig }>(await fetch(
-        `/api/inventory/owner/${encodeURIComponent(bundleProductId)}/components`,
+        apiUrl(`/api/inventory/owner/${encodeURIComponent(bundleProductId)}/components`),
         {
           method: "PUT",
-          credentials: "same-origin",
+          credentials: apiCredentials(),
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ components, maxQuantity: maxQuantityValue }),
         },

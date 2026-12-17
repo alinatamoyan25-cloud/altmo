@@ -6,6 +6,7 @@ import { resolveProductCopy, splitDescriptionParagraphs } from '@/data/product-c
 import { Button } from '@/components/ui/button';
 import { useShop } from '@/hooks/use-shop';
 import { useInventory } from '@/hooks/use-inventory';
+import { apiUrl } from '@/lib/api-url';
 import { PhotoRequestDialog } from '@/components/photo-request-dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@/components/ui/tooltip';
@@ -20,7 +21,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
   const productArticleQuery = useQuery({
     queryKey: ['product-article', params.id],
     queryFn: async () => {
-      const response = await fetch(`/api/product-articles/${encodeURIComponent(params.id)}`);
+      const response = await fetch(apiUrl(`/api/product-articles/${encodeURIComponent(params.id)}`));
       if (!response.ok) throw new Error('Не удалось загрузить артикул товара');
       return response.json() as Promise<{ item: { article: string } | null }>;
     },

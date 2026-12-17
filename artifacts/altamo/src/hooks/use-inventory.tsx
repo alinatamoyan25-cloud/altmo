@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { apiUrl } from "@/lib/api-url";
 
 type InventoryStatus = {
   soldOutIds: string[];
@@ -38,7 +39,7 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
   const refresh = useCallback(async () => {
     setError(null);
     try {
-      const response = await fetch("/api/inventory/status", { cache: "no-store" });
+      const response = await fetch(apiUrl("/api/inventory/status"), { cache: "no-store" });
       const data = await readJson<InventoryStatus>(response);
       setStatus(data);
       setReady(true);
@@ -48,7 +49,7 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const checkQuantity = useCallback(async (productId: string, quantity: number) => {
-    const response = await fetch("/api/inventory/check", {
+    const response = await fetch(apiUrl("/api/inventory/check"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ productId, quantity }),

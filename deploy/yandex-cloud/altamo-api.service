@@ -1,0 +1,23 @@
+# systemd unit for ALTAMO Russian API server on Yandex Cloud VM
+# Place in /etc/systemd/system/altamo-api.service
+
+[Unit]
+Description=ALTAMO API Server (Russian 152-FZ Contour)
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=altamo
+WorkingDirectory=/opt/altamo
+EnvironmentFile=/opt/altamo/.env
+ExecStart=/usr/bin/node --enable-source-maps /opt/altamo/artifacts/api-server/dist/index.mjs
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/altamo
+
+[Install]
+WantedBy=multi-user.target
