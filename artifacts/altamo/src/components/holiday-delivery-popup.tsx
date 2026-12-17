@@ -18,7 +18,7 @@ import "./holiday-delivery-popup.css";
  */
 export const HOLIDAY_DELIVERY_POPUP_ENABLED = true;
 
-const DISMISSAL_KEY = "altamo-holiday-delivery-dismissed-at";
+const DISMISSAL_KEY = "altamo-holiday-delivery-dismissed-at-v2";
 const DISMISSAL_TTL = 24 * 60 * 60 * 1000;
 const ENTRY_DELAY = 12 * 1000;
 

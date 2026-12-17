@@ -464,16 +464,16 @@ export default function Home() {
                 data-testid={`home-featured-product-${id}`}
                 className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
               >
-                <div className="relative aspect-[3/4] overflow-hidden">
+                <div className="relative aspect-square overflow-hidden">
                   <motion.img
                     src={src}
                     alt=""
-                    className="absolute inset-0 h-full w-full object-contain p-2 md:p-4"
+                    className="absolute inset-0 h-full w-full object-contain p-6 md:p-10"
                     whileHover={{ scale: 1.03 }}
                     transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
                   />
                 </div>
-                <h3 className="px-8 py-6 font-serif text-2xl text-white">
+                <h3 className="px-8 pt-2 pb-6 font-serif text-2xl text-white">
                   {title}
                 </h3>
               </Link>
