@@ -5,25 +5,34 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ShopProvider } from "@/hooks/use-shop";
 import { InventoryProvider } from "@/hooks/use-inventory";
-import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
-import Catalog from "@/pages/catalog";
-import ProductDetail from "@/pages/product";
-import Cart from "@/pages/cart";
-import Wishlist from "@/pages/wishlist";
-import Events from "@/pages/events";
-import EventDetail from "@/pages/event-detail";
-import Contacts from "@/pages/contacts";
-import PaymentDelivery from "@/pages/payment-delivery";
-import GiftCards from "@/pages/gift-cards";
-import Login from "@/pages/login";
-import About from "@/pages/about";
-import FontsPage from "@/pages/fonts";
-import OwnerInventory from "@/pages/owner-inventory";
-import { ContactsAndRequisites, PublicOffer, ReturnsAndExchanges } from "@/pages/legal-documents";
-import PhotoRequestConsent from "@/pages/photo-request-consent";
-import HolidayDeliveryPopup from "@/components/holiday-delivery-popup";
 import { ScrollRestoration } from "@/components/scroll-restoration";
+
+const NotFound = lazy(() => import("@/pages/not-found"));
+const Catalog = lazy(() => import("@/pages/catalog"));
+const ProductDetail = lazy(() => import("@/pages/product"));
+const Cart = lazy(() => import("@/pages/cart"));
+const Wishlist = lazy(() => import("@/pages/wishlist"));
+const Events = lazy(() => import("@/pages/events"));
+const EventDetail = lazy(() => import("@/pages/event-detail"));
+const Contacts = lazy(() => import("@/pages/contacts"));
+const PaymentDelivery = lazy(() => import("@/pages/payment-delivery"));
+const GiftCards = lazy(() => import("@/pages/gift-cards"));
+const Login = lazy(() => import("@/pages/login"));
+const About = lazy(() => import("@/pages/about"));
+const FontsPage = lazy(() => import("@/pages/fonts"));
+const OwnerInventory = lazy(() => import("@/pages/owner-inventory"));
+const ContactsAndRequisites = lazy(() =>
+  import("@/pages/legal-documents").then((m) => ({ default: m.ContactsAndRequisites })),
+);
+const PublicOffer = lazy(() =>
+  import("@/pages/legal-documents").then((m) => ({ default: m.PublicOffer })),
+);
+const ReturnsAndExchanges = lazy(() =>
+  import("@/pages/legal-documents").then((m) => ({ default: m.ReturnsAndExchanges })),
+);
+const PhotoRequestConsent = lazy(() => import("@/pages/photo-request-consent"));
+const HolidayDeliveryPopup = lazy(() => import("@/components/holiday-delivery-popup"));
 
 const PrivacyPolicyDraft = import.meta.env.DEV
   ? lazy(() => import("@/pages/privacy-policy-draft"))
@@ -33,7 +42,7 @@ const queryClient = new QueryClient();
 
 function Router() {
   return (
-    <Suspense fallback={<div className="container mx-auto px-4 py-24 text-center text-sm text-muted-foreground">Загружаем документ…</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#0a0a0a]" />}>
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/catalog" component={Catalog} />
@@ -69,7 +78,9 @@ function App() {
           <TooltipProvider>
             <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
               <ScrollRestoration />
-              <HolidayDeliveryPopup />
+              <Suspense fallback={null}>
+                <HolidayDeliveryPopup />
+              </Suspense>
               <Router />
             </WouterRouter>
             <Toaster />

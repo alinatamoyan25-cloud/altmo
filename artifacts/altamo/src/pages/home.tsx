@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import { Layout } from '@/components/layout';
 import { ProductCard } from '@/components/product-card';
@@ -127,6 +127,33 @@ export default function Home() {
 
   // Hero parallax
   const heroRef = useRef(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [heroVideoSrc, setHeroVideoSrc] = useState<string>(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches
+      ? '/hero2-mobile.mp4'
+      : '/hero2-desktop.mp4',
+  );
+  const [heroVideoReady, setHeroVideoReady] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 768px)');
+    const updateSrc = () => {
+      setHeroVideoSrc(mq.matches ? '/hero2-mobile.mp4' : '/hero2-desktop.mp4');
+    };
+    updateSrc();
+    mq.addEventListener('change', updateSrc);
+    return () => mq.removeEventListener('change', updateSrc);
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    void video.play().catch(() => {
+      // Low Power Mode or autoplay restriction: poster remains visible.
+    });
+  }, [heroVideoSrc]);
+
   const { scrollYProgress: heroScroll } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
@@ -139,20 +166,36 @@ export default function Home() {
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
       <section
         ref={heroRef}
-        className="relative h-screen min-h-[600px] overflow-hidden flex items-center justify-center -mt-24"
+        className="relative h-screen min-h-[600px] overflow-hidden flex items-center justify-center -mt-24 bg-[#0a0a0a]"
       >
-        {/* Video background */}
+        {/* Video background with instant poster */}
         <div className="absolute inset-0 z-0">
+          <img
+            src="/images/hero2-poster.webp"
+            alt=""
+            aria-hidden="true"
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover"
+            style={{ objectPosition: 'center center' }}
+          />
           <video
+            ref={videoRef}
+            key={heroVideoSrc}
             autoPlay
             muted
             loop
             playsInline
-            className="w-full h-full object-cover"
-            style={{ objectPosition: 'center center' }}
+            preload="auto"
             poster="/images/hero2-poster.webp"
+            onCanPlay={() => setHeroVideoReady(true)}
+            onPlaying={() => setHeroVideoReady(true)}
+            className={`relative w-full h-full object-cover transition-opacity duration-500 ${
+              heroVideoReady ? 'opacity-100' : 'opacity-0'
+            }`}
+            style={{ objectPosition: 'center center' }}
           >
-            <source src="/hero2.mp4" type="video/mp4" />
+            <source src={heroVideoSrc} type="video/mp4" />
           </video>
           <div
             className="absolute inset-0"
@@ -166,23 +209,23 @@ export default function Home() {
         <motion.div
           className="relative z-10 text-center px-8 py-12 md:px-16 md:py-16 max-w-3xl mx-4"
           style={{ opacity: heroOpacity }}
-          initial={{ opacity: 0, y: 30, scale: 0.98 }}
+          initial={{ opacity: 0, y: 20, scale: 0.99 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 1.2, ease: [0.25, 0.1, 0.25, 1], delay: 0.2 }}
+          transition={{ duration: 0.75, ease: [0.25, 0.1, 0.25, 1], delay: 0.05 }}
         >
           <motion.span
             className="uppercase tracking-[0.2em] md:tracking-[0.35em] text-[9px] md:text-xs mb-6 block text-white/60 text-center w-full"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.6, duration: 1 }}
+            transition={{ delay: 0.2, duration: 0.65 }}
           >
             Основано в MMXXV
           </motion.span>
           <motion.h1
             className="text-4xl md:text-6xl lg:text-7xl text-white mb-4 font-serif leading-tight"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
+            transition={{ delay: 0.15, duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
           >
             Красота,{' '}
             <em className="italic font-light whitespace-nowrap">пережившая время</em>
@@ -191,14 +234,14 @@ export default function Home() {
             className="text-base md:text-lg text-white/80 mb-8 leading-[110%] text-center mx-auto max-w-sm md:max-w-md"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.8, duration: 1 }}
+            transition={{ delay: 0.3, duration: 0.65 }}
           >
             Европейский винтаж
           </motion.p>
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.0, duration: 0.8 }}
+            transition={{ delay: 0.4, duration: 0.6 }}
           >
             <Link href="/catalog">
               <Button
@@ -217,7 +260,7 @@ export default function Home() {
           className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.5, duration: 1 }}
+          transition={{ delay: 0.7, duration: 0.7 }}
         >
           <span className="text-white/40 text-[9px] uppercase tracking-[0.3em]">Scroll</span>
           <motion.div
@@ -260,6 +303,8 @@ export default function Home() {
           <img
             src={keyholePlatesImg}
             alt="Коллекция"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-black/20" />
@@ -563,6 +608,8 @@ export default function Home() {
                 <motion.img
                   src={vaseEyesImg}
                   alt="ALTAMO"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain"
                   whileHover={{ scale: 1.03 }}
                   transition={{ duration: 0.6 }}
@@ -626,6 +673,8 @@ export default function Home() {
             src={platesCollectionImg}
             alt=""
             aria-hidden
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover"
           />
         </FadeIn>
