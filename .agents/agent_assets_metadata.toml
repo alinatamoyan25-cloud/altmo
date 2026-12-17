@@ -574,3 +574,17 @@ mtime_ms = 1797508071639
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/2df6a44e-ae63-4fb4-b9ef-d1ddec984812/bdf04cfe-3ecb-415d-865a-d5f8c7b3f7a9"
 storage_version_token = "1797508084208386"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "6JGf_RLeP3tq3LI8Y_lTl"
+uri = "file://attached_assets/posuda_151573_cutout_preview.png"
+type = "image"
+title = "Образец фото с прозрачным фоном"
+description = "Вырезана синяя декоративная шкатулка-яйцо. Исходный JPG оставлен без изменений; в PNG прозрачность задана альфа-каналом."
+logical_id = "b3e14a0f-8196-4994-b88c-dc15473821b1"
+content_hash = "sha256:90a8abda6e02dd28bc61afb4ebd6c4b3d6a690d57b6e1fc7a09b0c31be7c7bc6"
+size = 3122263
+mtime_ms = 1797521410768
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/b3e14a0f-8196-4994-b88c-dc15473821b1/10380a91-412e-49f4-b5da-495b297da409"
+storage_version_token = "1797521488599307"
+content_type = "image/png"
