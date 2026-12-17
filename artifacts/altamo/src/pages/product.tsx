@@ -309,7 +309,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                     </h3>
                     <p><span className="font-medium text-foreground">Стоимость:</span> бесплатно.</p>
                     <p><span className="font-medium text-foreground">Сроки:</span> по предварительному звонку.</p>
-                    <p><span className="font-medium text-foreground">Адрес:</span> Москва, Садовническая ул., д. 51, стр. 1.</p>
+                    <p><span className="font-medium text-foreground">Адрес:</span> Москва, Садовническая ул., д. 57, стр. 1.</p>
                     <p className="text-xs leading-relaxed text-muted-foreground">
                       Только выдача предварительно оплаченных заказов. Шоурум не предусмотрен.
                     </p>

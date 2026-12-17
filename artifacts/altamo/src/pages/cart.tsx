@@ -244,7 +244,7 @@ export default function Cart() {
                         <span>
                           <span className="block font-medium">Самовывоз — бесплатно</span>
                           <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
-                            По предварительному звонку. Москва, Садовническая ул., д. 51, стр. 1. Только выдача оплаченных заказов, шоурум не предусмотрен.
+                            По предварительному звонку. Москва, Садовническая ул., д. 57, стр. 1. Только выдача оплаченных заказов, шоурум не предусмотрен.
                           </span>
                         </span>
                       </label>
