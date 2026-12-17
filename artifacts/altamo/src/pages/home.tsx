@@ -312,7 +312,7 @@ export default function Home() {
             </div>
           </FadeUp>
 
-          <div className="curator-gallery-rail flex snap-x snap-proximity flex-nowrap gap-4 overflow-x-auto overflow-y-hidden pb-4 sm:gap-5">
+          <div className="curator-gallery-rail flex snap-x snap-proximity flex-nowrap gap-6 overflow-x-auto overflow-y-hidden pb-4 sm:gap-7">
             {featuredProducts.map((product, i) => (
               <motion.div
                 key={product.id}

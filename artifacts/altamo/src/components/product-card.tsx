@@ -37,11 +37,15 @@ export function ProductCard({
   const series = getProductSeries(product);
   const cardName = getProductDisplayName(product);
   const [loadedImageIndexes, setLoadedImageIndexes] = React.useState(() => new Set([0]));
+  const formatCuratorBrand = (brand: string) =>
+    brand === brand.toUpperCase()
+      ? brand.replace(/\p{L}+/gu, word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      : brand;
   const cardMetadataParts = product.brand
     ? [product.brand, series]
     : [showCountryWhenBrandMissing ? getCountryNameInEnglish(product.country) : '', series];
   const cardMetadata = curatorGallery
-    ? product.brand || ''
+    ? (product.brand ? formatCuratorBrand(product.brand) : '')
     : cardMetadataParts.filter(Boolean).join(' · ');
 
   const formatPrice = (price: number) =>
@@ -61,7 +65,7 @@ export function ProductCard({
 
   return (
     <motion.div
-      className={`group flex flex-col ${curatorGallery ? 'gap-2.5' : 'gap-4'} ${featured ? 'col-span-full' : ''}`}
+      className={`group flex flex-col gap-4 ${featured ? 'col-span-full' : ''}`}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: inHorizontalScroller ? '-60px 0px' : '-60px' }}
@@ -191,9 +195,17 @@ export function ProductCard({
         )}
       </div>
 
-      <div className={`flex flex-col ${curatorGallery ? 'gap-0.5' : mobileEditorial ? 'gap-0.5 md:gap-1' : 'gap-1'} px-1`}>
-        {cardMetadata && (
-          <span className={`uppercase tracking-[0.08em] opacity-70 ${curatorGallery ? 'text-[9px] text-[#C8C0B3]' : 'text-[10px]'}`}>
+      <div
+        className={`flex flex-col ${
+          curatorGallery
+            ? 'items-center gap-1 text-center'
+            : mobileEditorial
+              ? 'gap-0.5 md:gap-1'
+              : 'gap-1'
+        } px-1`}
+      >
+        {!curatorGallery && cardMetadata && (
+          <span className="uppercase tracking-[0.08em] opacity-70 text-[10px]">
             {cardMetadata}
           </span>
         )}
@@ -212,6 +224,11 @@ export function ProductCard({
             </span>
           )}
         </Link>
+        {curatorGallery && cardMetadata && (
+          <span className="font-serif text-[12px] tracking-normal text-[#C8C0B3]/80">
+            {cardMetadata}
+          </span>
+        )}
         <span className={`text-sm font-medium mt-1 tracking-wide opacity-90 ${mobileEditorial ? 'hidden md:block' : ''}`}>
           {priceLabel}
         </span>

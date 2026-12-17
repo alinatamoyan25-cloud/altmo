@@ -315,16 +315,16 @@ export default function Cart() {
                   <div className="space-y-4">
                     <h3 className="font-serif text-2xl border-b border-border pb-4">Оплата</h3>
                     <p className="text-sm leading-relaxed text-foreground/80">
-                      100% предоплата онлайн через ЮKassa. Оплата курьеру и при самовывозе не предусмотрена.
+                      Оплата производится онлайн на условиях 100% предоплаты. Оплата курьеру и при самовывозе не предусмотрена.
                     </p>
                     {isTestReservationMode && (
                       <p className="border border-[#a58a57]/40 bg-[#a58a57]/10 p-4 text-xs leading-relaxed text-foreground">
-                        Тестовый режим: ЮKassa ещё не подключена. Подтверждение проверяет наличие и создаёт только резерв — деньги не списываются.
+                        Тестовый режим: Платёжная система ещё не подключена. Подтверждение проверяет наличие и создаёт только резерв — деньги не списываются.
                       </p>
                     )}
                     {!isTestReservationMode && (
                       <p className="border border-border bg-muted/40 p-4 text-xs leading-relaxed text-muted-foreground">
-                        Оформление станет доступно после подключения онлайн-оплаты ЮKassa.
+                        Оформление станет доступно после подключения онлайн-оплаты.
                       </p>
                     )}
                   </div>
