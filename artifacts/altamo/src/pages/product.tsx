@@ -110,12 +110,11 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
           <div className="flex flex-col pt-4 md:pt-8">
             <h1 className="font-serif text-3xl md:text-5xl mb-3 md:mb-4 leading-tight">{productTitle}</h1>
             {(product.brand || productSeries) && (
-              <span className="block uppercase tracking-[0.1em] text-[0.68rem] text-muted-foreground mb-5 md:mb-6">
+              <span className="block uppercase tracking-[0.1em] text-[0.68rem] text-muted-foreground mb-3 md:mb-4">
                 {[product.brand, productSeries].filter(Boolean).join(' · ')}
               </span>
             )}
-            <div className="h-px w-full bg-border/70" aria-hidden="true" />
-            <div className="mt-4 md:mt-5 mb-4 md:mb-8 text-right text-2xl font-medium">
+            <div className="mb-4 md:mb-8 text-left text-2xl font-medium">
               {isSoldOut ? 'Продан' : product.price === null ? 'Цена уточняется' : formatPrice(product.price)}
             </div>
 
