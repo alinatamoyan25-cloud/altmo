@@ -12,10 +12,10 @@ import heroImg from '@assets/IMG_7231_1786577335236.jpeg';
 import keyholePlatesImg from '@assets/66a1acd36dde2b9954603d1fabb9c401badd09f4_1783679793165.webp';
 import platesCollectionImg from '@assets/8c27f3e260a41a3a3362919afe04c61d1e3be61a_1783679793164.webp';
 
-// Vases
-import vaseBlueBlackImg from '@assets/60474dc4c92fe280abcfb7069a03e2c2fbf109fa_1783679793165.webp';
-import vaseCreamBlackImg from '@assets/b1e4948aa9a2850cf7cc86852a174a865882b8b8_1783679793165.webp';
-import teacupBlackImg from '@assets/4b981288a3538c2b778516b210d4117c70ff680f_1783679793164.webp';
+// Homepage product cutouts supplied by the user
+import vaseCutoutImg from '@assets/ALTAMO_vase_1797523287816.png';
+import eggCutoutImg from '@assets/ALTAMO_egg_1797523287816.png';
+import tureenCutoutImg from '@assets/ALTAMO_tureen_1797523287816.png';
 
 // Cutlery
 import forkImg from '@assets/7adead752b0c6e15c55e21a2b62200b527e06a60_1783679793164.webp';
@@ -429,56 +429,49 @@ export default function Home() {
 
       {/* ── VASES GALLERY ────────────────────────────────────────────────── */}
       <section className="bg-[#080808] py-0 border-t border-white/5">
-        <div className="grid grid-cols-1 md:grid-cols-3">
+        <div className="grid grid-cols-3 gap-2 md:gap-0">
           {[
             {
-              src: teacupBlackImg,
-              title: 'Фарфоровые Чашки',
-              sub: 'Коллекция «Дворцовые тайны»',
+              src: vaseCutoutImg,
+              id: 144,
+              label: 'Ваза Thomas Ivory Art Deco',
               delay: 0,
             },
             {
-              src: vaseBlueBlackImg,
-              title: 'Фаянс и Кобальт',
-              sub: 'Коллекция «Синяя птица»',
+              src: eggCutoutImg,
+              id: 147,
+              label: 'Шкатулка-яйцо Rudolf Kammer',
               delay: 0.12,
             },
             {
-              src: vaseCreamBlackImg,
-              title: 'Портретные Вазы',
-              sub: 'Коллекция «Взгляд сквозь время»',
+              src: tureenCutoutImg,
+              id: 73,
+              label: 'Супница Rosenthal Pompadour',
               delay: 0.24,
             },
-          ].map(({ src, title, sub, delay }) => (
+          ].map(({ src, id, label, delay }) => (
             <motion.div
-              key={title}
-              className="relative overflow-hidden aspect-[3/4] group cursor-pointer"
+              key={id}
+              className="relative"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 1.1, delay }}
             >
-              <motion.img
-                src={src}
-                alt={title}
-                className="absolute inset-0 w-full h-full object-cover"
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-8">
-                <motion.div
-                  initial={{ y: 10, opacity: 0 }}
-                  whileInView={{ y: 0, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, delay: delay + 0.3 }}
-                >
-                  <p className="text-white/40 text-[9px] uppercase tracking-[0.3em] mb-2">
-                    {sub}
-                  </p>
-                  <h3 className="font-serif text-2xl text-white">{title}</h3>
-                </motion.div>
-              </div>
+              <Link
+                href={`/product/${id}`}
+                aria-label={label}
+                data-testid={`home-featured-product-${id}`}
+                className="group relative block aspect-[4/5] overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
+              >
+                <motion.img
+                  src={src}
+                  alt=""
+                  className="absolute inset-0 h-full w-full object-contain p-1 md:p-4"
+                  whileHover={{ scale: 1.03 }}
+                  transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+                />
+              </Link>
             </motion.div>
           ))}
         </div>
