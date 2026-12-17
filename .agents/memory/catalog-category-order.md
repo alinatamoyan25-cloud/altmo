@@ -21,7 +21,7 @@ For the current product-series order, place the complete Seltmann Weiden Andrea 
 
 **How to apply:** When adjusting catalog order, move Andrea as a group before the first Rusticana item without changing the internal order of either series.
 
-In the general catalog, place these blocks first in this order: Rosenthal Maria white milk jug through the Edelstein coffee trio; Rosenthal Parzival teapot through the Pompadour deep dinner plate; Winterling Gold Rim; Hutschenreuther Blue Onion; Villeroy & Boch Burgenland Blue; the boudoir set through Jaeger & Co vase VZ-010. Preserve each block's current internal order and leave all other products in their current order.
+In the general catalog, place these blocks first in this order: Rosenthal Maria white milk jug through the Edelstein coffee trio; Rosenthal Parzival teapot through the Pompadour deep dinner plate; Winterling Gold Rim; Hutschenreuther Blue Onion; Villeroy & Boch Burgenland Blue; the boudoir set through Jaeger & Co vase VZ-010; Rosenthal Sanssouci PL-014 through cake stand DS-015. Preserve each block's current internal order and leave all other products in their current order.
 
 **Why:** The user specified this exact block order and asked not to change any other product data or ordering.
 
