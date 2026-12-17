@@ -104,22 +104,19 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 ))}
               </div>
             )}
+            {(product.brand || productSeries) && (
+              <span className="block text-[0.68rem] uppercase tracking-[0.1em] text-muted-foreground">
+                {[product.brand, productSeries].filter(Boolean).join(' · ')}
+              </span>
+            )}
           </div>
 
           {/* Details */}
           <div className="flex flex-col pt-4 md:pt-8">
-            <h1 className="font-serif text-3xl md:text-5xl mb-3 md:mb-4 leading-tight">{productTitle}</h1>
-            {(product.brand || productSeries) && (
-              <span className="block uppercase tracking-[0.1em] text-[0.68rem] text-muted-foreground mb-3 md:mb-4">
-                {[product.brand, productSeries].filter(Boolean).join(' · ')}
-              </span>
-            )}
-            <div className="mb-4 md:mb-8 text-left text-2xl font-medium">
-              {isSoldOut ? 'Продан' : product.price === null ? 'Цена уточняется' : formatPrice(product.price)}
-            </div>
+            <h1 className="font-serif text-3xl md:text-5xl mb-4 md:mb-5 leading-tight">{productTitle}</h1>
 
             {shortDescription && (
-              <p className="text-foreground/80 leading-relaxed font-light mb-10">
+              <p className="text-foreground/80 leading-relaxed font-light mb-7 md:mb-8">
                 {shortDescription}
               </p>
             )}
@@ -128,6 +125,9 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 Не удалось загрузить сохранённые тексты. Показаны исходные описания карточки.
               </p>
             )}
+            <div className="mb-3 md:mb-4 text-left text-2xl font-medium">
+              {isSoldOut ? 'Продан' : product.price === null ? 'Цена уточняется' : formatPrice(product.price)}
+            </div>
             <div className="mb-8 md:mb-12">
               {isSingleCopy && !isSoldOut && (
                 <p className="mb-2 text-[0.68rem] font-light leading-tight tracking-[0.08em] text-muted-foreground">
