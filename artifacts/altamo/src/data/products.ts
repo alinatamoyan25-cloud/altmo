@@ -10652,6 +10652,17 @@ const getInclusiveCatalogBlock = (startProductId: string, endProductId: string, 
   return publicProductCatalog.slice(startIndex, endIndex + 1);
 };
 
+const getMatchingCatalogBlock = (
+  label: string,
+  matches: (product: Product) => boolean,
+) => {
+  const block = publicProductCatalog.filter(matches);
+  if (block.length === 0) {
+    throw new Error(`Cannot find catalog block: ${label}`);
+  }
+  return block;
+};
+
 const requestedCatalogBlocks = [
   getInclusiveCatalogBlock('76', '97', 'Rosenthal Maria to Edelstein trio'),
   getInclusiveCatalogBlock('63', '71', 'Rosenthal Parzival to Pompadour deep plate'),
@@ -10660,6 +10671,30 @@ const requestedCatalogBlocks = [
   getInclusiveCatalogBlock('122', '143', 'Villeroy & Boch Burgenland Blue'),
   getInclusiveCatalogBlock('165', '177', 'Boudoir set to Jaeger & Co vase VZ-010'),
   getInclusiveCatalogBlock('183', '213', 'Rosenthal Sanssouci PL-014 to DS-015'),
+  getMatchingCatalogBlock(
+    'Villeroy & Boch Fasan green',
+    product => product.brand === 'VILLEROY & BOCH'
+      && getProductSeries(product) === 'Fasan'
+      && getProductColors(product).includes('Зелёный'),
+  ),
+  getMatchingCatalogBlock(
+    'Villeroy & Boch Rusticana',
+    product => product.brand === 'VILLEROY & BOCH'
+      && getProductSeries(product) === 'Rusticana',
+  ),
+  getMatchingCatalogBlock(
+    'Villeroy & Boch Valeria blue',
+    product => product.brand === 'VILLEROY & BOCH'
+      && getProductSeries(product) === 'Valeria'
+      && getProductColors(product).includes('Синий'),
+  ),
+  getInclusiveCatalogBlock('292', '296', 'Coffee pair 80 ml to Myott tea pair'),
+  getMatchingCatalogBlock(
+    'Villeroy & Boch Burgenland red',
+    product => product.brand === 'VILLEROY & BOCH'
+      && getProductSeries(product) === 'Burgenland'
+      && getProductColors(product).includes('Красный'),
+  ),
 ];
 const requestedCatalogProducts = requestedCatalogBlocks.flat();
 const requestedCatalogProductIds = new Set(requestedCatalogProducts.map(product => product.id));

@@ -15,13 +15,7 @@ When the user gives a sorting principle without an exact sequence, group categor
 
 **How to apply:** Use a deliberate purpose-based sequence rather than alphabetical or insertion order unless the user supplies a specific order.
 
-For the current product-series order, place the complete Seltmann Weiden Andrea block immediately before the Villeroy & Boch Rusticana block. Keep the upload order within each series.
-
-**Why:** The user changed the earlier placement and confirmed that Andrea should sit directly before Rusticana.
-
-**How to apply:** When adjusting catalog order, move Andrea as a group before the first Rusticana item without changing the internal order of either series.
-
-In the general catalog, place these blocks first in this order: Rosenthal Maria white milk jug through the Edelstein coffee trio; Rosenthal Parzival teapot through the Pompadour deep dinner plate; Winterling Gold Rim; Hutschenreuther Blue Onion; Villeroy & Boch Burgenland Blue; the boudoir set through Jaeger & Co vase VZ-010; Rosenthal Sanssouci PL-014 through cake stand DS-015. Preserve each block's current internal order and leave all other products in their current order.
+In the general catalog, place these blocks first in this order: Rosenthal Maria white milk jug through the Edelstein coffee trio; Rosenthal Parzival teapot through the Pompadour deep dinner plate; Winterling Gold Rim; Hutschenreuther Blue Onion; Villeroy & Boch Burgenland Blue; the boudoir set through Jaeger & Co vase VZ-010; Rosenthal Sanssouci PL-014 through cake stand DS-015; Villeroy & Boch Fasan green; Villeroy & Boch Rusticana; Villeroy & Boch Valeria blue; the coffee pair EP-004 through Myott The Hunter pair TP-021; Villeroy & Boch Burgenland red. Preserve each block's current internal order and leave all other products in their current order.
 
 **Why:** The user specified this exact block order and asked not to change any other product data or ordering.
 
