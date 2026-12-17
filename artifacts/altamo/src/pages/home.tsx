@@ -557,7 +557,7 @@ export default function Home() {
       )}
 
       {/* ── BRAND STORY ──────────────────────────────────────────────────── */}
-      <section className="bg-background py-12 md:py-28">
+      <section className="bg-[#0a0a0a] text-[#F2EDE2] py-12 md:py-28 border-t border-white/5">
         <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <SlideIn from="left">
             <div className="relative flex items-center justify-center">
@@ -576,18 +576,18 @@ export default function Home() {
 
           <div className="max-w-xl">
             <FadeUp>
-              <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground/60 mb-6 block">
+              <span className="text-[10px] uppercase tracking-[0.3em] text-white/35 mb-6 block">
                 О нас
               </span>
             </FadeUp>
             <FadeUp delay={0.1}>
-              <h2 className="font-serif text-4xl lg:text-5xl mb-8 leading-tight">
+              <h2 className="font-serif text-4xl lg:text-5xl text-white mb-8 leading-tight">
                 Возрождение традиций{' '}
                 <span className="italic font-light">сервировки</span>
               </h2>
             </FadeUp>
             <FadeUp delay={0.2}>
-              <p className="text-lg text-foreground/70 mb-6 font-light leading-relaxed">
+              <p className="text-lg text-white/70 mb-6 font-light leading-relaxed">
                 ALTAMO — это пространство, где прошлое встречается с настоящим. Мы верим,
                 что старинные предметы не должны пылиться за стеклом витрин; они созданы
                 для того, чтобы жить, украшать современные интерьеры и становиться частью
@@ -595,7 +595,7 @@ export default function Home() {
               </p>
             </FadeUp>
             <FadeUp delay={0.3}>
-              <p className="text-base text-foreground/50 mb-10 font-light leading-relaxed">
+              <p className="text-base text-white/45 mb-10 font-light leading-relaxed">
                 Наша миссия — находить уникальные артефакты ушедших эпох и возвращать им
                 законное место на вашем столе.
               </p>
@@ -605,13 +605,13 @@ export default function Home() {
                 <Link href="/about">
                   <Button
                     variant="outline"
-                    className="rounded-none uppercase tracking-[0.2em] text-[10px] h-12 px-8"
+                    className="rounded-none border-white/25 bg-transparent text-white/80 hover:bg-white/10 hover:text-white uppercase tracking-[0.2em] text-[10px] h-12 px-8"
                   >
                     История бренда
                   </Button>
                 </Link>
                 <Link href="/catalog">
-                  <Button className="rounded-none bg-primary text-primary-foreground uppercase tracking-[0.2em] text-[10px] h-12 px-8">
+                  <Button className="rounded-none bg-[#F3ECE0] text-[#504532] hover:bg-[#E9E0D2] uppercase tracking-[0.2em] text-[10px] h-12 px-8">
                     В каталог
                   </Button>
                 </Link>
