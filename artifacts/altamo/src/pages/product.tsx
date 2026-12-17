@@ -76,7 +76,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
   return (
     <Layout>
       <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-12 lg:gap-24">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12 lg:gap-24">
           {/* Image Gallery */}
           <div className="space-y-4">
             <div className="aspect-[3/4] w-full relative overflow-hidden bg-muted">
@@ -91,12 +91,12 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
               )}
             </div>
             {thumbImages.length > 1 && (
-              <div className="grid grid-cols-3 justify-items-center gap-4">
+              <div className="grid grid-cols-3 gap-4">
                 {thumbImages.map((src, i) => (
                   <button
                     key={i}
                     onClick={() => setActiveImg(i)}
-                    className={`aspect-[4/5] w-[70%] overflow-hidden border-2 transition-colors ${activeImg === i ? 'border-primary' : 'border-transparent'} bg-muted`}
+                    className={`aspect-[4/5] overflow-hidden border-2 transition-colors ${activeImg === i ? 'border-primary' : 'border-transparent'} bg-muted`}
                     aria-label={`Фото ${i + 1}`}
                   >
                     <img src={src} alt="" className="w-full h-full object-cover" />
@@ -104,17 +104,20 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 ))}
               </div>
             )}
+            <div className="flex justify-end">
+              <PhotoRequestDialog product={product} productTitle={productTitle} />
+            </div>
           </div>
 
           {/* Details */}
           <div className="flex flex-col pt-4 md:pt-8">
-            <div className="mb-7 md:mb-8">
+            <div className="mb-9 md:mb-10">
               {(product.brand || productSeries) && (
-                <span className="mb-3 block text-[0.68rem] uppercase tracking-[0.1em] text-muted-foreground md:mb-4">
+                <span className="mb-4 block text-[0.68rem] uppercase tracking-[0.1em] text-muted-foreground md:mb-5">
                   {[product.brand, productSeries].filter(Boolean).join(' · ')}
                 </span>
               )}
-              <h1 className="mb-4 font-serif text-3xl leading-tight md:mb-5 md:text-5xl">{productTitle}</h1>
+              <h1 className="mb-5 font-serif text-3xl leading-tight md:mb-6 md:text-5xl">{productTitle}</h1>
               {shortDescription && (
                 <p className="font-light leading-[1.55] text-foreground/80">
                   {shortDescription}
@@ -126,17 +129,10 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 Не удалось загрузить сохранённые тексты. Показаны исходные описания карточки.
               </p>
             )}
-            <div className="mb-3 flex items-baseline justify-between gap-4 md:mb-4">
-              <div className="text-left text-3xl font-semibold md:text-4xl">
-                {isSoldOut ? 'Продан' : product.price === null ? 'Цена уточняется' : formatPrice(product.price)}
-              </div>
-              {isSingleCopy && !isSoldOut && (
-                <p className="text-right text-xs font-light leading-tight tracking-[0.05em] text-muted-foreground">
-                  В единственном экземпляре
-                </p>
-              )}
+            <div className="mb-5 text-left text-3xl font-semibold md:mb-6 md:text-4xl">
+              {isSoldOut ? 'Продан' : product.price === null ? 'Цена уточняется' : formatPrice(product.price)}
             </div>
-            <div className="mb-8 md:mb-12">
+            <div className="mb-10 md:mb-14">
               <div className="flex gap-4">
                 <Button 
                   className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 rounded-none uppercase tracking-widest text-xs h-14"
@@ -155,7 +151,11 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                   inactiveIconClassName="text-foreground"
                 />
               </div>
-              <PhotoRequestDialog product={product} productTitle={productTitle} />
+              {isSingleCopy && !isSoldOut && (
+                <p className="mt-3 text-center text-xs font-light leading-tight tracking-[0.05em] text-muted-foreground">
+                  В единственном экземпляре
+                </p>
+              )}
             </div>
             {itemDescription && (
               <section className="mb-10" aria-labelledby="product-item-description-title">

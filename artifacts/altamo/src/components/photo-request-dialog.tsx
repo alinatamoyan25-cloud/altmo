@@ -92,7 +92,7 @@ export function PhotoRequestDialog({ product, productTitle }: PhotoRequestDialog
         <button
           type="button"
           data-testid={`link-request-photos-${product.id}`}
-          className="mt-4 w-fit text-sm text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
+          className="w-fit text-sm text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
         >
           Запросить дополнительные фото
         </button>
