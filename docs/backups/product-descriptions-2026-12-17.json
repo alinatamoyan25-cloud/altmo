@@ -1,0 +1,4748 @@
+{
+  "formatVersion": 1,
+  "backupDate": "2026-12-17",
+  "createdAt": "2026-12-17T14:30:33.561Z",
+  "sources": [
+    "artifacts/altamo/src/data/products.ts",
+    "artifacts/altamo/src/data/collections.ts",
+    "artifacts/altamo/src/data/product-copy.ts",
+    "GET /api/product-copy"
+  ],
+  "catalogProductCount": 433,
+  "catalogProducts": [
+    {
+      "id": "10",
+      "name": "Чайная пара · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Винтажная коллекция",
+      "article": "TP-004",
+      "descriptions": {
+        "description": "Фарфоровая чайная пара с цветочным орнаментом и скрытым сюжетом на дне чашки."
+      }
+    },
+    {
+      "id": "11",
+      "name": "Чайник · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Винтажная коллекция",
+      "article": "TK-002",
+      "descriptions": {
+        "description": "Центральный акцент чайной сервировки — с щедрым объёмом для заваривания и подачи любимого сорта чая."
+      }
+    },
+    {
+      "id": "12",
+      "name": "Рулетница · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "DS-005",
+      "descriptions": {
+        "description": "Изящное блюдо вытянутой формы, на котором особенно красиво смотрятся рулеты, миниатюрные десерты и лёгкие закуски."
+      }
+    },
+    {
+      "id": "13",
+      "name": "Сахарница · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "SG-004",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "14",
+      "name": "Десертная тарелка",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "PL-004",
+      "descriptions": {
+        "description": "Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая"
+      }
+    },
+    {
+      "id": "15",
+      "name": "Молочник · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "MJ-002",
+      "descriptions": {
+        "description": "Вместительный молочник для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу."
+      }
+    },
+    {
+      "id": "16",
+      "name": "Блюдо для масла и сыра · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "DS-006",
+      "descriptions": {
+        "description": "Небольшое блюдо с фигурными краями для сливочного масла к свежему хлебу, любимых сыров и лёгких закусок."
+      }
+    },
+    {
+      "id": "17",
+      "name": "Блюдо с ушками",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "DS-007",
+      "descriptions": {
+        "description": "Сервировочное блюдо с фигурным краем и двумя изящными ручками для подачи закусок, десертов и выпечки."
+      }
+    },
+    {
+      "id": "18",
+      "name": "Пашотница · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "EG-002",
+      "descriptions": {
+        "description": "Для неспешных завтраков с яйцом всмятку и хрустящими тостами со сливочным маслом."
+      }
+    },
+    {
+      "id": "19",
+      "name": "Кофейная пара · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "TP-005",
+      "descriptions": {
+        "description": "Для первого кофе ещё в тишине дома или послеобеденной паузы с любимым десертом."
+      }
+    },
+    {
+      "id": "20",
+      "name": "Этажерка · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "FR-002",
+      "descriptions": {
+        "description": "Один из редчайших предметов коллекции Fasan. Трёхъярусная этажерка для подачи десертов и миниатюрных закусок в традициях английского чаепития."
+      }
+    },
+    {
+      "id": "21",
+      "name": "Чайник · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "TK-003",
+      "descriptions": {
+        "description": "Для тех случаев, когда гости уже собираются уходить, но чай заваривают снова."
+      }
+    },
+    {
+      "id": "22",
+      "name": "Бульонная пара · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "BP-002",
+      "descriptions": {
+        "description": "Чаша с блюдцем для горячего бульона и ломтика свежего хлеба."
+      }
+    },
+    {
+      "id": "23",
+      "name": "Подсвечник · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "CH-003",
+      "descriptions": {
+        "description": "Фарфоровый подсвечник, одинаково уместный на накрытом к ужину столе и на комоде среди любимых вещей."
+      }
+    },
+    {
+      "id": "25",
+      "name": "Солонки · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "SP-002",
+      "descriptions": {
+        "description": "Редкая пара для соли и перца, которую хочется оставлять на столе даже после обеда."
+      }
+    },
+    {
+      "id": "24",
+      "name": "Обеденная тарелка",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "PL-057",
+      "descriptions": {
+        "description": "Для щедрой порции горячего с гарниром, приготовленного по рецепту, который хочется сохранить в семье."
+      }
+    },
+    {
+      "id": "27",
+      "name": "Салатник · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "SB-004",
+      "descriptions": {
+        "description": "Самый миниатюрный салатник коллекции — от свежих овощей к обеду до маринованных артишоков к вечернему аперитиву."
+      }
+    },
+    {
+      "id": "26",
+      "name": "Сахарница · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "SG-006",
+      "descriptions": {
+        "description": "Самая маленькая сахарница коллекции — для нескольких кусочков тростникового сахара к утреннему кофе."
+      }
+    },
+    {
+      "id": "28",
+      "name": "Маслёнка · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "MS-001",
+      "descriptions": {
+        "description": "Редкий предмет коллекции Fasan, в котором сливочное масло подают к ещё тёплому хлебу."
+      }
+    },
+    {
+      "id": "29",
+      "name": "Пиала · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "BV-003",
+      "descriptions": {
+        "description": "В такой пиале хочется подавать даже самые простые десерты — например, садовые ягоды со сливками."
+      }
+    },
+    {
+      "id": "30",
+      "name": "Пиала · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "BV-002",
+      "descriptions": {
+        "description": "В такой пиале хочется подавать даже самые простые десерты — например, садовые ягоды со сливками."
+      }
+    },
+    {
+      "id": "31",
+      "name": "Чайник · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "TK-004",
+      "descriptions": {
+        "description": "Вместительный чайник округлой формы, в котором можно заварить любимый чай на весь вечер."
+      }
+    },
+    {
+      "id": "32",
+      "name": "Пашотница · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "EG-003",
+      "descriptions": {
+        "description": "Для неспешных завтраков с яйцом всмятку и хрустящими тостами со сливочным маслом."
+      }
+    },
+    {
+      "id": "33",
+      "name": "Сервировочное блюдо",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "DS-010",
+      "descriptions": {
+        "description": "Классическая овальная форма для блюд, которые принято ставить в центр стола."
+      }
+    },
+    {
+      "id": "35",
+      "name": "Молочник · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "MJ-003",
+      "descriptions": {
+        "description": "Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу."
+      }
+    },
+    {
+      "id": "34",
+      "name": "Молочник · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "MJ-004",
+      "descriptions": {
+        "description": "Миниатюрный молочник для тех, кто любит сам определять пропорции молока и кофе, не доверяя их даже бариста."
+      }
+    },
+    {
+      "id": "36",
+      "name": "Салатник · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "SB-005",
+      "descriptions": {
+        "description": "Салатник среднего размера с мягкими изгибами квадратной формы для салатов по собственным рецептам и домашних гарниров."
+      }
+    },
+    {
+      "id": "37",
+      "name": "Солонка · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "SP-003",
+      "descriptions": {
+        "description": "Щепотка морской соли к спелым томатам — иногда для прекрасного обеда нужно совсем немного."
+      }
+    },
+    {
+      "id": "38",
+      "name": "Сервировочное блюдо",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "DS-009",
+      "descriptions": {
+        "description": "Большое овальное блюдо, на котором можно подать к столу запечённую рыбу целиком."
+      }
+    },
+    {
+      "id": "43",
+      "name": "Кофейник · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "TK-027",
+      "descriptions": {
+        "description": "Небольшой кофейник для утреннего кофе, за которым успеваешь прочитать несколько страниц вчера начатой книги."
+      }
+    },
+    {
+      "id": "40",
+      "name": "Сахарница · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "SG-007",
+      "descriptions": {
+        "description": "Исключительно редкий предмет коллекции. Миниатюрная форма с выемкой для ложечки позволяет использовать её и как конфитюрницу."
+      }
+    },
+    {
+      "id": "41",
+      "name": "Обеденная тарелка",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "DS-011",
+      "descriptions": {
+        "description": "Благодаря своему размеру может служить как обеденной тарелкой, так и небольшим сервировочным блюдом."
+      }
+    },
+    {
+      "id": "39",
+      "name": "Соусник · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "SA-003",
+      "descriptions": {
+        "description": "Подавать соусы отдельно — ресторанная традиция, которую приятно перенести на собственный обеденный стол."
+      }
+    },
+    {
+      "id": "42",
+      "name": "Салатник · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "SB-006",
+      "descriptions": {
+        "description": "Большой квадратный салатник для семейных застолий, к которым начинают готовиться с самого утра."
+      }
+    },
+    {
+      "id": "44",
+      "name": "Блюдо для масла · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "DS-008",
+      "descriptions": {
+        "description": "Небольшое блюдо с фигурными краями для сливочного масла к свежему хлебу, любимых сыров и лёгких закусок."
+      }
+    },
+    {
+      "id": "392",
+      "name": "Сахарница · Fasan",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Fasan",
+      "article": "SG-005",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "45",
+      "name": "Чайное трио",
+      "brand": "Hutschenreuther",
+      "series": "Racine",
+      "collection": "",
+      "article": "TT-013",
+      "descriptions": {
+        "description": "Фарфоровое чайное трио Hutschenreuther."
+      }
+    },
+    {
+      "id": "48",
+      "name": "Чайный набор",
+      "brand": "Hutschenreuther",
+      "series": "Racine",
+      "collection": "",
+      "article": "TS-006",
+      "descriptions": {
+        "description": "Фарфоровый чайный набор Hutschenreuther."
+      }
+    },
+    {
+      "id": "47",
+      "name": "Десертная тарелка",
+      "brand": "Hutschenreuther",
+      "series": "Racine",
+      "collection": "",
+      "article": "PL-006",
+      "descriptions": {
+        "description": "Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая"
+      }
+    },
+    {
+      "id": "46",
+      "name": "Кофейная пара",
+      "brand": "Hutschenreuther",
+      "series": "Racine",
+      "collection": "",
+      "article": "TP-006",
+      "descriptions": {
+        "description": "Для первого кофе ещё в тишине дома или послеобеденной паузы с любимым десертом."
+      }
+    },
+    {
+      "id": "50",
+      "name": "Молочник",
+      "brand": "Hutschenreuther",
+      "series": "Racine",
+      "collection": "",
+      "article": "MJ-005",
+      "descriptions": {
+        "description": "Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу."
+      }
+    },
+    {
+      "id": "49",
+      "name": "Сахарница",
+      "brand": "Hutschenreuther",
+      "series": "Racine",
+      "collection": "",
+      "article": "SG-008",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "51",
+      "name": "Сервировочное блюдо",
+      "brand": "Hutschenreuther",
+      "series": "Racine",
+      "collection": "",
+      "article": "DS-012",
+      "descriptions": {
+        "description": "Фарфоровое блюдо Hutschenreuther."
+      }
+    },
+    {
+      "id": "52",
+      "name": "Чайник",
+      "brand": "Hutschenreuther",
+      "series": "Racine",
+      "collection": "",
+      "article": "TK-030",
+      "descriptions": {
+        "description": "Фарфоровый чайник Hutschenreuther."
+      }
+    },
+    {
+      "id": "53",
+      "name": "Кофейная пара · Romance",
+      "brand": "Rosenthal",
+      "collection": "Romance",
+      "article": "TP-008",
+      "descriptions": {
+        "description": "Для первого кофе ещё в тишине дома или послеобеденной паузы с любимым десертом."
+      }
+    },
+    {
+      "id": "54",
+      "name": "Чайник · Romance",
+      "brand": "Rosenthal",
+      "collection": "Romance",
+      "article": "TK-005",
+      "descriptions": {
+        "description": "Фарфоровый чайник Rosenthal из серии Romance."
+      }
+    },
+    {
+      "id": "55",
+      "name": "Розетка · Romance",
+      "brand": "Rosenthal",
+      "collection": "Romance",
+      "article": "ROZ-001",
+      "descriptions": {
+        "description": "Фарфоровая розетка Rosenthal из серии Romance."
+      }
+    },
+    {
+      "id": "56",
+      "name": "Сахарница · Romance",
+      "brand": "Rosenthal",
+      "collection": "Romance",
+      "article": "SG-009",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "57",
+      "name": "Тортница · Romance",
+      "brand": "Rosenthal",
+      "collection": "Romance",
+      "article": "TRT-001",
+      "descriptions": {
+        "description": "Фарфоровая тортница Rosenthal из серии Romance."
+      }
+    },
+    {
+      "id": "58",
+      "name": "Трио · Romance",
+      "brand": "Rosenthal",
+      "collection": "Romance",
+      "article": "TT-014",
+      "descriptions": {
+        "description": "Фарфоровое трио Rosenthal из серии Romance."
+      }
+    },
+    {
+      "id": "59",
+      "name": "Блюдо · Romance",
+      "brand": "Rosenthal",
+      "collection": "Romance",
+      "article": "DS-013",
+      "descriptions": {
+        "description": "Фарфоровое блюдо Rosenthal из серии Romance."
+      }
+    },
+    {
+      "id": "60",
+      "name": "Молочник · Romance",
+      "brand": "Rosenthal",
+      "collection": "Romance",
+      "article": "MJ-006",
+      "descriptions": {
+        "description": "Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу."
+      }
+    },
+    {
+      "id": "61",
+      "name": "Чайник · Romance",
+      "brand": "Rosenthal",
+      "collection": "Romance",
+      "article": "TK-006",
+      "descriptions": {
+        "description": "Фарфоровый чайник Rosenthal из серии Romance."
+      }
+    },
+    {
+      "id": "62",
+      "name": "Тарелка · Romance",
+      "brand": "Rosenthal",
+      "collection": "Romance",
+      "article": "PL-007",
+      "descriptions": {
+        "description": "Фарфоровая тарелка Rosenthal из серии Romance."
+      }
+    },
+    {
+      "id": "63",
+      "name": "Чайник · Parzival",
+      "brand": "Rosenthal",
+      "collection": "Parzival",
+      "article": "TK-011",
+      "descriptions": {
+        "description": "Фарфоровый чайник Rosenthal из серии Parzival."
+      }
+    },
+    {
+      "id": "64",
+      "name": "Сахарница · Parzival",
+      "brand": "Rosenthal",
+      "collection": "Parzival",
+      "article": "SG-013",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "65",
+      "name": "Чайное трио · Parzival",
+      "brand": "Rosenthal",
+      "collection": "Parzival",
+      "article": "TT-002",
+      "descriptions": {
+        "description": "Фарфоровое чайное трио Rosenthal из серии Parzival."
+      }
+    },
+    {
+      "id": "66",
+      "name": "Закусочная тарелка",
+      "brand": "Rosenthal",
+      "collection": "Parzival",
+      "article": "PL-063",
+      "descriptions": {
+        "description": "Фарфоровая тарелка Rosenthal из серии Parzival."
+      }
+    },
+    {
+      "id": "67",
+      "name": "Молочник · Parzival",
+      "brand": "Rosenthal",
+      "collection": "Parzival",
+      "article": "MJ-011",
+      "descriptions": {
+        "description": "Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу."
+      }
+    },
+    {
+      "id": "68",
+      "name": "Супница · Pompadour",
+      "brand": "Rosenthal",
+      "collection": "Pompadour",
+      "article": "TU-005",
+      "descriptions": {
+        "description": "Фарфоровая супница Rosenthal из серии Pompadour."
+      }
+    },
+    {
+      "id": "69",
+      "name": "Соусник · Pompadour",
+      "brand": "Rosenthal",
+      "collection": "Pompadour",
+      "article": "SA-006",
+      "descriptions": {
+        "description": "Фарфоровый соусник Rosenthal из серии Pompadour."
+      }
+    },
+    {
+      "id": "70",
+      "name": "Сервировочное блюдо",
+      "brand": "Rosenthal",
+      "collection": "Pompadour",
+      "article": "DS-018",
+      "descriptions": {
+        "description": "Фарфоровое блюдо Rosenthal из серии Pompadour."
+      }
+    },
+    {
+      "id": "75",
+      "name": "Чайник",
+      "brand": "Thomas",
+      "series": "Ivory",
+      "collection": "",
+      "article": "TK-012",
+      "descriptions": {
+        "description": "Фарфоровый чайник Thomas Ivory."
+      }
+    },
+    {
+      "id": "72",
+      "name": "Обеденная тарелка",
+      "brand": "Rosenthal",
+      "collection": "Pompadour",
+      "article": "PL-018",
+      "descriptions": {
+        "description": "Для щедрой порции горячего с гарниром, приготовленного по рецепту, который хочется сохранить в семье."
+      }
+    },
+    {
+      "id": "73",
+      "name": "Супница · Pompadour",
+      "brand": "Rosenthal",
+      "collection": "Pompadour",
+      "article": "TU-004",
+      "descriptions": {
+        "description": "Фарфоровая супница Rosenthal из серии Pompadour."
+      }
+    },
+    {
+      "id": "74",
+      "name": "Чайное трио",
+      "brand": "Thomas",
+      "series": "Ivory",
+      "collection": "",
+      "article": "TT-001",
+      "descriptions": {
+        "description": "Фарфоровое чайное трио Thomas Ivory."
+      }
+    },
+    {
+      "id": "71",
+      "name": "Глубокая обеденная тарелка",
+      "brand": "Rosenthal",
+      "collection": "Pompadour",
+      "article": "PL-017",
+      "descriptions": {
+        "description": "Для щедрой порции горячего с гарниром, приготовленного по рецепту, который хочется сохранить в семье."
+      }
+    },
+    {
+      "id": "76",
+      "name": "Молочник · Maria",
+      "brand": "Rosenthal",
+      "collection": "Maria",
+      "article": "MJ-026",
+      "descriptions": {
+        "description": "Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу."
+      }
+    },
+    {
+      "id": "77",
+      "name": "Пашотница · Maria",
+      "brand": "Rosenthal",
+      "collection": "Maria",
+      "article": "CH-010",
+      "descriptions": {
+        "description": "Для неспешных завтраков с яйцом всмятку и хрустящими тостами со сливочным маслом."
+      }
+    },
+    {
+      "id": "78",
+      "name": "Рулетница · Maria",
+      "brand": "Rosenthal",
+      "collection": "Maria",
+      "article": "DS-045",
+      "descriptions": {
+        "description": "Фарфоровая рулетница Rosenthal из серии Maria."
+      }
+    },
+    {
+      "id": "88",
+      "name": "Пиала · Maria",
+      "brand": "Rosenthal",
+      "collection": "Maria",
+      "article": "BV-011",
+      "descriptions": {
+        "description": "В такой пиале хочется подавать даже самые простые десерты — например, садовые ягоды со сливками."
+      }
+    },
+    {
+      "id": "80",
+      "name": "Тортница · Maria",
+      "brand": "Rosenthal",
+      "collection": "Maria",
+      "article": "TRT-006",
+      "descriptions": {
+        "description": "Фарфоровая тортница Rosenthal из серии Maria."
+      }
+    },
+    {
+      "id": "79",
+      "name": "Чайник · Maria",
+      "brand": "Rosenthal",
+      "collection": "Maria",
+      "article": "TK-028",
+      "descriptions": {
+        "description": "Фарфоровый чайник Rosenthal из серии Maria."
+      }
+    },
+    {
+      "id": "82",
+      "name": "Сахарница · Maria",
+      "brand": "Rosenthal",
+      "collection": "Maria",
+      "article": "SG-025",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "93",
+      "name": "Глубокое сервировочное блюдо",
+      "brand": "Rosenthal",
+      "collection": "Maria",
+      "article": "DS-042",
+      "descriptions": {
+        "description": "Глубокое фарфоровое блюдо Rosenthal из серии Maria."
+      }
+    },
+    {
+      "id": "84",
+      "name": "Закусочная тарелка",
+      "brand": "Rosenthal",
+      "collection": "Maria",
+      "article": "PL-059",
+      "descriptions": {
+        "description": "Фарфоровая тарелка Rosenthal из серии Maria."
+      }
+    },
+    {
+      "id": "90",
+      "name": "Шкатулка · Maria",
+      "brand": "Rosenthal",
+      "collection": "Maria",
+      "article": "BX-004",
+      "descriptions": {
+        "description": "Фарфоровая шкатулка Rosenthal из серии Maria. Фарфоровая ёмкость с крышкой для сахарозаменителя или хранения украшений."
+      }
+    },
+    {
+      "id": "86",
+      "name": "Салатник · Maria",
+      "brand": "Rosenthal",
+      "collection": "Maria",
+      "article": "SB-025",
+      "descriptions": {
+        "description": "Большой квадратный салатник для семейных застолий, к которым начинают готовиться с самого утра."
+      }
+    },
+    {
+      "id": "87",
+      "name": "Пиала · Maria",
+      "brand": "Rosenthal",
+      "collection": "Maria",
+      "article": "BV-012",
+      "descriptions": {
+        "description": "В такой пиале хочется подавать даже самые простые десерты — например, садовые ягоды со сливками."
+      }
+    },
+    {
+      "id": "81",
+      "name": "Чайная пара · Maria",
+      "brand": "Rosenthal",
+      "collection": "Maria",
+      "article": "TP-030",
+      "descriptions": {
+        "description": "Фарфоровая чайная пара Rosenthal из серии Maria."
+      }
+    },
+    {
+      "id": "89",
+      "name": "Солонки · Maria",
+      "brand": "Rosenthal",
+      "collection": "Maria",
+      "article": "SP-006",
+      "descriptions": {
+        "description": "Редкая пара для соли и перца, которую хочется оставлять на столе даже после обеда."
+      }
+    },
+    {
+      "id": "85",
+      "name": "Сервировочное блюдо",
+      "brand": "Rosenthal",
+      "collection": "Maria",
+      "article": "DS-043",
+      "descriptions": {
+        "description": "Фарфоровое блюдо Rosenthal из серии Maria."
+      }
+    },
+    {
+      "id": "92",
+      "name": "Глубокое сервировочное блюдо",
+      "brand": "Rosenthal",
+      "collection": "Maria",
+      "article": "DS-044",
+      "descriptions": {
+        "description": "Глубокое фарфоровое блюдо Rosenthal из серии Maria."
+      }
+    },
+    {
+      "id": "91",
+      "name": "Розетка · Maria",
+      "brand": "Rosenthal",
+      "collection": "Maria",
+      "article": "ROZ-007",
+      "descriptions": {
+        "description": "Фарфоровая розетка Rosenthal из серии Maria."
+      }
+    },
+    {
+      "id": "83",
+      "name": "Масленка · Maria",
+      "brand": "Rosenthal",
+      "collection": "Maria",
+      "article": "MS-003",
+      "descriptions": {
+        "description": "Фарфоровая масленка Rosenthal из серии Maria."
+      }
+    },
+    {
+      "id": "94",
+      "name": "Набор для крепких напитков · Artemis",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Artemis",
+      "article": "SH-003",
+      "descriptions": {
+        "description": "Набор для крепких напитков Villeroy & Boch из серии Artemis, 7 предметов."
+      }
+    },
+    {
+      "id": "95",
+      "name": "Чайное трио · Göta",
+      "brand": "Karlskrona",
+      "collection": "Göta",
+      "article": "TT-009",
+      "descriptions": {
+        "description": "Чайное трио Karlskrona из серии Göta."
+      }
+    },
+    {
+      "id": "96",
+      "name": "Тарелка · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "PL-060",
+      "descriptions": {
+        "description": "Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая"
+      }
+    },
+    {
+      "id": "97",
+      "name": "Кофейное трио · Maria Theresia",
+      "brand": "Edelstein",
+      "collection": "Maria Theresia",
+      "article": "ET-001",
+      "descriptions": {
+        "description": "Кофейное трио Edelstein из серии Maria Theresia."
+      }
+    },
+    {
+      "id": "98",
+      "name": "Блюдо с ушками · Gold Rim",
+      "brand": "Winterling",
+      "collection": "Gold Rim",
+      "article": "DS-020",
+      "descriptions": {
+        "description": "Фарфоровое блюдо с ушками Winterling из серии Gold Rim."
+      }
+    },
+    {
+      "id": "99",
+      "name": "Соусник · Gold Rim",
+      "brand": "Winterling",
+      "collection": "Gold Rim",
+      "article": "SA-007",
+      "descriptions": {
+        "description": "Фарфоровый соусник Winterling из серии Gold Rim."
+      }
+    },
+    {
+      "id": "100",
+      "name": "Сервировочное блюдо",
+      "brand": "Winterling",
+      "collection": "Gold Rim",
+      "article": "DS-019",
+      "descriptions": {
+        "description": "Фарфоровое блюдо Winterling из серии Gold Rim."
+      }
+    },
+    {
+      "id": "101",
+      "name": "Обеденная тарелка",
+      "brand": "Winterling",
+      "collection": "Gold Rim",
+      "article": "PL-020",
+      "descriptions": {
+        "description": "Для щедрой порции горячего с гарниром, приготовленного по рецепту, который хочется сохранить в семье."
+      }
+    },
+    {
+      "id": "102",
+      "name": "Чайник · Gold Rim",
+      "brand": "Winterling",
+      "collection": "Gold Rim",
+      "article": "TK-013",
+      "descriptions": {
+        "description": "Фарфоровый чайник Winterling из серии Gold Rim."
+      }
+    },
+    {
+      "id": "103",
+      "name": "Салатник · Gold Rim",
+      "brand": "Winterling",
+      "collection": "Gold Rim",
+      "article": "SB-008",
+      "descriptions": {
+        "description": "Фарфоровый салатник Winterling из серии Gold Rim."
+      }
+    },
+    {
+      "id": "104",
+      "name": "Глубокая обеденная тарелка",
+      "brand": "Winterling",
+      "collection": "Gold Rim",
+      "article": "PL-019",
+      "descriptions": {
+        "description": "Для щедрой порции горячего с гарниром, приготовленного по рецепту, который хочется сохранить в семье."
+      }
+    },
+    {
+      "id": "105",
+      "name": "Чайное трио · Blue Onion",
+      "brand": "Hutschenreuther",
+      "collection": "Blue Onion",
+      "article": "TT-015",
+      "descriptions": {
+        "description": "Фарфоровое чайное трио Hutschenreuther из серии Blue Onion."
+      }
+    },
+    {
+      "id": "106",
+      "name": "Кашпо · Blue Onion",
+      "brand": "Hutschenreuther",
+      "collection": "Blue Onion",
+      "article": "CAC-001",
+      "descriptions": {
+        "description": "Фарфоровое кашпо Hutschenreuther из серии Blue Onion."
+      }
+    },
+    {
+      "id": "107",
+      "name": "Салатник · Blue Onion",
+      "brand": "Hutschenreuther",
+      "collection": "Blue Onion",
+      "article": "SB-018",
+      "descriptions": {
+        "description": "Фарфоровый салатник Hutschenreuther из серии Blue Onion."
+      }
+    },
+    {
+      "id": "108",
+      "name": "Емкость для сахара и конфитюра",
+      "brand": "Hutschenreuther",
+      "collection": "Blue Onion",
+      "article": "SG-016",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "109",
+      "name": "Сахарница · Blue Onion",
+      "brand": "Hutschenreuther",
+      "collection": "Blue Onion",
+      "article": "JAR-001",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "110",
+      "name": "Рулетница · Blue Onion",
+      "brand": "Hutschenreuther",
+      "collection": "Blue Onion",
+      "article": "DS-028",
+      "descriptions": {
+        "description": "Фарфоровая рулетница Hutschenreuther из серии Blue Onion."
+      }
+    },
+    {
+      "id": "111",
+      "name": "Чайник · Blue Onion",
+      "brand": "Hutschenreuther",
+      "collection": "Blue Onion",
+      "article": "TK-017",
+      "descriptions": {
+        "description": "Фарфоровый чайник Hutschenreuther из серии Blue Onion."
+      }
+    },
+    {
+      "id": "112",
+      "name": "Террина · Blue Onion",
+      "brand": "Hutschenreuther",
+      "collection": "Blue Onion",
+      "article": "TU-010",
+      "descriptions": {
+        "description": "Фарфоровая террина Hutschenreuther из серии Blue Onion."
+      }
+    },
+    {
+      "id": "113",
+      "name": "Пиала · Blue Onion",
+      "brand": "Hutschenreuther",
+      "collection": "Blue Onion",
+      "article": "BV-008",
+      "descriptions": {
+        "description": "В такой пиале хочется подавать даже самые простые десерты — например, садовые ягоды со сливками."
+      }
+    },
+    {
+      "id": "114",
+      "name": "Подсвечник · Blue Onion",
+      "brand": "Hutschenreuther",
+      "collection": "Blue Onion",
+      "article": "CH-007",
+      "descriptions": {
+        "description": "Фарфоровый подсвечник, которому найдётся место и на обеденном столе, и рядом с любимыми книгами."
+      }
+    },
+    {
+      "id": "115",
+      "name": "Сервировочное блюдо",
+      "brand": "Hutschenreuther",
+      "collection": "Blue Onion",
+      "article": "DS-029",
+      "descriptions": {
+        "description": "Фарфоровое блюдо Hutschenreuther из серии Blue Onion."
+      }
+    },
+    {
+      "id": "116",
+      "name": "Пашотница · Blue Onion",
+      "brand": "Hutschenreuther",
+      "collection": "Blue Onion",
+      "article": "EG-005",
+      "descriptions": {
+        "description": "Для неспешных завтраков с яйцом всмятку и хрустящими тостами со сливочным маслом."
+      }
+    },
+    {
+      "id": "117",
+      "name": "Тортница · Blue Onion",
+      "brand": "Hutschenreuther",
+      "collection": "Blue Onion",
+      "article": "TRT-004",
+      "descriptions": {
+        "description": "Фарфоровая тортница Hutschenreuther из серии Blue Onion."
+      }
+    },
+    {
+      "id": "118",
+      "name": "Салатник · Blue Onion",
+      "brand": "Hutschenreuther",
+      "collection": "Blue Onion",
+      "article": "SB-017",
+      "descriptions": {
+        "description": "Фарфоровый салатник Hutschenreuther из серии Blue Onion."
+      }
+    },
+    {
+      "id": "119",
+      "name": "Молочник · Blue Onion",
+      "brand": "Hutschenreuther",
+      "collection": "Blue Onion",
+      "article": "MJ-015",
+      "descriptions": {
+        "description": "Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу."
+      }
+    },
+    {
+      "id": "120",
+      "name": "Соусник · Blue Onion",
+      "brand": "Hutschenreuther",
+      "collection": "Blue Onion",
+      "article": "SA-011",
+      "descriptions": {
+        "description": "Фарфоровый соусник Hutschenreuther из серии Blue Onion."
+      }
+    },
+    {
+      "id": "121",
+      "name": "Чайная пара · Blue Onion",
+      "brand": "Hutschenreuther",
+      "collection": "Blue Onion",
+      "article": "TP-018",
+      "descriptions": {
+        "description": "Фарфоровая чайная пара Hutschenreuther из серии Blue Onion."
+      }
+    },
+    {
+      "id": "122",
+      "name": "Чайная пара · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "TP-015",
+      "descriptions": {
+        "description": "Винтажная фарфоровая чайная пара Villeroy & Boch из серии Burgenland."
+      }
+    },
+    {
+      "id": "123",
+      "name": "Чайная пара · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "TP-016",
+      "descriptions": {
+        "description": "Винтажная фарфоровая чайная пара Villeroy & Boch из серии Burgenland."
+      }
+    },
+    {
+      "id": "124",
+      "name": "Десертная тарелка",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "PL-025",
+      "descriptions": {
+        "description": "Винтажная фарфоровая тарелка Villeroy & Boch из серии Burgenland."
+      }
+    },
+    {
+      "id": "125",
+      "name": "Салатник · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "SB-009",
+      "descriptions": {
+        "description": "Винтажный фарфоровый салатник Villeroy & Boch из серии Burgenland."
+      }
+    },
+    {
+      "id": "126",
+      "name": "Чайник · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "TK-015",
+      "descriptions": {
+        "description": "Винтажный фарфоровый чайник Villeroy & Boch из серии Burgenland."
+      }
+    },
+    {
+      "id": "127",
+      "name": "Набор из 6 пиал · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "SET-003",
+      "descriptions": {
+        "description": "Винтажный набор из шести фарфоровых пиал Villeroy & Boch из серии Burgenland."
+      }
+    },
+    {
+      "id": "128",
+      "name": "Молочник · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "MJ-013",
+      "descriptions": {
+        "description": "Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу."
+      }
+    },
+    {
+      "id": "129",
+      "name": "Супница · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "TU-006",
+      "descriptions": {
+        "description": "Винтажная фарфоровая супница Villeroy & Boch из серии Burgenland."
+      }
+    },
+    {
+      "id": "130",
+      "name": "Обеденная тарелка",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "PL-024",
+      "descriptions": {
+        "description": "Для щедрой порции горячего с гарниром, приготовленного по рецепту, который хочется сохранить в семье."
+      }
+    },
+    {
+      "id": "131",
+      "name": "Соусник · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "SA-008",
+      "descriptions": {
+        "description": "Винтажный фарфоровый соусник Villeroy & Boch из серии Burgenland."
+      }
+    },
+    {
+      "id": "132",
+      "name": "Закусочное блюдо · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "DS-022",
+      "descriptions": {
+        "description": "Винтажное фарфоровое закусочное блюдо Villeroy & Boch из серии Burgenland."
+      }
+    },
+    {
+      "id": "133",
+      "name": "Сервировочное блюдо · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "DS-021",
+      "descriptions": {
+        "description": "Винтажное фарфоровое сервировочное блюдо Villeroy & Boch из серии Burgenland."
+      }
+    },
+    {
+      "id": "134",
+      "name": "Чайник · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "TK-014",
+      "descriptions": {
+        "description": "Винтажный фарфоровый чайник Villeroy & Boch из серии Burgenland."
+      }
+    },
+    {
+      "id": "135",
+      "name": "Салатник · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "SB-011",
+      "descriptions": {
+        "description": "Винтажный фарфоровый салатник Villeroy & Boch из серии Burgenland."
+      }
+    },
+    {
+      "id": "136",
+      "name": "Десертная тарелка · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "PL-022",
+      "descriptions": {
+        "description": "Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая"
+      }
+    },
+    {
+      "id": "137",
+      "name": "Сахарница · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "SG-014",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "138",
+      "name": "Молочник · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "MJ-012",
+      "descriptions": {
+        "description": "Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу."
+      }
+    },
+    {
+      "id": "139",
+      "name": "Закусочная тарелка · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "PL-021",
+      "descriptions": {
+        "description": "Винтажная фарфоровая закусочная тарелка Villeroy & Boch из серии Burgenland."
+      }
+    },
+    {
+      "id": "140",
+      "name": "Салатник · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "SB-010",
+      "descriptions": {
+        "description": "Винтажный фарфоровый салатник среднего размера Villeroy & Boch из серии Burgenland."
+      }
+    },
+    {
+      "id": "141",
+      "name": "Обеденная тарелка · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "PL-023",
+      "descriptions": {
+        "description": "Для щедрой порции горячего с гарниром, приготовленного по рецепту, который хочется сохранить в семье."
+      }
+    },
+    {
+      "id": "142",
+      "name": "Набор из 6 тарелок",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "SET-002",
+      "descriptions": {
+        "description": "Винтажный набор из шести фарфоровых пирожковых тарелок Villeroy & Boch из серии Burgenland."
+      }
+    },
+    {
+      "id": "143",
+      "name": "Пиала · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Burgenland",
+      "article": "BV-006",
+      "descriptions": {
+        "description": "В такой пиале хочется подавать даже самые простые десерты — например, садовые ягоды со сливками."
+      }
+    },
+    {
+      "id": "144",
+      "name": "Интерьерная ваза",
+      "brand": "Thomas",
+      "series": "Ivory",
+      "collection": "",
+      "article": "VZ-007",
+      "descriptions": {
+        "description": "Редкая интерьерная ваза с крышкой в эстетике Art déco, напоминающая о роскошных интерьерах эпохи «Великого Гэтсби»."
+      }
+    },
+    {
+      "id": "145",
+      "name": "Набор рамок для фото",
+      "brand": "Randolff",
+      "collection": "",
+      "article": "DEC-003",
+      "descriptions": {
+        "description": "Три овальные рамки в оттенке старого золота, напоминающий о традиции украшать дом портретами нескольких поколений семьи."
+      }
+    },
+    {
+      "id": "146",
+      "name": "Настольная лампа · Alt-Mettlach",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Alt-Mettlach",
+      "article": "DEC-010",
+      "descriptions": {
+        "description": "Исключительно редкий экземпляр коллекции Alt-Mettlach, который сегодня практически невозможно встретить в продаже. Керамическое основание украшено пейзажем в стилистике старинной гравюры, а текстильный абажур — изящной кружевной отделкой. Предмет для дома, в котором любят приглушённый свет и ценят красоту вещей с историей."
+      }
+    },
+    {
+      "id": "147",
+      "name": "Шкатулка",
+      "brand": "Rudolf Kammer",
+      "collection": "",
+      "article": "BX-002",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "148",
+      "name": "Чайная пара",
+      "brand": "Wood & Sons",
+      "series": "English Scenery",
+      "collection": "",
+      "article": "TP-020",
+      "descriptions": {
+        "description": "Английская классика с живописным пейзажем в насыщенных кобальтовых оттенках. Маленький фрагмент старой Англии, который хочется оставить себе, а со временем — передать по наследству."
+      }
+    },
+    {
+      "id": "149",
+      "name": "Хрустальная чаша с подносом",
+      "brand": "Nachtmann",
+      "collection": "",
+      "article": "SB-026",
+      "descriptions": {
+        "description": "Гранёный хрусталь в обрамлении серебра — для красивой подачи блюд к званому ужину и свежих фруктов на каждый день."
+      }
+    },
+    {
+      "id": "150",
+      "name": "Набор рамок-медальонов",
+      "brand": "Siegl",
+      "collection": "",
+      "article": "DEC-015",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "151",
+      "name": "Фоторамка-медальон",
+      "brand": "Siegl",
+      "collection": "",
+      "article": "DEC-006",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "152",
+      "name": "Фоторамка-медальон",
+      "brand": "Siegl",
+      "collection": "",
+      "article": "DEC-009",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "153",
+      "name": "Фоторамка-медальон",
+      "brand": "Siegl",
+      "collection": "",
+      "article": "DEC-011",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "154",
+      "name": "Фоторамка-медальон",
+      "brand": "Siegl",
+      "collection": "",
+      "article": "DEC-008",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "155",
+      "name": "Набор для пунша",
+      "brand": "",
+      "collection": "",
+      "article": "GL-004",
+      "descriptions": {
+        "description": "Крюшонница из гранёного стекла с шестью чашками и прозрачным половником из акрила — для домашних приёмов и особенных вечеров, когда хочется удивить гостей пуншем по собственному рецепту."
+      }
+    },
+    {
+      "id": "156",
+      "name": "Набор рамок для фото",
+      "brand": "",
+      "collection": "",
+      "article": "DEC-005",
+      "descriptions": {
+        "description": "Две овальные рамки с рельефным орнаментом в эстетике барокко — для самых дорогих сердцу фотографий и интерьеров, вдохновлённых очарованием ушедших эпох."
+      }
+    },
+    {
+      "id": "157",
+      "name": "Набор из 6 бокалов",
+      "brand": "",
+      "collection": "",
+      "article": "GL-001",
+      "descriptions": {
+        "description": "Массивные хрустальные бокалы для тех вечеров, когда гости уже собирались уходить, но разговор оказался интереснее планов на завтра."
+      }
+    },
+    {
+      "id": "158",
+      "name": "Ваза",
+      "brand": "Thomas",
+      "series": "Ivory",
+      "collection": "",
+      "article": "VZ-020",
+      "descriptions": {
+        "description": "Всего 10 см в высоту — очаровательная миниатюра легендарной мануфактуры Thomas Ivory для первого весеннего букета фиалок."
+      }
+    },
+    {
+      "id": "159",
+      "name": "Щипцы для десертов",
+      "brand": "",
+      "series": "Hildesheimer Rose",
+      "collection": "",
+      "article": "VP-003",
+      "descriptions": {
+        "description": "Винтажные кондитерские щипцы с декоративными розами — для подачи миниатюрных пирожных в лучших традициях европейского чаепития."
+      }
+    },
+    {
+      "id": "160",
+      "name": "Десертная ложка",
+      "brand": "",
+      "series": "Hildesheimer Rose",
+      "collection": "",
+      "article": "VP-004",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "161",
+      "name": "Лопатка для торта",
+      "brand": "",
+      "collection": "",
+      "article": "VP-008",
+      "descriptions": {
+        "description": "Фигурная лопатка с декоративным орнаментом на ручке для тех случаев, когда десерт становится главным событием вечера."
+      }
+    },
+    {
+      "id": "162",
+      "name": "Лопатка для торта",
+      "brand": "",
+      "series": "Hildesheimer Rose",
+      "collection": "",
+      "article": "VP-002",
+      "descriptions": {
+        "description": "Украшенная знаменитыми хильдесхаймскими розами, эта посеребрённая лопатка создана для красивой подачи домашних тортов и пирогов."
+      }
+    },
+    {
+      "id": "163",
+      "name": "Масляная лампа",
+      "brand": "",
+      "collection": "",
+      "article": "LA-001",
+      "descriptions": {
+        "description": "Мягкое пламя масляной лампы, скрытое за матовым стеклом, напоминает о временах, когда вечернее освещение было частью особой культуры домашней жизни."
+      }
+    },
+    {
+      "id": "164",
+      "name": "Набор рамок для фото",
+      "brand": "Randolff",
+      "collection": "",
+      "article": "DEC-004",
+      "descriptions": {
+        "description": "Тёплый золотой оттенок и классическая овальная форма — красивое обрамление для личной истории в фотографиях."
+      }
+    },
+    {
+      "id": "165",
+      "name": "Будуарный гарнитур",
+      "brand": "",
+      "collection": "",
+      "article": "WS-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "166",
+      "name": "Интерьерная ваза",
+      "brand": "Jaeger & Co",
+      "collection": "",
+      "article": "VZ-009",
+      "descriptions": {
+        "description": "Ваза из фарфора тёплого молочного оттенка с россыпью золотых цветов — наследие Jaeger & Co, первой фарфоровой мануфактуры города Марктредвиц, открывшей в 1920-х годах собственное художественное ателье в Мюнхене. Производство прекратилось в 1986 году, оставив после себя предметы, которые сегодня становятся частью частных коллекций. Представьте её на комоде из тёмного дерева с высокими ветвями цветущей магнолии — сочетание, достойное интерьера европейского особняка. Особенно очаровательна с букетом садовых роз."
+      }
+    },
+    {
+      "id": "167",
+      "name": "Интерьерная ваза",
+      "brand": "Thomas",
+      "series": "Ivory",
+      "collection": "",
+      "article": "VZ-003",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "Внушительные 39 см, благородный кремовый оттенок и цветочный декор, напоминающий иллюстрации из старинных ботанических альбомов, — в лучших традициях немецкой мануфактуры Thomas.\n\nВаза, которой хочется украсить консоль в прихожей, чтобы с первых минут пребывания в доме чувствовалась его индивидуальность. Её размер позволяет создавать роскошные композиции из высоких ветвей цветущих деревьев, словно приглашая весну в свой дом.",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "169",
+      "name": "Набор бокалов для шампанского",
+      "brand": "Bohemia Crystal",
+      "series": "Flamingo",
+      "collection": "",
+      "article": "GL-003",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "У нашего редкого набора бокалов есть своя, до боли знакомая история. Около 25 лет назад их прежняя владелица, увидев розовые «Фламинго» в Чехии, ультимативно сказала мужу: «Без них я отсюда не уйду». Так бокалы оказались у неё дома, где и провели следующие 25 лет в шкафу — в ожидании окончания ремонта и того самого особенного случая.\n\nОднажды, открыв коробку, она поняла, что больше не видит себя с этим кокетливым бокалом в руке. Время, для которого она их так бережно хранила, уже прошло.\n\nНам бы хотелось, чтобы их следующая история сложилась иначе: чтобы в них разливали коктейли посреди недели, приглашали подруг без повода и позволяли себе маленькие женские капризы. Не откладывайте красивую жизнь до особенного случая. Она происходит с вами уже сейчас.",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "168",
+      "name": "Набор бокалов для мартини",
+      "brand": "Bohemia Crystal",
+      "series": "Flamingo",
+      "collection": "",
+      "article": "GL-002",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "У нашего редкого набора бокалов есть своя, до боли знакомая история. Около 25 лет назад их прежняя владелица, увидев розовые «Фламинго» в Чехии, ультимативно сказала мужу: «Без них я отсюда не уйду». Так бокалы оказались у неё дома, где и провели следующие 25 лет в шкафу — в ожидании окончания ремонта и того самого особенного случая.\n\nОднажды, открыв коробку, она поняла, что больше не видит себя с этим кокетливым бокалом в руке. Время, для которого она их так бережно хранила, уже прошло.\n\nНам бы хотелось, чтобы их следующая история сложилась иначе: чтобы в них разливали коктейли посреди недели, приглашали подруг без повода и позволяли себе маленькие женские капризы. Не откладывайте красивую жизнь до особенного случая. Она происходит с вами уже сейчас.",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "170",
+      "name": "Интерьерная ваза",
+      "brand": "Bareuther",
+      "collection": "",
+      "article": "VZ-015",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "Ваза создана старинной баварской мануфактурой Bareuther, история которой началась в 1866 году. За почти 130 лет своего существования мануфактура оставила богатое наследие немецкого фарфорового искусства.\n\nТакие вазы особенно красивы в паре — по обе стороны камина, на консоли или старинном комоде, словно они всегда были частью интерьера вашего дома.",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "171",
+      "name": "Интерьерная ваза",
+      "brand": "Thomas",
+      "series": "Ivory",
+      "collection": "",
+      "article": "VZ-004",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "Сказочный сад, среди цветов которого притаились райские птицы. Декор Paradies немецкой мануфактуры Thomas воплощает эстетику шинуазри — европейского увлечения искусством Востока.\n\nЕсть вещи, которые приобретают, уже зная, куда их поставить. А есть те, ради которых хочется переосмыслить весь интерьер. Эта ваза — из числа вторых. Она словно из дома, обстановка которого складывалась десятилетиями, где вещи выбирали не из соображений практичности или соответствия моде, а исключительно по любви.",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "173",
+      "name": "Ваза",
+      "brand": "Thomas",
+      "series": "Ivory",
+      "collection": "",
+      "article": "VZ-005",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "Ваза Thomas в стилистике чинц (Chintz), вдохновлённой орнаментами старинных набивных тканей. Обилие садовых цветов, округлый силуэт и тонкая золотая окантовка отсылают к романтической эстетике английских загородных усадеб.\n\nВ неё хочется поставить не безупречно собранный флористом букет, а охапку цветов, словно только что срезанных в собственном саду.",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "441",
+      "name": "Ваза",
+      "brand": "Thomas",
+      "series": "Ivory",
+      "collection": "",
+      "article": "VZ-006",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "172",
+      "name": "Интерьерная ваза",
+      "brand": "Seltmann Weiden",
+      "collection": "",
+      "article": "VZ-011",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "Ваза баварской мануфактуры в стилистике шинуазри — с характерными для восточной живописи воздушными пейзажами, тонкими ветвями и приглушёнными природными оттенками.\n\nОсобенно красиво она будет смотреться на фоне тёмного дерева или однотонных стен, где ничто не отвлекает от тонкого рисунка. Это тот случай, когда один предмет способен придать интерьеру глубину и характер, которых невозможно добиться, обставляя дом исключительно современными вещами.",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "174",
+      "name": "Интерьерная ваза",
+      "brand": "Royal Porzellan",
+      "collection": "",
+      "article": "VZ-012",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "Фарфоровая ваза Royal Porzellan в стилистике неорококо. Белоснежные рельефные завитки обрамляют цветочные миниатюры, словно картины в фигурных рамах, а широкая золотая кайма подчёркивает торжественность формы.\n\nВ ней есть та доля кокетства и декоративной избыточности, которую так редко позволяет себе современный интерьер. Прекрасный экземпляр для тех, кто не боится привносить в свой дом немного театральности.",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "175",
+      "name": "Ваза",
+      "brand": "Thomas",
+      "series": "Ivory",
+      "collection": "",
+      "article": "VZ-008",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "Одна из тех ваз Thomas, в которых масштаб изделия удивительным образом сочетается с деликатностью декора. Цветочные букеты на фарфоре напоминают фрагменты старинных акварелей и особенно красиво перекликаются с живыми цветами. Прекрасный экземпляр для роскошных монобукетов из пионов или садовых роз.",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "176",
+      "name": "Интерьерная ваза · Alt Fürstenberg",
+      "brand": "Fürstenberg",
+      "series": "Alt Fürstenberg",
+      "collection": "",
+      "article": "VZ-016",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "Фарфоровая ваза из старейшей серии легендарной мануфактуры Fürstenberg, основанной по указу немецкого герцога в 1747 году. Её силуэт сохранил эстетику эпохи рококо, когда подобные изделия украшали интерьеры европейской аристократии.",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "177",
+      "name": "Ваза",
+      "brand": "Jaeger & Co",
+      "collection": "",
+      "article": "VZ-010",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "Есть предметы, по которым спустя десятилетия узнают родительский дом на старых семейных фотографиях. Эта роскошная ваза Jaeger & Co. вполне могла бы стать одним из них. Меняются цветы, интерьеры, поколения, а она по-прежнему занимает своё любимое место в доме.",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "178",
+      "name": "Интерьерная ваза · Delft Blue",
+      "brand": "Petrus Regout",
+      "series": "Delfts",
+      "collection": "",
+      "article": "VZ-017",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "Эту вазу легко представить на старинном комоде под большим зеркалом в золочёной раме, в доме, обстановка которого складывалась годами, а не за один визит к дизайнеру.",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "179",
+      "name": "Ваза",
+      "brand": "Waldershof",
+      "collection": "",
+      "article": "VZ-018",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "Особенный экземпляр в нашей коллекции — ваза Waldershof. Прекрасное приобретение для дома, в котором роскошные букеты являются не атрибутом торжества, а красивой повседневной привычкой.",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "180",
+      "name": "Интерьерная ваза",
+      "brand": "Johann Seltmann",
+      "collection": "",
+      "article": "VZ-013",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "В 1901 году владелец баварского поместья Иоганн Зельтман вместе с младшим братом основал фарфоровую мануфактуру. Спустя почти столетие она закрылась навсегда.\n\nСегодня познакомиться с её наследием можно лишь благодаря сохранившимся экземплярам. Один из них мы с удовольствием включили в коллекцию ALTAMO — необыкновенно кокетливую фарфоровую вазу с крышкой, в которой классический силуэт сочетается с неожиданно жизнерадостной палитрой.",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "181",
+      "name": "Интерьерная ваза",
+      "brand": "Royal Porzellan",
+      "collection": "",
+      "article": "VZ-014",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "Сочетание глубокого кобальта и золота было излюбленным декоративным приёмом европейских придворных мануфактур XVIII века. В этой вазе Royal Porzellan есть что-то от эстетики старинных ювелирных украшений: почти чернильный кобальт и тончайший золотой рисунок. Роскошная альтернатива живым цветам в доме. Особенное очарование вазы Royal Porzellan раскрывается при свечах.",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "182",
+      "name": "Ваза · Blaue Rose",
+      "brand": "Schumann",
+      "series": "Blaue Rose",
+      "collection": "",
+      "article": "VZ-019",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "В истории мануфактуры Schumann, основанной в 1881 году, особую роль сыграла женщина, возглавившая семейное предприятие после смерти супруга. Часть ее наследия — великолепная 44-сантиметровая ваза из коллекции Blaue Rose, позволяющая приносить в дом цветы в том виде, в котором они растут в саду, сохраняя их естественную красоту.",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "183",
+      "name": "Десертная тарелка",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "PL-014",
+      "descriptions": {
+        "description": "Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая"
+      }
+    },
+    {
+      "id": "184",
+      "name": "Чайник",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "TK-029",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "185",
+      "name": "Кофейная пара",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "EP-002",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "216",
+      "name": "Молочник",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "MJ-010",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "187",
+      "name": "Сахарница",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "SG-012",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "188",
+      "name": "Салатник",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "PL-016",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "189",
+      "name": "Розетка",
+      "brand": "Rosenthal",
+      "series": "Paradiesvogel",
+      "collection": "",
+      "article": "ROZ-009",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "190",
+      "name": "Супница",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "TU-003",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "191",
+      "name": "Обеденная тарелка",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "PL-013",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "192",
+      "name": "Блюдо с ушками",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "DS-017",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "193",
+      "name": "Соусник",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "SA-005",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "194",
+      "name": "Глубокая обеденная тарелка",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "PL-015",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "195",
+      "name": "Тортница",
+      "brand": "Rosenthal",
+      "collection": "",
+      "article": "TRT-003",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "196",
+      "name": "Набор из 6 розеток",
+      "brand": "Rosenthal",
+      "series": "Pompadour",
+      "collection": "",
+      "article": "ROZ-002",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "197",
+      "name": "Розетка",
+      "brand": "Rosenthal",
+      "series": "Pompadour",
+      "collection": "",
+      "article": "ROZ-010",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "198",
+      "name": "Розетка",
+      "brand": "Rosenthal",
+      "series": "Pompadour",
+      "collection": "",
+      "article": "ROZ-015",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "199",
+      "name": "Розетка",
+      "brand": "Rosenthal",
+      "series": "Pompadour",
+      "collection": "",
+      "article": "ROZ-012",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "200",
+      "name": "Розетка",
+      "brand": "Rosenthal",
+      "series": "Pompadour",
+      "collection": "",
+      "article": "ROZ-011",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "201",
+      "name": "Розетка",
+      "brand": "Rosenthal",
+      "series": "Pompadour",
+      "collection": "",
+      "article": "ROZ-013",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "202",
+      "name": "Розетка",
+      "brand": "Rosenthal",
+      "series": "Pompadour",
+      "collection": "",
+      "article": "ROZ-014",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "203",
+      "name": "Тортовница с ручками",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "DS-016",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "204",
+      "name": "Чайник",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "TK-009",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "186",
+      "name": "Молочник",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "MJ-009",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "205",
+      "name": "Чайник",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "TK-010",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "206",
+      "name": "Чайник",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "TK-008",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "207",
+      "name": "Кофейная пара",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "EP-001",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "208",
+      "name": "Подсвечник",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "CH-005",
+      "descriptions": {
+        "description": "Фарфоровый подсвечник, одинаково уместный на накрытом к ужину столе и на комоде среди любимых вещей.",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "209",
+      "name": "Закусочная тарелка",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "PL-012",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "210",
+      "name": "Чайная пара",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "TP-012",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "211",
+      "name": "Сахарница",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "SG-011",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "212",
+      "name": "Молочник",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "MJ-008",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "213",
+      "name": "Тортовница с ушками",
+      "brand": "Rosenthal",
+      "series": "Sanssouci",
+      "collection": "",
+      "article": "DS-015",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "214",
+      "name": "Чайное трио",
+      "brand": "Thomas",
+      "series": "Ivory",
+      "collection": "",
+      "article": "TT-007",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "215",
+      "name": "Чайное трио",
+      "brand": "Schumann",
+      "series": "Ivory",
+      "collection": "",
+      "article": "TT-006",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "",
+        "itemDescription": "",
+        "collectionDescription": ""
+      }
+    },
+    {
+      "id": "217",
+      "name": "Бонбоньерка",
+      "brand": "Thomas",
+      "series": "Ivory",
+      "collection": "",
+      "article": "BX-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "218",
+      "name": "Ручная кофемолка",
+      "brand": "",
+      "collection": "",
+      "article": "DEC-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "219",
+      "name": "Закусочная тарелка",
+      "brand": "Thomas",
+      "series": "Ivory",
+      "collection": "",
+      "article": "PL-039",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "220",
+      "name": "Набор для специй с полкой",
+      "brand": "Kahla",
+      "series": "Zwiebelmuster",
+      "collection": "",
+      "article": "DEC-020",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "221",
+      "name": "Чайное трио",
+      "brand": "Schumann",
+      "collection": "",
+      "article": "TT-008",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "222",
+      "name": "Чайное трио",
+      "brand": "Edelstein",
+      "series": "Maria Theresia",
+      "collection": "",
+      "article": "TT-003",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "223",
+      "name": "Чайное трио",
+      "brand": "Rosenthal",
+      "series": "Perlrand",
+      "collection": "",
+      "article": "TT-004",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "224",
+      "name": "Набор из 5 розеток",
+      "brand": "Winterling",
+      "series": "Blaue Rose",
+      "collection": "",
+      "article": "ROZ-016",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "225",
+      "name": "Розетка",
+      "brand": "Winterling",
+      "series": "Blaue Rose",
+      "collection": "",
+      "article": "ROZ-005",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "226",
+      "name": "Набор из 3 розеток",
+      "brand": "Kahla",
+      "collection": "",
+      "article": "ROZ-004",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "227",
+      "name": "Сервировочное блюдо на ножке",
+      "brand": "Kahla",
+      "collection": "",
+      "article": "DS-034",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "228",
+      "name": "Баночка - сахарница",
+      "brand": "Schumann",
+      "series": "Dresden",
+      "collection": "",
+      "article": "JAR-002",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "229",
+      "name": "Блюдо с ручками",
+      "brand": "Bremer & Liebmann",
+      "collection": "",
+      "article": "DS-035",
+      "descriptions": {
+        "description": "Антикварное сервировочное блюдо с ажурными ручками, созданное немецкой мануфактурой Bremer & Liebmann на рубеже XIX–XX веков. Украшено традиционным подглазурным декором Indisch Blau — «соломенный цветок». Предназначено для подачи домашней выпечки и фруктов."
+      }
+    },
+    {
+      "id": "230",
+      "name": "Сахарница",
+      "brand": "Kaiser",
+      "series": "Indigo",
+      "collection": "",
+      "article": "SG-024",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "231",
+      "name": "Миниатюрная интерьерная ваза",
+      "brand": "",
+      "collection": "",
+      "article": "VZ-021",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "232",
+      "name": "Ваза-имбирница",
+      "brand": "",
+      "collection": "",
+      "article": "JAR-003",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "233",
+      "name": "Чайник",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "TK-007",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "234",
+      "name": "Обеденная тарелка",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "PL-008",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "249",
+      "name": "Супница",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "TU-002",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "236",
+      "name": "Чайная пара",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "TP-010",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "237",
+      "name": "Салатник",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "SB-007",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "238",
+      "name": "Молочник",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "MJ-007",
+      "descriptions": {
+        "description": "Для молока к утреннему кофе, сливок к чаю и ванильного соуса к домашнему пирогу."
+      }
+    },
+    {
+      "id": "251",
+      "name": "Десертная тарелка",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "PL-009",
+      "descriptions": {
+        "description": "Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая"
+      }
+    },
+    {
+      "id": "240",
+      "name": "Пиала",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "BV-005",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "241",
+      "name": "Сахарница",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "SG-010",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "242",
+      "name": "Бульонная пара",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "BP-003",
+      "descriptions": {
+        "description": "Чаша с блюдцем для горячего бульона и ломтика свежего хлеба."
+      }
+    },
+    {
+      "id": "243",
+      "name": "Супница",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "TU-012",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "244",
+      "name": "Тортница с ушками",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "DS-014",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "245",
+      "name": "Солонки",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "SP-004",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "246",
+      "name": "Чайная пара",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "TP-011",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "247",
+      "name": "Соусник",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "SA-004",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "248",
+      "name": "Пашотница",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "EG-004",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "235",
+      "name": "Супница",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "TU-011",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "250",
+      "name": "Закусочная тарелка",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "PL-010",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "239",
+      "name": "Подсвечник",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "CH-004",
+      "descriptions": {
+        "description": "Фарфоровый подсвечник, которому найдётся место и на обеденном столе, и рядом с любимыми книгами."
+      }
+    },
+    {
+      "id": "252",
+      "name": "Пирожковая тарелка",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "PL-011",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "253",
+      "name": "Пиала",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "BV-004",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "254",
+      "name": "Тортовница",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "TRT-002",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "255",
+      "name": "Набор из 6 десертных тарелок",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "SET-004",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "391",
+      "name": "Сервировочное блюдо",
+      "brand": "VILLEROY & BOCH",
+      "series": "Rusticana",
+      "collection": "",
+      "article": "DS-051",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "256",
+      "name": "Обеденная тарелка",
+      "brand": "Seltmann Weiden",
+      "series": "Andrea",
+      "collection": "",
+      "article": "PL-061",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "257",
+      "name": "Салатник",
+      "brand": "Seltmann Weiden",
+      "collection": "Andrea",
+      "article": "SB-027",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "258",
+      "name": "Сервировочное блюдо",
+      "brand": "Seltmann Weiden",
+      "series": "Andrea",
+      "collection": "",
+      "article": "DS-049",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "259",
+      "name": "Салатник",
+      "brand": "Seltmann Weiden",
+      "collection": "Andrea",
+      "article": "SB-028",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "260",
+      "name": "Глубокая закусочная тарелка",
+      "brand": "Seltmann Weiden",
+      "series": "Andrea",
+      "collection": "",
+      "article": "PL-062",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "261",
+      "name": "Пиала",
+      "brand": "Seltmann Weiden",
+      "series": "Andrea",
+      "collection": "",
+      "article": "BV-014",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "262",
+      "name": "Кофейная пара",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "EP-003",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "263",
+      "name": "Обеденная тарелка",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "PL-027",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "264",
+      "name": "Набор из 6 обеденных тарелок",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "SET-005",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "265",
+      "name": "Супница",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "TU-013",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "266",
+      "name": "Сервировочное блюдо",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "DS-025",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "267",
+      "name": "Подсвечник",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "CH-006",
+      "descriptions": {
+        "description": "Фарфоровый подсвечник, одинаково уместный на накрытом к ужину столе и на комоде среди любимых вещей."
+      }
+    },
+    {
+      "id": "268",
+      "name": "Салатник",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "SB-013",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "269",
+      "name": "Кофейник",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "TK-016",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "270",
+      "name": "Пирожковая тарелка",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "PL-029",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "271",
+      "name": "Соусник",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "SA-010",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "272",
+      "name": "Сервировочная миска",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "TU-007",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "274",
+      "name": "Молочник",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "MJ-014",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "273",
+      "name": "Глубокая закусочная тарелка",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "PL-026",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "275",
+      "name": "Солонки",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "SP-005",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "276",
+      "name": "Сервировочное блюдо",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "DS-024",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "277",
+      "name": "Набор из 6 пирожковых тарелок",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "SET-006",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "279",
+      "name": "Салатник",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "SB-012",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "278",
+      "name": "Чайная пара",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "TP-017",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "280",
+      "name": "Соусник",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "SA-009",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "281",
+      "name": "Пиала",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "BV-007",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "282",
+      "name": "Салатник",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "SB-014",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "283",
+      "name": "Супница",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "TU-008",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "284",
+      "name": "Закусочная тарелка",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "PL-028",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "285",
+      "name": "Сахарница",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "SG-015",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "286",
+      "name": "Тортовница с ушками",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "DS-027",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "287",
+      "name": "Сервировочное блюдо",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "PL-058",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "288",
+      "name": "Сервировочное блюдо",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "DS-023",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "289",
+      "name": "Блюдо для масла и сыра",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "DS-026",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "290",
+      "name": "Салатник",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "SB-015",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "291",
+      "name": "Бульонная пара",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "TU-009",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "292",
+      "name": "Кофейная пара",
+      "brand": "",
+      "collection": "",
+      "article": "EP-004",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "293",
+      "name": "Сахарница",
+      "brand": "Enoch Wedgwood",
+      "series": "Woodland",
+      "collection": "",
+      "article": "SG-018",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "294",
+      "name": "Чайное трио",
+      "brand": "Wood & Sons",
+      "series": "English Scenery",
+      "collection": "",
+      "article": "TT-016",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "295",
+      "name": "Закусочная тарелка",
+      "brand": "Wood & Sons",
+      "series": "English Scenery",
+      "collection": "",
+      "article": "PL-034",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "296",
+      "name": "Чайная пара",
+      "brand": "Myott",
+      "series": "The Hunter",
+      "collection": "",
+      "article": "TP-021",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "297",
+      "name": "Чайное трио",
+      "brand": "Johann Seltmann",
+      "collection": "",
+      "article": "TT-005",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "298",
+      "name": "Бульонная пара",
+      "brand": "Crown Ducal",
+      "collection": "Bristol",
+      "article": "BP-004",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "299",
+      "name": "Лопатка для торта",
+      "brand": "Gebruder Reiner",
+      "series": "Hildesheimer Rose",
+      "collection": "",
+      "article": "VP-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "300",
+      "name": "Конфетница на ножке",
+      "brand": "Rosenthal",
+      "series": "Paradiesvogel",
+      "collection": "",
+      "article": "CD-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "301",
+      "name": "Чайное трио",
+      "brand": "Thomas",
+      "series": "Ivory",
+      "collection": "",
+      "article": "TT-010",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "302",
+      "name": "Сервировочное блюдо",
+      "brand": "Seltmann Weiden",
+      "collection": "",
+      "article": "DS-050",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "303",
+      "name": "Чайная пара",
+      "brand": "VILLEROY & BOCH",
+      "collection": "Valeria",
+      "article": "TP-029",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "304",
+      "name": "Пиала",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "BV-013",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "307",
+      "name": "Миниатюрная ваза",
+      "brand": "VILLEROY & BOCH",
+      "series": "Fasan",
+      "collection": "",
+      "article": "VZ-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "306",
+      "name": "Пашотница",
+      "brand": "VILLEROY & BOCH",
+      "series": "Fasan",
+      "collection": "",
+      "article": "EG-007",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "305",
+      "name": "Подсвечник",
+      "brand": "VILLEROY & BOCH",
+      "series": "Valeria",
+      "collection": "",
+      "article": "CH-002",
+      "descriptions": {
+        "description": "Фарфоровый подсвечник, которому найдётся место и на обеденном столе, и рядом с любимыми книгами."
+      }
+    },
+    {
+      "id": "308",
+      "name": "Поднос",
+      "brand": "",
+      "collection": "",
+      "article": "TR-006",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "309",
+      "name": "Костеры в оригинальной коробке",
+      "brand": "Pimpernel",
+      "collection": "",
+      "article": "DEC-002",
+      "descriptions": {
+        "description": "",
+        "itemDescription": "Именно британская мануфактура Pimpernel в 1933 году создала первые костеры из древесноволокнистой плиты. Все шесть предметов нашего винтажного набора сохранились в оригинальной коробке и индивидуальной заводской плёнке, которая от времени стала настолько хрупкой, что рассыпается при прикосновении."
+      }
+    },
+    {
+      "id": "310",
+      "name": "Шкатулка - таблетница",
+      "brand": "",
+      "collection": "",
+      "article": "BX-015",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "311",
+      "name": "Набор столовых приборов в футляре",
+      "brand": "Royal",
+      "collection": "",
+      "article": "VP-010",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "312",
+      "name": "Поднос",
+      "brand": "",
+      "collection": "",
+      "article": "TR-007",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "313",
+      "name": "Молочник",
+      "brand": "VILLEROY & BOCH",
+      "series": "Old Luxembourg",
+      "collection": "",
+      "article": "MJ-016",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "314",
+      "name": "Кофейная пара",
+      "brand": "VILLEROY & BOCH",
+      "series": "Old Luxembourg",
+      "collection": "",
+      "article": "TP-022",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "315",
+      "name": "Глубокая тарелка",
+      "brand": "VILLEROY & BOCH",
+      "series": "Old Luxembourg",
+      "collection": "",
+      "article": "DS-032",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "316",
+      "name": "Молочник",
+      "brand": "VILLEROY & BOCH",
+      "series": "Old Luxembourg",
+      "collection": "",
+      "article": "MJ-017",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "317",
+      "name": "Закусочная тарелка",
+      "brand": "VILLEROY & BOCH",
+      "series": "Old Luxembourg",
+      "collection": "",
+      "article": "PL-035",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "318",
+      "name": "Сахарница",
+      "brand": "VILLEROY & BOCH",
+      "series": "Old Luxembourg",
+      "collection": "",
+      "article": "SG-020",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "319",
+      "name": "Пашотница · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "EG-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "320",
+      "name": "Этажерка · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "FR-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "321",
+      "name": "Чайная пара · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "TP-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "322",
+      "name": "Салатник · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "SB-023",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "323",
+      "name": "Чайник · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "TK-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "324",
+      "name": "Соусник · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "SA-002",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "325",
+      "name": "Солонки · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "SP-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "326",
+      "name": "Набор из 12 пашотниц · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "EG-SET001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "327",
+      "name": "Обеденная тарелка · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "PL-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "328",
+      "name": "Супница · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "TU-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "329",
+      "name": "Закусочное блюдо · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "DS-041",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "330",
+      "name": "Кофейная пара · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "TP-003",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "331",
+      "name": "Подсвечник · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "CH-001",
+      "descriptions": {
+        "description": "Фарфоровый подсвечник, одинаково уместный на накрытом к ужину столе и на комоде среди любимых вещей."
+      }
+    },
+    {
+      "id": "332",
+      "name": "Подставка под горячее · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "TRV-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "333",
+      "name": "Салатник · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "SB-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "334",
+      "name": "Кофейные чашки в оригинальной коробке",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "TP-SET003",
+      "descriptions": {
+        "description": "",
+        "shortDescription": "6 предметов"
+      }
+    },
+    {
+      "id": "335",
+      "name": "Сахарница · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "SG-002",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "336",
+      "name": "Набор из 6 десертных тарелок · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "PL-064",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "337",
+      "name": "Блюдо для масла · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "DS-040",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "338",
+      "name": "Десертная тарелка · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "PL-002",
+      "descriptions": {
+        "description": "Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая"
+      }
+    },
+    {
+      "id": "339",
+      "name": "Рулетница · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "DS-002",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "340",
+      "name": "Сахарница · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "SG-003",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "341",
+      "name": "Подставка для чайника · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "TRV-002",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "342",
+      "name": "Чайная пара · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "ТР-002",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "343",
+      "name": "Сервировочное блюдо · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "DS-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "344",
+      "name": "Салатник · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "SB-003",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "345",
+      "name": "Салатник · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "SB-002",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "346",
+      "name": "Пепельница · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "AS-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "347",
+      "name": "Соусник · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "SA-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "348",
+      "name": "Молочник · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "MJ-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "349",
+      "name": "Сервировочное блюдо · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "DS-046",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "350",
+      "name": "Бульонная пара · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "BP-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "351",
+      "name": "Сахарница · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "SG-001",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "352",
+      "name": "Пиала · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "BV-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "353",
+      "name": "Салатник · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "SB-024",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "354",
+      "name": "Закусочная тарелка · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "PL-003",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "355",
+      "name": "Блюдо для масла и сыра · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "DS-004",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "356",
+      "name": "Сервировочное блюдо · Burgenland",
+      "brand": "VILLEROY & BOCH",
+      "series": "Burgenland",
+      "collection": "",
+      "article": "DS-003",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "357",
+      "name": "Сервировочное блюдо · Maria",
+      "brand": "Rosenthal",
+      "series": "Maria",
+      "collection": "",
+      "article": "DS-039",
+      "descriptions": {
+        "description": "Сервировочное блюдо Rosenthal из серии Maria."
+      }
+    },
+    {
+      "id": "358",
+      "name": "Чайная пара · Maria",
+      "brand": "Rosenthal",
+      "series": "Maria",
+      "collection": "",
+      "article": "TP-028",
+      "descriptions": {
+        "description": "Фарфоровая чайная пара Rosenthal из серии Maria."
+      }
+    },
+    {
+      "id": "359",
+      "name": "Закусочная тарелка",
+      "brand": "Rosenthal",
+      "series": "Maria",
+      "collection": "",
+      "article": "PL-055",
+      "descriptions": {
+        "description": "Фарфоровая закусочная тарелка Rosenthal."
+      }
+    },
+    {
+      "id": "360",
+      "name": "Подсвечник",
+      "brand": "Rosenthal",
+      "series": "Maria",
+      "collection": "",
+      "article": "CH-008",
+      "descriptions": {
+        "description": "Фарфоровый подсвечник, которому найдётся место и на обеденном столе, и рядом с любимыми книгами."
+      }
+    },
+    {
+      "id": "361",
+      "name": "Тортовница",
+      "brand": "Rosenthal",
+      "series": "Maria",
+      "collection": "",
+      "article": "TRT-005",
+      "descriptions": {
+        "description": "Фарфоровая тортовница Rosenthal."
+      }
+    },
+    {
+      "id": "362",
+      "name": "Чайник",
+      "brand": "Rosenthal",
+      "series": "Maria",
+      "collection": "",
+      "article": "TK-025",
+      "descriptions": {
+        "description": "Фарфоровый чайник Rosenthal."
+      }
+    },
+    {
+      "id": "363",
+      "name": "Подогреватель для чайника",
+      "brand": "Rosenthal",
+      "series": "Maria",
+      "collection": "",
+      "article": "TRV-007",
+      "descriptions": {
+        "description": "Фарфоровый подогреватель для чайника Rosenthal."
+      }
+    },
+    {
+      "id": "364",
+      "name": "Розетка",
+      "brand": "Rosenthal",
+      "series": "Maria",
+      "collection": "",
+      "article": "ROZ-006",
+      "descriptions": {
+        "description": "Фарфоровая розетка Rosenthal."
+      }
+    },
+    {
+      "id": "365",
+      "name": "Молочник",
+      "brand": "Rosenthal",
+      "series": "Maria",
+      "collection": "",
+      "article": "MJ-025",
+      "descriptions": {
+        "description": "Фарфоровый молочник Rosenthal."
+      }
+    },
+    {
+      "id": "366",
+      "name": "Глубокая пирожковая тарелка",
+      "brand": "Rosenthal",
+      "series": "Maria",
+      "collection": "",
+      "article": "PL-056",
+      "descriptions": {
+        "description": "Глубокая фарфоровая пирожковая тарелка Rosenthal."
+      }
+    },
+    {
+      "id": "367",
+      "name": "Сахарница",
+      "brand": "Rosenthal",
+      "series": "Maria",
+      "collection": "",
+      "article": "SG-023",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "368",
+      "name": "Чайник",
+      "brand": "Rosenthal",
+      "series": "Maria",
+      "collection": "",
+      "article": "TK-026",
+      "descriptions": {
+        "description": "Фарфоровый чайник Rosenthal."
+      }
+    },
+    {
+      "id": "369",
+      "name": "Набор из 6 закусочных тарелок",
+      "brand": "Rosenthal",
+      "series": "Maria",
+      "collection": "",
+      "article": "SET-010",
+      "descriptions": {
+        "description": "Набор из шести фарфоровых закусочных тарелок Rosenthal."
+      }
+    },
+    {
+      "id": "370",
+      "name": "Чайный набор",
+      "brand": "",
+      "collection": "",
+      "article": "TS-002",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "371",
+      "name": "Столовый нож",
+      "brand": "",
+      "collection": "",
+      "article": "VP-009",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "372",
+      "name": "Антре-блюдо с крышкой-клошем",
+      "brand": "",
+      "collection": "",
+      "article": "SD-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "373",
+      "name": "Десертные вилки в оригинальной коробке",
+      "brand": "Breuker & Adolphs",
+      "series": "Hildesheimer Rose",
+      "collection": "",
+      "article": "VP-005",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "374",
+      "name": "Кофейный набор",
+      "brand": "",
+      "collection": "",
+      "article": "TS-003",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "375",
+      "name": "Поднос",
+      "brand": "WMF",
+      "collection": "",
+      "article": "TR-002",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "376",
+      "name": "Поднос",
+      "brand": "WMF",
+      "collection": "",
+      "article": "TR-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "377",
+      "name": "Набор для аперитива",
+      "brand": "",
+      "collection": "",
+      "article": "SH-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "378",
+      "name": "Миниатюрная сахарница со щипцами",
+      "brand": "",
+      "collection": "",
+      "article": "SP-007",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "379",
+      "name": "Набор из фарфора с серебряным покрытием",
+      "brand": "",
+      "collection": "",
+      "article": "TS-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "380",
+      "name": "Ведёрко для льда",
+      "brand": "Pedro Durán",
+      "series": "Alpadur",
+      "collection": "",
+      "article": "IB-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "381",
+      "name": "Набор миниатюрных рюмок",
+      "brand": "",
+      "collection": "",
+      "article": "SH-002",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "382",
+      "name": "Набор пашотниц",
+      "brand": "",
+      "collection": "",
+      "article": "EG-006",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "383",
+      "name": "Поднос",
+      "brand": "Wolff",
+      "collection": "",
+      "article": "TR-004",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "384",
+      "name": "Поднос",
+      "brand": "",
+      "collection": "",
+      "article": "TR-003",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "385",
+      "name": "Сервировочная чаша в оригинальной коробке",
+      "brand": "WMF",
+      "series": "Strasberg",
+      "collection": "",
+      "article": "DS-047",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "386",
+      "name": "Кофейный набор",
+      "brand": "BWKS",
+      "collection": "",
+      "article": "TS-004",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "387",
+      "name": "Блюдо для сардин с сервировочной вилкой",
+      "brand": "WMF (вилочка)",
+      "collection": "",
+      "article": "DS-048",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "388",
+      "name": "Поднос",
+      "brand": "Alfra Alessi",
+      "collection": "",
+      "article": "TR-008",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "389",
+      "name": "Набор детских столовых приборов в оригинальной коробке",
+      "brand": "Wirths Bestecke",
+      "collection": "",
+      "article": "VP-006",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "390",
+      "name": "Поднос",
+      "brand": "",
+      "collection": "",
+      "article": "TR-005",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "393",
+      "name": "Чайник",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "TK-021",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "394",
+      "name": "Кофейная пара",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "EP-005",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "395",
+      "name": "Глубокая обеденная тарелка",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "PL-040",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "396",
+      "name": "Кофейный набор",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "SET-001",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "397",
+      "name": "Пиала",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "BV-040",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "398",
+      "name": "Бульонная пара",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "BP-005",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "399",
+      "name": "Сервировочное блюдо",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "DS-036",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "400",
+      "name": "Десертная тарелка",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "PL-043",
+      "descriptions": {
+        "description": "Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая"
+      }
+    },
+    {
+      "id": "401",
+      "name": "Молочник",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "MJ-020",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "402",
+      "name": "Чайник",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "TK-019",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "403",
+      "name": "Салатник",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "SB-019",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "404",
+      "name": "Сервировочное блюдо",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "DS-037",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "405",
+      "name": "Сахарница",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "SG-022",
+      "descriptions": {
+        "description": "Для подачи сахара и маленьких сладостей к утреннему кофе или чаю"
+      }
+    },
+    {
+      "id": "406",
+      "name": "Подогреватель для чайника",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "TRV-005",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "407",
+      "name": "Соусник",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "SA-012",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "408",
+      "name": "Десертная тарелка",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "PL-047",
+      "descriptions": {
+        "description": "Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая"
+      }
+    },
+    {
+      "id": "409",
+      "name": "Супница",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "TU-014",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "410",
+      "name": "Закусочная тарелка",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "PL-041",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "411",
+      "name": "Чайная пара",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "TP-024",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "412",
+      "name": "Молочник",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "MJ-021",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "413",
+      "name": "Пиала",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "BV-009",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "414",
+      "name": "Заварочный чайник",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "TK-020",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "415",
+      "name": "Десертная тарелка",
+      "brand": "Seltmann Weiden",
+      "series": "China Blau",
+      "collection": "",
+      "article": "PL-048",
+      "descriptions": {
+        "description": "Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая"
+      }
+    },
+    {
+      "id": "416",
+      "name": "Чайное трио",
+      "brand": "Moschendorf",
+      "series": "China Blau",
+      "collection": "",
+      "article": "TT-011",
+      "descriptions": {
+        "description": "",
+        "itemDescription": "Коллекционное чайное трио баварской мануфактуры Moschendorf, основанной в 1878 году и окончательно прекратившей производство в 1957 году. С 1909 по 1929 год в наблюдательный совет мануфактуры входил Филипп Розенталь — основатель Rosenthal.\n\nОсобую коллекционную ценность представляет историческое происхождение трио: оно принадлежит наследию ныне не существующей немецкой мануфактуры, а его возраст составляет не менее 69 лет"
+      }
+    },
+    {
+      "id": "417",
+      "name": "Сервировочное блюдо",
+      "brand": "C. H. Tuppack",
+      "series": "China Blau",
+      "collection": "",
+      "article": "DS-038",
+      "descriptions": {
+        "description": "",
+        "itemDescription": "Антикварное фарфоровое блюдо немецкой мануфактуры C. H. Tuppack первой половины XX века. Оригинальный декор China Blau, вдохновлённый искусством Востока, и фестончатый край. Коллекционный предмет для подачи десертов, выпечки и закусок."
+      }
+    },
+    {
+      "id": "418",
+      "name": "Десертная тарелка",
+      "brand": "C. H. Tuppack",
+      "series": "China Blau",
+      "collection": "",
+      "article": "PL-049",
+      "descriptions": {
+        "description": "",
+        "itemDescription": "Антикварная тарелка немецкой мануфактуры C. H. Tuppack, известной своими оригинальными изделиями серии China Blau. Особую коллекционную ценность предмету придаёт его принадлежность к исторической мануфактуре, прекратившей своё существование в 1945 году и больше не возобновлявшей производство."
+      }
+    },
+    {
+      "id": "419",
+      "name": "Чайник",
+      "brand": "Winterling",
+      "series": "China Blau",
+      "collection": "",
+      "article": "TK-023",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "420",
+      "name": "Молочник",
+      "brand": "Winterling",
+      "series": "China Blau",
+      "collection": "",
+      "article": "MJ-022",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "421",
+      "name": "Десертная тарелка",
+      "brand": "J. Kronester",
+      "series": "China Blau",
+      "collection": "",
+      "article": "PL-045",
+      "descriptions": {
+        "description": "Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая"
+      }
+    },
+    {
+      "id": "422",
+      "name": "Молочник",
+      "brand": "J. Kronester",
+      "series": "China Blau",
+      "collection": "",
+      "article": "MJ-023",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "423",
+      "name": "Чайная пара",
+      "brand": "",
+      "series": "China Blau",
+      "collection": "",
+      "article": "TP-026",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "424",
+      "name": "Пирожковая тарелка",
+      "brand": "Askania",
+      "series": "China Blau",
+      "collection": "",
+      "article": "PL-044",
+      "descriptions": {
+        "description": "",
+        "itemDescription": "Серия China Blau и история немецкой фарфоровой фабрики Рослау стали темой отдельной музейной выставки в Германии. Эта тарелка — коллекционный предмет с почти вековой историей, произведённый в межвоенный период, до закрытия фабрики в 1932 году на фоне Великой депрессии."
+      }
+    },
+    {
+      "id": "425",
+      "name": "Чайник",
+      "brand": "Winterling",
+      "series": "China Blau",
+      "collection": "",
+      "article": "TK-022",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "426",
+      "name": "Десертная тарелка",
+      "brand": "",
+      "series": "China Blau",
+      "collection": "",
+      "article": "PL-046",
+      "descriptions": {
+        "description": "Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая"
+      }
+    },
+    {
+      "id": "427",
+      "name": "Чайная пара",
+      "brand": "Winterling",
+      "series": "China Blau",
+      "collection": "",
+      "article": "TP-025",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "428",
+      "name": "Молочник",
+      "brand": "Santa Clara",
+      "series": "China Blau",
+      "collection": "",
+      "article": "MJ-024",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "429",
+      "name": "Чайник",
+      "brand": "Winterling",
+      "series": "China Blau",
+      "collection": "",
+      "article": "TK-024",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "430",
+      "name": "Подогреватель для чайника",
+      "brand": "Winterling",
+      "series": "China Blau",
+      "collection": "",
+      "article": "TRV-006",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "431",
+      "name": "Чайная пара",
+      "brand": "J. Kronester",
+      "series": "China Blau",
+      "collection": "",
+      "article": "TP-027",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "432",
+      "name": "Сахарница",
+      "brand": "Hutschenreuther",
+      "series": "Blue Onion",
+      "collection": "",
+      "article": "SG-017",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "433",
+      "name": "Сервировочное блюдо",
+      "brand": "Hutschenreuther",
+      "series": "Blue Onion",
+      "collection": "",
+      "article": "DS-031",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "434",
+      "name": "Глубокая обеденная тарелка",
+      "brand": "Hutschenreuther",
+      "series": "Blue Onion",
+      "collection": "",
+      "article": "PL-030",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "435",
+      "name": "Обеденная тарелка",
+      "brand": "Hutschenreuther",
+      "series": "Blue Onion",
+      "collection": "",
+      "article": "PL-031",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "PL-033",
+      "name": "Десертная тарелка",
+      "brand": "Hutschenreuther",
+      "series": "Blue Onion",
+      "collection": "",
+      "article": "PL-033",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "436",
+      "name": "Закусочная тарелка",
+      "brand": "Hutschenreuther",
+      "series": "Blue Onion",
+      "collection": "",
+      "article": "PL-032",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "437",
+      "name": "Пепельница",
+      "brand": "P.A.L.T.",
+      "collection": "",
+      "article": "AS-002",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "438",
+      "name": "Розетка",
+      "brand": "",
+      "collection": "",
+      "article": "ROZ-008",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "439",
+      "name": "Стопка",
+      "brand": "VILLEROY & BOCH",
+      "series": "Artemis",
+      "collection": "",
+      "article": "SH-004",
+      "descriptions": {
+        "description": ""
+      }
+    },
+    {
+      "id": "440",
+      "name": "Ваза",
+      "brand": "Krautheim",
+      "collection": "",
+      "article": "VZ-002",
+      "descriptions": {
+        "description": ""
+      }
+    }
+  ],
+  "sharedCollectionDescriptions": {
+    "Burgenland": "Посуда с настроением старого европейского дома. Тихие замки, цветы и пейзажи возвращают в неспешное время, когда красивую посуду не берегли исключительно для особых случаев. Вещи, которые хочется хранить годами и однажды передать дальше.",
+    "Sanssouci": "В 1894 году Rosenthal стала единственной мануфактурой, получившей право в точности воспроизвести фарфоровый сервиз прусского короля Фридриха Великого. Даже рельеф коллекции Sanssouci повторяет лепные орнаменты его дворца — того самого, где король предпочитал проводить время вдали от государственных дел.\n\nУдивительно, с какой нежностью и деликатностью в этой коллекции воплощена роскошь королевских интерьеров.",
+    "Pompadour": "В 1745 году на балу-маскараде в Версале Людовик XV встретил женщину, которой суждено было стать не только его возлюбленной, но и законодательницей вкусов французской аристократии. Маркиза де Помпадур была страстной поклонницей фарфора и покровительницей знаменитой Севрской мануфактуры.\n\nПочти два столетия спустя Rosenthal представила коллекцию Pompadour, в изящных изгибах которой угадывается эстетика той эпохи — женственная, кокетливая и исключительно аристократичная.",
+    "Rusticana": "Коллекцию, на предметах которой изображены сцены сельской жизни, загородные пейзажи и люди за работой в полях, мы увидели совершенно иначе.\n\nМы представили её в доме молодой девушки XXI века, которая носит красную помаду, часами разговаривает по телефону и хранит спички из ресторанов на память о весёлых вечерах с подругами. Она ценит красоту ушедших эпох, но живёт по собственным правилам.\n\nНам хотелось показать, что любовь к вещам из прошлого совершенно не обязывает жить по канонам прошлого."
+  },
+  "productCopyDefaultTexts": {
+    "rosenthalMariaWhiteCollectionDescription": "Героиня этой съёмки носит жемчуг с мужской белой рубашкой, предпочитает сложные ароматы и обустраивает свой дом с той же взыскательностью, с какой собирает гардероб. Ей близка роскошь, которую узнают по деталям.\n\nВ Rosenthal Maria White мы увидели отражение её характера — сочетание женственности, строгости и достоинства. Белоснежный фарфор на её столе столь же выразителен, как нить жемчуга на чёрном шёлке.",
+    "redBurgenlandCollectionDescription": "Красный Burgenland с его пасторальными сюжетами и почти приторной семейной идиллией невольно напомнил нам мир «Анны Карениной». Мы представили этот безупречный сервиз на семейном столе героев романа.\n\nВ своей съёмке нам захотелось столкнуть эту идиллию с безумием человеческих страстей. Приоткрыть двери благополучного дома и показать его таким, каким его знают лишь собственные обитатели.\n\nВедь фамильные вещи дороги нам не потому, что наша жизнь безупречна, а потому, что они становятся её частью."
+  },
+  "savedProductCopies": []
+}

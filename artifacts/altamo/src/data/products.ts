@@ -1888,7 +1888,7 @@ const products: Product[] = [
       { label: 'Блюдце', value: 'Ø 14 см' },
       { label: 'Десертная тарелка', value: 'Ø 19 см' },
     ],
-    description: 'Фарфоровое чайное трио Hutschenreuther.',
+    description: '',
     images: [
       hutschenreutherTeaTrioPrimaryPhoto,
       hutschenreutherTeaTrioDetailPhoto,
@@ -1909,7 +1909,7 @@ const products: Product[] = [
     color: ['Белый', 'Зеленый'],
     collection: '',
     country: 'Германия',
-    description: 'Фарфоровый чайный набор Hutschenreuther.',
+    description: '',
     customMeasurements: [
       { label: 'Состав набора', value: 'Молочник, сахарница, блюдо' },
       { label: 'Молочник', value: '120 мл' },
@@ -2023,7 +2023,7 @@ const products: Product[] = [
     color: ['Белый', 'Зеленый'],
     collection: '',
     country: 'Германия',
-    description: 'Фарфоровое блюдо Hutschenreuther.',
+    description: '',
     images: [
       hutschenreutherDishPrimaryPhoto,
       hutschenreutherDishSetPhoto,
@@ -2045,7 +2045,7 @@ const products: Product[] = [
     color: ['Белый', 'Зеленый'],
     collection: '',
     country: 'Германия',
-    description: 'Фарфоровый чайник Hutschenreuther.',
+    description: '',
     images: [
       hutschenreutherTeaPotPrimaryPhoto,
       hutschenreutherTeaPotDetailPhoto,
@@ -2082,7 +2082,7 @@ const products: Product[] = [
     color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
     collection: 'Romance',
     country: 'Германия',
-    description: 'Фарфоровый чайник Rosenthal из серии Romance.',
+    description: '',
     images: [
       rosenthalTeaPotPrimaryPhoto,
       rosenthalTeaPotDetailPhoto,
@@ -2102,7 +2102,7 @@ const products: Product[] = [
     color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
     collection: 'Romance',
     country: 'Германия',
-    description: 'Фарфоровая розетка Rosenthal из серии Romance.',
+    description: '',
     images: [
       rosenthalRosettePrimaryPhoto,
       rosenthalRosetteDetailPhoto,
@@ -2142,7 +2142,7 @@ const products: Product[] = [
     color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
     collection: 'Romance',
     country: 'Германия',
-    description: 'Фарфоровая тортница Rosenthal из серии Romance.',
+    description: '',
     images: [rosenthalCakeStandPrimaryPhoto, rosenthalCakeStandDetailPhoto],
   },
   {
@@ -2167,7 +2167,7 @@ const products: Product[] = [
       { label: 'Блюдце', value: 'Ø 15 см' },
       { label: 'Десертная тарелка', value: 'Ø 19 см' },
     ],
-    description: 'Фарфоровое трио Rosenthal из серии Romance.',
+    description: '',
     images: [rosenthalTrioPrimaryPhoto, rosenthalTrioDetailPhoto],
   },
   {
@@ -2184,7 +2184,7 @@ const products: Product[] = [
     color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
     collection: 'Romance',
     country: 'Германия',
-    description: 'Фарфоровое блюдо Rosenthal из серии Romance.',
+    description: '',
     images: [rosenthalDishPrimaryPhoto, rosenthalDishDetailPhoto],
   },
   {
@@ -2217,7 +2217,7 @@ const products: Product[] = [
     color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
     collection: 'Romance',
     country: 'Германия',
-    description: 'Фарфоровый чайник Rosenthal из серии Romance.',
+    description: '',
     images: [rosenthalTeaPot26PrimaryPhoto, rosenthalTeaPotPrimaryPhoto],
   },
   {
@@ -2233,7 +2233,7 @@ const products: Product[] = [
     color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
     collection: 'Romance',
     country: 'Германия',
-    description: 'Фарфоровая тарелка Rosenthal из серии Romance.',
+    description: '',
     images: [rosenthalPlatePrimaryPhoto, rosenthalPlateDetailPhoto],
   },
   {
@@ -2250,7 +2250,7 @@ const products: Product[] = [
     color: ['Молочный', 'Золотой'],
     collection: 'Parzival',
     country: 'Германия',
-    description: 'Фарфоровый чайник Rosenthal из серии Parzival.',
+    description: '',
     images: [rosenthalParzivalTeaPotPrimaryPhoto, rosenthalParzivalTeaPotDetailPhoto],
   },
   {
@@ -2296,7 +2296,7 @@ const products: Product[] = [
       { label: 'Блюдце', value: 'Ø 15 см' },
       { label: 'Десертная тарелка', value: 'Ø 20 см' },
     ],
-    description: 'Фарфоровое чайное трио Rosenthal из серии Parzival.',
+    description: '',
     images: [
       rosenthalParzivalTrioPrimaryPhoto,
       rosenthalParzivalTrioDetailPhoto,
@@ -2316,7 +2316,7 @@ const products: Product[] = [
     color: ['Молочный', 'Золотой'],
     collection: 'Parzival',
     country: 'Германия',
-    description: 'Фарфоровая тарелка Rosenthal из серии Parzival.',
+    description: '',
     images: [
       rosenthalParzivalPlateDetailPhoto,
       rosenthalParzivalPlatePrimaryPhoto,
@@ -2357,7 +2357,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Pompadour',
     country: 'Германия',
-    description: 'Фарфоровая супница Rosenthal из серии Pompadour.',
+    description: '',
     images: [
       rosenthalPompadourSoupTureenPrimaryPhoto,
       rosenthalPompadourSoupTureenDetailPhoto,
@@ -2376,7 +2376,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Pompadour',
     country: 'Германия',
-    description: 'Фарфоровый соусник Rosenthal из серии Pompadour.',
+    description: '',
     images: [
       rosenthalPompadourSauceboatPrimaryPhoto,
       rosenthalPompadourSauceboatDetailPhoto,
@@ -2395,7 +2395,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Pompadour',
     country: 'Германия',
-    description: 'Фарфоровое блюдо Rosenthal из серии Pompadour.',
+    description: '',
     images: [rosenthalPompadourDishPrimaryPhoto, rosenthalPompadourDishDetailPhoto],
   },
   {
@@ -2412,7 +2412,7 @@ const products: Product[] = [
     color: ['Молочный', 'Золотой'],
     collection: '',
     country: 'Германия',
-    description: 'Фарфоровый чайник Thomas Ivory.',
+    description: '',
     images: [
       thomasIvoryTeaPotDetailPhoto,
       thomasIvoryTeaPotPrimaryPhoto,
@@ -2448,7 +2448,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Pompadour',
     country: 'Германия',
-    description: 'Фарфоровая супница Rosenthal из серии Pompadour.',
+    description: '',
     images: [
       rosenthalPompadourSoupTureen3LPrimaryPhoto,
       rosenthalPompadourSoupTureen3LDetailPhoto,
@@ -2478,7 +2478,7 @@ const products: Product[] = [
       { label: 'Блюдце', value: 'Ø 15 см' },
       { label: 'Десертная тарелка', value: 'Ø 20 см' },
     ],
-    description: 'Фарфоровое чайное трио Thomas Ivory.',
+    description: '',
     images: [
       thomasIvoryTeaTrioCloseupPhoto,
       thomasIvoryTeaTrioDetailPhoto,
@@ -2555,7 +2555,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Maria',
     country: 'Германия',
-    description: 'Фарфоровая рулетница Rosenthal из серии Maria.',
+    description: '',
     images: [
       rosenthalMariaWhiteRouladePrimaryPhoto,
       rosenthalMariaWhiteRouladeDetailPhoto,
@@ -2594,7 +2594,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Maria',
     country: 'Германия',
-    description: 'Фарфоровая тортница Rosenthal из серии Maria.',
+    description: '',
     images: [
       rosenthalMariaWhiteCakeStandPrimaryPhoto,
       rosenthalMariaWhiteCakeStandDetailPhoto,
@@ -2615,7 +2615,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Maria',
     country: 'Германия',
-    description: 'Фарфоровый чайник Rosenthal из серии Maria.',
+    description: '',
     images: [
       rosenthalMariaWhiteTeaPotPrimaryPhoto,
       rosenthalMariaWhiteTeaPotDetailPhoto,
@@ -2656,7 +2656,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Maria',
     country: 'Германия',
-    description: 'Глубокое фарфоровое блюдо Rosenthal из серии Maria.',
+    description: '',
     images: [
       rosenthalMariaWhiteDeepDish33PrimaryPhoto,
       rosenthalMariaWhiteDeepDish33DetailPhoto,
@@ -2675,7 +2675,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Maria',
     country: 'Германия',
-    description: 'Фарфоровая тарелка Rosenthal из серии Maria.',
+    description: '',
     images: [rosenthalMariaWhitePlate20PrimaryPhoto],
   },
   {
@@ -2751,7 +2751,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Maria',
     country: 'Германия',
-    description: 'Фарфоровая чайная пара Rosenthal из серии Maria.',
+    description: '',
     images: [
       rosenthalMariaWhiteTeaPairPrimaryPhoto,
       rosenthalMariaWhiteTeaPairDetailPhoto,
@@ -2791,7 +2791,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Maria',
     country: 'Германия',
-    description: 'Фарфоровое блюдо Rosenthal из серии Maria.',
+    description: '',
     images: [
       rosenthalMariaWhiteDish27PrimaryPhoto,
       rosenthalMariaWhiteRouladeDetailPhoto,
@@ -2812,7 +2812,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Maria',
     country: 'Германия',
-    description: 'Глубокое фарфоровое блюдо Rosenthal из серии Maria.',
+    description: '',
     images: [
       rosenthalMariaWhiteDeepDishPrimaryPhoto,
       rosenthalMariaWhiteDeepDishDetailPhoto,
@@ -2831,7 +2831,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Maria',
     country: 'Германия',
-    description: 'Фарфоровая розетка Rosenthal из серии Maria.',
+    description: '',
     images: [
       rosenthalMariaWhiteRosettePrimaryPhoto,
       rosenthalMariaWhiteRosetteDetailPhoto,
@@ -2852,7 +2852,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Maria',
     country: 'Германия',
-    description: 'Фарфоровая масленка Rosenthal из серии Maria.',
+    description: '',
     images: [
       rosenthalMariaWhiteButterDishReplacementPrimaryPhoto,
       rosenthalMariaWhiteButterDishReplacementDetailPhoto,
@@ -2872,7 +2872,7 @@ const products: Product[] = [
     color: ['Молочный', 'Черный'],
     collection: 'Artemis',
     country: 'Германия',
-    description: 'Набор для крепких напитков Villeroy & Boch из серии Artemis, 7 предметов.',
+    description: '',
     customMeasurements: [
       { label: 'Состав набора', value: 'Штоф и 6 стопок' },
       { label: 'Штоф', value: '800 мл · 25 см' },
@@ -2906,7 +2906,7 @@ const products: Product[] = [
       { label: 'Блюдце', value: 'Ø 15 см' },
       { label: 'Десертная тарелка', value: 'Ø 18 см' },
     ],
-    description: 'Чайное трио Karlskrona из серии Göta.',
+    description: '',
     images: [
       karlskronaGotaTeaTrioDetailPhoto,
       karlskronaGotaTeaTrioPrimaryPhoto,
@@ -2951,7 +2951,7 @@ const products: Product[] = [
       { label: 'Блюдце', value: 'Ø 11 см' },
       { label: 'Десертная тарелка', value: 'Ø 17 см' },
     ],
-    description: 'Кофейное трио Edelstein из серии Maria Theresia.',
+    description: '',
     images: [
       edelsteinMariaTheresiaCoffeeTrioPrimaryPhoto,
       edelsteinMariaTheresiaCoffeeTrioDetailPhoto,
@@ -2970,7 +2970,7 @@ const products: Product[] = [
     color: ['Молочный', 'Золотой'],
     collection: 'Gold Rim',
     country: 'Германия',
-    description: 'Фарфоровое блюдо с ушками Winterling из серии Gold Rim.',
+    description: '',
     images: [
       winterlingGoldRimHandledDishPrimaryPhoto,
       winterlingGoldRimHandledDishDetailPhoto,
@@ -2989,7 +2989,7 @@ const products: Product[] = [
     color: ['Молочный', 'Золотой'],
     collection: 'Gold Rim',
     country: 'Германия',
-    description: 'Фарфоровый соусник Winterling из серии Gold Rim.',
+    description: '',
     images: [
       winterlingGoldRimSauceboatPrimaryPhoto,
       winterlingGoldRimSauceboatDetailPhoto,
@@ -3009,7 +3009,7 @@ const products: Product[] = [
     color: ['Молочный', 'Золотой'],
     collection: 'Gold Rim',
     country: 'Германия',
-    description: 'Фарфоровое блюдо Winterling из серии Gold Rim.',
+    description: '',
     images: [
       winterlingGoldRimDish32PrimaryPhoto,
       winterlingGoldRimDish32DetailPhoto,
@@ -3045,7 +3045,7 @@ const products: Product[] = [
     color: ['Молочный', 'Золотой'],
     collection: 'Gold Rim',
     country: 'Германия',
-    description: 'Фарфоровый чайник Winterling из серии Gold Rim.',
+    description: '',
     images: [
       winterlingGoldRimTeapotPrimaryPhoto,
       winterlingGoldRimTeapotDetailPhoto,
@@ -3065,7 +3065,7 @@ const products: Product[] = [
     color: ['Молочный', 'Золотой'],
     collection: 'Gold Rim',
     country: 'Германия',
-    description: 'Фарфоровый салатник Winterling из серии Gold Rim.',
+    description: '',
     images: [
       winterlingGoldRimSaladBowlPrimaryPhoto,
       winterlingGoldRimSaladBowlDetailPhoto,
@@ -3109,7 +3109,7 @@ const products: Product[] = [
       { label: 'Блюдце', value: 'Ø 14 см' },
       { label: 'Десертная тарелка', value: 'Ø 19 см' },
     ],
-    description: 'Фарфоровое чайное трио Hutschenreuther из серии Blue Onion.',
+    description: '',
     images: [
       hutschenreutherBlueOnionTrioAdditionalPhoto,
       hutschenreutherBlueOnionTrioDetailPhoto,
@@ -3130,7 +3130,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: 'Blue Onion',
     country: 'Германия',
-    description: 'Фарфоровое кашпо Hutschenreuther из серии Blue Onion.',
+    description: '',
     images: [
       hutschenreutherBlueOnionCachepotDetailPhoto,
       hutschenreutherBlueOnionCachepotPrimaryPhoto,
@@ -3151,7 +3151,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: 'Blue Onion',
     country: 'Германия',
-    description: 'Фарфоровый салатник Hutschenreuther из серии Blue Onion.',
+    description: '',
     images: [
       hutschenreutherBlueOnionSaladBowlReplacementPrimaryPhoto,
       hutschenreutherBlueOnionSaladBowlReplacementDetailPhoto,
@@ -3212,7 +3212,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: 'Blue Onion',
     country: 'Германия',
-    description: 'Фарфоровая рулетница Hutschenreuther из серии Blue Onion.',
+    description: '',
     images: [
       hutschenreutherBlueOnionRouladePrimaryPhoto,
       hutschenreutherBlueOnionRouladeDetailPhoto,
@@ -3233,7 +3233,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: 'Blue Onion',
     country: 'Германия',
-    description: 'Фарфоровый чайник Hutschenreuther из серии Blue Onion.',
+    description: '',
     images: [
       hutschenreutherBlueOnionTeapotAdditionalPhoto,
       hutschenreutherBlueOnionTeapotDetailPhoto,
@@ -3253,7 +3253,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: 'Blue Onion',
     country: 'Германия',
-    description: 'Фарфоровая террина Hutschenreuther из серии Blue Onion.',
+    description: '',
     images: [
       hutschenreutherBlueOnionTureenPrimaryPhoto,
       hutschenreutherBlueOnionTureenDetailPhoto,
@@ -3312,7 +3312,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: 'Blue Onion',
     country: 'Германия',
-    description: 'Фарфоровое блюдо Hutschenreuther из серии Blue Onion.',
+    description: '',
     images: [
       hutschenreutherBlueOnionDishPrimaryPhoto,
       hutschenreutherBlueOnionDishDetailPhoto,
@@ -3352,7 +3352,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: 'Blue Onion',
     country: 'Германия',
-    description: 'Фарфоровая тортница Hutschenreuther из серии Blue Onion.',
+    description: '',
     images: [
       hutschenreutherBlueOnionCakeStandPrimaryPhoto,
       hutschenreutherBlueOnionCakeStandDetailPhoto,
@@ -3372,7 +3372,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: 'Blue Onion',
     country: 'Германия',
-    description: 'Фарфоровый салатник Hutschenreuther из серии Blue Onion.',
+    description: '',
     images: [
       hutschenreutherBlueOnionSaladBowl20ReplacementPrimaryPhoto,
       hutschenreutherBlueOnionSaladBowl20ReplacementDetailPhoto,
@@ -3411,7 +3411,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: 'Blue Onion',
     country: 'Германия',
-    description: 'Фарфоровый соусник Hutschenreuther из серии Blue Onion.',
+    description: '',
     images: [
       hutschenreutherBlueOnionSauceboatPrimaryPhoto,
       hutschenreutherBlueOnionSauceboatDetailPhoto,
@@ -3431,7 +3431,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: 'Blue Onion',
     country: 'Германия',
-    description: 'Фарфоровая чайная пара Hutschenreuther из серии Blue Onion.',
+    description: '',
     images: [
       hutschenreutherBlueOnionTeaPairPrimaryPhoto,
       hutschenreutherBlueOnionTeaPairDetailPhoto,
@@ -3452,7 +3452,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажная фарфоровая чайная пара Villeroy & Boch из серии Burgenland.',
+    description: '',
     images: [
       burgenlandTeaPairPrimaryPhoto,
       burgenlandTeaPairDetailPhoto,
@@ -3473,7 +3473,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажная фарфоровая чайная пара Villeroy & Boch из серии Burgenland.',
+    description: '',
     images: [
       burgenlandTeaPair350PrimaryPhoto,
       burgenlandTeaPair350DetailPhoto,
@@ -3493,7 +3493,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажная фарфоровая тарелка Villeroy & Boch из серии Burgenland.',
+    description: '',
     images: [
       burgenlandPlate16PrimaryPhoto,
       burgenlandPlate16DetailPhoto,
@@ -3513,7 +3513,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажный фарфоровый салатник Villeroy & Boch из серии Burgenland.',
+    description: '',
     images: [
       burgenlandSaladBowl23PrimaryPhoto,
       burgenlandSaladBowl23DetailPhoto,
@@ -3533,7 +3533,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажный фарфоровый чайник Villeroy & Boch из серии Burgenland.',
+    description: '',
     images: [
       burgenlandTeapot1LPrimaryPhoto,
       burgenlandTeapot1LDetailPhoto,
@@ -3553,7 +3553,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажный набор из шести фарфоровых пиал Villeroy & Boch из серии Burgenland.',
+    description: '',
     customMeasurements: [
       { label: 'Состав набора', value: '6 пиал' },
     ],
@@ -3596,7 +3596,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажная фарфоровая супница Villeroy & Boch из серии Burgenland.',
+    description: '',
     images: [
       burgenlandSoupTureenPrimaryPhoto,
       burgenlandSoupTureenDetailPhoto,
@@ -3631,7 +3631,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажный фарфоровый соусник Villeroy & Boch из серии Burgenland.',
+    description: '',
     images: [
       burgenlandSauceboat420PrimaryPhoto,
       burgenlandSauceboat420OverheadPhoto,
@@ -3652,7 +3652,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажное фарфоровое закусочное блюдо Villeroy & Boch из серии Burgenland.',
+    description: '',
     images: [
       burgenlandSnackDish23x14PrimaryPhoto,
       burgenlandSnackDish23x14DetailPhoto,
@@ -3672,7 +3672,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажное фарфоровое сервировочное блюдо Villeroy & Boch из серии Burgenland.',
+    description: '',
     images: [
       burgenlandServingDish34x22PrimaryPhoto,
       burgenlandServingDish34x22DetailPhoto,
@@ -3692,7 +3692,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажный фарфоровый чайник Villeroy & Boch из серии Burgenland.',
+    description: '',
     images: [
       burgenlandTeapot11L19PrimaryPhoto,
       burgenlandTeapot11L19DetailPhoto,
@@ -3712,7 +3712,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажный фарфоровый салатник Villeroy & Boch из серии Burgenland.',
+    description: '',
     images: [
       burgenlandSaladBowl19x19PrimaryPhoto,
       burgenlandSaladBowl19x19DetailPhoto,
@@ -3789,7 +3789,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажная фарфоровая закусочная тарелка Villeroy & Boch из серии Burgenland.',
+    description: '',
     images: [burgenlandSnackPlate21Photo],
   },
   {
@@ -3805,7 +3805,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажный фарфоровый салатник среднего размера Villeroy & Boch из серии Burgenland.',
+    description: '',
     images: [
       burgenlandMediumSaladBowl20PrimaryPhoto,
       burgenlandMediumSaladBowl20GroupPhoto,
@@ -3841,7 +3841,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Винтажный набор из шести фарфоровых пирожковых тарелок Villeroy & Boch из серии Burgenland.',
+    description: '',
     customMeasurements: [
       { label: 'Состав набора', value: '6 пирожковых тарелок' },
     ],
@@ -8597,7 +8597,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: '',
     country: 'Германия',
-    description: 'Сервировочное блюдо Rosenthal из серии Maria.',
+    description: '',
     images: [
       rosenthalMariaServingDishPrimaryPhoto,
       rosenthalMariaServingDishDetailPhoto,
@@ -8618,7 +8618,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: '',
     country: 'Германия',
-    description: 'Фарфоровая чайная пара Rosenthal из серии Maria.',
+    description: '',
     images: [
       rosenthalMariaTeaPairTP028PrimaryPhoto,
       rosenthalMariaTeaPairTP028DetailPhoto,
@@ -8641,7 +8641,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: '',
     country: 'Германия',
-    description: 'Фарфоровая закусочная тарелка Rosenthal.',
+    description: '',
     images: [
       rosenthalRosetteSnackPlateBluePrimaryPhoto,
       rosenthalRosetteSnackPlateBlueDetailPhoto,
@@ -8682,7 +8682,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: '',
     country: 'Германия',
-    description: 'Фарфоровая тортовница Rosenthal.',
+    description: '',
     images: [rosenthalBlueCakePlatePrimaryPhoto],
   },
   {
@@ -8700,7 +8700,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: '',
     country: 'Германия',
-    description: 'Фарфоровый чайник Rosenthal.',
+    description: '',
     images: [
       rosenthalBlueTeaPotPrimaryPhoto,
       rosenthalBlueTeaPotDetailPhoto,
@@ -8722,7 +8722,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: '',
     country: 'Германия',
-    description: 'Фарфоровый подогреватель для чайника Rosenthal.',
+    description: '',
     images: [
       rosenthalBlueTeaWarmerPrimaryPhoto,
       rosenthalBlueTeaWarmerContextPhoto,
@@ -8742,7 +8742,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: '',
     country: 'Германия',
-    description: 'Фарфоровая розетка Rosenthal.',
+    description: '',
     images: [
       rosenthalBlueRosettePrimaryPhoto,
       rosenthalBlueRosetteDetailPhoto,
@@ -8764,7 +8764,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: '',
     country: 'Германия',
-    description: 'Фарфоровый молочник Rosenthal.',
+    description: '',
     images: [
       rosenthalBlueMilkJugPrimaryPhoto,
       rosenthalBlueMilkJugContextPhoto,
@@ -8785,7 +8785,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: '',
     country: 'Германия',
-    description: 'Глубокая фарфоровая пирожковая тарелка Rosenthal.',
+    description: '',
     images: [
       rosenthalBlueDeepPastryPlatePrimaryPhoto,
       rosenthalBlueDeepPastryPlateDetailPhoto,
@@ -8828,7 +8828,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: '',
     country: 'Германия',
-    description: 'Фарфоровый чайник Rosenthal.',
+    description: '',
     images: [
       rosenthalBlueTeaPot13LPrimaryPhoto,
       rosenthalBlueTeaPot13LDetailPhoto,
@@ -8853,7 +8853,7 @@ const products: Product[] = [
       { label: 'Состав набора', value: '6 закусочных тарелок' },
       { label: 'Диаметр тарелки', value: '20 см' },
     ],
-    description: 'Набор из шести фарфоровых закусочных тарелок Rosenthal.',
+    description: '',
     images: [
       rosenthalBlueSnackPlateSetPrimaryPhoto,
       rosenthalBlueSnackPlateSetDetailPhoto,

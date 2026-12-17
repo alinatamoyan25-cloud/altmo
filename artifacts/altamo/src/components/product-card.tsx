@@ -14,6 +14,7 @@ type ProductCardProps = {
   inHorizontalScroller?: boolean;
   mobileEditorial?: boolean;
   showCountryWhenBrandMissing?: boolean;
+  curatorGallery?: boolean;
 };
 
 export function ProductCard({
@@ -23,6 +24,7 @@ export function ProductCard({
   inHorizontalScroller = false,
   mobileEditorial = false,
   showCountryWhenBrandMissing = false,
+  curatorGallery = false,
 }: ProductCardProps) {
   const { wishlist, toggleWishlist, addToCart } = useShop();
   const { soldOutIds } = useInventory();
@@ -57,17 +59,17 @@ export function ProductCard({
 
   return (
     <motion.div
-      className={`group flex flex-col gap-4 ${featured ? 'col-span-full' : ''}`}
+      className={`group flex flex-col ${curatorGallery ? 'gap-2.5' : 'gap-4'} ${featured ? 'col-span-full' : ''}`}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: inHorizontalScroller ? '-60px 0px' : '-60px' }}
       transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
     >
       <div
-        className="relative overflow-hidden aspect-[3/4] rounded-2xl"
+        className={`relative overflow-hidden ${curatorGallery ? 'aspect-[4/5]' : 'aspect-[3/4] rounded-2xl'}`}
         style={{
-          backgroundColor: '#F3EEE5',
-          outline: '1px solid rgba(80, 69, 50, 0.10)',
+          backgroundColor: curatorGallery ? '#11100F' : '#F3EEE5',
+          ...(curatorGallery ? {} : { outline: '1px solid rgba(80, 69, 50, 0.10)' }),
         }}
       >
         <Link
@@ -136,7 +138,7 @@ export function ProductCard({
           </div>
         </div>
 
-        {product.images.length > 1 && (
+        {!curatorGallery && product.images.length > 1 && (
           <div
             className="absolute bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-0"
             aria-label="Фотографии товара"
@@ -164,39 +166,45 @@ export function ProductCard({
           </div>
         )}
 
-        <WishlistButton
-          isWishlisted={isWishlisted}
-          onToggle={() => toggleWishlist(product.id)}
-          className="absolute top-3 right-3 glass rounded-full w-9 h-9 text-white/80 hover:text-white transition-all duration-300 z-10"
-          iconSizeClassName="h-4 w-4"
-          activeIconClassName="fill-white text-white"
-        />
+        {!curatorGallery && (
+          <WishlistButton
+            isWishlisted={isWishlisted}
+            onToggle={() => toggleWishlist(product.id)}
+            className="absolute top-3 right-3 glass rounded-full w-9 h-9 text-white/80 hover:text-white transition-all duration-300 z-10"
+            iconSizeClassName="h-4 w-4"
+            activeIconClassName="fill-white text-white"
+          />
+        )}
 
-        <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-400 ease-out z-10">
-          <Button
-            className="w-full glass-dark text-white hover:bg-white/20 border-white/20 rounded-xl uppercase tracking-widest text-[10px] h-11 font-medium"
-            disabled={product.price === null || isSoldOut}
-            onClick={() => addToCart(product.id)}
-          >
-            {isSoldOut ? 'Продан' : product.price === null ? 'Цена уточняется' : 'В корзину'}
-          </Button>
-        </div>
+        {!curatorGallery && (
+          <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-400 ease-out z-10">
+            <Button
+              className="w-full glass-dark text-white hover:bg-white/20 border-white/20 rounded-xl uppercase tracking-widest text-[10px] h-11 font-medium"
+              disabled={product.price === null || isSoldOut}
+              onClick={() => addToCart(product.id)}
+            >
+              {isSoldOut ? 'Продан' : product.price === null ? 'Цена уточняется' : 'В корзину'}
+            </Button>
+          </div>
+        )}
       </div>
 
-      <div className={`flex flex-col ${mobileEditorial ? 'gap-0.5 md:gap-1' : 'gap-1'} px-1`}>
+      <div className={`flex flex-col ${curatorGallery ? 'gap-0.5' : mobileEditorial ? 'gap-0.5 md:gap-1' : 'gap-1'} px-1`}>
         {cardMetadata && (
-          <span className="text-[10px] uppercase tracking-[0.08em] opacity-70">
+          <span className={`uppercase tracking-[0.08em] opacity-70 ${curatorGallery ? 'text-[9px] text-[#C8C0B3]' : 'text-[10px]'}`}>
             {cardMetadata}
           </span>
         )}
         <Link href={`/product/${product.id}`}>
           <h3
             data-testid={`product-name-${product.id}`}
-            className="font-serif text-lg cursor-pointer hover:opacity-70 transition-opacity leading-snug break-words"
+            className={`font-serif cursor-pointer hover:opacity-70 transition-opacity leading-snug break-words ${
+              curatorGallery ? 'text-[16px] text-[#F2EDE2]' : 'text-lg'
+            }`}
           >
             {cardName}
           </h3>
-          {primaryMeasurement && (
+          {!curatorGallery && primaryMeasurement && (
             <span className={`mt-1 ${mobileEditorial ? 'hidden md:block' : 'block'} text-[10px] normal-case tracking-[0.08em] opacity-70`}>
               {primaryMeasurement}
             </span>

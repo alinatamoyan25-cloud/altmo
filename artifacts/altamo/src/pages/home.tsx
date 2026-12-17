@@ -300,37 +300,39 @@ export default function Home() {
       </section>
 
       {/* ── FEATURED PRODUCTS ────────────────────────────────────────────── */}
-      <section className="container mx-auto px-4 py-10 md:py-[67.2px]">
-        <FadeUp>
-          <div className="mb-[25.6px] text-center md:mb-8 md:text-left">
-            <h2 className="font-serif text-[27.5px] md:text-[40.8px]">Выбор куратора</h2>
-          </div>
-        </FadeUp>
+      <section className="bg-[#11100F] py-10 text-[#F2EDE2] md:py-[67.2px]">
+        <div className="container mx-auto px-4">
+          <FadeUp>
+            <div className="mb-6 text-center md:mb-8 md:text-left">
+              <h2 className="font-serif text-[27.5px] italic md:text-[40.8px]">Выбор куратора</h2>
+            </div>
+          </FadeUp>
 
-        <div className="flex snap-x snap-proximity flex-nowrap gap-4 sm:gap-3 overflow-x-auto overflow-y-hidden pb-4">
-          {featuredProducts.map((product, i) => (
-            <motion.div
-              key={product.id}
-              className="w-[calc((100%-1rem)/2)] shrink-0 snap-start sm:w-[calc((100%-0.75rem)/2)] lg:w-[calc((100%-2.25rem)/4)]"
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px 0px' }}
-              transition={{ duration: 0.8, delay: i * 0.12, ease: [0.25, 0.1, 0.25, 1] }}
+          <div className="curator-gallery-rail flex snap-x snap-proximity flex-nowrap gap-4 overflow-x-auto overflow-y-hidden pb-4 sm:gap-5">
+            {featuredProducts.map((product, i) => (
+              <motion.div
+                key={product.id}
+                className="w-[144px] shrink-0 snap-start sm:w-[175px] lg:w-[200px]"
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px 0px' }}
+                transition={{ duration: 0.8, delay: i * 0.12, ease: [0.25, 0.1, 0.25, 1] }}
+              >
+                <ProductCard product={product} inHorizontalScroller mobileEditorial curatorGallery />
+              </motion.div>
+            ))}
+          </div>
+          <div className="mt-4 flex justify-center md:mt-3 md:justify-end">
+            <Link
+              href="/catalog"
+              className="inline-flex items-center text-[#F2EDE2] transition-opacity hover:opacity-60"
             >
-              <ProductCard product={product} inHorizontalScroller mobileEditorial />
-            </motion.div>
-          ))}
-        </div>
-        <div className="mt-4 sm:mt-3 flex justify-center md:justify-end">
-          <Link
-            href="/catalog"
-            className="inline-flex items-center transition-opacity hover:opacity-60"
-          >
-            <span className="font-serif text-lg normal-case tracking-normal underline decoration-[0.5px] underline-offset-4 md:font-[inherit] md:text-[10px] md:uppercase md:tracking-[0.2em] md:no-underline">
-              Все поступления
-            </span>
-            <ArrowRight className="hidden h-3.5 w-3.5 md:block" strokeWidth={1.2} aria-hidden="true" />
-          </Link>
+              <span className="font-serif text-lg normal-case tracking-normal underline decoration-[0.5px] underline-offset-4 md:font-[inherit] md:text-[10px] md:uppercase md:tracking-[0.2em] md:no-underline">
+                Все поступления
+              </span>
+              <ArrowRight className="hidden h-3.5 w-3.5 md:block" strokeWidth={1.2} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
