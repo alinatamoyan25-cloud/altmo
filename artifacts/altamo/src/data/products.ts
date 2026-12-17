@@ -10688,6 +10688,12 @@ const requestedCatalogBlocks = [
       && getProductColors(product).includes('Зелёный'),
   ),
   getMatchingCatalogBlock(
+    'Villeroy & Boch Burgenland green',
+    product => product.brand === 'VILLEROY & BOCH'
+      && getProductSeries(product) === 'Burgenland'
+      && getProductColors(product).includes('Зелёный'),
+  ),
+  getMatchingCatalogBlock(
     'Villeroy & Boch Rusticana',
     product => product.brand === 'VILLEROY & BOCH'
       && getProductSeries(product) === 'Rusticana',
@@ -10707,12 +10713,6 @@ const requestedCatalogBlocks = [
   ),
   getInclusiveCatalogBlock('146', '146', 'Alt-Mettlach table lamp'),
   vaseToPhotoFramesBlockWithoutMovedProducts,
-  getMatchingCatalogBlock(
-    'Villeroy & Boch Burgenland green',
-    product => product.brand === 'VILLEROY & BOCH'
-      && getProductSeries(product) === 'Burgenland'
-      && getProductColors(product).includes('Зелёный'),
-  ),
 ];
 const requestedCatalogProducts = requestedCatalogBlocks.flat();
 const requestedCatalogProductIds = new Set(requestedCatalogProducts.map(product => product.id));
