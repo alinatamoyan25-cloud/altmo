@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Link } from "wouter";
 
 const photoRequestSchema = z.object({
   name: z.string().trim().min(1, "Укажите ваше имя").max(120, "Имя слишком длинное"),
@@ -241,9 +242,17 @@ export function PhotoRequestDialog({ product, productTitle }: PhotoRequestDialog
                           />
                         </FormControl>
                         <label htmlFor="photo-request-consent" className="cursor-pointer text-xs leading-relaxed">
-                          Даю согласие на <span className="underline underline-offset-2">обработку персональных данных</span>.
+                          Даю согласие на обработку персональных данных для рассмотрения запроса дополнительных фотографий.{" "}
+                          <Link href="/photo-request-consent" className="underline underline-offset-2">Текст согласия</Link>.
                         </label>
                       </div>
+                      <p className="pl-6 text-xs leading-relaxed text-muted-foreground">
+                        {import.meta.env.DEV ? (
+                          <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">Проект политики обработки персональных данных</Link>
+                        ) : (
+                          <span>Политика обработки персональных данных</span>
+                        )}
+                      </p>
                       <FormMessage />
                     </FormItem>
                   )}

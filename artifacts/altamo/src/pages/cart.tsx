@@ -230,6 +230,19 @@ export default function Cart() {
                       </label>
                     </div>
                   </div>
+                  <div className="border-t border-border pt-6 text-xs leading-relaxed text-muted-foreground">
+                    Перед оформлением заказа ознакомьтесь с{" "}
+                    <Link href="/offer" className="underline underline-offset-2 hover:text-foreground">публичной офертой</Link>
+                    {" "}и условиями{" "}
+                    <Link href="/payment-delivery" className="underline underline-offset-2 hover:text-foreground">оплаты и доставки</Link>.
+                    {import.meta.env.DEV && (
+                      <>
+                        {" "}Проект{" "}
+                        <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">политики персональных данных</Link>
+                        {" "}доступен для тестового просмотра.
+                      </>
+                    )}
+                  </div>
                 </form>
               )}
             </div>

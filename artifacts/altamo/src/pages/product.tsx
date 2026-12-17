@@ -299,7 +299,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                       </ul>
                     </div>
                     <p className="text-xs italic leading-relaxed text-muted-foreground">
-                      21 и 28 декабря, 11 января — доставка на следующий день. В указанные даты доставка возможна по индивидуальной договорённости.
+                      21 и 28 декабря 2026 года, 11 января 2027 года — доставка на следующий день. В указанные даты доставка возможна по индивидуальной договорённости.
                     </p>
                   </section>
 

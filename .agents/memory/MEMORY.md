@@ -32,3 +32,4 @@
 - [Будущее блюдо DS-038](pending-ds-038.md) — C. H. Tuppack, China Blau, Германия, 1919–1944, 21 × 13 см
 - [Будущая тарелка PL-049](pending-pl-049.md) — C. H. Tuppack, China Blau, Германия, 1919–1944, диаметр 17 см
 - [Сборка ALTAMO](vite-build-env.md) — локальный production build требует передать `PORT` и `BASE_PATH`
+- [Пути вложений в Vite](vite-encoded-asset-paths.md) — Vite декодирует `%D...` в путях файлов, чьё имя буквально содержит эту последовательность.
