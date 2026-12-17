@@ -10658,6 +10658,7 @@ const requestedCatalogBlocks = [
   getInclusiveCatalogBlock('98', '104', 'Winterling Gold Rim'),
   getInclusiveCatalogBlock('105', '436', 'Hutschenreuther Blue Onion'),
   getInclusiveCatalogBlock('122', '143', 'Villeroy & Boch Burgenland Blue'),
+  getInclusiveCatalogBlock('165', '177', 'Boudoir set to Jaeger & Co vase VZ-010'),
 ];
 const requestedCatalogProducts = requestedCatalogBlocks.flat();
 const requestedCatalogProductIds = new Set(requestedCatalogProducts.map(product => product.id));
