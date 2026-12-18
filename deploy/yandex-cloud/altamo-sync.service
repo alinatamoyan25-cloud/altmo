@@ -1,0 +1,11 @@
+[Unit]
+Description=ALTAMO Automatic Read-Only Catalog & API Sync from GitHub
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/opt/altamo/deploy/yandex-cloud/sync-catalog.sh --auto
+Nice=10
+IOSchedulingClass=idle

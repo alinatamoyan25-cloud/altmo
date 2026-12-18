@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # ALTAMO Russian API Server — All-in-one idempotent installer for Yandex Cloud
-# Target: Ubuntu 24.04 LTS (altamo-api, 2 vCPU, 4 GB RAM, 30 GB SSD, OS Login)
+# Target: Ubuntu 24.04 LTS (altamo-api, 2 vCPU, 4 GB RAM, 30 GB SSD, OS Login, altamo-security)
 #
 # Guarantees:
 # - Safe to re-run without losing data or overwriting existing secrets.
+# - Configures Git sparse-checkout so 9.5 GB of storefront photos are NOT stored on the 30 GB API VM.
+# - Generates a dedicated READ-ONLY GitHub Deploy Key (Ed25519) for automatic 5-min catalog sync.
 # - Generates all cryptographic secrets locally on the Russian VM (never in Replit/GitHub).
 # - Keeps ENABLE_PII_COLLECTION=false until you explicitly enable it after verification.
 # - Creates pre-upgrade DB backup before schema changes and prints clear recovery info on error.
@@ -15,6 +17,9 @@ ENV_FILE="${APP_DIR}/.env"
 BACKUP_DIR="/var/backups/altamo"
 API_DOMAIN="${API_DOMAIN:-api.altamo.store}"
 EXPECTED_IP="${EXPECTED_IP:-84.252.135.184}"
+GITHUB_REPO="${GITHUB_REPO:-alinatamoyan25-cloud/altmo}"
+DEPLOY_KEY_DIR="${APP_DIR}/.ssh"
+DEPLOY_KEY="${DEPLOY_KEY_DIR}/deploy_key"
 STEP="init"
 
 on_error() {
@@ -43,7 +48,7 @@ fi
 echo "=== ALTAMO Russian API Installer (${API_DOMAIN}) ==="
 
 STEP="system-packages"
-echo "[1/9] Installing system packages (Node.js 24, PostgreSQL 16, Nginx, Certbot, UFW, fail2ban)..."
+echo "[1/10] Installing system packages (Node.js 24, PostgreSQL 16, Nginx, Certbot, UFW, fail2ban)..."
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
 apt-get install -y -qq curl gnupg ca-certificates lsb-release git openssl ufw fail2ban nginx certbot python3-certbot-nginx postgresql postgresql-contrib dnsutils
@@ -63,13 +68,33 @@ if ! command -v aws >/dev/null 2>&1; then
 fi
 
 STEP="system-user"
-echo "[2/9] Ensuring dedicated system user 'altamo'..."
+echo "[2/10] Ensuring dedicated system user 'altamo' and safe Git directory..."
 if ! id -u altamo >/dev/null 2>&1; then
   useradd --system --home-dir "$APP_DIR" --shell /usr/sbin/nologin altamo
 fi
+git config --system --add safe.directory "$APP_DIR" >/dev/null 2>&1 || true
+
+STEP="git-sparse-and-deploy-key"
+echo "[3/10] Configuring Git sparse-checkout (saves ~9.5 GB SSD) & read-only Deploy Key..."
+git -C "$APP_DIR" sparse-checkout init --cone >/dev/null 2>&1 || true
+git -C "$APP_DIR" sparse-checkout set \
+  artifacts/api-server \
+  lib/db \
+  lib/api-zod \
+  deploy/yandex-cloud \
+  artifacts/altamo/src/data >/dev/null 2>&1 || true
+
+mkdir -p "$DEPLOY_KEY_DIR"
+chmod 700 "$DEPLOY_KEY_DIR"
+if [[ ! -f "$DEPLOY_KEY" ]]; then
+  ssh-keygen -t ed25519 -N "" -C "altamo-api-readonly" -f "$DEPLOY_KEY" >/dev/null
+fi
+chmod 600 "$DEPLOY_KEY"
+chmod 644 "${DEPLOY_KEY}.pub"
+git -C "$APP_DIR" remote set-url origin "git@github.com:${GITHUB_REPO}.git"
 
 STEP="firewall"
-echo "[3/9] Hardening firewall (UFW) and fail2ban..."
+echo "[4/10] Hardening firewall (UFW) and fail2ban..."
 ufw allow 22/tcp >/dev/null || true
 ufw allow 80/tcp >/dev/null || true
 ufw allow 443/tcp >/dev/null || true
@@ -78,7 +103,7 @@ ufw --force enable >/dev/null || true
 systemctl enable --now fail2ban >/dev/null 2>&1 || true
 
 STEP="postgresql"
-echo "[4/9] Configuring PostgreSQL (localhost 127.0.0.1 only)..."
+echo "[5/10] Configuring PostgreSQL (localhost 127.0.0.1 only)..."
 systemctl enable --now postgresql
 
 PG_CONF="$(sudo -u postgres psql -t -A -c 'SHOW config_file;')"
@@ -103,10 +128,11 @@ if [[ -f "$ENV_FILE" ]]; then
     echo "Taking pre-upgrade safety backup: $PRE_BACKUP"
     pg_dump --format=plain --no-owner --no-privileges "$DATABASE_URL" 2>/dev/null | gzip -9 > "$PRE_BACKUP" || rm -f "$PRE_BACKUP"
     [[ -f "$PRE_BACKUP" ]] && chmod 600 "$PRE_BACKUP"
+    ls -1t "${BACKUP_DIR}"/pre-install-*.sql.gz 2>/dev/null | tail -n +11 | xargs -r rm -f
   fi
 else
   STEP="generate-env"
-  echo "[5/9] Generating Russian server secrets locally in $ENV_FILE..."
+  echo "[6/10] Generating Russian server secrets locally in $ENV_FILE..."
   DB_PASS="$(openssl rand -hex 24)"
   SESSION_SEC="$(openssl rand -hex 32)"
   BACKUP_PASS="$(openssl rand -hex 24)"
@@ -170,25 +196,31 @@ EOF
 fi
 
 STEP="build-api"
-echo "[6/9] Installing dependencies & building @workspace/api-server..."
-pnpm --dir "$APP_DIR" install --frozen-lockfile
+echo "[7/10] Installing API/DB dependencies & building @workspace/api-server..."
+pnpm --dir "$APP_DIR" install --frozen-lockfile --filter @workspace/api-server... --filter @workspace/db...
 pnpm --dir "$APP_DIR" --filter @workspace/api-server run build
 
 STEP="db-schema-and-seed"
-echo "[7/9] Applying PostgreSQL schema & syncing warehouse data (non-destructive)..."
+echo "[8/10] Applying PostgreSQL schema & syncing warehouse data (non-destructive)..."
 DATABASE_URL="$DATABASE_URL" pnpm --dir "$APP_DIR" --filter @workspace/db run push
 DATABASE_URL="$DATABASE_URL" node "$APP_DIR/deploy/yandex-cloud/seed-warehouse.mjs"
 
 chown -R altamo:altamo "$APP_DIR"
 chmod 600 "$ENV_FILE"
+chmod 700 "$DEPLOY_KEY_DIR"
+chmod 600 "$DEPLOY_KEY"
+chmod 644 "${DEPLOY_KEY}.pub"
 chmod +x "$APP_DIR/deploy/yandex-cloud/backup-postgres.sh" "$APP_DIR/deploy/yandex-cloud/sync-catalog.sh" "$APP_DIR/deploy/yandex-cloud/install.sh"
 
-STEP="systemd-and-nginx"
-echo "[8/9] Configuring systemd service, Nginx, HTTPS, and daily encrypted backups..."
+STEP="systemd-nginx-and-autosync"
+echo "[9/10] Configuring systemd service, auto-sync timer (5 min), Nginx, HTTPS, and backups..."
 cp "$APP_DIR/deploy/yandex-cloud/altamo-api.service" /etc/systemd/system/altamo-api.service
+cp "$APP_DIR/deploy/yandex-cloud/altamo-sync.service" /etc/systemd/system/altamo-sync.service
+cp "$APP_DIR/deploy/yandex-cloud/altamo-sync.timer" /etc/systemd/system/altamo-sync.timer
 systemctl daemon-reload
 systemctl enable altamo-api
 systemctl restart altamo-api
+systemctl enable --now altamo-sync.timer
 
 cp "$APP_DIR/deploy/yandex-cloud/nginx-api.altamo.store.conf" /etc/nginx/sites-available/api.altamo.store
 ln -sf /etc/nginx/sites-available/api.altamo.store /etc/nginx/sites-enabled/api.altamo.store
@@ -221,7 +253,7 @@ else
 fi
 
 STEP="self-test"
-echo "[9/9] Running local API self-tests..."
+echo "[10/10] Running local API self-tests..."
 sleep 2
 curl -fsS http://127.0.0.1:8080/api/healthz
 echo ""
@@ -237,7 +269,13 @@ echo "PII collection gate HTTP status (expected 503): ${PII_STATUS}"
 trap - ERR
 echo ""
 echo "============================================================"
-echo "SUCCESS: ALTAMO Russian API is running on 127.0.0.1:8080"
+echo "SUCCESS: ALTAMO Russian API is running + auto-sync enabled!"
 echo "  PII collection: DISABLED (ENABLE_PII_COLLECTION=false)"
-echo "  Catalog sync command: sudo bash /opt/altamo/deploy/yandex-cloud/sync-catalog.sh"
+echo "  Auto-sync: every 5 minutes via read-only GitHub Deploy Key"
+echo ""
+echo "ONE-TIME ACTION FOR AUTOMATIC SYNC:"
+echo "Add this PUBLIC key in GitHub -> alinatamoyan25-cloud/altmo -> Settings -> Deploy keys"
+echo "(leave 'Allow write access' UNCHECKED = read-only):"
+echo ""
+cat "${DEPLOY_KEY}.pub"
 echo "============================================================"

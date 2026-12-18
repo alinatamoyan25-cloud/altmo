@@ -4,11 +4,12 @@
  * Russian PostgreSQL database on Yandex Cloud.
  *
  * Safety guarantees:
- * - Contains ZERO personal data and NEVER touches inventory_orders or customer tables.
+ * - Contains ZERO personal data and NEVER touches orders or customer tables.
  * - Uses ON CONFLICT DO NOTHING for product_inventory so real Russian stock
- *   counts are NEVER overwritten on re-runs or catalog syncs.
- * - Synchronizes authoritative catalog prices (product_prices), bundle links
- *   (product_bundle_components), and product articles inside a single transaction.
+ *   counts after sales are NEVER overwritten on re-runs or automatic syncs.
+ * - Extracts latest catalog prices directly from products.ts (with fallback to
+ *   catalog-prices.ts) so price edits in Replit sync automatically.
+ * - Supports --dry-run to verify the full SQL transaction and roll back cleanly.
  */
 
 import fs from "node:fs";
@@ -21,6 +22,7 @@ const repoRoot = path.resolve(__dirname, "..", "..");
 const require = createRequire(path.join(repoRoot, "lib/db/package.json"));
 const { Client } = require("pg");
 
+const dryRun = process.argv.includes("--dry-run");
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) {
   console.error("ERROR: DATABASE_URL is required");
@@ -28,7 +30,8 @@ if (!databaseUrl) {
 }
 
 const seedPath = path.join(__dirname, "warehouse-seed.json");
-const pricesPath = path.join(repoRoot, "artifacts/api-server/src/lib/catalog-prices.ts");
+const productsTsPath = path.join(repoRoot, "artifacts/altamo/src/data/products.ts");
+const fallbackPricesPath = path.join(repoRoot, "artifacts/api-server/src/lib/catalog-prices.ts");
 
 if (!fs.existsSync(seedPath)) {
   console.error(`ERROR: Seed file not found at ${seedPath}`);
@@ -41,10 +44,30 @@ if (seed.containsPii !== false) {
   process.exit(1);
 }
 
-const pricesSource = fs.readFileSync(pricesPath, "utf8");
-const catalogPrices = [];
-for (const match of pricesSource.matchAll(/^\s*"([^"]+)":\s*(\d+),?\s*$/gm)) {
-  catalogPrices.push({ productId: match[1], priceRub: Number(match[2]) });
+function extractPrices() {
+  const seen = new Map();
+  if (fs.existsSync(productsTsPath)) {
+    const src = fs.readFileSync(productsTsPath, "utf8");
+    const re = /\{\s*id:\s*["']([^"']+)["'][\s\S]*?price:\s*(\d+)/g;
+    let m;
+    while ((m = re.exec(src)) !== null) {
+      if (!seen.has(m[1])) {
+        seen.set(m[1], Number(m[2]));
+      }
+    }
+  } else if (fs.existsSync(fallbackPricesPath)) {
+    const src = fs.readFileSync(fallbackPricesPath, "utf8");
+    for (const match of src.matchAll(/^\s*"([^"]+)":\s*(\d+),?\s*$/gm)) {
+      seen.set(match[1], Number(match[2]));
+    }
+  }
+  return [...seen.entries()].map(([productId, priceRub]) => ({ productId, priceRub }));
+}
+
+const catalogPrices = extractPrices();
+if (catalogPrices.length === 0) {
+  console.error("ERROR: Could not extract any catalog prices.");
+  process.exit(1);
 }
 
 const client = new Client({ connectionString: databaseUrl });
@@ -53,6 +76,15 @@ async function main() {
   await client.connect();
   try {
     await client.query("BEGIN");
+
+    // Ensure product_prices exists even if schema push hasn't created it yet.
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS product_prices (
+        product_id text PRIMARY KEY,
+        price_rub integer NOT NULL CHECK (price_rub > 0),
+        updated_at timestamptz NOT NULL DEFAULT now()
+      )
+    `);
 
     let insertedInventory = 0;
     for (const row of seed.productInventory ?? []) {
@@ -121,12 +153,21 @@ async function main() {
       );
     }
 
-    await client.query("COMMIT");
-    console.log(
-      `Warehouse sync complete: +${insertedInventory} new inventory rows (existing preserved), ` +
-      `${(seed.productBundleComponents ?? []).length} bundle links, ` +
-      `${catalogPrices.length} server prices.`,
-    );
+    if (dryRun) {
+      await client.query("ROLLBACK");
+      console.log(
+        `DRY RUN OK (rolled back): would insert +${insertedInventory} new inventory rows ` +
+        `(existing stock untouched), sync ${(seed.productBundleComponents ?? []).length} bundle links, ` +
+        `and sync ${catalogPrices.length} catalog prices.`,
+      );
+    } else {
+      await client.query("COMMIT");
+      console.log(
+        `Warehouse sync complete: +${insertedInventory} new inventory rows (existing preserved), ` +
+        `${(seed.productBundleComponents ?? []).length} bundle links, ` +
+        `${catalogPrices.length} server prices.`,
+      );
+    }
   } catch (error) {
     await client.query("ROLLBACK").catch(() => undefined);
     throw error;
