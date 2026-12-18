@@ -253,11 +253,7 @@ export function PhotoRequestDialog({ product, productTitle }: PhotoRequestDialog
                         </label>
                       </div>
                       <p className="pl-6 text-xs leading-relaxed text-muted-foreground">
-                        {import.meta.env.DEV ? (
-                          <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">Проект политики обработки персональных данных</Link>
-                        ) : (
-                          <span>Политика обработки персональных данных</span>
-                        )}
+                        <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">Политика обработки персональных данных</Link>
                       </p>
                       <FormMessage />
                     </FormItem>
@@ -271,8 +267,9 @@ export function PhotoRequestDialog({ product, productTitle }: PhotoRequestDialog
                     data-testid="status-photo-request-not-sent"
                     className="rounded-lg border border-border bg-muted/50 px-3 py-2 text-xs leading-relaxed text-foreground"
                   >
-                    Запрос не отправлен: отправка ещё не подключена. Настройка SMTP корпоративной почты для{" "}
-                    <span className="whitespace-nowrap">info@altamo.store</span> будет выполнена при переносе сайта.
+                    Отправка запросов сейчас недоступна. Пожалуйста, свяжитесь с нами по{" "}
+                    <a className="underline underline-offset-2" href="mailto:info@altamo.store">info@altamo.store</a>{" "}
+                    или по телефону <a className="underline underline-offset-2" href="tel:+79165275121">+7 (916) 527-51-21</a>.
                   </p>
                 )}
 

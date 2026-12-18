@@ -10625,6 +10625,19 @@ export const catalogProducts = [
   ...requestedCatalogProducts,
   ...publicProductCatalog.filter(product => !requestedCatalogProductIds.has(product.id)),
 ];
+const swapCatalogProductPositions = (firstProductId: string, secondProductId: string) => {
+  const firstIndex = catalogProducts.findIndex(product => product.id === firstProductId);
+  const secondIndex = catalogProducts.findIndex(product => product.id === secondProductId);
+  if (firstIndex < 0 || secondIndex < 0) {
+    throw new Error(`Cannot swap missing catalog products: ${firstProductId}, ${secondProductId}`);
+  }
+  [catalogProducts[firstIndex], catalogProducts[secondIndex]] = [
+    catalogProducts[secondIndex],
+    catalogProducts[firstIndex],
+  ];
+};
+swapCatalogProductPositions('176', '173');
+swapCatalogProductPositions('177', '167');
 
 export const publicProducts = publicProductCatalog;
 

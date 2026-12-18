@@ -30,4 +30,4 @@ externalPort = 8081
 
 [nix]
 channel = "stable-25_05"
-packages = ["oneDNN", "re2"]
+packages = ["oneDNN", "re2", "imagemagick"]

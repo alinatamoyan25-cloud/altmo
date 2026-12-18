@@ -89,7 +89,7 @@ export default function PaymentDelivery() {
               { href: "/returns", label: "Условия возврата и обмена" },
               { href: "/offer", label: "Публичная оферта" },
               { href: "/contacts", label: "Контакты и реквизиты" },
-              { href: "/privacy", label: "Проект политики обработки персональных данных" },
+              { href: "/privacy", label: "Политика обработки персональных данных" },
             ].map(({ href, label }) => (
               <Link
                 key={href}

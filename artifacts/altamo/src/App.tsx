@@ -20,7 +20,7 @@ const PaymentDelivery = lazy(() => import("@/pages/payment-delivery"));
 const GiftCards = lazy(() => import("@/pages/gift-cards"));
 const Login = lazy(() => import("@/pages/login"));
 const About = lazy(() => import("@/pages/about"));
-const FontsPage = lazy(() => import("@/pages/fonts"));
+const FontsPage = import.meta.env.DEV ? lazy(() => import("@/pages/fonts")) : NotFound;
 const OwnerInventory = lazy(() => import("@/pages/owner-inventory"));
 const ContactsAndRequisites = lazy(() =>
   import("@/pages/legal-documents").then((m) => ({ default: m.ContactsAndRequisites })),

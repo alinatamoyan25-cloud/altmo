@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { useShop } from '@/hooks/use-shop';
 import { useInventory } from '@/hooks/use-inventory';
 import { apiUrl } from '@/lib/api-url';
+import { getCatalogImageSources } from '@/lib/catalog-image';
 import { PhotoRequestDialog } from '@/components/photo-request-dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@/components/ui/tooltip';
@@ -47,7 +48,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
   const isSingleCopy = singleCopyIds.includes(product.id);
   const isSoldOut = soldOutIds.includes(product.id);
   const mainImage = product.images[0];
-  const thumbImages = product.images;
+  const thumbImages = product.images.map(getCatalogImageSources);
   const productSeries = getProductSeries(product);
   const productTitle = getProductDisplayName(product);
   const collectionName = product.collection && product.collection !== 'Винтажная коллекция'
@@ -83,9 +84,12 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
             <div className="aspect-[3/4] w-full relative overflow-hidden bg-muted">
               {mainImage ? (
                 <img
-                  src={thumbImages[activeImg] ?? mainImage}
+                  src={product.images[activeImg] ?? mainImage}
                   alt={product.name}
                   className="w-full h-full object-contain"
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
                 />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center text-muted-foreground/30 font-serif text-2xl">ALTAMO</div>
@@ -93,14 +97,22 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
             </div>
             {thumbImages.length > 1 && (
               <div className="grid grid-cols-3 gap-4">
-                {thumbImages.map((src, i) => (
+                {thumbImages.map((sources, i) => (
                   <button
                     key={i}
                     onClick={() => setActiveImg(i)}
                     className={`aspect-[4/5] overflow-hidden border-2 transition-colors ${activeImg === i ? 'border-primary' : 'border-transparent'} bg-muted`}
                     aria-label={`Фото ${i + 1}`}
                   >
-                    <img src={src} alt="" className="w-full h-full object-cover" />
+                    <img
+                      src={sources.src}
+                      srcSet={sources.srcSet}
+                      sizes="(max-width: 640px) 33vw, 160px"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
                   </button>
                 ))}
               </div>

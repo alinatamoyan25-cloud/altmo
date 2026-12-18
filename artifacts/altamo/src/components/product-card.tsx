@@ -1,12 +1,13 @@
 import React from 'react';
 import { Link } from 'wouter';
-import { motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { useShop } from '@/hooks/use-shop';
 import { useInventory } from '@/hooks/use-inventory';
 import { Button } from './ui/button';
 import { WishlistButton } from '@/components/wishlist-button';
 import { rememberCatalogProductClick } from '@/components/scroll-restoration';
 import { getCountryNameInEnglish, getPrimaryProductMeasurement, getProductDisplayName, getProductSeries, type Product } from '@/data/products';
+import { getCatalogImageSources } from '@/lib/catalog-image';
 
 type ProductCardProps = {
   product: Product;
@@ -32,6 +33,11 @@ export function ProductCard({
   const [imageIndex, setImageIndex] = React.useState(0);
   const imageSwipeStart = React.useRef<{ x: number; y: number } | null>(null);
   const suppressImageClick = React.useRef(false);
+  const preloadRef = React.useRef<HTMLDivElement>(null);
+  const isNearCatalogViewport = useInView(preloadRef, { once: true, margin: '720px 0px' });
+  const catalogImageSizes = featured
+    ? '(max-width: 1280px) 95vw, 1200px'
+    : '(max-width: 1023px) 50vw, 25vw';
   const isWishlisted = wishlist.includes(product.id);
   const isSoldOut = soldOutIds.includes(product.id);
   const primaryMeasurement = getPrimaryProductMeasurement(product);
@@ -66,6 +72,7 @@ export function ProductCard({
 
   return (
     <motion.div
+      ref={preloadRef}
       data-catalog-product-id={mobileCatalog ? product.id : undefined}
       className={`group flex flex-col gap-4 ${featured ? 'col-span-full' : ''}`}
       initial={{ opacity: 0, y: 24 }}
@@ -134,14 +141,22 @@ export function ProductCard({
                 className="relative h-full shrink-0"
                 style={{ width: `${100 / product.images.length}%` }}
               >
-                <img
-                  src={loadedImageIndexes.has(index) ? image : undefined}
-                  alt=""
-                  draggable={false}
-                  loading="lazy"
-                  decoding="async"
-                  className={`absolute inset-0 h-full w-full ${curatorGallery ? 'object-cover' : 'object-contain'}`}
-                />
+                {(() => {
+                  const sources = mobileCatalog ? getCatalogImageSources(image) : { src: image };
+                  const shouldLoad = loadedImageIndexes.has(index);
+                  return (
+                    <img
+                      src={shouldLoad ? sources.src : undefined}
+                      srcSet={shouldLoad ? sources.srcSet : undefined}
+                      sizes={mobileCatalog ? catalogImageSizes : undefined}
+                      alt=""
+                      draggable={false}
+                      loading={mobileCatalog && isNearCatalogViewport ? 'eager' : 'lazy'}
+                      decoding="async"
+                      className={`absolute inset-0 h-full w-full ${curatorGallery ? 'object-cover' : 'object-contain'}`}
+                    />
+                  );
+                })()}
               </div>
             )) : (
               <div className="h-full w-full" />
