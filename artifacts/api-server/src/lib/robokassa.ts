@@ -19,6 +19,16 @@ export type RobokassaConfig = {
   testMode: boolean;
 };
 
+export type RobokassaOperationStatus =
+  | "awaiting_payment"
+  | "cancelled"
+  | "held"
+  | "settling"
+  | "returned_to_buyer"
+  | "security_review"
+  | "succeeded"
+  | "unknown";
+
 export type RobokassaReceiptItem = {
   name: string;
   quantity: number;
@@ -26,6 +36,29 @@ export type RobokassaReceiptItem = {
   paymentObject: "commodity" | "service";
   tax: string;
 };
+
+const receiptTaxSystems = new Set(["osn", "usn_income", "usn_income_outcome", "esn", "patent"]);
+const receiptTaxRates = new Set([
+  "none",
+  "vat0",
+  "vat5",
+  "vat7",
+  "vat10",
+  "vat20",
+  "vat22",
+  "vat105",
+  "vat107",
+  "vat110",
+  "vat120",
+  "vat122",
+]);
+
+export function validateRobokassaFiscalSettings(settings: { taxSystem: string; tax: string }) {
+  if (!receiptTaxSystems.has(settings.taxSystem) || !receiptTaxRates.has(settings.tax)) {
+    throw new Error("Robokassa receipt settings are missing or unsupported.");
+  }
+  return settings;
+}
 
 function digest(value: string, algorithm: RobokassaHashAlgorithm): string {
   return createHash(hashAlgorithms[algorithm]).update(value, "utf8").digest("hex").toUpperCase();
@@ -54,9 +87,7 @@ export function buildRobokassaReceipt(
   items: RobokassaReceiptItem[],
   settings: { taxSystem: string; tax: string },
 ): string {
-  if (!settings.taxSystem.trim() || !settings.tax.trim()) {
-    throw new Error("Robokassa fiscal tax settings are required.");
-  }
+  validateRobokassaFiscalSettings(settings);
   if (items.length === 0) throw new Error("A fiscal receipt must contain at least one item.");
   const normalizedItems = items.map((item) => {
     if (
@@ -70,13 +101,15 @@ export function buildRobokassaReceipt(
     ) {
       throw new Error("A Robokassa receipt item is invalid.");
     }
+    const tax = item.tax || settings.tax;
+    if (!receiptTaxRates.has(tax)) throw new Error("A Robokassa receipt item has an unsupported tax rate.");
     return {
       name: item.name,
       quantity: item.quantity,
       sum: item.sumRub,
       payment_method: "full_payment",
       payment_object: item.paymentObject,
-      tax: item.tax || settings.tax,
+      tax,
     };
   });
   return JSON.stringify({ sno: settings.taxSystem, items: normalizedItems });
@@ -135,7 +168,7 @@ export function verifyRobokassaResultSignature(
     typeof outSum !== "string"
     || typeof invoiceId !== "string"
     || typeof signature !== "string"
-    || !/^\d+(?:\.\d{1,2})?$/.test(outSum)
+    || !/^\d+(?:\.\d{1,6})?$/.test(outSum)
     || !/^\d+$/.test(invoiceId)
     || !/^[\dA-Fa-f]+$/.test(signature)
   ) {
@@ -214,6 +247,41 @@ export function parseRobokassaOperationState(xml: string) {
   };
 }
 
+export function robokassaOperationStatusFromCode(stateCode: number | null): RobokassaOperationStatus {
+  switch (stateCode) {
+    case 5: return "awaiting_payment";
+    case 10: return "cancelled";
+    case 20: return "held";
+    case 50: return "settling";
+    case 60: return "returned_to_buyer";
+    case 80: return "security_review";
+    case 100: return "succeeded";
+    default: return "unknown";
+  }
+}
+
+export function robokassaRefundStatusFromProviderLabel(label: string): "pending" | "succeeded" | "failed" {
+  switch (label.toLowerCase()) {
+    case "finished": return "succeeded";
+    case "processing": return "pending";
+    case "canceled":
+    case "cancelled": return "failed";
+    default: throw new Error("Robokassa returned an unknown refund status.");
+  }
+}
+
+export function robokassaRefundAmountMatches(value: unknown, expectedRub: number): boolean {
+  return typeof value === "number"
+    && Number.isFinite(value)
+    && Number.isSafeInteger(expectedRub)
+    && expectedRub > 0
+    && Math.abs(value - expectedRub) < 0.005;
+}
+
+export function isRobokassaResultAlreadyApplied(paymentStatus: string): boolean {
+  return ["succeeded", "partially_refunded", "refunded"].includes(paymentStatus);
+}
+
 export async function getRobokassaOperationState(input: {
   merchantLogin: string;
   invoiceId: number;
@@ -235,9 +303,10 @@ export async function getRobokassaOperationState(input: {
 }
 
 export function rubleAmountFromRobokassa(value: string): number | null {
-  if (!/^\d+(?:\.\d{1,2})?$/.test(value)) return null;
-  const [rubles, kopecks = ""] = value.split(".");
-  const amountKopecks = Number(rubles) * 100 + Number(kopecks.padEnd(2, "0"));
+  if (!/^\d+(?:\.\d{1,6})?$/.test(value)) return null;
+  const [rubles, fractional = ""] = value.split(".");
+  if (/[1-9]/.test(fractional.slice(2))) return null;
+  const amountKopecks = Number(rubles) * 100 + Number(fractional.slice(0, 2).padEnd(2, "0"));
   return Number.isSafeInteger(amountKopecks) && amountKopecks % 100 === 0
     ? amountKopecks / 100
     : null;

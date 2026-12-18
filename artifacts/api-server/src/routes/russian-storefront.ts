@@ -33,14 +33,21 @@ type QuoteItemInput = {
  * Non-sensitive readiness probe for the Russian API contour.
  */
 router.get("/storefront/readiness", (_req, res) => {
+  const robokassaTestMode = process.env.ROBOKASSA_TEST_MODE === "true";
   res.set("Cache-Control", "no-store").json({
     piiCollectionEnabled: isPiiCollectionEnabled(),
-    robokassaConfigured: Boolean(
-      process.env.ROBOKASSA_MERCHANT_LOGIN
-      && process.env.ROBOKASSA_PASSWORD_1
-      && process.env.ROBOKASSA_PASSWORD_2,
-    ),
-    robokassaTestMode: process.env.ROBOKASSA_TEST_MODE === "true",
+    robokassaConfigured: robokassaTestMode
+      ? Boolean(
+        process.env.ROBOKASSA_TEST_MERCHANT_LOGIN
+        && process.env.ROBOKASSA_TEST_PASSWORD_1
+        && process.env.ROBOKASSA_TEST_PASSWORD_2,
+      )
+      : Boolean(
+        process.env.ROBOKASSA_MERCHANT_LOGIN
+        && process.env.ROBOKASSA_PASSWORD_1
+        && process.env.ROBOKASSA_PASSWORD_2,
+      ),
+    robokassaTestMode,
     robokassaLivePaymentsEnabled: process.env.NODE_ENV === "production"
       && isPiiCollectionEnabled()
       && process.env.ROBOKASSA_TEST_MODE !== "true"

@@ -131,6 +131,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <p className="text-[#F3EEE5]/60 max-w-sm leading-relaxed font-light text-sm">
               Коллекция винтажной посуды и декора. Мы находим редкие предметы с историей для вашего дома.
             </p>
+            <p className="mt-5 text-xs leading-6 text-[#F3EEE5]/60">
+              ИП Тамоян Алина Руслановна · ИНН 781304378808 · ОГРНИП 325784700037453<br />
+              Москва, Садовническая улица, д. 57, стр. 1<br />
+              <a href="tel:+79165275121" className="hover:opacity-70">+7 (916) 527-51-21</a>
+              {" · "}
+              <a href="mailto:info@altamo.store" className="hover:opacity-70">info@altamo.store</a>
+            </p>
           </div>
           <div className="col-span-1 md:col-span-4 lg:col-span-2">
             <h4 className="font-sans text-xs uppercase tracking-widest mb-8 text-[#F3EEE5]/50">Навигация</h4>

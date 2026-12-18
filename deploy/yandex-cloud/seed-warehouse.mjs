@@ -7,8 +7,8 @@
  * - Contains ZERO personal data and NEVER touches orders or customer tables.
  * - Uses ON CONFLICT DO NOTHING for product_inventory so real Russian stock
  *   counts after sales are NEVER overwritten on re-runs or automatic syncs.
- * - Extracts latest catalog prices directly from products.ts (with fallback to
- *   catalog-prices.ts) so price edits in Replit sync automatically.
+ * - Validates the canonical catalog price count but does not copy prices into a
+ *   second database table; the storefront source remains authoritative.
  * - Supports --dry-run to verify the full SQL transaction and roll back cleanly.
  */
 
@@ -71,15 +71,6 @@ async function main() {
   try {
     await client.query("BEGIN");
 
-    // Ensure product_prices exists even if schema push hasn't created it yet.
-    await client.query(`
-      CREATE TABLE IF NOT EXISTS product_prices (
-        product_id text PRIMARY KEY,
-        price_rub integer NOT NULL CHECK (price_rub > 0),
-        updated_at timestamptz NOT NULL DEFAULT now()
-      )
-    `);
-
     let insertedInventory = 0;
     for (const row of seed.productInventory ?? []) {
       const res = await client.query(
@@ -137,29 +128,19 @@ async function main() {
       );
     }
 
-    for (const row of catalogPrices) {
-      await client.query(
-        `INSERT INTO product_prices (product_id, price_rub, updated_at)
-         VALUES ($1, $2, now())
-         ON CONFLICT (product_id)
-         DO UPDATE SET price_rub = EXCLUDED.price_rub, updated_at = now()`,
-        [row.productId, row.priceRub],
-      );
-    }
-
     if (dryRun) {
       await client.query("ROLLBACK");
       console.log(
         `DRY RUN OK (rolled back): would insert +${insertedInventory} new inventory rows ` +
         `(existing stock untouched), sync ${(seed.productBundleComponents ?? []).length} bundle links, ` +
-        `and sync ${catalogPrices.length} catalog prices.`,
+        `and verified ${catalogPrices.length} canonical catalog prices without copying them.`,
       );
     } else {
       await client.query("COMMIT");
       console.log(
         `Warehouse sync complete: +${insertedInventory} new inventory rows (existing preserved), ` +
         `${(seed.productBundleComponents ?? []).length} bundle links, ` +
-        `${catalogPrices.length} server prices.`,
+        `${catalogPrices.length} canonical prices verified (not duplicated in the warehouse).`,
       );
     }
   } catch (error) {

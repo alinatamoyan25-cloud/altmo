@@ -1,5 +1,5 @@
-import { createHash, randomInt, randomUUID } from "node:crypto";
-import { and, desc, eq, sql } from "drizzle-orm";
+import { randomInt, randomUUID } from "node:crypto";
+import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { Router, type IRouter, type Request, type Response } from "express";
 import {
   db,
@@ -16,7 +16,12 @@ import {
   createRobokassaPaymentForm,
   createRobokassaRefundJwt,
   getRobokassaOperationState,
+  isRobokassaResultAlreadyApplied,
   rubleAmountFromRobokassa,
+  robokassaOperationStatusFromCode,
+  robokassaRefundAmountMatches,
+  robokassaRefundStatusFromProviderLabel,
+  validateRobokassaFiscalSettings,
   verifyRobokassaResultSignature,
   type RobokassaConfig,
   type RobokassaHashAlgorithm,
@@ -44,10 +49,13 @@ function livePaymentsEnabled() {
 }
 
 function getRobokassaConfig(): RobokassaConfig {
-  const merchantLogin = process.env.ROBOKASSA_MERCHANT_LOGIN?.trim();
-  const password1 = process.env.ROBOKASSA_PASSWORD_1;
-  const password2 = process.env.ROBOKASSA_PASSWORD_2;
-  const password3 = process.env.ROBOKASSA_PASSWORD_3;
+  const testMode = testModeEnabled();
+  const merchantLogin = (testMode
+    ? process.env.ROBOKASSA_TEST_MERCHANT_LOGIN
+    : process.env.ROBOKASSA_MERCHANT_LOGIN)?.trim();
+  const password1 = testMode ? process.env.ROBOKASSA_TEST_PASSWORD_1 : process.env.ROBOKASSA_PASSWORD_1;
+  const password2 = testMode ? process.env.ROBOKASSA_TEST_PASSWORD_2 : process.env.ROBOKASSA_PASSWORD_2;
+  const password3 = testMode ? undefined : process.env.ROBOKASSA_PASSWORD_3;
   const hashAlgorithm = (process.env.ROBOKASSA_HASH_ALGORITHM ?? "MD5").toUpperCase();
   if (
     !merchantLogin
@@ -55,7 +63,7 @@ function getRobokassaConfig(): RobokassaConfig {
     || !password2
     || !["MD5", "SHA1", "SHA256", "SHA384", "SHA512"].includes(hashAlgorithm)
   ) {
-    throw new Error("Robokassa test credentials and hash algorithm are not configured.");
+    throw new Error("Robokassa credentials and hash algorithm are not configured.");
   }
   return {
     merchantLogin,
@@ -63,17 +71,15 @@ function getRobokassaConfig(): RobokassaConfig {
     password2,
     password3,
     hashAlgorithm: hashAlgorithm as RobokassaHashAlgorithm,
-    testMode: testModeEnabled(),
+    testMode,
   };
 }
 
 function getFiscalSettings() {
   const taxSystem = process.env.ROBOKASSA_RECEIPT_SNO?.trim();
   const tax = process.env.ROBOKASSA_RECEIPT_TAX?.trim();
-  if (!taxSystem || !tax) {
-    throw new Error("Robokassa receipt settings are missing; no tax regime was assumed.");
-  }
-  return { taxSystem, tax };
+  if (!taxSystem || !tax) throw new Error("Robokassa receipt settings are missing; no tax regime was assumed.");
+  return validateRobokassaFiscalSettings({ taxSystem, tax });
 }
 
 function requestIdempotencyKey(req: Request) {
@@ -179,7 +185,7 @@ function statusCodeForPaymentError(message: string) {
 }
 
 router.post("/storefront/payments/robokassa/test", (req, res, next) => {
-  if (process.env.NODE_ENV === "production" || piiCollectionEnabled() || !testModeEnabled()) {
+  if (piiCollectionEnabled() || !testModeEnabled()) {
     res.status(404).json({ error: "Этот тестовый маршрут недоступен." });
     return;
   }
@@ -343,7 +349,7 @@ router.post("/storefront/payments/robokassa/create", async (req, res, next) => {
 
 async function processResultNotification(payload: Record<string, unknown>, res: Response) {
   if (!piiCollectionEnabled()) {
-    if (testModeEnabled() && process.env.NODE_ENV !== "production") {
+    if (testModeEnabled()) {
       const invoiceId = typeof payload.InvId === "string" ? Number(payload.InvId) : NaN;
       const amount = typeof payload.OutSum === "string" ? rubleAmountFromRobokassa(payload.OutSum) : null;
       const invoice = testInvoices.get(invoiceId);
@@ -382,7 +388,7 @@ async function processResultNotification(payload: Record<string, unknown>, res: 
         .where(eq(robokassaPayments.invoiceId, invoiceId))
         .limit(1);
       if (!payment || payment.amountRub !== amountRub) return false;
-      if (payment.paymentStatus === "succeeded" || payment.paymentStatus === "partially_refunded" || payment.paymentStatus === "refunded") {
+      if (isRobokassaResultAlreadyApplied(payment.paymentStatus)) {
         return true;
       }
       if (payment.paymentStatus !== "pending") return false;
@@ -461,6 +467,7 @@ router.get("/storefront/owner/payments/robokassa/:orderId/status", requireOwner,
       paymentStatus: payment.paymentStatus,
       invoiceId: payment.invoiceId,
       providerStateCode: providerState.stateCode,
+      providerStatus: robokassaOperationStatusFromCode(providerState.stateCode),
       providerOperationId: providerState.operationId,
     });
   } catch (error) {
@@ -481,6 +488,7 @@ router.post("/storefront/owner/payments/robokassa/:paymentId/refunds", requireOw
 
   try {
     const config = getRobokassaConfig();
+    const { tax } = getFiscalSettings();
     if (!config.password3) {
       res.status(503).json({ error: "Для API возвратов требуется отдельный Robokassa Password3." });
       return;
@@ -525,7 +533,12 @@ router.post("/storefront/owner/payments/robokassa/:paymentId/refunds", requireOw
       return;
     }
 
-    const normalizedItems = requestedItems as Array<{ productId: string; quantity: number }>;
+    const normalizedItems = [...requestedItems as Array<{ productId: string; quantity: number }>]
+      .sort((left, right) => left.productId.localeCompare(right.productId));
+    if (new Set(normalizedItems.map((item) => item.productId)).size !== normalizedItems.length) {
+      res.status(400).json({ error: "Укажите каждую позицию возврата только один раз." });
+      return;
+    }
     const originalQuantities = new Map(orderItems.map((item) => [item.productId, item.quantity]));
     const refundItems = normalizedItems.map((item) => {
       const unitPrice = CATALOG_UNIT_PRICES_RUB[item.productId];
@@ -537,7 +550,7 @@ router.post("/storefront/owner/payments/robokassa/:paymentId/refunds", requireOw
         Name: name,
         Quantity: item.quantity,
         Cost: unitPrice,
-        Tax: process.env.ROBOKASSA_RECEIPT_TAX ?? "",
+        Tax: tax,
         PaymentMethod: "FullPayment",
         PaymentObject: "Commodity",
       };
@@ -552,7 +565,7 @@ router.post("/storefront/owner/payments/robokassa/:paymentId/refunds", requireOw
         Name: "Доставка",
         Quantity: 1,
         Cost: details.deliveryCostRub,
-        Tax: process.env.ROBOKASSA_RECEIPT_TAX ?? "",
+        Tax: tax,
         PaymentMethod: "FullPayment",
         PaymentObject: "Service",
       });
@@ -588,12 +601,16 @@ router.post("/storefront/owner/payments/robokassa/:paymentId/refunds", requireOw
         .where(eq(robokassaPayments.id, payment.id));
     }
 
-    const fingerprint = createHash("sha256")
-      .update(JSON.stringify({ paymentId, amountRub, items: refundItems }), "utf8")
-      .digest("hex");
-    let refund;
+    const fingerprint = JSON.stringify({
+      paymentId,
+      amountRub,
+      items: normalizedItems,
+      includeDelivery,
+    });
+    let refund: typeof robokassaRefunds.$inferSelect;
+    let shouldSubmitRefund = false;
     try {
-      refund = await db.transaction(async (tx) => {
+      const reservation = await db.transaction(async (tx) => {
         await tx.execute(sql`SELECT pg_advisory_xact_lock(74192064)`);
         const [sameKey] = await tx
           .select()
@@ -604,20 +621,88 @@ router.post("/storefront/owner/payments/robokassa/:paymentId/refunds", requireOw
           if (sameKey.paymentId !== payment.id || sameKey.requestFingerprint !== fingerprint) {
             throw new Error("REFUND_IDEMPOTENCY_KEY_REUSED");
           }
-          return sameKey;
+          return { refund: sameKey, shouldSubmit: false };
         }
         const [sameRequest] = await tx
           .select()
           .from(robokassaRefunds)
           .where(eq(robokassaRefunds.requestFingerprint, fingerprint))
           .limit(1);
-        if (sameRequest) return sameRequest;
+        if (sameRequest) return { refund: sameRequest, shouldSubmit: false };
         const [latestPayment] = await tx
           .select()
           .from(robokassaPayments)
           .where(eq(robokassaPayments.id, payment.id))
           .limit(1);
-        if (!latestPayment || amountRub > latestPayment.amountRub - latestPayment.refundedAmountRub) {
+        const existingRefunds = await tx
+          .select({
+            requestFingerprint: robokassaRefunds.requestFingerprint,
+            amountRub: robokassaRefunds.amountRub,
+            status: robokassaRefunds.status,
+          })
+          .from(robokassaRefunds)
+          .where(and(
+            eq(robokassaRefunds.paymentId, payment.id),
+            inArray(robokassaRefunds.status, ["pending", "succeeded"]),
+          ));
+        if (!isPartial && existingRefunds.length > 0) {
+          throw new Error("REFUND_ALREADY_STARTED");
+        }
+        const alreadyRefundedQuantities = new Map<string, number>();
+        let deliveryAlreadyRefunded = false;
+        for (const existing of existingRefunds) {
+          let previousRequest: {
+            paymentId?: unknown;
+            items?: unknown;
+            includeDelivery?: unknown;
+          };
+          try {
+            previousRequest = JSON.parse(existing.requestFingerprint);
+          } catch {
+            throw new Error("REFUND_HISTORY_UNREADABLE");
+          }
+          if (
+            previousRequest.paymentId !== payment.id
+            || !Array.isArray(previousRequest.items)
+            || typeof previousRequest.includeDelivery !== "boolean"
+          ) {
+            throw new Error("REFUND_HISTORY_UNREADABLE");
+          }
+          for (const previousItem of previousRequest.items) {
+            if (
+              !previousItem
+              || typeof previousItem !== "object"
+              || typeof (previousItem as { productId?: unknown }).productId !== "string"
+              || !Number.isSafeInteger((previousItem as { quantity?: unknown }).quantity)
+              || Number((previousItem as { quantity: number }).quantity) < 1
+            ) {
+              throw new Error("REFUND_HISTORY_UNREADABLE");
+            }
+            const productId = (previousItem as { productId: string }).productId;
+            const quantity = Number((previousItem as { quantity: number }).quantity);
+            alreadyRefundedQuantities.set(
+              productId,
+              (alreadyRefundedQuantities.get(productId) ?? 0) + quantity,
+            );
+          }
+          deliveryAlreadyRefunded ||= previousRequest.includeDelivery;
+        }
+        if (normalizedItems.some((item) =>
+          item.quantity + (alreadyRefundedQuantities.get(item.productId) ?? 0)
+            > (originalQuantities.get(item.productId) ?? 0),
+        )) {
+          throw new Error("REFUND_ITEM_ALREADY_REFUNDED");
+        }
+        if (includeDelivery && deliveryAlreadyRefunded) {
+          throw new Error("REFUND_DELIVERY_ALREADY_REFUNDED");
+        }
+        const reservedRefundRub = existingRefunds
+          .filter((existing) => existing.status === "pending")
+          .reduce((total, existing) => total + existing.amountRub, 0);
+        if (
+          !latestPayment
+          || amountRub > latestPayment.amountRub - latestPayment.refundedAmountRub - reservedRefundRub
+        ) {
           throw new Error("REFUND_AMOUNT_EXCEEDED");
         }
         const [created] = await tx
@@ -631,8 +716,10 @@ router.post("/storefront/owner/payments/robokassa/:paymentId/refunds", requireOw
             status: "pending",
           })
           .returning();
-        return created;
+        return { refund: created, shouldSubmit: true };
       });
+      refund = reservation.refund;
+      shouldSubmitRefund = reservation.shouldSubmit;
     } catch (error) {
       if (error instanceof Error && error.message === "REFUND_IDEMPOTENCY_KEY_REUSED") {
         res.status(409).json({ error: "Этот ключ возврата уже использован для другого запроса." });
@@ -642,11 +729,38 @@ router.post("/storefront/owner/payments/robokassa/:paymentId/refunds", requireOw
         res.status(409).json({ error: "Сумма возвратов превысит сумму оплаченного заказа." });
         return;
       }
+      if (error instanceof Error && error.message === "REFUND_ITEM_ALREADY_REFUNDED") {
+        res.status(409).json({ error: "Количество возврата превышает ещё не возвращённое количество товара." });
+        return;
+      }
+      if (error instanceof Error && error.message === "REFUND_DELIVERY_ALREADY_REFUNDED") {
+        res.status(409).json({ error: "Стоимость доставки уже включена в другой возврат." });
+        return;
+      }
+      if (error instanceof Error && error.message === "REFUND_ALREADY_STARTED") {
+        res.status(409).json({ error: "После частичного возврата укажите оставшиеся позиции и сумму отдельным запросом." });
+        return;
+      }
+      if (error instanceof Error && error.message === "REFUND_HISTORY_UNREADABLE") {
+        res.status(409).json({ error: "Историю возвратов нельзя сверить автоматически; проверьте её в кабинете Robokassa." });
+        return;
+      }
       throw error;
     }
 
     if (refund.requestId) {
       res.set("Cache-Control", "no-store").json({ requestId: refund.requestId, status: refund.status });
+      return;
+    }
+    if (!shouldSubmitRefund) {
+      if (refund.status === "pending") {
+        res.status(202).set("Cache-Control", "no-store").json({
+          status: "pending",
+          message: "Заявка уже отправляется или ожидает сверки; повторный запрос в Robokassa не выполнен.",
+        });
+        return;
+      }
+      res.status(409).json({ error: "Предыдущая заявка на возврат завершилась ошибкой; проверьте её в кабинете Robokassa." });
       return;
     }
     const refundPayload: Record<string, unknown> = { OpKey: operationId, InvoiceItems: refundItems };
@@ -695,7 +809,59 @@ router.get("/storefront/owner/payments/robokassa/refunds/:requestId", requireOwn
     );
     if (!response.ok) throw new Error(`Robokassa refund state returned HTTP ${response.status}.`);
     const state = await response.json() as { requestId?: string; amount?: number; label?: string };
-    res.set("Cache-Control", "no-store").json({ refundId: refund.id, status: refund.status, providerState: state });
+    if (typeof state.label !== "string") {
+      throw new Error("Robokassa returned an unreadable refund status.");
+    }
+    const providerStatus = robokassaRefundStatusFromProviderLabel(state.label);
+    if (
+      providerStatus === "succeeded"
+      && !robokassaRefundAmountMatches(state.amount, refund.amountRub)
+    ) {
+      res.status(502).json({ error: "Сумма подтверждённого возврата не совпала с заявкой." });
+      return;
+    }
+    const updatedRefund = await db.transaction(async (tx) => {
+      await tx.execute(sql`SELECT pg_advisory_xact_lock(74192064)`);
+      const [latestRefund] = await tx
+        .select()
+        .from(robokassaRefunds)
+        .where(eq(robokassaRefunds.id, refund.id))
+        .limit(1);
+      if (!latestRefund || latestRefund.status !== "pending") return latestRefund ?? refund;
+
+      const [payment] = await tx
+        .select()
+        .from(robokassaPayments)
+        .where(eq(robokassaPayments.id, latestRefund.paymentId))
+        .limit(1);
+      if (!payment) throw new Error("Robokassa refund payment was not found.");
+
+      if (providerStatus === "succeeded") {
+        const refundedAmountRub = payment.refundedAmountRub + latestRefund.amountRub;
+        if (refundedAmountRub > payment.amountRub) {
+          throw new Error("Robokassa confirmed refunds exceed the original payment.");
+        }
+        const paymentStatus = refundedAmountRub === payment.amountRub ? "refunded" : "partially_refunded";
+        await tx.update(robokassaPayments)
+          .set({ refundedAmountRub, paymentStatus, updatedAt: new Date() })
+          .where(eq(robokassaPayments.id, payment.id));
+        if (paymentStatus === "refunded") {
+          await tx.update(orderCustomerDetails)
+            .set({ paymentStatus: "refunded" })
+            .where(eq(orderCustomerDetails.orderId, payment.orderId));
+        }
+      }
+      const [updated] = await tx.update(robokassaRefunds)
+        .set({ status: providerStatus, updatedAt: new Date() })
+        .where(eq(robokassaRefunds.id, latestRefund.id))
+        .returning();
+      return updated;
+    });
+    res.set("Cache-Control", "no-store").json({
+      refundId: refund.id,
+      status: updatedRefund.status,
+      providerState: state,
+    });
   } catch (error) {
     next(error);
   }
@@ -721,7 +887,7 @@ router.get("/storefront/owner/payments/robokassa/:orderId/receipt", requireOwner
     }
     const jwt = createRobokassaFiscalJwt({
       ShopLocator: { Identifier: fiscalShopIdentifier },
-      ReceiptLocators: [{ OpId: Number(payment.operationId) }],
+      ReceiptLocators: [{ OpKey: payment.operationId }],
     }, config.merchantLogin, config.password1);
     const response = await fetch("https://services.robokassa.ru/Fiscalization.Api.External/Receipt/List", {
       method: "POST",
