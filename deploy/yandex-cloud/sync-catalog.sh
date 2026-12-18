@@ -15,6 +15,7 @@ ENV_FILE="${ENV_FILE:-/opt/altamo/.env}"
 BACKUP_DIR="/var/backups/altamo"
 DEPLOY_KEY="${APP_DIR}/.ssh/deploy_key"
 LOCK_FILE="/var/lock/altamo-sync.lock"
+SYNC_BRANCH="${SYNC_BRANCH:-prod-ru}"
 AUTO_MODE=false
 [[ "${1:-}" == "--auto" ]] && AUTO_MODE=true
 
@@ -45,18 +46,18 @@ fi
 
 git config --system --add safe.directory "$APP_DIR" >/dev/null 2>&1 || true
 
-# Fast check: fetch origin/main using read-only deploy key
-if ! git -C "$APP_DIR" fetch --quiet origin main; then
+# Fast check: fetch origin/${SYNC_BRANCH} using read-only deploy key
+if ! git -C "$APP_DIR" fetch --quiet origin "$SYNC_BRANCH"; then
   if [[ "$AUTO_MODE" == true ]]; then
-    echo "WARN: Could not fetch origin/main (check GitHub Deploy Key). Will retry on next timer tick."
+    echo "WARN: Could not fetch origin/${SYNC_BRANCH} (check GitHub Deploy Key). Will retry on next timer tick."
     exit 0
   fi
-  echo "ERROR: Could not fetch origin/main. Make sure the read-only Deploy Key is added in GitHub."
+  echo "ERROR: Could not fetch origin/${SYNC_BRANCH}. Make sure the read-only Deploy Key is added in GitHub."
   exit 1
 fi
 
 PREV_COMMIT="$(git -C "$APP_DIR" rev-parse HEAD)"
-REMOTE_COMMIT="$(git -C "$APP_DIR" rev-parse origin/main)"
+REMOTE_COMMIT="$(git -C "$APP_DIR" rev-parse "origin/${SYNC_BRANCH}")"
 
 if [[ "$AUTO_MODE" == true && "$PREV_COMMIT" == "$REMOTE_COMMIT" ]]; then
   exit 0
@@ -86,8 +87,8 @@ rollback() {
 }
 trap rollback ERR
 
-echo "[2/5] Updating code to origin/main (${REMOTE_COMMIT:0:8})..."
-git -C "$APP_DIR" reset --hard origin/main
+echo "[2/5] Updating code to origin/${SYNC_BRANCH} (${REMOTE_COMMIT:0:8})..."
+git -C "$APP_DIR" checkout -B "$SYNC_BRANCH" "origin/${SYNC_BRANCH}" --quiet
 
 echo "[3/5] Installing API/DB dependencies & building api-server..."
 pnpm --dir "$APP_DIR" install --frozen-lockfile --filter @workspace/api-server... --filter @workspace/db...
