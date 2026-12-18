@@ -107,7 +107,7 @@ export function buildRobokassaReceipt(
       name: item.name,
       quantity: item.quantity,
       sum: item.sumRub,
-      payment_method: "full_payment",
+      payment_method: "full_prepayment",
       payment_object: item.paymentObject,
       tax,
     };

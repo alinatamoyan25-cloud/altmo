@@ -23,7 +23,7 @@ test("payment form signs the URL-encoded receipt and marks only sandbox payments
       name: "Чайная пара",
       quantity: 1,
       sum: 100,
-      payment_method: "full_payment",
+      payment_method: "full_prepayment",
       payment_object: "commodity",
       tax: "none",
     }],
@@ -66,7 +66,7 @@ test("receipt builder rejects missing fiscal settings and preserves confirmed li
       [{ name: "Товар", quantity: 2, sumRub: 500, paymentObject: "commodity", tax: "none" }],
       { taxSystem: "osn", tax: "none" },
     ),
-    '{"sno":"osn","items":[{"name":"Товар","quantity":2,"sum":500,"payment_method":"full_payment","payment_object":"commodity","tax":"none"}]}',
+    '{"sno":"osn","items":[{"name":"Товар","quantity":2,"sum":500,"payment_method":"full_prepayment","payment_object":"commodity","tax":"none"}]}',
   );
   assert.deepEqual(validateRobokassaFiscalSettings({ taxSystem: "usn_income", tax: "vat22" }), {
     taxSystem: "usn_income",
