@@ -34,9 +34,7 @@ const ReturnsAndExchanges = lazy(() =>
 const PhotoRequestConsent = lazy(() => import("@/pages/photo-request-consent"));
 const HolidayDeliveryPopup = lazy(() => import("@/components/holiday-delivery-popup"));
 
-const PrivacyPolicyDraft = import.meta.env.DEV
-  ? lazy(() => import("@/pages/privacy-policy-draft"))
-  : NotFound;
+const PrivacyPolicyDraft = lazy(() => import("@/pages/privacy-policy-draft"));
 
 const queryClient = new QueryClient();
 

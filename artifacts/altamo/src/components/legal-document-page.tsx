@@ -49,9 +49,7 @@ export function LegalDocumentPage({
           <Link href="/payment-delivery" className="underline underline-offset-4 hover:text-foreground">Оплата и доставка</Link>
           <Link href="/returns" className="underline underline-offset-4 hover:text-foreground">Возврат и обмен</Link>
           <Link href="/contacts" className="underline underline-offset-4 hover:text-foreground">Контакты и реквизиты</Link>
-          {import.meta.env.DEV && (
-            <Link href="/privacy" className="underline underline-offset-4 hover:text-foreground">Политика обработки персональных данных</Link>
-          )}
+          <Link href="/privacy" className="underline underline-offset-4 hover:text-foreground">Проект политики обработки персональных данных</Link>
         </nav>
       </article>
     </Layout>

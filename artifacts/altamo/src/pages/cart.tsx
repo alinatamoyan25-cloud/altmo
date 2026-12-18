@@ -334,13 +334,9 @@ export default function Cart() {
                     <Link href="/offer" className="underline underline-offset-2 hover:text-foreground">публичной офертой</Link>
                     {" "}и условиями{" "}
                     <Link href="/payment-delivery" className="underline underline-offset-2 hover:text-foreground">оплаты и доставки</Link>.
-                    {import.meta.env.DEV && (
-                      <>
-                        {" "}Проект{" "}
-                        <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">политики персональных данных</Link>
-                        {" "}доступен для тестового просмотра.
-                      </>
-                    )}
+                    {" "}Проект{" "}
+                    <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">политики персональных данных</Link>
+                    {" "}не утверждён и не вступил в силу.
                   </div>
                 </form>
               )}

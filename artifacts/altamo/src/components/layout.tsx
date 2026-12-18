@@ -156,9 +156,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <li><Link href="/returns" className="hover:opacity-60 transition-opacity">Возврат и обмен</Link></li>
               <li><Link href="/contacts-requisites" className="hover:opacity-60 transition-opacity">Контакты и реквизиты</Link></li>
               <li><Link href="/photo-request-consent" className="hover:opacity-60 transition-opacity">Согласие на запрос фото</Link></li>
-              {import.meta.env.DEV && (
-                <li><Link href="/privacy" className="hover:opacity-60 transition-opacity">Проект политики персональных данных</Link></li>
-              )}
+              <li><Link href="/privacy" className="hover:opacity-60 transition-opacity">Проект политики обработки персональных данных</Link></li>
               <li><Link href="/login" className="hover:opacity-60 transition-opacity">Личный кабинет</Link></li>
             </ul>
           </div>
