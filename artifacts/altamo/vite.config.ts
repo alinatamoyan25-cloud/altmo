@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
+import { productPhotoAliasResolver, productPhotoLinksPlugin } from "./vite-product-photo-links";
 
 const rawPort = process.env.PORT;
 
@@ -26,11 +27,12 @@ if (!basePath) {
   );
 }
 
-export default defineConfig({
+export default defineConfig(async ({ command }) => ({
   base: basePath,
   plugins: [
     react(),
     tailwindcss(),
+    productPhotoLinksPlugin(basePath),
     runtimeErrorOverlay(),
     ...(process.env.NODE_ENV !== "production" &&
     process.env.REPL_ID !== undefined
@@ -47,10 +49,14 @@ export default defineConfig({
       : []),
   ],
   resolve: {
-    alias: {
-      "@": path.resolve(import.meta.dirname, "src"),
-      "@assets": path.resolve(import.meta.dirname, "..", "..", "attached_assets"),
-    },
+    alias: [
+      {
+        find: /^@assets\/(.+)$/,
+        replacement: `${path.resolve(import.meta.dirname, "..", "..", "attached_assets")}/$1`,
+        customResolver: (source, importer) => productPhotoAliasResolver(source, importer, command === "build"),
+      },
+      { find: "@", replacement: path.resolve(import.meta.dirname, "src") },
+    ],
     dedupe: ["react", "react-dom"],
   },
   root: path.resolve(import.meta.dirname),
@@ -78,4 +84,4 @@ export default defineConfig({
     host: "0.0.0.0",
     allowedHosts: true,
   },
-});
+}));
