@@ -588,3 +588,17 @@ mtime_ms = 1797521637703
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/b3e14a0f-8196-4994-b88c-dc15473821b1/e0696c67-02a3-4891-8c4d-9c6d3a508f50"
 storage_version_token = "1797521651185706"
 content_type = "image/png"
+
+[[outputs]]
+id = "HlqBDIzcXX0eLR_EulyM5"
+uri = "file://generated-artifacts/altamo-cloud-shell-diagnostics.zip"
+type = "unspecified"
+title = "ALTAMO Cloud Shell diagnostics"
+description = "Read-only diagnostic script for the authorized Yandex Cloud Shell."
+logical_id = "13ccc03f-96fa-4c94-ac95-2d5b7c6577f8"
+content_hash = "sha256:3bb9376e606ca900d4b52bd1ed4649047d6857edea3d179084c0124e0e9ae3f7"
+size = 4292
+mtime_ms = 1797583755165
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/13ccc03f-96fa-4c94-ac95-2d5b7c6577f8/bf10b3ed-1175-4385-8fdd-749cdf984c1a"
+storage_version_token = "1797583800834685"
+content_type = "application/octet-stream"

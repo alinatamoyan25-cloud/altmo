@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { desc, eq, inArray } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { Router, type IRouter } from "express";
 import {
   db,
@@ -7,7 +7,6 @@ import {
   productBundleComponents,
   productBundleLimits,
   productInventory,
-  productPrices,
 } from "@workspace/db";
 import { CATALOG_UNIT_PRICES_RUB } from "../lib/catalog-prices";
 import {
@@ -41,6 +40,11 @@ router.get("/storefront/readiness", (_req, res) => {
       && process.env.ROBOKASSA_PASSWORD_1
       && process.env.ROBOKASSA_PASSWORD_2,
     ),
+    robokassaTestMode: process.env.ROBOKASSA_TEST_MODE === "true",
+    robokassaLivePaymentsEnabled: process.env.NODE_ENV === "production"
+      && isPiiCollectionEnabled()
+      && process.env.ROBOKASSA_TEST_MODE !== "true"
+      && process.env.ROBOKASSA_LIVE_MODE_APPROVED === "true",
     cdekConfigured: Boolean(process.env.CDEK_CLIENT_ID && process.env.CDEK_CLIENT_SECRET),
     smtpConfigured: Boolean(process.env.ALTAMO_SMTP_HOST && process.env.ALTAMO_SMTP_USER && process.env.ALTAMO_SMTP_PASSWORD),
   });
@@ -79,20 +83,17 @@ router.post("/storefront/quote", async (req, res, next) => {
   }
 
   const normalizedItems = items as QuoteItemInput[];
-  const productIds = [...new Set(normalizedItems.map((item) => item.productId))];
 
   try {
-    const [stockRows, componentRows, limitRows, dbPriceRows] = await Promise.all([
+    const [stockRows, componentRows, limitRows] = await Promise.all([
       db.select().from(productInventory),
       db.select().from(productBundleComponents),
       db.select().from(productBundleLimits),
-      db.select().from(productPrices).where(inArray(productPrices.productId, productIds)).catch(() => []),
     ]);
 
     const stock = new Map(stockRows.map((row) => [row.productId, row.quantity]));
     const bundles = bundleMapFromRows(componentRows);
     const maxQuantities = bundleLimitMapFromRows(limitRows);
-    const dbPrices = new Map(dbPriceRows.map((row) => [row.productId, row.priceRub]));
 
     // Verify per-item availability and combined component needs across bundles.
     const unavailableProductIds: string[] = [];
@@ -119,7 +120,7 @@ router.post("/storefront/quote", async (req, res, next) => {
     let itemsSubtotalRub = 0;
 
     const quotedItems = normalizedItems.map((item) => {
-      const actualUnitPrice = dbPrices.get(item.productId) ?? CATALOG_UNIT_PRICES_RUB[item.productId];
+      const actualUnitPrice = CATALOG_UNIT_PRICES_RUB[item.productId];
       if (actualUnitPrice === undefined) {
         unknownPriceIds.push(item.productId);
         return {

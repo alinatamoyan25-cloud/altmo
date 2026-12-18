@@ -16,6 +16,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import { extractCatalogPrices } from "./catalog-price-extractor.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "..", "..");
@@ -45,23 +46,16 @@ if (seed.containsPii !== false) {
 }
 
 function extractPrices() {
-  const seen = new Map();
   if (fs.existsSync(productsTsPath)) {
     const src = fs.readFileSync(productsTsPath, "utf8");
-    const re = /\{\s*id:\s*["']([^"']+)["'][\s\S]*?price:\s*(\d+)/g;
-    let m;
-    while ((m = re.exec(src)) !== null) {
-      if (!seen.has(m[1])) {
-        seen.set(m[1], Number(m[2]));
-      }
-    }
-  } else if (fs.existsSync(fallbackPricesPath)) {
-    const src = fs.readFileSync(fallbackPricesPath, "utf8");
-    for (const match of src.matchAll(/^\s*"([^"]+)":\s*(\d+),?\s*$/gm)) {
-      seen.set(match[1], Number(match[2]));
-    }
+    return extractCatalogPrices(src);
   }
-  return [...seen.entries()].map(([productId, priceRub]) => ({ productId, priceRub }));
+  if (fs.existsSync(fallbackPricesPath)) {
+    const src = fs.readFileSync(fallbackPricesPath, "utf8");
+    return [...src.matchAll(/^\s*"([^"]+)":\s*(\d+),?\s*$/gm)]
+      .map(([, productId, priceRub]) => ({ productId, priceRub: Number(priceRub) }));
+  }
+  return [];
 }
 
 const catalogPrices = extractPrices();

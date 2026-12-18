@@ -24,3 +24,4 @@ export * from "./product-filter-colors";
 export * from "./product-articles";
 export * from "./product-prices";
 export * from "./customer-data";
+export * from "./robokassa-payments";
