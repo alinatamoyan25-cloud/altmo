@@ -18,6 +18,7 @@ BACKUP_DIR="/var/backups/altamo"
 API_DOMAIN="${API_DOMAIN:-api.altamo.store}"
 EXPECTED_IP="${EXPECTED_IP:-84.252.135.184}"
 GITHUB_REPO="${GITHUB_REPO:-alinatamoyan25-cloud/altmo}"
+SYNC_BRANCH="${SYNC_BRANCH:-prod-ru}"
 DEPLOY_KEY_DIR="${APP_DIR}/.ssh"
 DEPLOY_KEY="${DEPLOY_KEY_DIR}/deploy_key"
 STEP="init"
@@ -92,10 +93,31 @@ fi
 chmod 600 "$DEPLOY_KEY"
 chmod 644 "${DEPLOY_KEY}.pub"
 git -C "$APP_DIR" remote set-url origin "git@github.com:${GITHUB_REPO}.git"
+export GIT_SSH_COMMAND="ssh -i ${DEPLOY_KEY} -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o BatchMode=yes"
+if [[ -n "$(git -C "$APP_DIR" status --porcelain)" ]]; then
+  echo "ERROR: Repository has local changes; refusing to replace code."
+  exit 1
+fi
+if ! git -C "$APP_DIR" fetch --quiet origin "$SYNC_BRANCH"; then
+  echo "ERROR: Cannot fetch the authorized Russian branch ${SYNC_BRANCH}."
+  echo "Add this read-only deploy key to GitHub, then rerun the installer:"
+  printf 'DEPLOY_KEY_PUBLIC='
+  cat "${DEPLOY_KEY}.pub"
+  exit 1
+fi
+git -C "$APP_DIR" checkout -B "$SYNC_BRANCH" "origin/$SYNC_BRANCH" --quiet
 
 STEP="firewall"
 echo "[4/10] Hardening firewall (UFW) and fail2ban..."
-ufw allow 22/tcp >/dev/null || true
+SSH_ALLOWED_CIDR="${ALTAMO_SSH_SOURCE_CIDR:-}"
+if [[ "$SSH_ALLOWED_CIDR" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}/32$ ]] \
+  && python3 -c 'import ipaddress,sys; network=ipaddress.ip_network(sys.argv[1], strict=True); sys.exit(0 if network.version == 4 and network.prefixlen == 32 else 1)' "$SSH_ALLOWED_CIDR"; then
+  ufw allow from "$SSH_ALLOWED_CIDR" to any port 22 proto tcp comment "ALTAMO Cloud Shell restricted SSH" >/dev/null || true
+  ufw --force delete allow 22/tcp >/dev/null 2>&1 || true
+  echo "SSH firewall access restricted to ${SSH_ALLOWED_CIDR}."
+else
+  echo "No broad SSH firewall rule added; supply an authorized Cloud Shell IPv4 /32 to install."
+fi
 ufw allow 80/tcp >/dev/null || true
 ufw allow 443/tcp >/dev/null || true
 ufw deny 5432/tcp >/dev/null || true
@@ -277,5 +299,6 @@ echo "ONE-TIME ACTION FOR AUTOMATIC SYNC:"
 echo "Add this PUBLIC key in GitHub -> alinatamoyan25-cloud/altmo -> Settings -> Deploy keys"
 echo "(leave 'Allow write access' UNCHECKED = read-only):"
 echo ""
+printf 'DEPLOY_KEY_PUBLIC='
 cat "${DEPLOY_KEY}.pub"
 echo "============================================================"

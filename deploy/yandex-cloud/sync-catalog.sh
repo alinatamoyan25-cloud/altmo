@@ -3,7 +3,7 @@
 #
 # - Uses an exclusive file lock (flock) so concurrent runs never overlap.
 # - Uses a dedicated READ-ONLY GitHub Deploy Key (/opt/altamo/.ssh/deploy_key).
-# - Exits immediately (<0.3s) when no new commit exists on origin/main (--auto).
+# - Exits immediately (<0.3s) when no new commit exists on origin/prod-ru (--auto).
 # - Takes a pre-sync local PostgreSQL backup (retaining latest 10 snapshots).
 # - NEVER overwrites real stock counts or customer orders.
 # - Automatically rolls back to the previous commit if build or health check fails.
