@@ -51,3 +51,12 @@ Thumbs.db
 # Downloadable one-time exports; never checkpoint large generated assets.
 /generated-artifacts/
 /scripts/altamo-export/__pycache__/
+
+# Secrets & database backups — never commit to GitHub or sync to Replit
+.env
+.env.*
+!.env.example
+*.sql
+*.sql.gz
+*.sql.gz.enc
+*.enc

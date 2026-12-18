@@ -21,7 +21,7 @@ export const orderCustomerDetails = pgTable(
     deliveryCostRub: integer("delivery_cost_rub").notNull(),
     itemsSubtotalRub: integer("items_subtotal_rub").notNull(),
     totalAmountRub: integer("total_amount_rub").notNull(),
-    paymentProvider: text("payment_provider").notNull().default("yookassa"),
+    paymentProvider: text("payment_provider").notNull().default("robokassa"),
     paymentStatus: text("payment_status").notNull().default("pending"),
     externalPaymentId: text("external_payment_id"),
     shippingProvider: text("shipping_provider"),

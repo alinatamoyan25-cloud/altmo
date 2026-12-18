@@ -1,0 +1,243 @@
+#!/usr/bin/env bash
+# ALTAMO Russian API Server — All-in-one idempotent installer for Yandex Cloud
+# Target: Ubuntu 24.04 LTS (altamo-api, 2 vCPU, 4 GB RAM, 30 GB SSD, OS Login)
+#
+# Guarantees:
+# - Safe to re-run without losing data or overwriting existing secrets.
+# - Generates all cryptographic secrets locally on the Russian VM (never in Replit/GitHub).
+# - Keeps ENABLE_PII_COLLECTION=false until you explicitly enable it after verification.
+# - Creates pre-upgrade DB backup before schema changes and prints clear recovery info on error.
+
+set -euo pipefail
+
+APP_DIR="${APP_DIR:-/opt/altamo}"
+ENV_FILE="${APP_DIR}/.env"
+BACKUP_DIR="/var/backups/altamo"
+API_DOMAIN="${API_DOMAIN:-api.altamo.store}"
+EXPECTED_IP="${EXPECTED_IP:-84.252.135.184}"
+STEP="init"
+
+on_error() {
+  local exit_code=$?
+  echo ""
+  echo "============================================================"
+  echo "ERROR at step: ${STEP} (exit code: ${exit_code})"
+  echo "Existing database and .env (if already created) were NOT wiped."
+  echo "Check service logs: sudo journalctl -u altamo-api -n 50 --no-pager"
+  echo "You can safely re-run: sudo bash ${APP_DIR}/deploy/yandex-cloud/install.sh"
+  echo "============================================================"
+  exit "$exit_code"
+}
+trap on_error ERR
+
+if [[ $EUID -ne 0 ]]; then
+  echo "Please run with sudo: sudo bash $0"
+  exit 1
+fi
+
+if [[ ! -d "$APP_DIR" ]]; then
+  echo "ERROR: Repository directory $APP_DIR not found."
+  exit 1
+fi
+
+echo "=== ALTAMO Russian API Installer (${API_DOMAIN}) ==="
+
+STEP="system-packages"
+echo "[1/9] Installing system packages (Node.js 24, PostgreSQL 16, Nginx, Certbot, UFW, fail2ban)..."
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -qq
+apt-get install -y -qq curl gnupg ca-certificates lsb-release git openssl ufw fail2ban nginx certbot python3-certbot-nginx postgresql postgresql-contrib dnsutils
+
+if ! command -v node >/dev/null 2>&1 || [[ "$(node -v | sed 's/^v//' | cut -d. -f1)" -lt 24 ]]; then
+  curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
+  apt-get install -y -qq nodejs
+fi
+
+if ! command -v pnpm >/dev/null 2>&1; then
+  corepack enable
+  corepack prepare pnpm@10 --activate || npm install -g pnpm
+fi
+
+if ! command -v aws >/dev/null 2>&1; then
+  apt-get install -y -qq awscli || true
+fi
+
+STEP="system-user"
+echo "[2/9] Ensuring dedicated system user 'altamo'..."
+if ! id -u altamo >/dev/null 2>&1; then
+  useradd --system --home-dir "$APP_DIR" --shell /usr/sbin/nologin altamo
+fi
+
+STEP="firewall"
+echo "[3/9] Hardening firewall (UFW) and fail2ban..."
+ufw allow 22/tcp >/dev/null || true
+ufw allow 80/tcp >/dev/null || true
+ufw allow 443/tcp >/dev/null || true
+ufw deny 5432/tcp >/dev/null || true
+ufw --force enable >/dev/null || true
+systemctl enable --now fail2ban >/dev/null 2>&1 || true
+
+STEP="postgresql"
+echo "[4/9] Configuring PostgreSQL (localhost 127.0.0.1 only)..."
+systemctl enable --now postgresql
+
+PG_CONF="$(sudo -u postgres psql -t -A -c 'SHOW config_file;')"
+if [[ -f "$PG_CONF" ]]; then
+  sed -i "s/^#\?listen_addresses\s*=.*/listen_addresses = 'localhost'/" "$PG_CONF"
+  systemctl reload postgresql
+fi
+
+mkdir -p "$BACKUP_DIR"
+chmod 700 "$BACKUP_DIR"
+
+if [[ -f "$ENV_FILE" ]]; then
+  echo "Existing $ENV_FILE found — preserving secrets and database credentials."
+  set -a
+  # shellcheck disable=SC1090
+  source "$ENV_FILE"
+  set +a
+
+  if [[ -n "${DATABASE_URL:-}" ]]; then
+    TS="$(date -u +%Y%m%d-%H%M%S)"
+    PRE_BACKUP="${BACKUP_DIR}/pre-install-${TS}.sql.gz"
+    echo "Taking pre-upgrade safety backup: $PRE_BACKUP"
+    pg_dump --format=plain --no-owner --no-privileges "$DATABASE_URL" 2>/dev/null | gzip -9 > "$PRE_BACKUP" || rm -f "$PRE_BACKUP"
+    [[ -f "$PRE_BACKUP" ]] && chmod 600 "$PRE_BACKUP"
+  fi
+else
+  STEP="generate-env"
+  echo "[5/9] Generating Russian server secrets locally in $ENV_FILE..."
+  DB_PASS="$(openssl rand -hex 24)"
+  SESSION_SEC="$(openssl rand -hex 32)"
+  BACKUP_PASS="$(openssl rand -hex 24)"
+
+  sudo -u postgres psql -tc "SELECT 1 FROM pg_roles WHERE rolname = 'altamo_app'" | grep -q 1 || \
+    sudo -u postgres psql -c "CREATE ROLE altamo_app WITH LOGIN PASSWORD '${DB_PASS}';"
+  sudo -u postgres psql -c "ALTER ROLE altamo_app WITH PASSWORD '${DB_PASS}';" >/dev/null
+  sudo -u postgres psql -tc "SELECT 1 FROM pg_database WHERE datname = 'altamo'" | grep -q 1 || \
+    sudo -u postgres psql -c "CREATE DATABASE altamo OWNER altamo_app;"
+  sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE altamo TO altamo_app;" >/dev/null
+
+  ADMIN_PASS=""
+  if [[ -t 0 ]]; then
+    echo ""
+    read -r -s -p "Enter password for ALTAMO admin panel (or press Enter to auto-generate): " ADMIN_PASS
+    echo ""
+  fi
+  if [[ -z "$ADMIN_PASS" ]]; then
+    ADMIN_PASS="$(openssl rand -base64 18 | tr -dc 'A-Za-z0-9' | head -c 16)"
+    echo "Auto-generated admin password (save it securely): ${ADMIN_PASS}"
+  fi
+
+  YC_BUCKET=""
+  YC_KEY_ID=""
+  YC_SECRET=""
+  if [[ -t 0 ]]; then
+    echo ""
+    read -r -p "Yandex Object Storage backup bucket name (Enter to skip for now): " YC_BUCKET
+    if [[ -n "$YC_BUCKET" ]]; then
+      read -r -p "Yandex Object Storage Access Key ID: " YC_KEY_ID
+      read -r -s -p "Yandex Object Storage Secret Access Key: " YC_SECRET
+      echo ""
+    fi
+  fi
+
+  cat > "$ENV_FILE" <<EOF
+NODE_ENV=production
+PORT=8080
+LOG_LEVEL=info
+DATABASE_URL=postgresql://altamo_app:${DB_PASS}@127.0.0.1:5432/altamo
+CORS_ALLOWED_ORIGINS=https://altamo.store,https://www.altamo.store
+COOKIE_SAMESITE=none
+SESSION_SECRET=${SESSION_SEC}
+ALTAMO_ADMIN_PASSWORD=${ADMIN_PASS}
+ENABLE_PII_COLLECTION=false
+BACKUP_ENCRYPTION_PASSPHRASE=${BACKUP_PASS}
+BACKUP_RETENTION_DAYS=30
+YC_BACKUP_ENDPOINT=https://storage.yandexcloud.net
+YC_BACKUP_BUCKET=${YC_BUCKET}
+YC_BACKUP_ACCESS_KEY_ID=${YC_KEY_ID}
+YC_BACKUP_SECRET_ACCESS_KEY=${YC_SECRET}
+EOF
+
+  chmod 600 "$ENV_FILE"
+  chown altamo:altamo "$ENV_FILE"
+
+  set -a
+  # shellcheck disable=SC1090
+  source "$ENV_FILE"
+  set +a
+fi
+
+STEP="build-api"
+echo "[6/9] Installing dependencies & building @workspace/api-server..."
+pnpm --dir "$APP_DIR" install --frozen-lockfile
+pnpm --dir "$APP_DIR" --filter @workspace/api-server run build
+
+STEP="db-schema-and-seed"
+echo "[7/9] Applying PostgreSQL schema & syncing warehouse data (non-destructive)..."
+DATABASE_URL="$DATABASE_URL" pnpm --dir "$APP_DIR" --filter @workspace/db run push
+DATABASE_URL="$DATABASE_URL" node "$APP_DIR/deploy/yandex-cloud/seed-warehouse.mjs"
+
+chown -R altamo:altamo "$APP_DIR"
+chmod 600 "$ENV_FILE"
+chmod +x "$APP_DIR/deploy/yandex-cloud/backup-postgres.sh" "$APP_DIR/deploy/yandex-cloud/sync-catalog.sh" "$APP_DIR/deploy/yandex-cloud/install.sh"
+
+STEP="systemd-and-nginx"
+echo "[8/9] Configuring systemd service, Nginx, HTTPS, and daily encrypted backups..."
+cp "$APP_DIR/deploy/yandex-cloud/altamo-api.service" /etc/systemd/system/altamo-api.service
+systemctl daemon-reload
+systemctl enable altamo-api
+systemctl restart altamo-api
+
+cp "$APP_DIR/deploy/yandex-cloud/nginx-api.altamo.store.conf" /etc/nginx/sites-available/api.altamo.store
+ln -sf /etc/nginx/sites-available/api.altamo.store /etc/nginx/sites-enabled/api.altamo.store
+rm -f /etc/nginx/sites-enabled/default
+nginx -t
+systemctl enable --now nginx
+systemctl reload nginx
+
+RESOLVED_IP="$(dig +short "$API_DOMAIN" A | tail -n1 || true)"
+if [[ "$RESOLVED_IP" == "$EXPECTED_IP" ]]; then
+  echo "DNS verified ($API_DOMAIN -> $RESOLVED_IP). Issuing/renewing HTTPS certificate..."
+  certbot --nginx -d "$API_DOMAIN" --non-interactive --agree-tos --register-unsafely-without-email --redirect || \
+    echo "NOTE: Certbot could not issue certificate yet. Re-run later: sudo certbot --nginx -d $API_DOMAIN"
+else
+  echo "NOTE: DNS for $API_DOMAIN currently resolves to '${RESOLVED_IP:-none}' (expected $EXPECTED_IP)."
+  echo "After adding A-record $API_DOMAIN -> $EXPECTED_IP, enable HTTPS with:"
+  echo "  sudo certbot --nginx -d $API_DOMAIN"
+fi
+
+if [[ -n "${YC_BACKUP_BUCKET:-}" && -n "${YC_BACKUP_ACCESS_KEY_ID:-}" && -n "${YC_BACKUP_SECRET_ACCESS_KEY:-}" ]]; then
+  cat > /etc/cron.d/altamo-pg-backup <<EOF
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+0 0 * * * root /opt/altamo/deploy/yandex-cloud/backup-postgres.sh >> /var/log/altamo-backup.log 2>&1
+EOF
+  chmod 644 /etc/cron.d/altamo-pg-backup
+  echo "Daily encrypted backup scheduled (03:00 MSK -> s3://${YC_BACKUP_BUCKET}/postgres/)."
+else
+  echo "NOTE: Backup bucket not set yet. Add YC_BACKUP_* in $ENV_FILE later to enable Object Storage backups."
+fi
+
+STEP="self-test"
+echo "[9/9] Running local API self-tests..."
+sleep 2
+curl -fsS http://127.0.0.1:8080/api/healthz
+echo ""
+curl -fsS http://127.0.0.1:8080/api/storefront/readiness
+echo ""
+curl -fsS -X POST http://127.0.0.1:8080/api/storefront/quote \
+  -H "Content-Type: application/json" \
+  -d '{"items":[{"productId":"68","quantity":1}]}'
+echo ""
+PII_STATUS="$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8080/api/storefront/photo-requests -H 'Content-Type: application/json' -d '{}')"
+echo "PII collection gate HTTP status (expected 503): ${PII_STATUS}"
+
+trap - ERR
+echo ""
+echo "============================================================"
+echo "SUCCESS: ALTAMO Russian API is running on 127.0.0.1:8080"
+echo "  PII collection: DISABLED (ENABLE_PII_COLLECTION=false)"
+echo "  Catalog sync command: sudo bash /opt/altamo/deploy/yandex-cloud/sync-catalog.sh"
+echo "============================================================"
