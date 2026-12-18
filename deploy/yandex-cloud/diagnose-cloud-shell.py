@@ -11,19 +11,25 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import ipaddress
 import json
+import re
 import shutil
 import socket
 import subprocess
 import sys
+import tempfile
 import textwrap
 import urllib.request
+from pathlib import Path
 from typing import Any
 
 
 DEFAULT_INSTANCE = "altamo-api"
 DEFAULT_EXPECTED_IP = "84.252.135.184"
+INSTALLER_URL = "https://paste.rs/RpQaN"
+INSTALLER_SHA256 = "cbfb6a7268ac23e7dd8a327bc9718dad99f0400ddc66123da3fdd8bc2a754c18"
 SSH_PORT = 22
 WEB_PORTS = (80, 443)
 
@@ -134,6 +140,48 @@ def rule_allows(rule: dict[str, Any], port: int, source_ip: str | None) -> bool:
     return False
 
 
+def rule_allows_from_any_ip(rule: dict[str, Any], port: int) -> bool:
+    if rule_allows(rule, port, None):
+        return True
+    direction = str(value(rule, "direction", default="")).upper()
+    protocol = str(value(rule, "protocol_name", "protocol", default="")).upper()
+    first, last = port_range(rule)
+    if direction not in ("INGRESS", "INBOUND") or protocol not in ("TCP", "ANY", "ALL", "6", ""):
+        return False
+    if not first <= port <= last:
+        return False
+    cidrs = list_values(value(rule, "v6_cidr_blocks", default=[]))
+    return any(str(cidr).strip() == "::/0" for cidr in cidrs)
+
+
+def cidr_set_covers_all(values: list[Any], version: int) -> bool:
+    networks = []
+    for item in values:
+        try:
+            network = ipaddress.ip_network(str(item).strip(), strict=False)
+        except ValueError:
+            continue
+        if network.version == version:
+            networks.append(network)
+    return any(network.prefixlen == 0 for network in ipaddress.collapse_addresses(networks))
+
+
+def group_allows_ssh_from_any_ip(rules: list[dict[str, Any]]) -> bool:
+    ipv4_cidrs: list[Any] = []
+    ipv6_cidrs: list[Any] = []
+    for rule in rules:
+        direction = str(value(rule, "direction", default="")).upper()
+        protocol = str(value(rule, "protocol_name", "protocol", default="")).upper()
+        first, last = port_range(rule)
+        if direction not in ("INGRESS", "INBOUND"):
+            continue
+        if protocol not in ("TCP", "ANY", "ALL", "6", "") or not first <= SSH_PORT <= last:
+            continue
+        ipv4_cidrs.extend(list_values(value(rule, "v4_cidr_blocks", default=[])))
+        ipv6_cidrs.extend(list_values(value(rule, "v6_cidr_blocks", default=[])))
+    return cidr_set_covers_all(ipv4_cidrs, 4) or cidr_set_covers_all(ipv6_cidrs, 6)
+
+
 def is_tcp_22_rule(rule: dict[str, Any]) -> bool:
     direction = str(value(rule, "direction", default="")).upper()
     protocol = str(value(rule, "protocol_name", "protocol", default="")).upper()
@@ -154,6 +202,38 @@ def valid_cloud_shell_cidr(source_ip: str | None) -> str | None:
     except ValueError:
         return None
     return f"{address}/32" if address.version == 4 else None
+
+
+def verify_installer_link() -> None:
+    request = urllib.request.Request(
+        INSTALLER_URL,
+        headers={"User-Agent": "ALTAMO-CloudShell-Diagnostics/1.0"},
+    )
+    with urllib.request.urlopen(request, timeout=15) as response:
+        content = response.read(1_000_001)
+    if len(content) > 1_000_000:
+        raise RuntimeError("Temporary installer exceeds the expected size.")
+    if hashlib.sha256(content).hexdigest() != INSTALLER_SHA256:
+        raise RuntimeError("Temporary installer checksum does not match; no cloud changes were made.")
+    if not content.startswith(b"#!/usr/bin/env bash"):
+        raise RuntimeError("Temporary installer content is not the reviewed shell script.")
+
+
+def extract_certificate_login(certificate_details: str) -> str | None:
+    lines = certificate_details.splitlines()
+    for index, line in enumerate(lines):
+        if not line.strip().startswith("Principals:"):
+            continue
+        inline = line.split(":", 1)[1].strip()
+        if inline:
+            return inline.split()[0]
+        for candidate in lines[index + 1:]:
+            if not candidate.strip():
+                continue
+            if candidate[:1].isspace():
+                return candidate.strip().split()[0]
+            break
+    return None
 
 
 def update_restricted_ssh_rules(
@@ -230,8 +310,11 @@ set -euo pipefail
 APP_DIR=/opt/altamo
 REPO=alinatamoyan25-cloud/altmo
 BRANCH=prod-ru
-SSH_CIDR={source_cidr}
-KEY=/root/.ssh/altamo-deploy
+SSH_CIDR='{source_cidr}'
+INSTALLER_URL='{INSTALLER_URL}'
+INSTALLER_SHA256='{INSTALLER_SHA256}'
+STEP=preflight
+trap 'status=$?; echo REMOTE_RESULT=FAILED_${{STEP}}_$status; exit "$status"' ERR
 
 if ! sudo -n true 2>/dev/null; then
   echo REMOTE_RESULT=OS_LOGIN_SUDO_REQUIRED
@@ -239,8 +322,12 @@ if ! sudo -n true 2>/dev/null; then
 fi
 
 sudo apt-get update -qq
-sudo apt-get install -y -qq git openssh-client
+sudo apt-get install -y -qq ca-certificates curl git openssh-client
 sudo install -d -m 700 /root/.ssh
+KEY=/root/.ssh/altamo-deploy
+if [[ -s "$APP_DIR/.ssh/deploy_key" ]]; then
+  KEY="$APP_DIR/.ssh/deploy_key"
+fi
 if [[ ! -s "$KEY" ]]; then
   sudo ssh-keygen -t ed25519 -N "" -C "altamo-api-readonly" -f "$KEY" >/dev/null
 fi
@@ -265,15 +352,19 @@ elif [[ -d "$APP_DIR" ]] && [[ -n "$(sudo find "$APP_DIR" -mindepth 1 -maxdepth 
   echo REMOTE_RESULT=APP_DIRECTORY_NOT_EMPTY
   exit 23
 else
-  sudo mkdir -p "$APP_DIR"
+  STAGING_DIR="$(sudo mktemp -d /tmp/altamo-bootstrap.XXXXXX)"
   if ! sudo env GIT_SSH_COMMAND="$GIT_SSH_COMMAND" git clone \\
     --branch "$BRANCH" --depth 1 --filter=blob:none --sparse \\
-    "git@github.com:$REPO.git" "$APP_DIR"; then
+    "git@github.com:$REPO.git" "$STAGING_DIR/source"; then
+    sudo rm -rf "$STAGING_DIR"
     echo REMOTE_RESULT=GITHUB_DEPLOY_KEY_REQUIRED
     printf 'DEPLOY_KEY_PUBLIC='
     sudo cat "$KEY.pub"
     exit 22
   fi
+  sudo mkdir -p "$APP_DIR"
+  sudo cp -a "$STAGING_DIR/source/." "$APP_DIR/"
+  sudo rm -rf "$STAGING_DIR"
   sudo git -C "$APP_DIR" sparse-checkout set \\
     artifacts/api-server lib/db lib/api-zod deploy/yandex-cloud artifacts/altamo/src/data
 fi
@@ -282,30 +373,81 @@ sudo install -d -m 700 "$APP_DIR/.ssh"
 sudo install -m 600 "$KEY" "$APP_DIR/.ssh/deploy_key"
 sudo install -m 644 "$KEY.pub" "$APP_DIR/.ssh/deploy_key.pub"
 sudo chown -R root:root "$APP_DIR/.ssh"
-sudo env ALTAMO_SSH_SOURCE_CIDR="$SSH_CIDR" bash "$APP_DIR/deploy/yandex-cloud/install.sh"
+STEP=installer
+sudo curl --fail --location --silent --show-error "$INSTALLER_URL" -o /tmp/altamo-install.sh
+printf '%s  %s\\n' "$INSTALLER_SHA256" /tmp/altamo-install.sh | sudo sha256sum --check --status
+sudo chmod 700 /tmp/altamo-install.sh
+sudo env ALTAMO_SSH_SOURCE_CIDR="$SSH_CIDR" bash /tmp/altamo-install.sh
+sudo rm -f /tmp/altamo-install.sh
+if [[ "$KEY" == /root/.ssh/altamo-deploy ]]; then
+  sudo rm -f "$KEY" "$KEY.pub"
+fi
 echo REMOTE_RESULT=INSTALL_COMPLETE
 """
     encoded = base64.b64encode(textwrap.dedent(script).encode("utf-8")).decode("ascii")
     return f"printf %s {encoded} | base64 -d | bash"
 
 
-def run_os_login_install(name: str, source_cidr: str) -> tuple[int, str, str]:
-    command = [
-        "yc", "compute", "ssh",
-        "--name", name,
-        "--public-address",
-        "--",
-        remote_bootstrap_command(source_cidr),
-    ]
+def run_os_login_install(name: str, vm_ip: str, source_cidr: str) -> tuple[int, str, str]:
     try:
-        result = subprocess.run(
-            command,
-            check=False,
-            capture_output=True,
-            text=True,
-            timeout=1800,
-        )
-        return result.returncode, result.stdout, result.stderr
+        with tempfile.TemporaryDirectory(prefix="altamo-yc-oslogin-") as temp_dir:
+            exported = subprocess.run(
+                [
+                    "yc", "compute", "ssh", "certificate", "export",
+                    "--name", name,
+                    "--public-address",
+                    "--directory", temp_dir,
+                ],
+                check=False,
+                capture_output=True,
+                text=True,
+                timeout=60,
+            )
+            if exported.returncode != 0:
+                return exported.returncode, "", exported.stderr or "OS_LOGIN_CERTIFICATE_EXPORT_FAILED"
+
+            certificates = sorted(Path(temp_dir).glob("*-cert.pub"))
+            if len(certificates) != 1:
+                return 2, "", "OS_LOGIN_CERTIFICATE_FILE_NOT_FOUND"
+            certificate = certificates[0]
+            private_key = Path(temp_dir) / certificate.name.removesuffix("-cert.pub")
+            if not private_key.is_file():
+                return 2, "", "OS_LOGIN_PRIVATE_KEY_FILE_NOT_FOUND"
+
+            inspection = subprocess.run(
+                ["ssh-keygen", "-L", "-f", str(certificate)],
+                check=False,
+                capture_output=True,
+                text=True,
+                timeout=15,
+            )
+            if inspection.returncode != 0:
+                return 2, "", "OS_LOGIN_CERTIFICATE_INSPECTION_FAILED"
+            login = extract_certificate_login(inspection.stdout)
+            if not login:
+                return 2, "", "OS_LOGIN_CERTIFICATE_HAS_NO_LOGIN"
+
+            ssh_command = [
+                "ssh",
+                "-i", str(private_key),
+                "-o", f"CertificateFile={certificate}",
+                "-o", "IdentitiesOnly=yes",
+                "-o", "BatchMode=yes",
+                "-o", "ConnectTimeout=10",
+                "-o", "StrictHostKeyChecking=accept-new",
+                "-o", f"UserKnownHostsFile={Path(temp_dir) / 'known_hosts'}",
+                f"{login}@{vm_ip}",
+                "bash -s",
+            ]
+            result = subprocess.run(
+                ssh_command,
+                input=remote_bootstrap_command(source_cidr),
+                check=False,
+                capture_output=True,
+                text=True,
+                timeout=1800,
+            )
+            return result.returncode, result.stdout, result.stderr
     except subprocess.TimeoutExpired:
         return 124, "", "TIMEOUT"
 
@@ -327,7 +469,7 @@ def summarize_remote_result(return_code: int, stdout: str, stderr: str) -> None:
         return
     if return_code == 124 or "TIMEOUT" in stderr:
         print("Remote installer: connection or installation timed out.")
-    elif any(term in combined.lower() for term in ("compute.oslogin", "os login", "permission denied", "authentication failed")):
+    elif any(term in combined.lower() for term in ("os_login_", "compute.oslogin", "os login", "permission denied", "authentication failed")):
         print("Remote SSH: OS Login authentication failed; check the default OS Login profile and compute.osLogin/compute.osAdminLogin access.")
     else:
         print(f"Remote installer: did not complete (exit {return_code}); raw output was suppressed to avoid exposing server secrets.")
@@ -350,6 +492,15 @@ def main() -> int:
     if shutil.which("python3") is None:
         print("ERROR: python3 is required.")
         return 2
+    if not INSTALLER_URL.startswith("https://paste.rs/") or not re.fullmatch(r"[a-f0-9]{64}", INSTALLER_SHA256):
+        print("ERROR: verified installer URL/checksum are not configured in this temporary script.")
+        return 2
+
+    try:
+        verify_installer_link()
+    except (OSError, RuntimeError) as exc:
+        print(f"ERROR: installer verification failed before cloud changes: {exc}")
+        return 2
 
     print("ALTAMO Cloud Shell diagnostics")
     print("Read-only checks run first. Any SSH rule added is limited to this Cloud Shell IPv4 /32.")
@@ -369,7 +520,8 @@ def main() -> int:
         interfaces = value(instance, "network_interfaces", "network_interfaces", default=[]) or []
         print(f"VM status: {status}")
         if status != "RUNNING":
-            print("DIAGNOSIS: VM is not reported as RUNNING; SSH/network tests may not be meaningful.")
+            print("SAFE STOP: VM is not reported as RUNNING; no network changes or remote commands were attempted.")
+            return 2
 
         interface_details: list[tuple[str | None, str | None, list[str]]] = []
         for interface in interfaces:
@@ -445,7 +597,7 @@ def main() -> int:
         broad_group_ids = [
             group_id
             for group_id, (_, rules) in group_details.items()
-            if any(rule_allows(rule, SSH_PORT, None) for rule in rules)
+            if group_allows_ssh_from_any_ip(rules)
         ]
         unsafe_other_groups = [group_id for group_id in broad_group_ids if group_id != target_groups[0]]
         if unsafe_other_groups:
@@ -455,32 +607,41 @@ def main() -> int:
         target_group_id = target_groups[0]
         target_group_name, target_rules = group_details[target_group_id]
         source_allowed = any(rule_allows(rule, SSH_PORT, source_ip) for rule in target_rules)
-        broad_rules = [rule for rule in target_rules if rule_allows(rule, SSH_PORT, None)]
+        broad_rules = [rule for rule in target_rules if rule_allows_from_any_ip(rule, SSH_PORT)]
         exact_broad_rules = [rule for rule in broad_rules if is_exact_public_ssh_rule(rule)]
         if broad_rules and len(exact_broad_rules) != len(broad_rules):
             print("SAFE STOP: an SSH rule includes broader ports or ranges and cannot be narrowed automatically.")
             return 2
+        if group_allows_ssh_from_any_ip(target_rules):
+            exact_ids = {str(value(rule, "id")) for rule in exact_broad_rules}
+            remaining_rules = [rule for rule in target_rules if str(value(rule, "id")) not in exact_ids]
+            if group_allows_ssh_from_any_ip(remaining_rules):
+                print("SAFE STOP: remaining SSH ranges together cover the public internet; no rule was changed.")
+                return 2
 
         needs_add = not source_allowed
         needs_narrow = bool(exact_broad_rules)
         if needs_add or needs_narrow:
-            if vm_uses_other_security_group(str(value(instance, "id")), target_group_id):
-                print("SAFE STOP: altamo-security is shared by another VM; no SSH rule was changed.")
-                return 2
-            delete_ids = [str(value(rule, "id")) for rule in exact_broad_rules]
-            if any(rule_id in ("None", "") for rule_id in delete_ids):
-                print("SAFE STOP: Yandex did not return SSH rule IDs, so an existing broad rule cannot be replaced safely.")
-                return 2
-            print(f"Applying narrow TCP/22 access: {source_cidr} on {target_group_name}.")
-            update_restricted_ssh_rules(target_group_id, source_cidr, needs_add or needs_narrow, delete_ids)
-            updated_group = run_yc("vpc", "security-group", "get", "--id", target_group_id)
-            target_rules = value(updated_group, "rules", default=[]) or []
-            if not any(rule_allows(rule, SSH_PORT, source_ip) for rule in target_rules):
-                print("SAFE STOP: Yandex Cloud did not confirm the required /32 SSH rule.")
-                return 2
-            if any(rule_allows(rule, SSH_PORT, None) for rule in target_rules):
-                print("SAFE STOP: a broad SSH rule remains; no remote command was run.")
-                return 2
+            if args.check_only:
+                print(f"Check-only: would restrict TCP/22 to {source_cidr}; no rule was changed.")
+            else:
+                if vm_uses_other_security_group(str(value(instance, "id")), target_group_id):
+                    print("SAFE STOP: altamo-security is shared by another VM; no SSH rule was changed.")
+                    return 2
+                delete_ids = [str(value(rule, "id")) for rule in exact_broad_rules]
+                if any(rule_id in ("None", "") for rule_id in delete_ids):
+                    print("SAFE STOP: Yandex did not return SSH rule IDs, so an existing broad rule cannot be replaced safely.")
+                    return 2
+                print(f"Applying narrow TCP/22 access: {source_cidr} on {target_group_name}.")
+                update_restricted_ssh_rules(target_group_id, source_cidr, needs_add or needs_narrow, delete_ids)
+                updated_group = run_yc("vpc", "security-group", "get", "--id", target_group_id)
+                target_rules = value(updated_group, "rules", default=[]) or []
+                if not any(rule_allows(rule, SSH_PORT, source_ip) for rule in target_rules):
+                    print("SAFE STOP: Yandex Cloud did not confirm the required /32 SSH rule.")
+                    return 2
+                if group_allows_ssh_from_any_ip(target_rules):
+                    print("SAFE STOP: a broad SSH rule remains; no remote command was run.")
+                    return 2
         elif source_allowed and broad_rules:
             print("SAFE STOP: broad SSH remains in the attached group; no remote command was run.")
             return 2
@@ -544,7 +705,7 @@ def main() -> int:
             return 2
 
         print("Connecting with the current Yandex Cloud OS Login profile; no Ubuntu password is used.")
-        return_code, stdout, stderr = run_os_login_install(args.name, source_cidr)
+        return_code, stdout, stderr = run_os_login_install(args.name, vm_ip, source_cidr)
         summarize_remote_result(return_code, stdout, stderr)
         return 0 if return_code == 0 else 2
     except (RuntimeError, subprocess.TimeoutExpired, OSError) as exc:

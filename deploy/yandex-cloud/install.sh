@@ -113,6 +113,9 @@ SSH_ALLOWED_CIDR="${ALTAMO_SSH_SOURCE_CIDR:-}"
 if [[ "$SSH_ALLOWED_CIDR" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}/32$ ]] \
   && python3 -c 'import ipaddress,sys; network=ipaddress.ip_network(sys.argv[1], strict=True); sys.exit(0 if network.version == 4 and network.prefixlen == 32 else 1)' "$SSH_ALLOWED_CIDR"; then
   ufw allow from "$SSH_ALLOWED_CIDR" to any port 22 proto tcp comment "ALTAMO Cloud Shell restricted SSH" >/dev/null || true
+  ufw --force delete allow OpenSSH >/dev/null 2>&1 || true
+  ufw --force delete allow OpenSSH >/dev/null 2>&1 || true
+  ufw --force delete allow 22/tcp >/dev/null 2>&1 || true
   ufw --force delete allow 22/tcp >/dev/null 2>&1 || true
   echo "SSH firewall access restricted to ${SSH_ALLOWED_CIDR}."
 else
@@ -174,7 +177,7 @@ else
   fi
   if [[ -z "$ADMIN_PASS" ]]; then
     ADMIN_PASS="$(openssl rand -base64 18 | tr -dc 'A-Za-z0-9' | head -c 16)"
-    echo "Auto-generated admin password (save it securely): ${ADMIN_PASS}"
+    echo "Generated admin password is stored only in the protected server environment file."
   fi
 
   YC_BUCKET=""
@@ -223,9 +226,33 @@ pnpm --dir "$APP_DIR" install --frozen-lockfile --filter @workspace/api-server..
 pnpm --dir "$APP_DIR" --filter @workspace/api-server run build
 
 STEP="db-schema-and-seed"
-echo "[8/10] Applying PostgreSQL schema & syncing warehouse data (non-destructive)..."
-DATABASE_URL="$DATABASE_URL" pnpm --dir "$APP_DIR" --filter @workspace/db run push
-DATABASE_URL="$DATABASE_URL" node "$APP_DIR/deploy/yandex-cloud/seed-warehouse.mjs"
+echo "[8/10] Applying PostgreSQL schema; warehouse import remains disabled by default..."
+PUBLIC_TABLE_COUNT="$(psql "$DATABASE_URL" -t -A -c "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE'")"
+if [[ "$PUBLIC_TABLE_COUNT" == "0" ]]; then
+  DATABASE_URL="$DATABASE_URL" pnpm --dir "$APP_DIR" --filter @workspace/db run push
+else
+  echo "Existing database tables found; automatic schema changes skipped to preserve existing data."
+fi
+if [[ "${ALTAMO_INITIALIZE_WAREHOUSE:-false}" == "true" ]]; then
+  WAREHOUSE_ROWS="$(psql "$DATABASE_URL" -t -A -c "
+    SELECT
+      (SELECT count(*) FROM product_inventory) +
+      (SELECT count(*) FROM product_prices) +
+      (SELECT count(*) FROM product_bundle_components) +
+      (SELECT count(*) FROM product_bundle_limits) +
+      (SELECT count(*) FROM product_articles) +
+      (SELECT count(*) FROM product_copy) +
+      (SELECT count(*) FROM product_filter_colors)
+  ")"
+  if [[ "$WAREHOUSE_ROWS" != "0" ]]; then
+    echo "Warehouse initialization skipped: existing catalog or stock data was found."
+  else
+    DATABASE_URL="$DATABASE_URL" node "$APP_DIR/deploy/yandex-cloud/seed-warehouse.mjs" --dry-run
+    DATABASE_URL="$DATABASE_URL" node "$APP_DIR/deploy/yandex-cloud/seed-warehouse.mjs"
+  fi
+else
+  echo "Warehouse seeding skipped; prices, catalog fields, and stock will not be imported or overwritten."
+fi
 
 chown -R altamo:altamo "$APP_DIR"
 chmod 600 "$ENV_FILE"
