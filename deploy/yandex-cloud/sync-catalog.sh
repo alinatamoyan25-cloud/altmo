@@ -95,6 +95,9 @@ pnpm --dir "$APP_DIR" install --frozen-lockfile --filter @workspace/api-server..
 pnpm --dir "$APP_DIR" --filter @workspace/api-server run build
 
 if [[ "${ALTAMO_SYNC_STOREFRONT:-true}" == "true" ]]; then
+  echo "[3a/5] Syncing product photos from private Yandex Object Storage (RF)..."
+  APP_DIR="$APP_DIR" node "$APP_DIR/deploy/yandex-cloud/pull-assets-from-yc.mjs"
+
   echo "[3b/5] Building static storefront for Russian Nginx (/var/www/altamo.store)..."
   PORT=5000 \
   BASE_PATH=/ \
