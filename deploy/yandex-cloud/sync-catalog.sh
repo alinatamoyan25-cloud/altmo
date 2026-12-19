@@ -90,9 +90,33 @@ trap rollback ERR
 echo "[2/5] Updating code to origin/${SYNC_BRANCH} (${REMOTE_COMMIT:0:8})..."
 git -C "$APP_DIR" checkout -B "$SYNC_BRANCH" "origin/${SYNC_BRANCH}" --quiet
 
-echo "[3/5] Installing API/DB dependencies & building api-server..."
-pnpm --dir "$APP_DIR" install --frozen-lockfile --filter @workspace/api-server... --filter @workspace/db...
+echo "[3/5] Installing dependencies & building api-server and storefront..."
+pnpm --dir "$APP_DIR" install --frozen-lockfile --filter @workspace/api-server... --filter @workspace/db... --filter @workspace/altamo...
 pnpm --dir "$APP_DIR" --filter @workspace/api-server run build
+
+if [[ "${ALTAMO_SYNC_STOREFRONT:-true}" == "true" ]]; then
+  echo "[3b/5] Building static storefront for Russian Nginx (/var/www/altamo.store)..."
+  PORT=5000 \
+  BASE_PATH=/ \
+  NODE_ENV=production \
+  VITE_API_BASE_URL="${VITE_API_BASE_URL:-https://api.altamo.store}" \
+  VITE_CANONICAL_HOST="${VITE_CANONICAL_HOST:-altamo.store}" \
+  VITE_LEGAL_DOCUMENTS_APPROVED="${ALTAMO_LEGAL_DOCUMENTS_APPROVED:-false}" \
+  pnpm --dir "$APP_DIR" --filter @workspace/altamo run build
+
+  WEB_ROOT="/var/www/altamo.store"
+  WEB_STAGE="/var/www/altamo.store.next"
+  mkdir -p /var/www
+  rm -rf "$WEB_STAGE"
+  mv "$APP_DIR/artifacts/altamo/dist/public" "$WEB_STAGE"
+  chmod -R a+rX "$WEB_STAGE"
+  rm -rf "${WEB_ROOT}.prev"
+  if [[ -d "$WEB_ROOT" ]]; then
+    mv "$WEB_ROOT" "${WEB_ROOT}.prev"
+  fi
+  mv "$WEB_STAGE" "$WEB_ROOT"
+  rm -rf "${WEB_ROOT}.prev"
+fi
 
 echo "[4/5] Keeping warehouse data unchanged during automatic code synchronization..."
 if [[ "$AUTO_MODE" != true && "${ALTAMO_ALLOW_WAREHOUSE_SYNC:-false}" == "true" ]]; then
