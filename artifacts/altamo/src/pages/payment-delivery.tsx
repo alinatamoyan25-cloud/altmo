@@ -61,7 +61,7 @@ export default function PaymentDelivery() {
             className="mb-8 border border-[#a58a57]/40 bg-[#a58a57]/10 px-5 py-4 text-sm leading-relaxed text-foreground"
             data-testid="notice-payment-delivery-draft"
           >
-            Проект условий для согласования. Оформление заказов и онлайн-оплата пока отключены; документ не применяется до утверждения и публикации.
+            Содержание редакции согласовано. Оформление заказов и онлайн-оплата пока отключены; условия вступят в силу после публикации и фактического подключения оплаты.
           </aside>
         )}
 

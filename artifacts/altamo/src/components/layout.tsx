@@ -133,7 +133,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </p>
             <p className="mt-5 text-xs leading-6 text-[#F3EEE5]/60">
               ИП Тамоян Алина Руслановна · ИНН 781304378808 · ОГРНИП 325784700037453<br />
-              Москва, Садовническая улица, д. 57, стр. 1<br />
+              Самовывоз: Москва, Садовническая улица, д. 57, стр. 1<br />
               <a href="tel:+79165275121" className="hover:opacity-70">+7 (916) 527-51-21</a>
               {" · "}
               <a href="mailto:info@altamo.store" className="hover:opacity-70">info@altamo.store</a>
