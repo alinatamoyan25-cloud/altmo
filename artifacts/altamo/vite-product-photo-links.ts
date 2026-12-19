@@ -324,8 +324,8 @@ export function productPhotoLinksPlugin(basePath: string): Plugin {
           });
       });
     },
-    async closeBundle() {
-      if (!isProductionBuild) return;
+    async closeBundle(error?: Error) {
+      if (error || !isProductionBuild) return;
       if (productPhotos.size === 0) {
         throw new Error("No ALTAMO product photos were collected during the production build.");
       }
