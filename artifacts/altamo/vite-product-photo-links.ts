@@ -1,4 +1,4 @@
-import { createReadStream } from "node:fs";
+import { createReadStream, existsSync } from "node:fs";
 import { copyFile, link, mkdir, rename, rm, stat } from "node:fs/promises";
 import { spawn } from "node:child_process";
 import path from "node:path";
@@ -8,7 +8,9 @@ import type { Plugin } from "vite";
 
 const productPhotosModuleSuffix = "/src/data/products.ts";
 const virtualPhotoPrefix = "\0altamo-original-photo:";
-const attachedAssetsDirectory = path.resolve(import.meta.dirname, "..", "..", "attached_assets");
+const attachedAssetsDirectory = existsSync(path.resolve(import.meta.dirname, "..", "..", "attached_assets"))
+  ? path.resolve(import.meta.dirname, "..", "..", "attached_assets")
+  : path.resolve(process.cwd(), "..", "..", "attached_assets");
 const workspaceDirectory = path.resolve(attachedAssetsDirectory, "..");
 const thumbnailCacheDirectory = path.join(workspaceDirectory, "generated-artifacts", "catalog-thumbnail-cache");
 const thumbnailWidths = [640, 1200] as const;
@@ -27,10 +29,10 @@ function getThumbnailCachePath(sourcePath: string, version: string, width: numbe
   return path.join(thumbnailCacheDirectory, `${path.basename(sourcePath)}.${version}.${width}.webp`);
 }
 
-async function runMagick(sourcePath: string, outputPath: string, width: number) {
+async function runImageMagickCommand(binary: string, sourcePath: string, outputPath: string, width: number) {
   await new Promise<void>((resolve, reject) => {
     const child = spawn(
-      "magick",
+      binary,
       [
         sourcePath,
         "-auto-orient",
@@ -50,9 +52,21 @@ async function runMagick(sourcePath: string, outputPath: string, width: number) 
     child.once("error", reject);
     child.once("close", (code) => {
       if (code === 0) resolve();
-      else reject(new Error(`ImageMagick exited with code ${code} for ${path.basename(sourcePath)}.`));
+      else reject(new Error(`ImageMagick (${binary}) exited with code ${code} for ${path.basename(sourcePath)}.`));
     });
   });
+}
+
+async function runMagick(sourcePath: string, outputPath: string, width: number) {
+  try {
+    await runImageMagickCommand("magick", sourcePath, outputPath, width);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+      await runImageMagickCommand("convert", sourcePath, outputPath, width);
+      return;
+    }
+    throw error;
+  }
 }
 
 async function ensureThumbnail(sourcePath: string, width: number) {
