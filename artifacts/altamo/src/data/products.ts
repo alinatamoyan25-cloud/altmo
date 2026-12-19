@@ -10711,6 +10711,49 @@ catalogWithoutMovedProducts.splice(
 );
 catalogProducts.splice(0, catalogProducts.length, ...catalogWithoutMovedProducts);
 
+const getInclusiveFinalCatalogBlock = (
+  startProductId: string,
+  endProductId: string,
+  label: string,
+) => {
+  const startIndex = catalogProducts.findIndex(product => product.id === startProductId);
+  const endIndex = catalogProducts.findIndex(product => product.id === endProductId);
+  if (startIndex < 0 || endIndex < startIndex) {
+    throw new Error(`Cannot reorder final catalog block: ${label}`);
+  }
+  return catalogProducts.slice(startIndex, endIndex + 1);
+};
+
+const reorderedAfterRandolffBlocks = [
+  getInclusiveFinalCatalogBlock('220', '220', 'Kahla spice rack set'),
+  getInclusiveFinalCatalogBlock('308', '318', 'tray to Old Luxembourg sugar bowl'),
+  getInclusiveFinalCatalogBlock('297', '305', 'Johann Seltmann trio to Valeria candlestick'),
+];
+const reorderedAfterRandolffIds = reorderedAfterRandolffBlocks.flat().map(product => product.id);
+if (new Set(reorderedAfterRandolffIds).size !== reorderedAfterRandolffIds.length) {
+  throw new Error('Catalog blocks after the Randolff frames overlap');
+}
+const reorderedAfterRandolffIdSet = new Set(reorderedAfterRandolffIds);
+const catalogWithoutReorderedAfterRandolffBlocks = catalogProducts.filter(
+  product => !reorderedAfterRandolffIdSet.has(product.id),
+);
+const randolffFramesIndex = catalogWithoutReorderedAfterRandolffBlocks.findIndex(
+  product => product.id === '164',
+);
+if (randolffFramesIndex < 0) {
+  throw new Error('Cannot place requested blocks after the Randolff photo frames');
+}
+catalogWithoutReorderedAfterRandolffBlocks.splice(
+  randolffFramesIndex + 1,
+  0,
+  ...reorderedAfterRandolffBlocks.flat(),
+);
+catalogProducts.splice(
+  0,
+  catalogProducts.length,
+  ...catalogWithoutReorderedAfterRandolffBlocks,
+);
+
 export const publicProducts = publicProductCatalog;
 
 export default products;
