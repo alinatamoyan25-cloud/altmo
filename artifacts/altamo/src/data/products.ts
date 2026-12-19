@@ -10639,6 +10639,74 @@ const swapCatalogProductPositions = (firstProductId: string, secondProductId: st
 swapCatalogProductPositions('176', '173');
 swapCatalogProductPositions('177', '167');
 
+const photoFrameBlockStartIndex = catalogProducts.findIndex(product => product.id === '145');
+const photoFrameBlockEndIndex = catalogProducts.findIndex(product => product.id === '52');
+if (photoFrameBlockStartIndex < 0 || photoFrameBlockEndIndex < photoFrameBlockStartIndex) {
+  throw new Error('Cannot find the requested photo-frame-to-teapot catalog block');
+}
+
+const photoFrameBlock = catalogProducts.slice(
+  photoFrameBlockStartIndex,
+  photoFrameBlockEndIndex + 1,
+);
+const sieglFrameProducts = photoFrameBlock.filter(
+  product => product.brand === 'Siegl',
+);
+const vaseIdsToInterleave = ['178', '179', '180', '181', '182'];
+if (sieglFrameProducts.length !== vaseIdsToInterleave.length) {
+  throw new Error(
+    `Cannot interleave catalog block: ${sieglFrameProducts.length} Siegl frames and ${vaseIdsToInterleave.length} vases`,
+  );
+}
+
+const photoFrameBlockIds = new Set(photoFrameBlock.map(product => product.id));
+const vaseProductsToInterleave = vaseIdsToInterleave.map(productId => {
+  const product = catalogProducts.find(item => item.id === productId);
+  if (!product || product.subcategory !== 'Вазы' || photoFrameBlockIds.has(productId)) {
+    throw new Error(`Cannot place requested vase in the photo-frame block: ${productId}`);
+  }
+  return product;
+});
+
+const sieglFrameIds = new Set(sieglFrameProducts.map(product => product.id));
+const interleavedPhotoFrameBlock: Product[] = [];
+let nextVaseIndex = 0;
+for (const product of photoFrameBlock) {
+  interleavedPhotoFrameBlock.push(product);
+  if (sieglFrameIds.has(product.id)) {
+    interleavedPhotoFrameBlock.push(vaseProductsToInterleave[nextVaseIndex]);
+    nextVaseIndex += 1;
+  }
+}
+if (nextVaseIndex !== vaseProductsToInterleave.length) {
+  throw new Error('Not all requested vases were placed after the Siegl frames');
+}
+
+const movedCatalogProductIds = new Set([
+  ...photoFrameBlock.map(product => product.id),
+  ...vaseIdsToInterleave,
+]);
+const catalogWithoutMovedProducts = catalogProducts.filter(
+  product => !movedCatalogProductIds.has(product.id),
+);
+let lastBurgenlandIndex = -1;
+for (let index = 0; index < catalogWithoutMovedProducts.length; index += 1) {
+  const product = catalogWithoutMovedProducts[index];
+  if (product.brand === 'VILLEROY & BOCH' && getProductSeries(product) === 'Burgenland') {
+    lastBurgenlandIndex = index;
+  }
+}
+if (lastBurgenlandIndex < 0) {
+  throw new Error('Cannot place the photo-frame block after the Burgenland series');
+}
+
+catalogWithoutMovedProducts.splice(
+  lastBurgenlandIndex + 1,
+  0,
+  ...interleavedPhotoFrameBlock,
+);
+catalogProducts.splice(0, catalogProducts.length, ...catalogWithoutMovedProducts);
+
 export const publicProducts = publicProductCatalog;
 
 export default products;
