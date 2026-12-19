@@ -10689,19 +10689,23 @@ const movedCatalogProductIds = new Set([
 const catalogWithoutMovedProducts = catalogProducts.filter(
   product => !movedCatalogProductIds.has(product.id),
 );
-let lastBurgenlandIndex = -1;
+let lastGreenBurgenlandIndex = -1;
 for (let index = 0; index < catalogWithoutMovedProducts.length; index += 1) {
   const product = catalogWithoutMovedProducts[index];
-  if (product.brand === 'VILLEROY & BOCH' && getProductSeries(product) === 'Burgenland') {
-    lastBurgenlandIndex = index;
+  if (
+    product.brand === 'VILLEROY & BOCH'
+    && getProductSeries(product) === 'Burgenland'
+    && getProductColors(product).includes('Зелёный')
+  ) {
+    lastGreenBurgenlandIndex = index;
   }
 }
-if (lastBurgenlandIndex < 0) {
-  throw new Error('Cannot place the photo-frame block after the Burgenland series');
+if (lastGreenBurgenlandIndex < 0) {
+  throw new Error('Cannot place the photo-frame block after the green Burgenland series');
 }
 
 catalogWithoutMovedProducts.splice(
-  lastBurgenlandIndex + 1,
+  lastGreenBurgenlandIndex + 1,
   0,
   ...interleavedPhotoFrameBlock,
 );
