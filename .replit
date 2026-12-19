@@ -31,3 +31,9 @@ externalPort = 8081
 [nix]
 channel = "stable-25_05"
 packages = ["oneDNN", "re2", "imagemagick"]
+
+[userenv]
+
+[userenv.production]
+VITE_API_BASE_URL = "https://api.altamo.store"
+VITE_CANONICAL_HOST = "altamo.store"
