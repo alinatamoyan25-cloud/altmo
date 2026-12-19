@@ -55,6 +55,15 @@ export default function PaymentDelivery() {
           <p className="mb-4 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">ALTAMO · Документы</p>
           <h1 className="font-serif text-4xl leading-tight md:text-5xl">Оплата и доставка</h1>
         </header>
+        {import.meta.env.VITE_LEGAL_DOCUMENTS_APPROVED !== "true" && (
+          <aside
+            role="status"
+            className="mb-8 border border-[#a58a57]/40 bg-[#a58a57]/10 px-5 py-4 text-sm leading-relaxed text-foreground"
+            data-testid="notice-payment-delivery-draft"
+          >
+            Проект условий для согласования. Оформление заказов и онлайн-оплата пока отключены; документ не применяется до утверждения и публикации.
+          </aside>
+        )}
 
         <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
           <TabsList className="mb-8 h-auto w-full justify-start rounded-none border-b border-border bg-transparent p-0">
@@ -90,6 +99,7 @@ export default function PaymentDelivery() {
               { href: "/offer", label: "Публичная оферта" },
               { href: "/contacts", label: "Контакты и реквизиты" },
               { href: "/privacy", label: "Политика обработки персональных данных" },
+              { href: "/personal-data-consent", label: "Согласие на обработку персональных данных" },
             ].map(({ href, label }) => (
               <Link
                 key={href}

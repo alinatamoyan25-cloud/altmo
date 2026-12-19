@@ -28,6 +28,8 @@ export const orderCustomerDetails = pgTable(
     externalShipmentId: text("external_shipment_id"),
     consentAcceptedAt: timestamp("consent_accepted_at", { withTimezone: true }).notNull(),
     consentPolicyVersion: text("consent_policy_version").notNull(),
+    offerAcceptedAt: timestamp("offer_accepted_at", { withTimezone: true }).notNull().defaultNow(),
+    offerVersion: text("offer_version").notNull().default("draft"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [

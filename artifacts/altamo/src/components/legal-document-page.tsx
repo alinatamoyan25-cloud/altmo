@@ -16,6 +16,9 @@ export function LegalDocumentPage({
   blocks,
   draftNotice,
 }: LegalDocumentPageProps) {
+  const visibleDraftNotice = import.meta.env.VITE_LEGAL_DOCUMENTS_APPROVED === "true"
+    ? undefined
+    : draftNotice;
   useEffect(() => {
     document.title = `${title} — ALTAMO`;
     let metaDescription = document.querySelector<HTMLMetaElement>('meta[name="description"]');
@@ -34,13 +37,13 @@ export function LegalDocumentPage({
           <p className="mb-4 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">ALTAMO · Документы</p>
           <h1 className="font-serif text-4xl leading-tight md:text-5xl">{title}</h1>
         </header>
-        {draftNotice && (
+        {visibleDraftNotice && (
           <aside
             role="status"
             data-testid="notice-legal-draft"
             className="mb-10 border border-[#a58a57]/40 bg-[#a58a57]/10 px-5 py-4 text-sm leading-relaxed text-foreground"
           >
-            {draftNotice}
+            {visibleDraftNotice}
           </aside>
         )}
         <LegalContent blocks={blocks} />
@@ -50,6 +53,7 @@ export function LegalDocumentPage({
           <Link href="/returns" className="underline underline-offset-4 hover:text-foreground">Возврат и обмен</Link>
           <Link href="/contacts" className="underline underline-offset-4 hover:text-foreground">Контакты и реквизиты</Link>
           <Link href="/privacy" className="underline underline-offset-4 hover:text-foreground">Политика обработки персональных данных</Link>
+          <Link href="/personal-data-consent" className="underline underline-offset-4 hover:text-foreground">Согласие на обработку персональных данных</Link>
         </nav>
       </article>
     </Layout>

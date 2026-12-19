@@ -7,6 +7,7 @@ export function PublicOffer() {
       title="Публичная оферта"
       description="Условия дистанционной розничной купли-продажи товаров ALTAMO."
       blocks={publicLegalDocuments.offer}
+      draftNotice="Проект редакции для согласования. Оферта не применяется до утверждения и размещения актуальной редакции."
     />
   );
 }
@@ -17,6 +18,7 @@ export function ReturnsAndExchanges() {
       title="Возврат и обмен"
       description="Информация ALTAMO о возврате товаров и порядке обращения."
       blocks={publicLegalDocuments.returns}
+      draftNotice="Проект редакции для согласования. До публикации применяется только действующее законодательство РФ."
     />
   );
 }

@@ -15,13 +15,10 @@ import {
   bundleMapFromRows,
   expandOrderNeeds,
 } from "../lib/stock";
+import { piiCollectionEnabled } from "../lib/processing-gates";
 import { requireOwner } from "./inventory";
 
 const router: IRouter = Router();
-
-function isPiiCollectionEnabled(): boolean {
-  return process.env.ENABLE_PII_COLLECTION === "true";
-}
 
 type QuoteItemInput = {
   productId: string;
@@ -35,7 +32,14 @@ type QuoteItemInput = {
 router.get("/storefront/readiness", (_req, res) => {
   const robokassaTestMode = process.env.ROBOKASSA_TEST_MODE === "true";
   res.set("Cache-Control", "no-store").json({
-    piiCollectionEnabled: isPiiCollectionEnabled(),
+    piiCollectionEnabled: piiCollectionEnabled(),
+    orderProcessingEnabled: process.env.NODE_ENV === "production"
+      && piiCollectionEnabled()
+      && process.env.ALTAMO_ORDER_PROCESSING_APPROVED === "true",
+    robokassaFiscalSettingsReady: Boolean(
+      process.env.ROBOKASSA_RECEIPT_SNO === "usn_income"
+      && process.env.ROBOKASSA_RECEIPT_TAX,
+    ),
     robokassaConfigured: robokassaTestMode
       ? Boolean(
         process.env.ROBOKASSA_TEST_MERCHANT_LOGIN
@@ -49,7 +53,7 @@ router.get("/storefront/readiness", (_req, res) => {
       ),
     robokassaTestMode,
     robokassaLivePaymentsEnabled: process.env.NODE_ENV === "production"
-      && isPiiCollectionEnabled()
+      && piiCollectionEnabled()
       && process.env.ROBOKASSA_TEST_MODE !== "true"
       && process.env.ROBOKASSA_LIVE_MODE_APPROVED === "true",
     cdekConfigured: Boolean(process.env.CDEK_CLIENT_ID && process.env.CDEK_CLIENT_SECRET),
@@ -181,7 +185,7 @@ router.post("/storefront/quote", async (req, res, next) => {
  * on the Russian Yandex Cloud server.
  */
 router.post("/storefront/photo-requests", async (req, res, next) => {
-  if (!isPiiCollectionEnabled()) {
+  if (!piiCollectionEnabled()) {
     res.status(503).json({
       error: "Приём заявок с персональными данными временно отключён до запуска российского сервера.",
     });
@@ -239,7 +243,7 @@ router.post("/storefront/photo-requests", async (req, res, next) => {
 });
 
 router.get("/storefront/owner/photo-requests", requireOwner, async (_req, res, next) => {
-  if (!isPiiCollectionEnabled()) {
+  if (!piiCollectionEnabled()) {
     res.set("Cache-Control", "no-store").json({ enabled: false, requests: [] });
     return;
   }
@@ -257,7 +261,7 @@ router.get("/storefront/owner/photo-requests", requireOwner, async (_req, res, n
 });
 
 router.patch("/storefront/owner/photo-requests/:id", requireOwner, async (req, res, next) => {
-  if (!isPiiCollectionEnabled()) {
+  if (!piiCollectionEnabled()) {
     res.status(503).json({ error: "Сбор заявок не активен на этом сервере" });
     return;
   }

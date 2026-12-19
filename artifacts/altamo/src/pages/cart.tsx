@@ -9,8 +9,39 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Link } from 'wouter';
 import { Trash2, Plus, Minus, ArrowRight } from 'lucide-react';
 import { useInventory } from '@/hooks/use-inventory';
-import { apiUrl } from '@/lib/api-url';
+import { apiCredentials, apiUrl } from '@/lib/api-url';
 import { calculateDeliveryCost, type DeliveryMethod } from '@/lib/delivery-cost';
+
+type RobokassaForm = { action: string; method: "POST"; fields: Record<string, string> };
+
+function submitRobokassaForm(value: unknown) {
+  if (
+    !value
+    || typeof value !== "object"
+    || (value as RobokassaForm).action !== "https://auth.robokassa.ru/Merchant/Index.aspx"
+    || (value as RobokassaForm).method !== "POST"
+    || !((value as RobokassaForm).fields && typeof (value as RobokassaForm).fields === "object")
+  ) {
+    throw new Error("Сервер вернул некорректную форму тестовой оплаты.");
+  }
+  const paymentForm = value as RobokassaForm;
+  const form = document.createElement("form");
+  form.method = paymentForm.method;
+  form.action = paymentForm.action;
+  form.hidden = true;
+  for (const [name, fieldValue] of Object.entries(paymentForm.fields)) {
+    if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(name) || typeof fieldValue !== "string") {
+      throw new Error("Сервер вернул некорректные параметры тестовой оплаты.");
+    }
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = name;
+    input.value = fieldValue;
+    form.append(input);
+  }
+  document.body.append(form);
+  form.submit();
+}
 
 export default function Cart() {
   const { cart, updateQuantity, removeFromCart, clearCart, canIncreaseQuantity, quantityIsAllowed, isCheckingQuantity } = useShop();
@@ -20,6 +51,9 @@ export default function Cart() {
   const [submitting, setSubmitting] = useState(false);
   const [orderId, setOrderId] = useState('');
   const [additionalPhotosRequested, setAdditionalPhotosRequested] = useState(false);
+  const [offerAccepted, setOfferAccepted] = useState(false);
+  const [privacyConsent, setPrivacyConsent] = useState(false);
+  const [deliveryWithinMkadConfirmed, setDeliveryWithinMkadConfirmed] = useState(false);
   const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>('mkad');
   const idempotencyKey = useRef<string | null>(null);
 
@@ -37,15 +71,22 @@ export default function Cart() {
   const subtotal = cartItems.reduce((acc, item) => acc + (item.product.price ?? 0) * item.quantity, 0);
   const delivery = calculateDeliveryCost(subtotal, deliveryMethod);
   const total = delivery === null ? null : subtotal + delivery;
-  const isTestReservationMode = import.meta.env.DEV;
+  const isRobokassaTestUi = import.meta.env.DEV && import.meta.env.VITE_ROBOKASSA_TEST_UI === 'true';
+  const isTestReservationMode = import.meta.env.DEV && !isRobokassaTestUi;
+  const isRealCheckoutEnabled = import.meta.env.PROD
+    && import.meta.env.VITE_ORDER_PROCESSING_ENABLED === 'true'
+    && import.meta.env.VITE_PII_COLLECTION_ENABLED === 'true'
+    && import.meta.env.VITE_RUSSIAN_API_READY === 'true';
+  const privacyPolicyVersion = import.meta.env.VITE_PRIVACY_POLICY_VERSION ?? '';
+  const offerVersion = import.meta.env.VITE_OFFER_VERSION ?? '';
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(price);
   };
 
-  const handleCheckout = async (e: React.FormEvent) => {
+  const handleCheckout = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!isTestReservationMode) {
+    if (!isTestReservationMode && !isRobokassaTestUi && !isRealCheckoutEnabled) {
       setCheckoutError('Оформление временно недоступно: онлайн-оплата ещё не подключена.');
       return;
     }
@@ -57,18 +98,73 @@ export default function Cart() {
     setCheckoutError('');
     try {
       idempotencyKey.current ??= crypto.randomUUID();
+      if (isRobokassaTestUi) {
+        const response = await fetch(apiUrl('/api/storefront/payments/robokassa/test'), {
+          method: 'POST',
+          credentials: apiCredentials(),
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            items: cartItems.map(item => ({ productId: item.id, quantity: item.quantity })),
+            deliveryMethod,
+          }),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(typeof result.error === 'string' ? result.error : 'Тестовая оплата Robokassa не настроена.');
+        }
+        submitRobokassaForm(result.paymentForm);
+        return;
+      }
+
+      if (isRealCheckoutEnabled && (!offerAccepted || !privacyConsent || !privacyPolicyVersion || !offerVersion)) {
+        throw new Error('Для оформления нужны отдельное согласие и принятие оферты.');
+      }
+
+      const formData = new FormData(e.currentTarget);
+      const field = (name: string) => String(formData.get(name) ?? '').trim();
       const response = await fetch(apiUrl('/api/inventory/checkout'), {
         method: 'POST',
+        credentials: apiCredentials(),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           items: cartItems.map(item => ({ productId: item.id, quantity: item.quantity })),
           idempotencyKey: idempotencyKey.current,
           additionalPhotosRequested,
+          ...(isRealCheckoutEnabled ? {
+            deliveryMethod,
+            fullName: `${field('firstName')} ${field('lastName')}`.trim(),
+            email: field('email'),
+            phone: field('phone'),
+            deliveryCity: field('city'),
+            deliveryAddress: field('address'),
+            deliveryWithinMkadConfirmed,
+            consent: privacyConsent,
+            consentPolicyVersion: privacyPolicyVersion,
+            offerAccepted,
+            offerVersion,
+          } : {}),
         }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
         throw new Error(typeof result.error === 'string' ? result.error : 'Не удалось подтвердить наличие товара.');
+      }
+      if (isRealCheckoutEnabled) {
+        const paymentResponse = await fetch(apiUrl('/api/storefront/payments/robokassa/create'), {
+          method: 'POST',
+          credentials: apiCredentials(),
+          headers: {
+            'Content-Type': 'application/json',
+            'Idempotency-Key': idempotencyKey.current,
+          },
+          body: JSON.stringify({ orderId: result.orderId, idempotencyKey: idempotencyKey.current }),
+        });
+        const paymentResult = await paymentResponse.json().catch(() => ({}));
+        if (!paymentResponse.ok) {
+          throw new Error(typeof paymentResult.error === 'string' ? paymentResult.error : 'Не удалось подготовить оплату.');
+        }
+        submitRobokassaForm(paymentResult.paymentForm);
+        return;
       }
       setOrderId(typeof result.orderId === 'string' ? result.orderId : '');
       clearCart();
@@ -77,8 +173,10 @@ export default function Cart() {
       setStep('success');
     } catch (error) {
       setCheckoutError(error instanceof Error ? error.message : 'Не удалось оформить заказ.');
-      await refreshInventory();
-      setStep('cart');
+      if (isTestReservationMode) {
+        await refreshInventory();
+        setStep('cart');
+      }
     } finally {
       setSubmitting(false);
     }
@@ -189,27 +287,52 @@ export default function Cart() {
                 </div>
               ) : (
                 <form id="checkout-form" onSubmit={handleCheckout} className="space-y-12">
-                  <div className="space-y-6">
-                    <h3 className="font-serif text-2xl border-b border-border pb-4">Контактные данные</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div className="space-y-2">
-                        <Label htmlFor="firstName" className="text-xs uppercase tracking-widest text-muted-foreground">Имя *</Label>
-                        <Input id="firstName" required className="rounded-none h-12 bg-transparent border-border" />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="lastName" className="text-xs uppercase tracking-widest text-muted-foreground">Фамилия *</Label>
-                        <Input id="lastName" required className="rounded-none h-12 bg-transparent border-border" />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="email" className="text-xs uppercase tracking-widest text-muted-foreground">Email *</Label>
-                        <Input id="email" type="email" required className="rounded-none h-12 bg-transparent border-border" />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="phone" className="text-xs uppercase tracking-widest text-muted-foreground">Телефон *</Label>
-                        <Input id="phone" type="tel" required className="rounded-none h-12 bg-transparent border-border" />
+                  {isRealCheckoutEnabled ? (
+                    <div className="space-y-6">
+                      <h3 className="font-serif text-2xl border-b border-border pb-4">Контактные данные</h3>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="space-y-2">
+                          <Label htmlFor="firstName" className="text-xs uppercase tracking-widest text-muted-foreground">Имя *</Label>
+                          <Input id="firstName" name="firstName" autoComplete="given-name" required className="rounded-none h-12 bg-transparent border-border" />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="lastName" className="text-xs uppercase tracking-widest text-muted-foreground">Фамилия *</Label>
+                          <Input id="lastName" name="lastName" autoComplete="family-name" required className="rounded-none h-12 bg-transparent border-border" />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="email" className="text-xs uppercase tracking-widest text-muted-foreground">Email *</Label>
+                          <Input id="email" name="email" type="email" autoComplete="email" required className="rounded-none h-12 bg-transparent border-border" />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="phone" className="text-xs uppercase tracking-widest text-muted-foreground">Телефон *</Label>
+                          <Input id="phone" name="phone" type="tel" autoComplete="tel" required className="rounded-none h-12 bg-transparent border-border" />
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  ) : isRobokassaTestUi ? (
+                    <div className="space-y-3 border border-[#a58a57]/40 bg-[#a58a57]/10 p-4 text-sm">
+                      <h3 className="font-serif text-xl">Тест Robokassa</h3>
+                      <p className="text-xs leading-relaxed text-muted-foreground">
+                        Используются только товары и сумма из тестовой корзины. Контактные данные не запрашиваются,
+                        заказ и резерв не создаются. Платёж должен быть только тестовым.
+                      </p>
+                    </div>
+                  ) : isTestReservationMode ? (
+                    <div className="space-y-3 border border-border bg-muted/30 p-4 text-sm">
+                      <h3 className="font-serif text-xl">Тестовое резервирование</h3>
+                      <p className="text-xs leading-relaxed text-muted-foreground">
+                        Для этой проверки контактные данные не нужны и не отправляются.
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="space-y-3 border border-border bg-muted/30 p-4 text-sm">
+                      <h3 className="font-serif text-xl">Оформление заказа отключено</h3>
+                      <p className="text-xs leading-relaxed text-muted-foreground">
+                        Форма откроется после подтверждения документов и готовности российской инфраструктуры.
+                        Сейчас сайт не принимает персональные данные и оплату.
+                      </p>
+                    </div>
+                  )}
 
                   <div className="space-y-6">
                     <h3 className="font-serif text-2xl border-b border-border pb-4">Способ получения</h3>
@@ -289,11 +412,11 @@ export default function Cart() {
                       <div className="space-y-6">
                         <div className="space-y-2">
                           <Label htmlFor="city" className="text-xs uppercase tracking-widest text-muted-foreground">Город *</Label>
-                          <Input id="city" required defaultValue="Москва" className="rounded-none h-12 bg-transparent border-border" />
+                          <Input id="city" name="city" required={isRealCheckoutEnabled} defaultValue="Москва" className="rounded-none h-12 bg-transparent border-border" />
                         </div>
                         <div className="space-y-2">
                           <Label htmlFor="address" className="text-xs uppercase tracking-widest text-muted-foreground">Улица, дом, квартира *</Label>
-                          <Input id="address" required className="rounded-none h-12 bg-transparent border-border" />
+                          <Input id="address" name="address" autoComplete="street-address" required={isRealCheckoutEnabled} className="rounded-none h-12 bg-transparent border-border" />
                         </div>
                         <div className="space-y-2">
                           <Label htmlFor="comment" className="text-xs uppercase tracking-widest text-muted-foreground">Комментарий курьеру</Label>
@@ -302,6 +425,16 @@ export default function Cart() {
                         <p className="text-xs italic leading-relaxed text-muted-foreground">
                           21 и 28 декабря 2026 года, 11 января 2027 года — доставка на следующий день; в эти даты возможна индивидуальная договорённость.
                         </p>
+                        {isRealCheckoutEnabled && (
+                          <label className="flex items-start gap-3 text-xs leading-relaxed text-muted-foreground">
+                            <Checkbox
+                              checked={deliveryWithinMkadConfirmed}
+                              onCheckedChange={(checked) => setDeliveryWithinMkadConfirmed(checked === true)}
+                              className="mt-0.5"
+                            />
+                            <span>Подтверждаю, что адрес находится в пределах МКАД.</span>
+                          </label>
+                        )}
                       </div>
                     )}
 
@@ -318,25 +451,43 @@ export default function Cart() {
                     <p className="text-sm leading-relaxed text-foreground/80">
                       Оплата производится онлайн на условиях 100% предоплаты. Оплата курьеру и при самовывозе не предусмотрена.
                     </p>
+                    {isRobokassaTestUi && (
+                      <p className="border border-[#a58a57]/40 bg-[#a58a57]/10 p-4 text-xs leading-relaxed text-foreground">
+                        Тестовый платёж без заказа и передачи контактных данных. Если платёжная форма показывает обычный режим, закройте её и сообщите владельцу магазина.
+                      </p>
+                    )}
                     {isTestReservationMode && (
                       <p className="border border-[#a58a57]/40 bg-[#a58a57]/10 p-4 text-xs leading-relaxed text-foreground">
                         Тестовый режим: Платёжная система ещё не подключена. Подтверждение проверяет наличие и создаёт только резерв — деньги не списываются.
                       </p>
                     )}
-                    {!isTestReservationMode && (
+                    {!isRobokassaTestUi && !isTestReservationMode && !isRealCheckoutEnabled && (
                       <p className="border border-border bg-muted/40 p-4 text-xs leading-relaxed text-muted-foreground">
                         Оформление станет доступно после подключения онлайн-оплаты.
                       </p>
                     )}
                   </div>
+                  {isRealCheckoutEnabled && (
+                    <div className="space-y-4 border-t border-border pt-5 text-xs leading-relaxed text-muted-foreground">
+                      <label className="flex cursor-pointer items-start gap-3">
+                        <Checkbox checked={offerAccepted} onCheckedChange={(checked) => setOfferAccepted(checked === true)} className="mt-0.5" />
+                        <span>Принимаю <Link href="/offer" className="underline underline-offset-2">публичную оферту</Link>.</span>
+                      </label>
+                      <label className="flex cursor-pointer items-start gap-3">
+                        <Checkbox checked={privacyConsent} onCheckedChange={(checked) => setPrivacyConsent(checked === true)} className="mt-0.5" />
+                        <span>
+                          Отдельно соглашаюсь на обработку персональных данных для оформления и исполнения заказа.
+                          <Link href="/personal-data-consent" className="ml-1 underline underline-offset-2">Текст согласия</Link>
+                          {" · "}
+                          <Link href="/privacy" className="underline underline-offset-2">Политика</Link>
+                        </span>
+                      </label>
+                    </div>
+                  )}
                   <div className="border-t border-border pt-6 text-xs leading-relaxed text-muted-foreground">
-                    Перед оформлением заказа ознакомьтесь с{" "}
-                    <Link href="/offer" className="underline underline-offset-2 hover:text-foreground">публичной офертой</Link>
-                    {" "}и условиями{" "}
+                    До запуска оформления ознакомьтесь с{" "}
                     <Link href="/payment-delivery" className="underline underline-offset-2 hover:text-foreground">оплаты и доставки</Link>.
-                    {" "}Проект{" "}
-                    <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">политики персональных данных</Link>
-                    {" "}не утверждён и не вступил в силу.
+                    {!isRealCheckoutEnabled && <>{" "}Политика персональных данных пока является проектом и не вступила в силу.</>}
                   </div>
                 </form>
               )}
@@ -426,13 +577,29 @@ export default function Cart() {
                   <Button 
                     form="checkout-form"
                     type="submit"
-                    disabled={submitting || hasUnavailableItems || delivery === null || !isTestReservationMode}
+                    disabled={
+                      submitting
+                      || hasUnavailableItems
+                      || delivery === null
+                      || (!isTestReservationMode && !isRobokassaTestUi && !isRealCheckoutEnabled)
+                      || (isRealCheckoutEnabled && (
+                        !offerAccepted
+                        || !privacyConsent
+                        || !privacyPolicyVersion
+                        || !offerVersion
+                        || (deliveryMethod === 'mkad' && !deliveryWithinMkadConfirmed)
+                      ))
+                    }
                     className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-none h-14 uppercase tracking-widest text-xs"
                   >
                     {submitting
-                      ? 'Проверяем наличие…'
+                      ? (isRobokassaTestUi ? 'Готовим тестовую оплату…' : 'Проверяем наличие…')
                       : delivery === null
                         ? 'Сначала согласуйте доставку'
+                        : isRobokassaTestUi
+                          ? 'Перейти к тестовой оплате'
+                          : isRealCheckoutEnabled
+                            ? 'Перейти к оплате'
                         : isTestReservationMode
                           ? 'Проверить и зарезервировать'
                           : 'Оплата пока недоступна'}

@@ -223,11 +223,20 @@ fi
 STEP="privacy-gate"
 echo "Enforcing disabled personal-data collection before starting the API..."
 ENV_TMP="$(mktemp "${ENV_FILE}.XXXXXX")"
-awk -F= '$1 !~ /^[[:space:]]*ENABLE_PII_COLLECTION[[:space:]]*$/ { print }' "$ENV_FILE" > "$ENV_TMP"
+awk -F= '$1 !~ /^[[:space:]]*(ENABLE_PII_COLLECTION|ALTAMO_PII_PROCESSING_APPROVED|ALTAMO_ORDER_PROCESSING_APPROVED|ALTAMO_INITIALIZE_WAREHOUSE|ALTAMO_ALLOW_WAREHOUSE_SYNC)[[:space:]]*$/ { print }' "$ENV_FILE" > "$ENV_TMP"
 printf 'ENABLE_PII_COLLECTION=false\n' >> "$ENV_TMP"
+printf 'ALTAMO_PII_PROCESSING_APPROVED=false\n' >> "$ENV_TMP"
+printf 'ALTAMO_ORDER_PROCESSING_APPROVED=false\n' >> "$ENV_TMP"
+printf 'ALTAMO_INITIALIZE_WAREHOUSE=false\n' >> "$ENV_TMP"
+printf 'ALTAMO_ALLOW_WAREHOUSE_SYNC=false\n' >> "$ENV_TMP"
 chmod 600 "$ENV_TMP"
 chown altamo:altamo "$ENV_TMP"
 mv -f "$ENV_TMP" "$ENV_FILE"
+ENABLE_PII_COLLECTION=false
+ALTAMO_PII_PROCESSING_APPROVED=false
+ALTAMO_ORDER_PROCESSING_APPROVED=false
+ALTAMO_INITIALIZE_WAREHOUSE=false
+ALTAMO_ALLOW_WAREHOUSE_SYNC=false
 
 STEP="build-api"
 echo "[7/10] Installing API/DB dependencies & building @workspace/api-server..."
@@ -256,8 +265,8 @@ if [[ "${ALTAMO_INITIALIZE_WAREHOUSE:-false}" == "true" ]]; then
   if [[ "$WAREHOUSE_ROWS" != "0" ]]; then
     echo "Warehouse initialization skipped: existing catalog or stock data was found."
   else
-    DATABASE_URL="$DATABASE_URL" node "$APP_DIR/deploy/yandex-cloud/seed-warehouse.mjs" --dry-run
-    DATABASE_URL="$DATABASE_URL" node "$APP_DIR/deploy/yandex-cloud/seed-warehouse.mjs"
+    DATABASE_URL="$DATABASE_URL" node "$APP_DIR/deploy/yandex-cloud/seed-warehouse.mjs" --approved-inventory-sync --dry-run
+    DATABASE_URL="$DATABASE_URL" node "$APP_DIR/deploy/yandex-cloud/seed-warehouse.mjs" --approved-inventory-sync
   fi
 else
   echo "Warehouse seeding skipped; prices, catalog fields, and stock will not be imported or overwritten."

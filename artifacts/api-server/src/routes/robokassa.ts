@@ -10,11 +10,16 @@ import {
   robokassaRefunds,
 } from "@workspace/db";
 import { CATALOG_PRODUCT_NAMES, CATALOG_UNIT_PRICES_RUB } from "../lib/catalog-prices";
+import { orderProcessingEnabled, piiCollectionEnabled } from "../lib/processing-gates";
+import { quoteCatalogOrder, type CheckoutDeliveryMethod } from "../lib/order-quote";
+import { logger } from "../lib/logger";
 import {
+  buildRobokassaFinalReceiptPayload,
   buildRobokassaReceipt,
   createRobokassaFiscalJwt,
   createRobokassaPaymentForm,
   createRobokassaRefundJwt,
+  createRobokassaSecondReceiptRequest,
   getRobokassaOperationState,
   isRobokassaResultAlreadyApplied,
   rubleAmountFromRobokassa,
@@ -23,6 +28,7 @@ import {
   robokassaRefundStatusFromProviderLabel,
   validateRobokassaFiscalSettings,
   verifyRobokassaResultSignature,
+  verifyRobokassaReturnSignature,
   type RobokassaConfig,
   type RobokassaHashAlgorithm,
   type RobokassaReceiptItem,
@@ -30,15 +36,24 @@ import {
 import { requireOwner } from "./inventory";
 
 const router: IRouter = Router();
-const testInvoices = new Map<number, { amountRub: number; expiresAt: number }>();
+const testInvoices = new Map<number, {
+  amountRub: number;
+  expiresAt: number;
+  paymentStatus: "pending" | "succeeded";
+}>();
 const idempotencyPattern = /^[A-Za-z0-9._:-]{8,128}$/;
-
-function piiCollectionEnabled() {
-  return process.env.ENABLE_PII_COLLECTION === "true";
-}
 
 function testModeEnabled() {
   return process.env.ROBOKASSA_TEST_MODE === "true";
+}
+
+function getReturnUrls() {
+  const successUrl = process.env.ROBOKASSA_SUCCESS_URL?.trim();
+  const failUrl = process.env.ROBOKASSA_FAIL_URL?.trim();
+  if (Boolean(successUrl) !== Boolean(failUrl)) {
+    throw new Error("Both Robokassa success and fail return URLs must be configured together.");
+  }
+  return successUrl && failUrl ? { successUrl, failUrl } : undefined;
 }
 
 function livePaymentsEnabled() {
@@ -136,11 +151,94 @@ function invalidRequestKey(res: Response) {
 
 function paymentSetupError(error: unknown, res: Response) {
   const message = error instanceof Error ? error.message : "";
-  if (message.includes("credentials") || message.includes("receipt settings")) {
+  if (
+    message.includes("credentials")
+    || message.includes("receipt settings")
+    || message.includes("receipt VAT settings")
+    || message.includes("fiscal settings")
+  ) {
     res.status(503).json({ error: "Тестовая интеграция Robokassa не настроена полностью." });
     return true;
   }
   return false;
+}
+
+async function reconcilePaymentFromProvider(paymentId: string, stateCode: number | null, operationId: string | null) {
+  const providerStatus = robokassaOperationStatusFromCode(stateCode);
+  const nextStatus = providerStatus === "succeeded"
+    ? "succeeded"
+    : providerStatus === "cancelled"
+      ? "cancelled"
+      : null;
+
+  return db.transaction(async (tx) => {
+    await tx.execute(sql`SELECT pg_advisory_xact_lock(74192064)`);
+    const [payment] = await tx
+      .select()
+      .from(robokassaPayments)
+      .where(eq(robokassaPayments.id, paymentId))
+      .limit(1);
+    if (!payment) throw new Error("PAYMENT_NOT_FOUND");
+
+    if (nextStatus && payment.paymentStatus === "pending") {
+      await tx.update(robokassaPayments)
+        .set({ paymentStatus: nextStatus, operationId: operationId ?? payment.operationId, updatedAt: new Date() })
+        .where(eq(robokassaPayments.id, payment.id));
+      await tx.update(orderCustomerDetails)
+        .set({
+          paymentProvider: "robokassa",
+          paymentStatus: nextStatus,
+          externalPaymentId: String(payment.invoiceId),
+        })
+        .where(eq(orderCustomerDetails.orderId, payment.orderId));
+      if (nextStatus === "succeeded") {
+        await tx.update(inventoryOrders)
+          .set({ orderStatus: "paid" })
+          .where(and(eq(inventoryOrders.id, payment.orderId), eq(inventoryOrders.status, "reserved")));
+      }
+      return nextStatus;
+    }
+
+    if (operationId && operationId !== payment.operationId) {
+      await tx.update(robokassaPayments)
+        .set({ operationId, updatedAt: new Date() })
+        .where(eq(robokassaPayments.id, payment.id));
+    }
+    return payment.paymentStatus;
+  });
+}
+
+async function reserveFinalReceiptId(paymentId: string) {
+  return db.transaction(async (tx) => {
+    await tx.execute(sql`SELECT pg_advisory_xact_lock(74192065)`);
+    const [payment] = await tx
+      .select({ fiscalReceiptId: robokassaPayments.fiscalReceiptId })
+      .from(robokassaPayments)
+      .where(eq(robokassaPayments.id, paymentId))
+      .for("update")
+      .limit(1);
+    if (!payment) throw new Error("PAYMENT_NOT_FOUND");
+    if (payment.fiscalReceiptId) {
+      return { receiptId: payment.fiscalReceiptId, shouldSubmit: false };
+    }
+
+    // Reuse the payment invoice sequence for a globally unique receipt number,
+    // so a second-receipt ID cannot collide with a future payment invoice ID.
+    const [sequence] = await tx
+      .select({
+        receiptId: sql<string>`nextval(pg_get_serial_sequence('robokassa_payments', 'invoice_id'))::text`,
+      })
+      .from(robokassaPayments)
+      .where(eq(robokassaPayments.id, paymentId))
+      .limit(1);
+    if (!sequence?.receiptId || !/^\d+$/.test(sequence.receiptId)) {
+      throw new Error("Robokassa final receipt ID could not be reserved.");
+    }
+    await tx.update(robokassaPayments)
+      .set({ fiscalReceiptId: sequence.receiptId, updatedAt: new Date() })
+      .where(eq(robokassaPayments.id, paymentId));
+    return { receiptId: sequence.receiptId, shouldSubmit: true };
+  });
 }
 
 async function loadOrderPaymentData(orderId: string) {
@@ -190,7 +288,11 @@ router.post("/storefront/payments/robokassa/test", (req, res, next) => {
     res.status(404).json({ error: "Этот тестовый маршрут недоступен." });
     return;
   }
-  const { items } = req.body ?? {};
+  const { items, deliveryMethod } = req.body ?? {};
+  if (!["mkad", "pickup", "outside_mkad", "russia_cdek"].includes(deliveryMethod)) {
+    res.status(400).json({ error: "Выберите способ получения заказа." });
+    return;
+  }
   if (
     !Array.isArray(items)
     || items.length === 0
@@ -211,16 +313,24 @@ router.post("/storefront/payments/robokassa/test", (req, res, next) => {
   try {
     const config = getRobokassaConfig();
     const settings = getFiscalSettings();
+    const quote = quoteCatalogOrder(
+      items as Array<{ productId: string; quantity: number }>,
+      deliveryMethod as CheckoutDeliveryMethod,
+    );
     const receiptItems = productReceiptItems(
       items as Array<{ productId: string; quantity: number }>,
-      0,
+      quote.deliveryCostRub,
       settings.tax,
     );
-    const amountRub = amountFromReceiptItems(receiptItems);
+    const amountRub = quote.totalAmountRub;
     const receiptJson = buildRobokassaReceipt(receiptItems, settings);
     cleanExpiredTestInvoices();
     const invoiceId = randomInt(1, 2_000_000_000);
-    testInvoices.set(invoiceId, { amountRub, expiresAt: Date.now() + 30 * 60 * 1000 });
+    testInvoices.set(invoiceId, {
+      amountRub,
+      expiresAt: Date.now() + 30 * 60 * 1000,
+      paymentStatus: "pending",
+    });
     const paymentForm = createRobokassaPaymentForm({
       config,
       invoiceId,
@@ -228,12 +338,40 @@ router.post("/storefront/payments/robokassa/test", (req, res, next) => {
       description: "Тестовый заказ ALTAMO",
       receiptJson,
       email: "test@example.com",
+      returnUrls: getReturnUrls(),
     });
-    res.set("Cache-Control", "no-store").json({ testMode: true, paymentForm });
+    res.set("Cache-Control", "no-store").json({
+      testMode: true,
+      invoiceId,
+      itemsSubtotalRub: quote.itemsSubtotalRub,
+      deliveryCostRub: quote.deliveryCostRub,
+      totalAmountRub: quote.totalAmountRub,
+      paymentForm,
+    });
   } catch (error) {
     if (paymentSetupError(error, res)) return;
     if (error instanceof Error && error.message.startsWith("Catalog price or name")) {
       res.status(400).json({ error: "В тестовом заказе есть товар без утверждённой цены." });
+      return;
+    }
+    if (error instanceof Error && error.message === "DELIVERY_QUOTE_REQUIRED") {
+      res.status(409).json({ error: "Для этого способа доставки сначала согласуйте стоимость и срок." });
+      return;
+    }
+    if (error instanceof Error && error.message.startsWith("INVALID_ORDER_ITEMS")) {
+      res.status(400).json({ error: "Состав заказа некорректен." });
+      return;
+    }
+    if (error instanceof Error && error.message === "DUPLICATE_ORDER_ITEMS") {
+      res.status(400).json({ error: "Не объединяйте повторяющиеся позиции в тестовом заказе." });
+      return;
+    }
+    if (error instanceof Error && error.message === "UNKNOWN_ORDER_PRODUCT") {
+      res.status(400).json({ error: "В тестовом заказе есть товар без утверждённой цены." });
+      return;
+    }
+    if (error instanceof Error && error.message.includes("return URLs")) {
+      res.status(503).json({ error: "Адреса возврата Robokassa настроены некорректно." });
       return;
     }
     next(error);
@@ -241,7 +379,7 @@ router.post("/storefront/payments/robokassa/test", (req, res, next) => {
 });
 
 router.post("/storefront/payments/robokassa/create", async (req, res, next) => {
-  if (!piiCollectionEnabled()) {
+  if (!orderProcessingEnabled()) {
     res.status(503).json({ error: "Создание платёжных заказов включится только на подготовленном российском сервере." });
     return;
   }
@@ -259,6 +397,7 @@ router.post("/storefront/payments/robokassa/create", async (req, res, next) => {
   try {
     const config = getRobokassaConfig();
     const settings = getFiscalSettings();
+    const returnUrls = getReturnUrls();
     const { order, details, items, receiptItems } = await loadOrderPaymentData(orderId);
     const receiptJson = buildRobokassaReceipt(receiptItems, settings);
     let payment;
@@ -328,6 +467,7 @@ router.post("/storefront/payments/robokassa/create", async (req, res, next) => {
       description: "Оплата заказа ALTAMO",
       receiptJson: payment.receiptJson,
       email: details.email,
+      returnUrls,
     });
     res.set("Cache-Control", "no-store").json({
       testMode: config.testMode,
@@ -337,6 +477,10 @@ router.post("/storefront/payments/robokassa/create", async (req, res, next) => {
     });
   } catch (error) {
     if (paymentSetupError(error, res)) return;
+    if (error instanceof Error && error.message.includes("return URLs")) {
+      res.status(503).json({ error: "Адреса возврата Robokassa настроены некорректно." });
+      return;
+    }
     if (error instanceof Error) {
       const status = statusCodeForPaymentError(error.message);
       if (status !== 500) {
@@ -360,6 +504,7 @@ async function processResultNotification(payload: Record<string, unknown>, res: 
         && amount === invoice.amountRub
         && verifyRobokassaResultSignature(payload, config.password2, config.hashAlgorithm)
       ) {
+        invoice.paymentStatus = "succeeded";
         res.type("text/plain").send(`OK${invoiceId}`);
         return;
       }
@@ -406,6 +551,9 @@ async function processResultNotification(payload: Record<string, unknown>, res: 
           externalPaymentId: String(invoiceId),
         })
         .where(eq(orderCustomerDetails.orderId, payment.orderId));
+      await tx.update(inventoryOrders)
+        .set({ orderStatus: "paid" })
+        .where(and(eq(inventoryOrders.id, payment.orderId), eq(inventoryOrders.status, "reserved")));
       return true;
     });
 
@@ -424,6 +572,153 @@ router.post("/storefront/payments/robokassa/result", (req, res, next) => {
 });
 router.get("/storefront/payments/robokassa/result", (req, res, next) => {
   void processResultNotification(req.query as Record<string, unknown>, res).catch(next);
+});
+
+const successPageUrl = "https://altamo.store/payment/success";
+const failPageUrl = "https://altamo.store/payment/fail";
+
+async function handleRobokassaCustomerReturn(req: Request, res: Response) {
+  res.set("Cache-Control", "no-store");
+  try {
+    const payload = req.method === "POST"
+      ? { ...req.query, ...(req.body ?? {}) }
+      : req.query as Record<string, unknown>;
+    const config = getRobokassaConfig();
+    if (!verifyRobokassaReturnSignature(payload, config.password1, config.hashAlgorithm)) {
+      res.redirect(303, failPageUrl);
+      return;
+    }
+    const invoiceId = Number(payload.InvId ?? payload.InvID);
+    const amountRub = typeof payload.OutSum === "string" ? rubleAmountFromRobokassa(payload.OutSum) : null;
+    if (!Number.isSafeInteger(invoiceId) || amountRub === null) {
+      res.redirect(303, failPageUrl);
+      return;
+    }
+
+    if (testModeEnabled() && !piiCollectionEnabled()) {
+      cleanExpiredTestInvoices();
+      const invoice = testInvoices.get(invoiceId);
+      res.redirect(303, invoice?.amountRub === amountRub && invoice.paymentStatus === "succeeded"
+        ? successPageUrl
+        : failPageUrl);
+      return;
+    }
+    if (!livePaymentsEnabled()) {
+      res.redirect(303, failPageUrl);
+      return;
+    }
+
+    const [payment] = await db.select({
+      id: robokassaPayments.id,
+      paymentStatus: robokassaPayments.paymentStatus,
+      amountRub: robokassaPayments.amountRub,
+    })
+      .from(robokassaPayments)
+      .where(eq(robokassaPayments.invoiceId, invoiceId))
+      .limit(1);
+    if (!payment || payment.amountRub !== amountRub) {
+      res.redirect(303, failPageUrl);
+      return;
+    }
+    let paymentStatus = payment.paymentStatus;
+    if (paymentStatus === "pending") {
+      const providerState = await getRobokassaOperationState({
+        merchantLogin: config.merchantLogin,
+        invoiceId,
+        password2: config.password2,
+        hashAlgorithm: config.hashAlgorithm,
+      });
+      paymentStatus = await reconcilePaymentFromProvider(payment.id, providerState.stateCode, providerState.operationId);
+    }
+    res.redirect(303, paymentStatus === "succeeded" ? successPageUrl : failPageUrl);
+  } catch {
+    logger.warn("Robokassa return status could not be verified; redirecting to the unconfirmed-payment page.");
+    res.redirect(303, failPageUrl);
+  }
+}
+
+router.get("/storefront/payments/robokassa/return/success", (req, res) => {
+  void handleRobokassaCustomerReturn(req, res);
+});
+router.post("/storefront/payments/robokassa/return/success", (req, res) => {
+  void handleRobokassaCustomerReturn(req, res);
+});
+router.get("/storefront/payments/robokassa/return/fail", (_req, res) => {
+  res.set("Cache-Control", "no-store").redirect(303, failPageUrl);
+});
+router.post("/storefront/payments/robokassa/return/fail", (_req, res) => {
+  res.set("Cache-Control", "no-store").redirect(303, failPageUrl);
+});
+
+router.get("/storefront/payments/robokassa/return-status", async (req, res, next) => {
+  try {
+    if (!testModeEnabled() && !livePaymentsEnabled()) {
+      res.status(503).set("Cache-Control", "no-store").json({ error: "Проверка статуса оплаты отключена." });
+      return;
+    }
+    const payload = req.query as Record<string, unknown>;
+    const config = getRobokassaConfig();
+    if (!verifyRobokassaReturnSignature(payload, config.password1, config.hashAlgorithm)) {
+      res.status(400).set("Cache-Control", "no-store").json({ error: "Не удалось подтвердить подпись возврата." });
+      return;
+    }
+    const invoiceId = Number(payload.InvId ?? payload.InvID);
+    const amountRub = typeof payload.OutSum === "string" ? rubleAmountFromRobokassa(payload.OutSum) : null;
+    if (!Number.isSafeInteger(invoiceId) || amountRub === null) {
+      res.status(400).set("Cache-Control", "no-store").json({ error: "Параметры возврата некорректны." });
+      return;
+    }
+    if (!piiCollectionEnabled() && testModeEnabled()) {
+      cleanExpiredTestInvoices();
+      const invoice = testInvoices.get(invoiceId);
+      if (!invoice || invoice.amountRub !== amountRub) {
+        res.status(404).set("Cache-Control", "no-store").json({ error: "Тестовая операция не найдена." });
+        return;
+      }
+      res.set("Cache-Control", "no-store").json({
+        testMode: true,
+        paymentStatus: invoice.paymentStatus,
+      });
+      return;
+    }
+    if (!piiCollectionEnabled() || !livePaymentsEnabled()) {
+      res.status(503).set("Cache-Control", "no-store").json({ error: "Рабочая проверка оплаты отключена." });
+      return;
+    }
+    const [payment] = await db
+      .select({
+        id: robokassaPayments.id,
+        paymentStatus: robokassaPayments.paymentStatus,
+        amountRub: robokassaPayments.amountRub,
+      })
+      .from(robokassaPayments)
+      .where(eq(robokassaPayments.invoiceId, invoiceId))
+      .limit(1);
+    if (!payment || payment.amountRub !== amountRub) {
+      res.status(404).set("Cache-Control", "no-store").json({ error: "Операция не найдена." });
+      return;
+    }
+    let paymentStatus = payment.paymentStatus;
+    let providerStatus: string | undefined;
+    if (paymentStatus === "pending") {
+      const providerState = await getRobokassaOperationState({
+        merchantLogin: config.merchantLogin,
+        invoiceId,
+        password2: config.password2,
+        hashAlgorithm: config.hashAlgorithm,
+      });
+      providerStatus = robokassaOperationStatusFromCode(providerState.stateCode);
+      paymentStatus = await reconcilePaymentFromProvider(payment.id, providerState.stateCode, providerState.operationId);
+    }
+    res.set("Cache-Control", "no-store").json({
+      testMode: false,
+      paymentStatus,
+      providerStatus,
+    });
+  } catch (error) {
+    if (paymentSetupError(error, res)) return;
+    next(error);
+  }
 });
 
 router.get("/storefront/owner/payments/robokassa/:orderId/status", requireOwner, async (req, res, next) => {
@@ -459,13 +754,9 @@ router.get("/storefront/owner/payments/robokassa/:orderId/status", requireOwner,
       password2: config.password2,
       hashAlgorithm: config.hashAlgorithm,
     });
-    if (providerState.operationId && payment.operationId !== providerState.operationId) {
-      await db.update(robokassaPayments)
-        .set({ operationId: providerState.operationId, updatedAt: new Date() })
-        .where(eq(robokassaPayments.id, payment.id));
-    }
+    const paymentStatus = await reconcilePaymentFromProvider(payment.id, providerState.stateCode, providerState.operationId);
     res.set("Cache-Control", "no-store").json({
-      paymentStatus: payment.paymentStatus,
+      paymentStatus,
       invoiceId: payment.invoiceId,
       providerStateCode: providerState.stateCode,
       providerStatus: robokassaOperationStatusFromCode(providerState.stateCode),
@@ -899,6 +1190,160 @@ router.get("/storefront/owner/payments/robokassa/:orderId/receipt", requireOwner
     const fiscalResponse = await response.json();
     res.set("Cache-Control", "no-store").json({ receipt: fiscalResponse });
   } catch (error) {
+    next(error);
+  }
+});
+
+router.post("/storefront/owner/payments/robokassa/:orderId/final-receipt", requireOwner, async (req, res, next) => {
+  if (
+    !piiCollectionEnabled()
+    || !livePaymentsEnabled()
+    || process.env.ROBOKASSA_SECOND_RECEIPT_ENABLED !== "true"
+  ) {
+    res.status(503).json({ error: "Формирование итогового чека отключено до настройки и отдельного согласования." });
+    return;
+  }
+  const merchantId = process.env.ROBOKASSA_SECOND_RECEIPT_MERCHANT_ID?.trim();
+  if (!merchantId) {
+    res.status(503).json({ error: "Не задан идентификатор магазина для итогового чека Robokassa." });
+    return;
+  }
+
+  try {
+    const config = getRobokassaConfig();
+    const orderId = Array.isArray(req.params.orderId) ? req.params.orderId[0] : req.params.orderId;
+    const [order, details, payment] = await Promise.all([
+      db.select().from(inventoryOrders).where(eq(inventoryOrders.id, orderId)).limit(1).then(([row]) => row),
+      db.select().from(orderCustomerDetails).where(eq(orderCustomerDetails.orderId, orderId)).limit(1).then(([row]) => row),
+      db.select().from(robokassaPayments)
+        .where(eq(robokassaPayments.orderId, orderId))
+        .orderBy(desc(robokassaPayments.createdAt))
+        .limit(1)
+        .then(([row]) => row),
+    ]);
+    if (
+      !order
+      || order.status !== "completed"
+      || !details
+      || details.paymentStatus !== "succeeded"
+      || !payment
+      || payment.paymentStatus !== "succeeded"
+      || !details.email
+    ) {
+      res.status(409).json({ error: "Итоговый чек доступен только после подтверждённой оплаты и передачи заказа." });
+      return;
+    }
+
+    let firstReceipt: { sno?: unknown; items?: unknown };
+    try {
+      firstReceipt = JSON.parse(payment.receiptJson);
+    } catch {
+      res.status(409).json({ error: "Состав первого чека нельзя проверить." });
+      return;
+    }
+    if (!Array.isArray(firstReceipt.items)) {
+      res.status(409).json({ error: "В первом чеке отсутствуют товарные позиции." });
+      return;
+    }
+    const receiptItems = firstReceipt.items.map((item: unknown) => {
+      if (
+        !item
+        || typeof item !== "object"
+        || typeof (item as { name?: unknown }).name !== "string"
+        || !Number.isSafeInteger((item as { quantity?: unknown }).quantity)
+        || !Number.isSafeInteger((item as { sum?: unknown }).sum)
+        || typeof (item as { tax?: unknown }).tax !== "string"
+      ) {
+        throw new Error("FIRST_RECEIPT_ITEM_INVALID");
+      }
+      const row = item as {
+        name: string;
+        quantity: number;
+        sum: number;
+        tax: string;
+        payment_object?: unknown;
+      };
+      if (row.payment_object !== "commodity" && row.payment_object !== "service") {
+        throw new Error("FIRST_RECEIPT_ITEM_INVALID");
+      }
+      return {
+        name: row.name,
+        quantity: row.quantity,
+        sumRub: row.sum,
+        paymentObject: row.payment_object,
+        tax: row.tax,
+      } satisfies RobokassaReceiptItem;
+    });
+    if (amountFromReceiptItems(receiptItems) !== payment.amountRub) {
+      res.status(409).json({ error: "Сумма первого чека не совпадает с платежом." });
+      return;
+    }
+
+    const receiptReservation = await reserveFinalReceiptId(payment.id);
+    const finalReceiptId = receiptReservation.receiptId;
+    const receiptPayload = buildRobokassaFinalReceiptPayload({
+      merchantId,
+      id: finalReceiptId,
+      originId: String(payment.invoiceId),
+      shopUrl: "https://altamo.store",
+      sno: typeof firstReceipt.sno === "string" ? firstReceipt.sno : "usn_income",
+      items: receiptItems,
+      email: details.email,
+      phone: details.phone,
+    });
+
+    const [latestPayment] = await db.select({ fiscalReceiptId: robokassaPayments.fiscalReceiptId })
+      .from(robokassaPayments)
+      .where(eq(robokassaPayments.id, payment.id))
+      .limit(1);
+    if (latestPayment?.fiscalReceiptId !== finalReceiptId) {
+      res.status(409).json({ error: "Для этого платежа уже зарегистрирован другой запрос итогового чека." });
+      return;
+    }
+
+    let attachResult: unknown = null;
+    if (receiptReservation.shouldSubmit) {
+      const attachResponse = await fetch("https://ws.roboxchange.com/RoboFiscal/Receipt/Attach", {
+        method: "POST",
+        headers: { "Content-Type": "text/plain; charset=utf-8" },
+        body: createRobokassaSecondReceiptRequest(receiptPayload, config.password1, config.hashAlgorithm),
+      });
+      attachResult = await attachResponse.json().catch(() => null);
+      const resultCode = attachResult && typeof attachResult === "object"
+        ? (attachResult as { ResultCode?: unknown }).ResultCode
+        : undefined;
+      if (!attachResponse.ok || !(resultCode === "0" || resultCode === 0)) {
+        res.status(502).set("Cache-Control", "no-store").json({
+          error: "Robokassa не подтвердила получение запроса итогового чека. Не повторяйте отправку автоматически.",
+          result: attachResult,
+        });
+        return;
+      }
+    }
+
+    const statusPayload = { merchantId, id: finalReceiptId };
+    const statusResponse = await fetch("https://ws.roboxchange.com/RoboFiscal/Receipt/Status", {
+      method: "POST",
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+      body: createRobokassaSecondReceiptRequest(statusPayload, config.password1, config.hashAlgorithm),
+    });
+    const status = await statusResponse.json().catch(() => null);
+    if (!statusResponse.ok) {
+      res.status(502).set("Cache-Control", "no-store").json({ error: "Не удалось проверить статус итогового чека.", status });
+      return;
+    }
+    res.set("Cache-Control", "no-store").json({
+      receiptId: finalReceiptId,
+      submittedNow: receiptReservation.shouldSubmit,
+      attachResult,
+      status,
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "FIRST_RECEIPT_ITEM_INVALID") {
+      res.status(409).json({ error: "Состав первого чека не поддерживает безопасное формирование итогового чека." });
+      return;
+    }
+    if (paymentSetupError(error, res)) return;
     next(error);
   }
 });

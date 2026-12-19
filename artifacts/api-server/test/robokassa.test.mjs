@@ -3,9 +3,11 @@ import { createHash, createHmac } from "node:crypto";
 import test from "node:test";
 import {
   buildRobokassaReceipt,
+  buildRobokassaFinalReceiptPayload,
   createRobokassaFiscalJwt,
   createRobokassaPaymentForm,
   createRobokassaRefundJwt,
+  createRobokassaSecondReceiptRequest,
   isRobokassaResultAlreadyApplied,
   parseRobokassaOperationState,
   robokassaOperationStatusFromCode,
@@ -14,6 +16,7 @@ import {
   rubleAmountFromRobokassa,
   validateRobokassaFiscalSettings,
   verifyRobokassaResultSignature,
+  verifyRobokassaReturnSignature,
 } from "../src/lib/robokassa.ts";
 
 test("payment form signs the URL-encoded receipt and marks only sandbox payments as test", () => {
@@ -50,6 +53,55 @@ test("payment form signs the URL-encoded receipt and marks only sandbox payments
   assert.equal(form.fields.SignatureValue, expectedSignature);
   assert.equal(form.fields.IsTest, "1");
   assert.equal(form.fields.Receipt, receiptJson);
+});
+
+test("payment form signs both documented secondary redirect URLs in the prescribed order", () => {
+  const receiptJson = '{"items":[]}';
+  const returnUrls = {
+    successUrl: "https://api.altamo.store/api/storefront/payments/robokassa/return/success",
+    failUrl: "https://api.altamo.store/api/storefront/payments/robokassa/return/fail",
+  };
+  const form = createRobokassaPaymentForm({
+    config: {
+      merchantLogin: "Test1999",
+      password1: "password_1",
+      hashAlgorithm: "SHA256",
+      testMode: true,
+    },
+    invoiceId: 678679,
+    amountRub: 12500,
+    description: "ALTAMO test order",
+    receiptJson,
+    returnUrls,
+  });
+  const expectedSignature = createHash("sha256")
+    .update([
+      "Test1999",
+      "12500.00",
+      "678679",
+      encodeURIComponent(receiptJson),
+      returnUrls.successUrl,
+      "GET",
+      returnUrls.failUrl,
+      "GET",
+      "password_1",
+    ].join(":"), "utf8")
+    .digest("hex")
+    .toUpperCase();
+  assert.equal(form.fields.SignatureValue, expectedSignature);
+  assert.equal(form.fields.SuccessUrl2, returnUrls.successUrl);
+  assert.equal(form.fields.SuccessUrl2Method, "GET");
+  assert.equal(form.fields.FailUrl2, returnUrls.failUrl);
+  assert.equal(form.fields.FailUrl2Method, "GET");
+  assert.equal(form.fields.IsTest, "1");
+  assert.throws(() => createRobokassaPaymentForm({
+    config: { merchantLogin: "Test1999", password1: "p", hashAlgorithm: "MD5", testMode: true },
+    invoiceId: 1,
+    amountRub: 1,
+    description: "test",
+    receiptJson,
+    returnUrls: { successUrl: "http://altamo.store/payment/success", failUrl: "https://altamo.store/payment/fail" },
+  }), /HTTPS on an ALTAMO domain/);
 });
 
 test("receipt builder rejects missing fiscal settings and preserves confirmed line totals", () => {
@@ -89,6 +141,59 @@ test("result notification signatures are checked with Password #2 and Shp parame
   assert.equal(verifyRobokassaResultSignature(productionPrecision, "password_2", "SHA256"), true);
   assert.equal(isRobokassaResultAlreadyApplied("succeeded"), true);
   assert.equal(isRobokassaResultAlreadyApplied("pending"), false);
+});
+
+test("customer return signatures are verified with Password #1 without trusting redirects", () => {
+  const payload = { OutSum: "250.00", InvId: "92", Shp_order: "order-92" };
+  payload.SignatureValue = createHash("sha512")
+    .update("250.00:92:password_1:Shp_order=order-92", "utf8")
+    .digest("hex");
+  assert.equal(verifyRobokassaReturnSignature(payload, "password_1", "SHA512"), true);
+  assert.equal(verifyRobokassaReturnSignature({ ...payload, OutSum: "251.00" }, "password_1", "SHA512"), false);
+  assert.equal(verifyRobokassaReturnSignature({
+    OutSum: "250.00",
+    InvID: "92",
+    SignatureValue: createHash("sha512").update("250.00:92:password_1", "utf8").digest("hex"),
+  }, "password_1", "SHA512"), true);
+});
+
+test("second receipt request signs a compact base64 payload using Password #1", () => {
+  const payload = { merchantId: "altamo", id: "9201", originId: "920", operation: "sell" };
+  const body = Buffer.from(JSON.stringify(payload), "utf8").toString("base64").replace(/=+$/, "");
+  const signature = createHash("sha256")
+    .update(`${body}password_1`, "utf8")
+    .digest("base64")
+    .replace(/=+$/, "");
+  assert.equal(createRobokassaSecondReceiptRequest(payload, "password_1", "SHA256"), `${body}.${signature}`);
+});
+
+test("final receipt describes full settlement while offsetting the advance", () => {
+  const payload = buildRobokassaFinalReceiptPayload({
+    merchantId: "altamo-fiscal",
+    id: "9202",
+    originId: "920",
+    shopUrl: "https://altamo.store/payment/success",
+    sno: "usn_income",
+    items: [
+      { name: "Чайник", quantity: 1, sumRub: 5000, paymentObject: "commodity", tax: "vat0" },
+      { name: "Доставка", quantity: 1, sumRub: 490, paymentObject: "service", tax: "vat0" },
+    ],
+    email: "buyer@example.com",
+    phone: "+79990000000",
+  });
+  assert.equal(payload.operation, "sell");
+  assert.equal(payload.total, 5490);
+  assert.equal(payload.items[0].payment_method, "full_payment");
+  assert.equal(payload.items[1].payment_object, "service");
+  assert.deepEqual(payload.payments, [{ type: 2, sum: 5490 }]);
+  assert.throws(() => buildRobokassaFinalReceiptPayload({
+    merchantId: "",
+    id: "1",
+    originId: "1",
+    shopUrl: "http://altamo.store",
+    sno: "usn_income",
+    items: [],
+  }));
 });
 
 test("refund and fiscal JWTs use their distinct documented secrets", () => {

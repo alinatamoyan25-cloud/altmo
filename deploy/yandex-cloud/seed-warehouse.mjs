@@ -24,6 +24,11 @@ const require = createRequire(path.join(repoRoot, "lib/db/package.json"));
 const { Client } = require("pg");
 
 const dryRun = process.argv.includes("--dry-run");
+const inventorySyncApproved = process.argv.includes("--approved-inventory-sync");
+if (!inventorySyncApproved) {
+  console.log("Warehouse synchronization skipped: explicit --approved-inventory-sync flag is required.");
+  process.exit(0);
+}
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) {
   console.error("ERROR: DATABASE_URL is required");

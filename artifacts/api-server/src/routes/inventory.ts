@@ -7,6 +7,7 @@ import {
   inventoryOrderItems,
   inventoryOrders,
   orderEmailNotifications,
+  orderCustomerDetails,
   productBundleComponents,
   productBundleLimits,
   productInventory,
@@ -23,6 +24,8 @@ import {
   resolveOwnerOrderStatus,
   type OwnerOrderStatus,
 } from "../lib/order-workflow";
+import { orderProcessingEnabled, piiCollectionEnabled } from "../lib/processing-gates";
+import { quoteCatalogOrder, type CheckoutDeliveryMethod } from "../lib/order-quote";
 
 const router: IRouter = Router();
 const ownerCookieName = "altamo_owner_session";
@@ -410,6 +413,12 @@ router.get("/inventory/owner/orders", requireOwner, async (_req, res, next) => {
         .from(inventoryOrderItems)
         .where(inArray(inventoryOrderItems.orderId, orderIds))
       : [];
+    const customerDetails = piiCollectionEnabled() && orderIds.length
+      ? await db
+        .select()
+        .from(orderCustomerDetails)
+        .where(inArray(orderCustomerDetails.orderId, orderIds))
+      : [];
     res.set("Cache-Control", "no-store").json({
       orders: orders.map((order) => ({
         id: order.id,
@@ -422,6 +431,7 @@ router.get("/inventory/owner/orders", requireOwner, async (_req, res, next) => {
         additionalPhotosRequested: order.additionalPhotosRequested,
         createdAt: order.createdAt,
         items: items.filter((item) => item.orderId === order.id),
+        customerDetails: customerDetails.find((details) => details.orderId === order.id) ?? null,
       })),
     });
   } catch (error) {
@@ -600,7 +610,31 @@ router.post("/inventory/owner/orders/:orderId/complete", requireOwner, async (re
 });
 
 router.post("/inventory/checkout", async (req, res, next) => {
-  const { items, idempotencyKey, additionalPhotosRequested } = req.body ?? {};
+  const {
+    items,
+    idempotencyKey,
+    additionalPhotosRequested,
+    deliveryMethod,
+    fullName,
+    phone,
+    email,
+    deliveryCity,
+    deliveryAddress,
+    deliveryWithinMkadConfirmed,
+    consent,
+    consentPolicyVersion,
+    offerAccepted,
+    offerVersion,
+  } = req.body ?? {};
+  const isProduction = process.env.NODE_ENV === "production";
+  if (!orderProcessingEnabled()) {
+    res.status(503).json({ error: "Оформление заказов отключено до отдельного запуска российской инфраструктуры." });
+    return;
+  }
+  if (isProduction && !piiCollectionEnabled()) {
+    res.status(503).json({ error: "Передача персональных данных и резервирование товаров отключены." });
+    return;
+  }
   if (additionalPhotosRequested !== undefined && typeof additionalPhotosRequested !== "boolean") {
     res.status(400).json({ error: "Выбор дополнительных фотографий некорректен" });
     return;
@@ -620,6 +654,97 @@ router.post("/inventory/checkout", async (req, res, next) => {
   ) {
     res.status(400).json({ error: "Состав заказа некорректен" });
     return;
+  }
+  let productionOrderDetails:
+    | {
+        fullName: string;
+        phone: string;
+        email: string;
+        deliveryMethod: CheckoutDeliveryMethod;
+        deliveryCity: string;
+        deliveryAddress: string;
+        deliveryCostRub: number;
+        itemsSubtotalRub: number;
+        totalAmountRub: number;
+        consentPolicyVersion: string;
+        offerVersion: string;
+      }
+    | undefined;
+  if (isProduction) {
+    const activePrivacyVersion = process.env.ALTAMO_PRIVACY_POLICY_VERSION?.trim();
+    const activeOfferVersion = process.env.ALTAMO_OFFER_VERSION?.trim();
+    if (!activePrivacyVersion || !activeOfferVersion) {
+      res.status(503).json({ error: "Версии утверждённых документов не настроены." });
+      return;
+    }
+    if (
+      typeof fullName !== "string"
+      || !fullName.trim()
+      || fullName.trim().length > 120
+      || typeof phone !== "string"
+      || !/^[+0-9() -]{6,32}$/.test(phone.trim())
+      || typeof email !== "string"
+      || email.trim().length > 254
+      || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+      || typeof consentPolicyVersion !== "string"
+      || consent !== true
+      || consentPolicyVersion !== activePrivacyVersion
+      || offerAccepted !== true
+      || typeof offerVersion !== "string"
+      || offerVersion !== activeOfferVersion
+      || !["mkad", "pickup", "outside_mkad", "russia_cdek"].includes(deliveryMethod)
+    ) {
+      res.status(400).json({ error: "Проверьте контакты, условия получения и отдельные подтверждения документов." });
+      return;
+    }
+    const method = deliveryMethod as CheckoutDeliveryMethod;
+    let quote: ReturnType<typeof quoteCatalogOrder>;
+    try {
+      quote = quoteCatalogOrder(items as Array<{ productId: string; quantity: number }>, method);
+    } catch (error) {
+      if (error instanceof Error && error.message === "DELIVERY_QUOTE_REQUIRED") {
+        res.status(409).json({ error: "Для выбранной доставки сначала согласуйте стоимость и срок." });
+        return;
+      }
+      if (error instanceof Error && error.message === "UNKNOWN_ORDER_PRODUCT") {
+        res.status(400).json({ error: "В заказе есть товар без утверждённой цены." });
+        return;
+      }
+      res.status(400).json({ error: "Состав заказа или расчёт суммы некорректен." });
+      return;
+    }
+    if (
+      method === "mkad"
+      && (
+        typeof deliveryCity !== "string"
+        || deliveryCity.trim().toLocaleLowerCase("ru-RU") !== "москва"
+        || deliveryWithinMkadConfirmed !== true
+      )
+    ) {
+      res.status(400).json({ error: "Подтвердите, что адрес доставки находится в пределах МКАД." });
+      return;
+    }
+    const city = method === "pickup" ? "Москва" : (deliveryCity as string).trim();
+    const address = method === "pickup"
+      ? "Самовывоз: Москва, Садовническая улица, д. 57, стр. 1"
+      : (deliveryAddress as string | undefined)?.trim() ?? "";
+    if (method !== "pickup" && (!address || address.length > 500)) {
+      res.status(400).json({ error: "Укажите адрес для курьерской доставки." });
+      return;
+    }
+    productionOrderDetails = {
+      fullName: fullName.trim(),
+      phone: phone.trim(),
+      email: email.trim().toLowerCase(),
+      deliveryMethod: method,
+      deliveryCity: city,
+      deliveryAddress: address,
+      deliveryCostRub: quote.deliveryCostRub,
+      itemsSubtotalRub: quote.itemsSubtotalRub,
+      totalAmountRub: quote.totalAmountRub,
+      consentPolicyVersion: activePrivacyVersion,
+      offerVersion: activeOfferVersion,
+    };
   }
   const includeAdditionalPhotos = additionalPhotosRequested === true;
 
@@ -660,6 +785,29 @@ router.post("/inventory/checkout", async (req, res, next) => {
             ),
           );
         if (!sameItems) throw new Error("IDEMPOTENCY_KEY_REUSED");
+        if (productionOrderDetails) {
+          const [existingDetails] = await tx
+            .select()
+            .from(orderCustomerDetails)
+            .where(eq(orderCustomerDetails.orderId, existingOrder.id))
+            .limit(1);
+          if (
+            !existingDetails
+            || existingDetails.fullName !== productionOrderDetails.fullName
+            || existingDetails.phone !== productionOrderDetails.phone
+            || existingDetails.email !== productionOrderDetails.email
+            || existingDetails.deliveryMethod !== productionOrderDetails.deliveryMethod
+            || existingDetails.deliveryCity !== productionOrderDetails.deliveryCity
+            || existingDetails.deliveryAddress !== productionOrderDetails.deliveryAddress
+            || existingDetails.deliveryCostRub !== productionOrderDetails.deliveryCostRub
+            || existingDetails.itemsSubtotalRub !== productionOrderDetails.itemsSubtotalRub
+            || existingDetails.totalAmountRub !== productionOrderDetails.totalAmountRub
+            || existingDetails.consentPolicyVersion !== productionOrderDetails.consentPolicyVersion
+            || existingDetails.offerVersion !== productionOrderDetails.offerVersion
+          ) {
+            throw new Error("IDEMPOTENCY_KEY_REUSED");
+          }
+        }
         return existingOrder.id;
       }
 
@@ -715,6 +863,19 @@ router.post("/inventory/checkout", async (req, res, next) => {
           quantity: item.quantity,
         })),
       );
+      if (productionOrderDetails) {
+        const acceptedAt = new Date();
+        await tx.insert(orderCustomerDetails).values({
+          orderId: order.id,
+          ...productionOrderDetails,
+          paymentProvider: "robokassa",
+          paymentStatus: "pending",
+          consentAcceptedAt: acceptedAt,
+          consentPolicyVersion: productionOrderDetails.consentPolicyVersion,
+          offerAcceptedAt: acceptedAt,
+          offerVersion: productionOrderDetails.offerVersion,
+        });
+      }
       if (allocations.length > 0) {
         await tx.insert(inventoryOrderAllocations).values(
           allocations.map((allocation) => ({
@@ -726,7 +887,11 @@ router.post("/inventory/checkout", async (req, res, next) => {
       }
       return order.id;
     });
-    res.set("Cache-Control", "no-store").json({ ordered: true, orderId });
+    res.set("Cache-Control", "no-store").json({
+      ordered: true,
+      orderId,
+      totalAmountRub: productionOrderDetails?.totalAmountRub,
+    });
   } catch (error) {
     if (error instanceof Error && error.message === "INVENTORY_STOCK_CHANGED") {
       res.status(409).json({ error: "Остаток изменился. Обновите количество в корзине." });

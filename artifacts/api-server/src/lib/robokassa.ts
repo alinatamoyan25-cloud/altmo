@@ -122,6 +122,7 @@ export function createRobokassaPaymentForm(input: {
   description: string;
   receiptJson: string;
   email?: string;
+  returnUrls?: { successUrl: string; failUrl: string };
   shopParameters?: Record<string, string>;
 }) {
   if (!Number.isSafeInteger(input.invoiceId) || input.invoiceId <= 0) {
@@ -130,11 +131,33 @@ export function createRobokassaPaymentForm(input: {
   const outSum = formatRobokassaAmount(input.amountRub);
   const encodedReceipt = encodeURIComponent(input.receiptJson);
   const shopParameters = input.shopParameters ?? {};
+  const returnUrlParts: string[] = [];
+  const returnUrlFields: Record<string, string> = {};
+  if (input.returnUrls) {
+    const { successUrl, failUrl } = input.returnUrls;
+    for (const value of [successUrl, failUrl]) {
+      const url = new URL(value);
+      if (
+        url.protocol !== "https:"
+        || !["altamo.store", "www.altamo.store", "api.altamo.store"].includes(url.hostname)
+        || url.username
+        || url.password
+      ) {
+        throw new Error("Robokassa return URLs must use HTTPS on an ALTAMO domain.");
+      }
+    }
+    returnUrlParts.push(successUrl, "GET", failUrl, "GET");
+    returnUrlFields.SuccessUrl2 = successUrl;
+    returnUrlFields.SuccessUrl2Method = "GET";
+    returnUrlFields.FailUrl2 = failUrl;
+    returnUrlFields.FailUrl2Method = "GET";
+  }
   const signatureParts = [
     input.config.merchantLogin,
     outSum,
     String(input.invoiceId),
     encodedReceipt,
+    ...returnUrlParts,
     input.config.password1,
     ...sortedShopParameters(shopParameters),
   ];
@@ -145,6 +168,7 @@ export function createRobokassaPaymentForm(input: {
     Description: input.description.slice(0, 100),
     Receipt: input.receiptJson,
     SignatureValue: digest(signatureParts.join(":"), input.config.hashAlgorithm),
+    ...returnUrlFields,
   };
   if (input.email) fields.Email = input.email;
   if (input.config.testMode) fields.IsTest = "1";
@@ -189,6 +213,39 @@ export function verifyRobokassaResultSignature(
     && timingSafeEqual(expectedBytes, receivedBytes);
 }
 
+export function verifyRobokassaReturnSignature(
+  payload: Record<string, unknown>,
+  password1: string,
+  algorithm: RobokassaHashAlgorithm,
+): boolean {
+  const outSum = payload.OutSum;
+  const invoiceId = payload.InvId ?? payload.InvID;
+  const signature = payload.SignatureValue;
+  if (
+    typeof outSum !== "string"
+    || typeof invoiceId !== "string"
+    || typeof signature !== "string"
+    || !/^\d+(?:\.\d{1,6})?$/.test(outSum)
+    || !/^\d+$/.test(invoiceId)
+    || !/^[\dA-Fa-f]+$/.test(signature)
+  ) {
+    return false;
+  }
+  const shopParameters = Object.fromEntries(
+    Object.entries(payload)
+      .filter(([key, value]) => /^Shp_[A-Za-z0-9_]+$/.test(key) && typeof value === "string")
+      .map(([key, value]) => [key, value as string]),
+  );
+  const expected = digest(
+    [outSum, invoiceId, password1, ...sortedShopParameters(shopParameters)].join(":"),
+    algorithm,
+  );
+  const expectedBytes = Buffer.from(expected.toUpperCase(), "ascii");
+  const receivedBytes = Buffer.from(signature.toUpperCase(), "ascii");
+  return expectedBytes.length === receivedBytes.length
+    && timingSafeEqual(expectedBytes, receivedBytes);
+}
+
 function base64UrlJson(value: unknown): string {
   return Buffer.from(JSON.stringify(value), "utf8").toString("base64url");
 }
@@ -220,6 +277,87 @@ export function createRobokassaFiscalJwt(
   password1: string,
 ): string {
   return createRobokassaJwt(payload, `${merchantLogin}:${password1}`);
+}
+
+export function createRobokassaSecondReceiptRequest(
+  payload: Record<string, unknown>,
+  password1: string,
+  algorithm: RobokassaHashAlgorithm,
+): string {
+  if (!password1) throw new Error("Robokassa Password #1 is required for receipt registration.");
+  const body = Buffer.from(JSON.stringify(payload), "utf8").toString("base64").replace(/=+$/, "");
+  const signature = createHash(hashAlgorithms[algorithm])
+    .update(`${body}${password1}`, "utf8")
+    .digest("base64")
+    .replace(/=+$/, "");
+  return `${body}.${signature}`;
+}
+
+export function buildRobokassaFinalReceiptPayload(input: {
+  merchantId: string;
+  id: string;
+  originId: string;
+  shopUrl: string;
+  sno: string;
+  items: Array<RobokassaReceiptItem>;
+  email?: string;
+  phone?: string;
+}) {
+  validateRobokassaFiscalSettings({ taxSystem: input.sno, tax: input.items[0]?.tax ?? "" });
+  const shop = new URL(input.shopUrl);
+  if (
+    !input.merchantId.trim()
+    || !/^\d+$/.test(input.id)
+    || !/^\d+$/.test(input.originId)
+    || input.id === input.originId
+    || shop.protocol !== "https:"
+    || !["altamo.store", "www.altamo.store"].includes(shop.hostname)
+    || (!input.email && !input.phone)
+    || input.items.length === 0
+  ) {
+    throw new Error("Robokassa final receipt data is incomplete or invalid.");
+  }
+  const items = input.items.map((item) => {
+    const tax = item.tax || input.items[0].tax;
+    if (
+      !item.name.trim()
+      || item.name.length > 128
+      || !Number.isSafeInteger(item.quantity)
+      || item.quantity < 1
+      || !Number.isSafeInteger(item.sumRub)
+      || item.sumRub <= 0
+      || !receiptTaxRates.has(tax)
+    ) {
+      throw new Error("Robokassa final receipt item is invalid.");
+    }
+    return {
+      name: item.name,
+      quantity: item.quantity,
+      sum: item.sumRub,
+      tax,
+      payment_method: "full_payment",
+      payment_object: item.paymentObject,
+    };
+  });
+  const total = items.reduce((sum, item) => sum + item.sum, 0);
+  if (!Number.isSafeInteger(total) || total <= 0) {
+    throw new Error("Robokassa final receipt total is invalid.");
+  }
+  return {
+    merchantId: input.merchantId,
+    id: input.id,
+    originId: input.originId,
+    operation: "sell",
+    sno: input.sno,
+    url: shop.origin,
+    total,
+    items,
+    client: {
+      ...(input.email ? { email: input.email } : {}),
+      ...(input.phone ? { phone: input.phone } : {}),
+    },
+    payments: [{ type: 2, sum: total }],
+  };
 }
 
 function xmlTagContent(xml: string, tagName: string): string | null {

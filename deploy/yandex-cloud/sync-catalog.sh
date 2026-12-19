@@ -94,8 +94,12 @@ echo "[3/5] Installing API/DB dependencies & building api-server..."
 pnpm --dir "$APP_DIR" install --frozen-lockfile --filter @workspace/api-server... --filter @workspace/db...
 pnpm --dir "$APP_DIR" --filter @workspace/api-server run build
 
-echo "[4/5] Syncing prices, articles, and bundle links (preserving real stock & orders)..."
-DATABASE_URL="$DATABASE_URL" node "$APP_DIR/deploy/yandex-cloud/seed-warehouse.mjs"
+echo "[4/5] Keeping warehouse data unchanged during automatic code synchronization..."
+if [[ "$AUTO_MODE" != true && "${ALTAMO_ALLOW_WAREHOUSE_SYNC:-false}" == "true" ]]; then
+  DATABASE_URL="$DATABASE_URL" node "$APP_DIR/deploy/yandex-cloud/seed-warehouse.mjs" --approved-inventory-sync
+else
+  echo "Warehouse rows, prices, article links, and bundle links were not changed."
+fi
 
 echo "[5/5] Restarting altamo-api and verifying health..."
 chown -R altamo:altamo "$APP_DIR"

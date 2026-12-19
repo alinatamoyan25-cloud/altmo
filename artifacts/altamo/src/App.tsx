@@ -12,6 +12,8 @@ const NotFound = lazy(() => import("@/pages/not-found"));
 const Catalog = lazy(() => import("@/pages/catalog"));
 const ProductDetail = lazy(() => import("@/pages/product"));
 const Cart = lazy(() => import("@/pages/cart"));
+const PaymentSuccess = lazy(() => import("@/pages/payment-success"));
+const PaymentFail = lazy(() => import("@/pages/payment-fail"));
 const Wishlist = lazy(() => import("@/pages/wishlist"));
 const Events = lazy(() => import("@/pages/events"));
 const EventDetail = lazy(() => import("@/pages/event-detail"));
@@ -32,6 +34,7 @@ const ReturnsAndExchanges = lazy(() =>
   import("@/pages/legal-documents").then((m) => ({ default: m.ReturnsAndExchanges })),
 );
 const PhotoRequestConsent = lazy(() => import("@/pages/photo-request-consent"));
+const PersonalDataConsent = lazy(() => import("@/pages/personal-data-consent"));
 const HolidayDeliveryPopup = lazy(() => import("@/components/holiday-delivery-popup"));
 
 const PrivacyPolicyDraft = lazy(() => import("@/pages/privacy-policy-draft"));
@@ -47,6 +50,8 @@ function Router() {
         <Route path="/catalog/:category" component={Catalog} />
         <Route path="/product/:id" component={ProductDetail} />
         <Route path="/cart" component={Cart} />
+        <Route path="/payment/success" component={PaymentSuccess} />
+        <Route path="/payment/fail" component={PaymentFail} />
         <Route path="/wishlist" component={Wishlist} />
         <Route path="/events" component={Events} />
         <Route path="/events/:id" component={EventDetail} />
@@ -56,6 +61,7 @@ function Router() {
         <Route path="/offer" component={PublicOffer} />
         <Route path="/returns" component={ReturnsAndExchanges} />
         <Route path="/photo-request-consent" component={PhotoRequestConsent} />
+        <Route path="/personal-data-consent" component={PersonalDataConsent} />
         <Route path="/privacy" component={PrivacyPolicyDraft} />
         <Route path="/gift-cards" component={GiftCards} />
         <Route path="/login" component={Login} />

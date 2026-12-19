@@ -9,6 +9,7 @@ import {
 } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { apiCredentials, apiUrl } from "@/lib/api-url";
 import type { Product } from "@/data/products";
 
 type Props = {
@@ -33,6 +34,14 @@ type OrderDraft = {
   trackingNumber: string;
 };
 
+type RobokassaOwnerResult = {
+  paymentStatus?: string;
+  providerStatus?: string;
+  receiptId?: string;
+  status?: unknown;
+  error?: string;
+};
+
 function readResponseError(error: unknown): string {
   return error instanceof Error ? error.message : "Не удалось сохранить изменения заказа.";
 }
@@ -43,6 +52,14 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
   const updateOrder = useUpdateOwnerOrder();
   const [drafts, setDrafts] = useState<Record<string, OrderDraft>>({});
   const [message, setMessage] = useState("");
+  const [paymentResults, setPaymentResults] = useState<Record<string, string>>({});
+  const [paymentBusyOrderId, setPaymentBusyOrderId] = useState("");
+  const canManageRobokassaPayments = import.meta.env.PROD
+    && import.meta.env.VITE_PII_COLLECTION_ENABLED === "true"
+    && import.meta.env.VITE_RUSSIAN_API_READY === "true"
+    && import.meta.env.VITE_ORDER_PROCESSING_ENABLED === "true";
+  const canCreateFinalReceipt = canManageRobokassaPayments
+    && import.meta.env.VITE_ROBOKASSA_SECOND_RECEIPT_ENABLED === "true";
 
   const orders = ordersQuery.data?.orders ?? [];
   const draftFor = (order: OwnerOrder): OrderDraft => drafts[order.id] ?? {
@@ -88,6 +105,52 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
       }
     } catch (error) {
       setMessage(readResponseError(error));
+    }
+  };
+
+  const checkRobokassaPayment = async (order: OwnerOrder) => {
+    setPaymentBusyOrderId(order.id);
+    try {
+      const response = await fetch(
+        apiUrl(`/api/storefront/owner/payments/robokassa/${encodeURIComponent(order.id)}/status`),
+        { credentials: apiCredentials(), cache: "no-store" },
+      );
+      const result = await response.json().catch(() => ({})) as RobokassaOwnerResult;
+      if (!response.ok) throw new Error(result.error ?? "Не удалось проверить платёж.");
+      setPaymentResults((current) => ({
+        ...current,
+        [order.id]: `Статус: ${result.paymentStatus ?? "неизвестен"}${result.providerStatus ? ` · Robokassa: ${result.providerStatus}` : ""}`,
+      }));
+    } catch (error) {
+      setPaymentResults((current) => ({
+        ...current,
+        [order.id]: error instanceof Error ? error.message : "Не удалось проверить платёж.",
+      }));
+    } finally {
+      setPaymentBusyOrderId("");
+    }
+  };
+
+  const createFinalReceipt = async (order: OwnerOrder) => {
+    setPaymentBusyOrderId(order.id);
+    try {
+      const response = await fetch(
+        apiUrl(`/api/storefront/owner/payments/robokassa/${encodeURIComponent(order.id)}/final-receipt`),
+        { method: "POST", credentials: apiCredentials(), cache: "no-store" },
+      );
+      const result = await response.json().catch(() => ({})) as RobokassaOwnerResult;
+      if (!response.ok) throw new Error(result.error ?? "Не удалось сформировать итоговый чек.");
+      setPaymentResults((current) => ({
+        ...current,
+        [order.id]: `Итоговый чек ${result.receiptId ?? ""}: ${result.status ? "статус получен" : "запрос отправлен"}`,
+      }));
+    } catch (error) {
+      setPaymentResults((current) => ({
+        ...current,
+        [order.id]: error instanceof Error ? error.message : "Не удалось сформировать итоговый чек.",
+      }));
+    } finally {
+      setPaymentBusyOrderId("");
     }
   };
 
@@ -159,6 +222,34 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
                   <span className="text-muted-foreground">Дополнительные фотографии перед отправкой</span>
                   <span className="font-medium">{order.additionalPhotosRequested ? "Да" : "Нет"}</span>
                 </div>
+
+                {canManageRobokassaPayments && (
+                  <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-border pt-3">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      disabled={paymentBusyOrderId === order.id}
+                      onClick={() => void checkRobokassaPayment(order)}
+                      className="h-9 rounded-none text-xs"
+                    >
+                      {paymentBusyOrderId === order.id ? "Проверяем…" : "Проверить платёж"}
+                    </Button>
+                    {canCreateFinalReceipt && order.orderStatus === "received" && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        disabled={paymentBusyOrderId === order.id}
+                        onClick={() => void createFinalReceipt(order)}
+                        className="h-9 rounded-none text-xs"
+                      >
+                        Сформировать итоговый чек
+                      </Button>
+                    )}
+                    {paymentResults[order.id] && (
+                      <p role="status" className="text-xs text-muted-foreground">{paymentResults[order.id]}</p>
+                    )}
+                  </div>
+                )}
 
                 <div className="mt-5 grid gap-4 border-t border-border pt-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end">
                   <div>

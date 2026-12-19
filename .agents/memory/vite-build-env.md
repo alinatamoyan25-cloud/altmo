@@ -1,10 +1,10 @@
 ---
 name: ALTAMO build environment
-description: Required environment variables when running the Vite production build locally.
+description: How the project supplies required Vite build variables.
 ---
 
-Set both `PORT` and `BASE_PATH` when invoking the ALTAMO Vite build directly; the config stops with an error if either is unset.
+The root `pnpm build` command supplies defaults for `PORT` and `BASE_PATH` while preserving caller overrides. Direct Vite builds for individual artifacts still require both values.
 
-**Why:** The local build command does not inherit the workflow's required environment automatically.
+**Why:** Vite configs need the workflow port and deployment base path, while the root build should work without shell-specific setup.
 
-**How to apply:** Run the build with `PORT=5000 BASE_PATH=/` (or the appropriate configured values).
+**How to apply:** Use `pnpm build` for the full workspace; provide `PORT` and `BASE_PATH` when building a Vite artifact directly.
