@@ -13,6 +13,7 @@ import {
   robokassaOperationStatusFromCode,
   robokassaRefundAmountMatches,
   robokassaRefundStatusFromProviderLabel,
+  robokassaFiscalSettingsFromEnv,
   rubleAmountFromRobokassa,
   validateRobokassaFiscalSettings,
   verifyRobokassaResultSignature,
@@ -116,10 +117,21 @@ test("receipt builder rejects missing fiscal settings and preserves confirmed li
   assert.equal(
     buildRobokassaReceipt(
       [{ name: "Товар", quantity: 2, sumRub: 500, paymentObject: "commodity", tax: "none" }],
-      { taxSystem: "osn", tax: "none" },
+      { taxSystem: "usn_income", tax: "none" },
     ),
-    '{"sno":"osn","items":[{"name":"Товар","quantity":2,"sum":500,"payment_method":"full_prepayment","payment_object":"commodity","tax":"none"}]}',
+    '{"sno":"usn_income","items":[{"name":"Товар","quantity":2,"sum":500,"payment_method":"full_prepayment","payment_object":"commodity","tax":"none"}]}',
   );
+  assert.deepEqual(robokassaFiscalSettingsFromEnv({}), {
+    taxSystem: "usn_income",
+    tax: "none",
+  });
+  assert.deepEqual(robokassaFiscalSettingsFromEnv({
+    ROBOKASSA_RECEIPT_SNO: "usn_income",
+    ROBOKASSA_RECEIPT_TAX: "vat22",
+  }), {
+    taxSystem: "usn_income",
+    tax: "vat22",
+  });
   assert.deepEqual(validateRobokassaFiscalSettings({ taxSystem: "usn_income", tax: "vat22" }), {
     taxSystem: "usn_income",
     tax: "vat22",

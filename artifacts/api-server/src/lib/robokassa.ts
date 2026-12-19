@@ -60,6 +60,15 @@ export function validateRobokassaFiscalSettings(settings: { taxSystem: string; t
   return settings;
 }
 
+export function robokassaFiscalSettingsFromEnv(
+  env: Record<string, string | undefined> = process.env,
+) {
+  return validateRobokassaFiscalSettings({
+    taxSystem: env.ROBOKASSA_RECEIPT_SNO?.trim() || "usn_income",
+    tax: env.ROBOKASSA_RECEIPT_TAX?.trim() || "none",
+  });
+}
+
 function digest(value: string, algorithm: RobokassaHashAlgorithm): string {
   return createHash(hashAlgorithms[algorithm]).update(value, "utf8").digest("hex").toUpperCase();
 }

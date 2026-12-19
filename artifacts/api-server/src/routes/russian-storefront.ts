@@ -16,6 +16,7 @@ import {
   expandOrderNeeds,
 } from "../lib/stock";
 import { piiCollectionEnabled } from "../lib/processing-gates";
+import { robokassaFiscalSettingsFromEnv } from "../lib/robokassa";
 import { requireOwner } from "./inventory";
 
 const router: IRouter = Router();
@@ -31,15 +32,19 @@ type QuoteItemInput = {
  */
 router.get("/storefront/readiness", (_req, res) => {
   const robokassaTestMode = process.env.ROBOKASSA_TEST_MODE === "true";
+  let robokassaFiscalSettingsReady = false;
+  try {
+    robokassaFiscalSettingsFromEnv();
+    robokassaFiscalSettingsReady = true;
+  } catch {
+    // Invalid overrides keep fiscal checkout unavailable.
+  }
   res.set("Cache-Control", "no-store").json({
     piiCollectionEnabled: piiCollectionEnabled(),
     orderProcessingEnabled: process.env.NODE_ENV === "production"
       && piiCollectionEnabled()
       && process.env.ALTAMO_ORDER_PROCESSING_APPROVED === "true",
-    robokassaFiscalSettingsReady: Boolean(
-      process.env.ROBOKASSA_RECEIPT_SNO === "usn_income"
-      && process.env.ROBOKASSA_RECEIPT_TAX,
-    ),
+    robokassaFiscalSettingsReady,
     robokassaConfigured: robokassaTestMode
       ? Boolean(
         process.env.ROBOKASSA_TEST_MERCHANT_LOGIN

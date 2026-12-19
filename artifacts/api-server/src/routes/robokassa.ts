@@ -26,7 +26,7 @@ import {
   robokassaOperationStatusFromCode,
   robokassaRefundAmountMatches,
   robokassaRefundStatusFromProviderLabel,
-  validateRobokassaFiscalSettings,
+  robokassaFiscalSettingsFromEnv,
   verifyRobokassaResultSignature,
   verifyRobokassaReturnSignature,
   type RobokassaConfig,
@@ -91,11 +91,7 @@ function getRobokassaConfig(): RobokassaConfig {
 }
 
 function getFiscalSettings() {
-  // The merchant confirmed IP / USN income (6%); Robokassa's documented SNO code is usn_income.
-  const taxSystem = process.env.ROBOKASSA_RECEIPT_SNO?.trim() || "usn_income";
-  const tax = process.env.ROBOKASSA_RECEIPT_TAX?.trim();
-  if (!tax) throw new Error("Robokassa receipt VAT settings are missing; no VAT rate was assumed.");
-  return validateRobokassaFiscalSettings({ taxSystem, tax });
+  return robokassaFiscalSettingsFromEnv();
 }
 
 function requestIdempotencyKey(req: Request) {
