@@ -88,6 +88,7 @@ rollback() {
 trap rollback ERR
 
 echo "[2/5] Updating code to origin/${SYNC_BRANCH} (${REMOTE_COMMIT:0:8})..."
+git -C "$APP_DIR" sparse-checkout disable >/dev/null 2>&1 || true
 git -C "$APP_DIR" checkout -f -B "$SYNC_BRANCH" "origin/${SYNC_BRANCH}" --quiet
 
 echo "[3/5] Installing dependencies & building api-server and storefront..."
