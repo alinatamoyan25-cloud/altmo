@@ -130,6 +130,9 @@ else
 fi
 
 echo "[5/5] Restarting altamo-api and verifying health..."
+if [[ -f "$APP_DIR/deploy/yandex-cloud/sync-lockbox-robokassa.mjs" ]]; then
+  LOCKBOX_SKIP_RESTART=true ENV_FILE="$ENV_FILE" node "$APP_DIR/deploy/yandex-cloud/sync-lockbox-robokassa.mjs" || true
+fi
 chown -R altamo:altamo "$APP_DIR"
 chmod 600 "$ENV_FILE"
 [[ -f "$DEPLOY_KEY" ]] && chmod 600 "$DEPLOY_KEY"

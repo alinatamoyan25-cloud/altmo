@@ -1,0 +1,10 @@
+[Unit]
+Description=Run ALTAMO Robokassa Lockbox secret sync every 5 minutes
+
+[Timer]
+OnBootSec=45s
+OnUnitActiveSec=5min
+Unit=altamo-lockbox-sync.service
+
+[Install]
+WantedBy=timers.target
