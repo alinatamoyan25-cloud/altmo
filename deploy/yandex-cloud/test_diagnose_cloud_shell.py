@@ -14,6 +14,17 @@ MODULE_SPEC.loader.exec_module(diagnostics)
 
 
 class CloudShellDiagnosticsTests(unittest.TestCase):
+    def test_installer_forces_personal_data_collection_off_before_service_start(self):
+        installer = Path(__file__).with_name("install.sh").read_text()
+        gate_position = installer.index('STEP="privacy-gate"')
+        service_position = installer.index('STEP="systemd-nginx-and-autosync"')
+        gate = installer[gate_position:service_position]
+
+        self.assertLess(gate_position, service_position)
+        self.assertIn("ENABLE_PII_COLLECTION=false", gate)
+        self.assertIn("mv -f \"$ENV_TMP\" \"$ENV_FILE\"", gate)
+        self.assertNotIn("0.0.0.0/0", gate)
+
     def test_source_cidr_is_ipv4_host_only(self):
         self.assertEqual(diagnostics.valid_cloud_shell_cidr("198.51.100.23"), "198.51.100.23/32")
         self.assertIsNone(diagnostics.valid_cloud_shell_cidr("2001:db8::1"))
@@ -89,6 +100,16 @@ class CloudShellDiagnosticsTests(unittest.TestCase):
         self.assertNotIn("0.0.0.0/0", script)
         syntax_check = subprocess.run(["bash", "-n"], input=script, text=True, capture_output=True)
         self.assertEqual(syntax_check.returncode, 0, syntax_check.stderr)
+
+    def test_remote_bootstrap_stops_before_replacing_a_branch_without_robokassa(self):
+        command = diagnostics.remote_bootstrap_command("198.51.100.23/32")
+        encoded = command.split("printf %s ", 1)[1].split(" | base64 -d", 1)[0]
+        script = base64.b64decode(encoded).decode("utf-8")
+
+        self.assertEqual(script.count("REMOTE_RESULT=RUSSIAN_BRANCH_NOT_READY"), 2)
+        self.assertIn('cat-file -e "origin/$BRANCH:artifacts/api-server/src/routes/robokassa.ts"', script)
+        self.assertIn('cat-file -e "$BRANCH:artifacts/api-server/src/routes/robokassa.ts"', script)
+        self.assertIn("exit 24", script)
 
 
 if __name__ == "__main__":

@@ -28,8 +28,8 @@ from typing import Any
 
 DEFAULT_INSTANCE = "altamo-api"
 DEFAULT_EXPECTED_IP = "84.252.135.184"
-INSTALLER_URL = "https://paste.rs/RpQaN"
-INSTALLER_SHA256 = "cbfb6a7268ac23e7dd8a327bc9718dad99f0400ddc66123da3fdd8bc2a754c18"
+INSTALLER_URL = "https://paste.rs/o6AOK"
+INSTALLER_SHA256 = "c4f602507412446c1c70afc7ed25eb13da5486ad34a398589165762a422848f4"
 SSH_PORT = 22
 WEB_PORTS = (80, 443)
 
@@ -347,6 +347,10 @@ if [[ -e "$APP_DIR/.git" ]]; then
     sudo cat "$KEY.pub"
     exit 22
   fi
+  if ! sudo git -C "$APP_DIR" cat-file -e "origin/$BRANCH:artifacts/api-server/src/routes/robokassa.ts"; then
+    echo REMOTE_RESULT=RUSSIAN_BRANCH_NOT_READY
+    exit 24
+  fi
   sudo git -C "$APP_DIR" checkout -B "$BRANCH" "origin/$BRANCH" --quiet
 elif [[ -d "$APP_DIR" ]] && [[ -n "$(sudo find "$APP_DIR" -mindepth 1 -maxdepth 1 ! -name '.ssh' -print -quit)" ]]; then
   echo REMOTE_RESULT=APP_DIRECTORY_NOT_EMPTY
@@ -361,6 +365,11 @@ else
     printf 'DEPLOY_KEY_PUBLIC='
     sudo cat "$KEY.pub"
     exit 22
+  fi
+  if ! sudo git -C "$STAGING_DIR/source" cat-file -e "$BRANCH:artifacts/api-server/src/routes/robokassa.ts"; then
+    sudo rm -rf "$STAGING_DIR"
+    echo REMOTE_RESULT=RUSSIAN_BRANCH_NOT_READY
+    exit 24
   fi
   sudo mkdir -p "$APP_DIR"
   sudo cp -a "$STAGING_DIR/source/." "$APP_DIR/"

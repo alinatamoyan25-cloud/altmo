@@ -220,6 +220,15 @@ EOF
   set +a
 fi
 
+STEP="privacy-gate"
+echo "Enforcing disabled personal-data collection before starting the API..."
+ENV_TMP="$(mktemp "${ENV_FILE}.XXXXXX")"
+awk -F= '$1 !~ /^[[:space:]]*ENABLE_PII_COLLECTION[[:space:]]*$/ { print }' "$ENV_FILE" > "$ENV_TMP"
+printf 'ENABLE_PII_COLLECTION=false\n' >> "$ENV_TMP"
+chmod 600 "$ENV_TMP"
+chown altamo:altamo "$ENV_TMP"
+mv -f "$ENV_TMP" "$ENV_FILE"
+
 STEP="build-api"
 echo "[7/10] Installing API/DB dependencies & building @workspace/api-server..."
 pnpm --dir "$APP_DIR" install --frozen-lockfile --filter @workspace/api-server... --filter @workspace/db...
