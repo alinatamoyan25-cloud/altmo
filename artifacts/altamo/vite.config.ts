@@ -1,9 +1,14 @@
+import { existsSync } from "node:fs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 import { productPhotoAliasResolver, productPhotoLinksPlugin } from "./vite-product-photo-links";
+
+const appDir = existsSync(path.resolve(import.meta.dirname, "index.html"))
+  ? path.resolve(import.meta.dirname)
+  : process.cwd();
 
 const rawPort = process.env.PORT;
 
@@ -39,7 +44,7 @@ export default defineConfig(async ({ command }) => ({
       ? [
           await import("@replit/vite-plugin-cartographer").then((m) =>
             m.cartographer({
-              root: path.resolve(import.meta.dirname, ".."),
+              root: path.resolve(appDir, ".."),
             }),
           ),
           await import("@replit/vite-plugin-dev-banner").then((m) =>
@@ -52,16 +57,16 @@ export default defineConfig(async ({ command }) => ({
     alias: [
       {
         find: /^@assets\/(.+)$/,
-        replacement: `${path.resolve(import.meta.dirname, "..", "..", "attached_assets")}/$1`,
+        replacement: `${path.resolve(appDir, "..", "..", "attached_assets")}/$1`,
         customResolver: (source, importer) => productPhotoAliasResolver(source, importer, command === "build"),
       },
-      { find: "@", replacement: path.resolve(import.meta.dirname, "src") },
+      { find: "@", replacement: path.resolve(appDir, "src") },
     ],
     dedupe: ["react", "react-dom"],
   },
-  root: path.resolve(import.meta.dirname),
+  root: appDir,
   build: {
-    outDir: path.resolve(import.meta.dirname, "dist/public"),
+    outDir: path.resolve(appDir, "dist/public"),
     emptyOutDir: true,
   },
   server: {
