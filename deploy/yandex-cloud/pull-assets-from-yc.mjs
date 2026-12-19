@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Incremental downloader for the Russian Yandex Cloud VM:
-// Pulls missing or changed @assets files from private Yandex Object Storage bucket
-// into /opt/altamo/attached_assets using the VM's attached IAM service account metadata token.
+// Pulls missing or changed public product @assets files from Yandex Object Storage (RF)
+// into /opt/altamo/attached_assets with zero credentials stored on the VM.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -9,30 +9,15 @@ import path from "node:path";
 const BUCKET = process.env.ALTAMO_YC_ASSETS_BUCKET || "altamo-assets-ru-2026";
 const APP_DIR = process.env.APP_DIR || "/opt/altamo";
 const TARGET_DIR = path.join(APP_DIR, "attached_assets");
-const CONCURRENCY = Number(process.env.DOWNLOAD_CONCURRENCY || "12");
+const CONCURRENCY = Number(process.env.DOWNLOAD_CONCURRENCY || "16");
 
-async function getVmIamToken() {
-  const resp = await fetch(
-    "http://169.254.169.254/computeMetadata/v1/instance/service-accounts/default/token",
-    { headers: { "Metadata-Flavor": "Google" } },
-  );
-  if (!resp.ok) {
-    throw new Error(`VM metadata IAM token failed (${resp.status}). Ensure serviceAccountId is attached to VM.`);
-  }
-  const data = await resp.json();
-  return data.access_token;
-}
-
-async function downloadFile(iamToken, rel, destPath) {
+async function downloadFile(rel, destPath) {
   const key = `attached_assets/${rel}`;
   await fs.promises.mkdir(path.dirname(destPath), { recursive: true });
   const tmpPath = `${destPath}.tmp`;
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const resp = await fetch(
-        `https://storage.yandexcloud.net/${BUCKET}/${encodeURI(key)}`,
-        { headers: { "X-YaCloud-SubjectToken": iamToken } },
-      );
+      const resp = await fetch(`https://storage.yandexcloud.net/${BUCKET}/${encodeURI(key)}`);
       if (resp.ok) {
         const buf = Buffer.from(await resp.arrayBuffer());
         await fs.promises.writeFile(tmpPath, buf);
@@ -51,10 +36,8 @@ async function downloadFile(iamToken, rel, destPath) {
 }
 
 async function main() {
-  const iamToken = await getVmIamToken();
   const mResp = await fetch(
     `https://storage.yandexcloud.net/${BUCKET}/attached_assets-manifest.json`,
-    { headers: { "X-YaCloud-SubjectToken": iamToken } },
   );
   if (!mResp.ok) throw new Error(`Failed to fetch manifest: ${mResp.status}`);
   const manifest = await mResp.json();
@@ -81,7 +64,7 @@ async function main() {
       } catch {
         // missing
       }
-      downloadedBytes += await downloadFile(iamToken, rel, destPath);
+      downloadedBytes += await downloadFile(rel, destPath);
       downloaded++;
     }
   };
