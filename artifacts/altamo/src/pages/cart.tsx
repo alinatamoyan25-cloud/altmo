@@ -85,14 +85,16 @@ export default function Cart() {
   const subtotal = cartItems.reduce((acc, item) => acc + (item.product.price ?? 0) * item.quantity, 0);
   const delivery = calculateDeliveryCost(subtotal, deliveryMethod);
   const total = delivery === null ? null : subtotal + delivery;
-  const isRobokassaTestUi = import.meta.env.DEV && import.meta.env.VITE_ROBOKASSA_TEST_UI === 'true';
-  const isTestReservationMode = import.meta.env.DEV && !isRobokassaTestUi;
+  const privacyPolicyVersion = import.meta.env.VITE_PRIVACY_POLICY_VERSION ?? '';
+  const offerVersion = import.meta.env.VITE_OFFER_VERSION ?? '';
   const isRealCheckoutEnabled = import.meta.env.PROD
     && import.meta.env.VITE_ORDER_PROCESSING_ENABLED === 'true'
     && import.meta.env.VITE_PII_COLLECTION_ENABLED === 'true'
-    && import.meta.env.VITE_RUSSIAN_API_READY === 'true';
-  const privacyPolicyVersion = import.meta.env.VITE_PRIVACY_POLICY_VERSION ?? '';
-  const offerVersion = import.meta.env.VITE_OFFER_VERSION ?? '';
+    && import.meta.env.VITE_RUSSIAN_API_READY === 'true'
+    && Boolean(privacyPolicyVersion)
+    && Boolean(offerVersion);
+  const isRobokassaTestUi = !isRealCheckoutEnabled && import.meta.env.DEV && import.meta.env.VITE_ROBOKASSA_TEST_UI === 'true';
+  const isTestReservationMode = !isRealCheckoutEnabled && import.meta.env.DEV && !isRobokassaTestUi;
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(price);
@@ -574,9 +576,18 @@ export default function Cart() {
                     </div>
                   )}
                   <div className="border-t border-border pt-6 text-xs leading-relaxed text-muted-foreground">
-                    До запуска оформления ознакомьтесь с{" "}
-                    <Link href="/payment-delivery" className="underline underline-offset-2 hover:text-foreground">оплаты и доставки</Link>.
-                    {!isRealCheckoutEnabled && <>{" "}Политика персональных данных пока является проектом и не вступила в силу.</>}
+                    {isRealCheckoutEnabled ? (
+                      <>
+                        Перед оформлением заказа ознакомьтесь с{" "}
+                        <Link href="/payment-delivery" className="underline underline-offset-2 hover:text-foreground">условиями оплаты и доставки</Link>.
+                      </>
+                    ) : (
+                      <>
+                        До запуска оформления ознакомьтесь с{" "}
+                        <Link href="/payment-delivery" className="underline underline-offset-2 hover:text-foreground">условиями оплаты и доставки</Link>.
+                        {" "}Политика персональных данных пока является проектом и не вступила в силу.
+                      </>
+                    )}
                   </div>
                 </form>
               )}
@@ -590,7 +601,15 @@ export default function Cart() {
                   <div className="mb-6 space-y-4 max-h-64 overflow-auto pr-2">
                     {cartItems.map(item => (
                       <div key={item.id} className="flex gap-4 text-sm">
-                        <div className="w-12 h-12 bg-muted shrink-0" />
+                        <div className="w-12 h-12 bg-muted shrink-0 overflow-hidden">
+                          {item.product.images[0] && (
+                            <img
+                              src={item.product.images[0]}
+                              alt={item.product.name}
+                              className="w-full h-full object-contain"
+                            />
+                          )}
+                        </div>
                         <div>
                           <p className="font-medium line-clamp-1">{item.product.name}</p>
                           <p className="text-muted-foreground">
