@@ -50,7 +50,7 @@ export default function GiftCards() {
                         onClick={() => setSelected(val)}
                         className={`rounded-none h-14 font-medium ${selected === val ? 'bg-primary text-primary-foreground' : 'border-border'}`}
                       >
-                        {val / 1000}k
+                        {val / 1000} тыс. ₽
                       </Button>
                     ))}
                   </div>

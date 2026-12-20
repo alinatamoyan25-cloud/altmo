@@ -267,7 +267,7 @@ export function PhotoRequestDialog({ product, productTitle }: PhotoRequestDialog
                     data-testid="status-photo-request-not-sent"
                     className="rounded-lg border border-border bg-muted/50 px-3 py-2 text-xs leading-relaxed text-foreground"
                   >
-                    Отправка запросов сейчас недоступна. Пожалуйста, свяжитесь с нами по{" "}
+                    Отправка запросов сейчас недоступна. Пожалуйста, свяжитесь с нами по почте{" "}
                     <a className="underline underline-offset-2" href="mailto:info@altamo.store">info@altamo.store</a>{" "}
                     или по телефону <a className="underline underline-offset-2" href="tel:+79165275121">+7 (916) 527-51-21</a>.
                   </p>

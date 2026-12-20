@@ -1326,7 +1326,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [sugarBowlPhoto, sugarBowlDetailPhoto],
   },
   {
@@ -1342,7 +1342,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая.',
     images: [platePhoto, plateDetailPhoto, plateCloseupPhoto],
   },
   {
@@ -1858,7 +1858,7 @@ const products: Product[] = [
     color: ['Молочный', 'Зелёный'],
     collection: 'Fasan',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       fasanGreenSugarBowl200PrimaryPhoto,
       fasanGreenSugarBowl200LifestylePhoto,
@@ -1935,7 +1935,7 @@ const products: Product[] = [
     color: ['Белый', 'Зеленый'],
     collection: '',
     country: 'Германия',
-    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая.',
     images: [
       hutschenreutherPlatePrimaryPhoto,
       hutschenreutherPlateDetailPhoto,
@@ -2001,7 +2001,7 @@ const products: Product[] = [
     color: ['Белый', 'Зеленый'],
     collection: '',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       hutschenreutherSugarBowlPrimaryPhoto,
       hutschenreutherSugarBowlSetPhoto,
@@ -2122,7 +2122,7 @@ const products: Product[] = [
     color: ['Белый', 'Розовый', 'Зеленый', 'Голубой'],
     collection: 'Romance',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       rosenthalSugarBowlPrimaryPhoto,
       rosenthalSugarBowlLifestylePhoto,
@@ -2267,7 +2267,7 @@ const products: Product[] = [
     color: ['Молочный', 'Золотой'],
     collection: 'Parzival',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       rosenthalParzivalSugarBowlPrimaryPhoto,
       rosenthalParzivalSugarBowlDetailPhoto,
@@ -2635,7 +2635,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: 'Maria',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       rosenthalMariaWhiteSugarBowlDetailPhoto,
       rosenthalMariaWhiteSugarBowlPrimaryPhoto,
@@ -2840,7 +2840,7 @@ const products: Product[] = [
   },
   {
     id: '83',
-    name: 'Масленка · Maria',
+    name: 'Маслёнка · Maria',
     brand: 'Rosenthal',
     article: 'MS-003',
     length: '21 см',
@@ -2926,7 +2926,7 @@ const products: Product[] = [
     color: ['Коричневый', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая.',
     images: [burgenlandPlate25PrimaryPhoto, burgenlandPlate25DetailPhoto],
   },
   {
@@ -3171,7 +3171,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: 'Blue Onion',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       hutschenreutherBlueOnionSugarBowlPrimaryPhoto,
       hutschenreutherBlueOnionSugarBowlDetailPhoto,
@@ -3192,7 +3192,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: 'Blue Onion',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       hutschenreutherBlueOnionSugarBowlJarPrimaryPhoto,
       hutschenreutherBlueOnionSugarBowlJarDetailPhoto,
@@ -3731,7 +3731,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая.',
     images: [burgenlandDessertPlate19Photo],
   },
   {
@@ -3747,7 +3747,7 @@ const products: Product[] = [
     color: ['Синий', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       burgenlandSugarBowl150PrimaryPhoto,
       burgenlandSugarBowl150OverheadPhoto,
@@ -3900,7 +3900,7 @@ const products: Product[] = [
     color: ['Золотой'],
     collection: '',
     country: 'Германия',
-    description: 'Три овальные рамки в оттенке старого золота, напоминающий о традиции украшать дом портретами нескольких поколений семьи.',
+    description: 'Три овальные рамки в оттенке старого золота, напоминающие о традиции украшать дом портретами нескольких поколений семьи.',
     customMeasurements: [
       { label: 'Состав набора', value: '3 овальные рамки' },
       { label: 'Маленькая рамка', value: '10 × 13 см' },
@@ -4760,7 +4760,7 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     shortDescription: '',
-    itemDescription: 'В истории мануфактуры Schumann, основанной в 1881 году, особую роль сыграла женщина, возглавившая семейное предприятие после смерти супруга. Часть ее наследия — великолепная 44-сантиметровая ваза из коллекции Blaue Rose, позволяющая приносить в дом цветы в том виде, в котором они растут в саду, сохраняя их естественную красоту.',
+    itemDescription: 'В истории мануфактуры Schumann, основанной в 1881 году, особую роль сыграла женщина, возглавившая семейное предприятие после смерти супруга. Часть её наследия — великолепная 44-сантиметровая ваза из коллекции Blaue Rose, позволяющая приносить в дом цветы в том виде, в котором они растут в саду, сохраняя их естественную красоту.',
     collectionDescription: '',
     images: [schumannBlaueRoseVasePhoto],
   },
@@ -4778,7 +4778,7 @@ const products: Product[] = [
     color: ['Молочный', 'Многоцветный', 'Золотой'],
     collection: '',
     country: 'Германия',
-    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая.',
     images: [
       rosenthalSanssouciDessertPlatePrimaryPhoto,
       rosenthalSanssouciDessertPlateDetailPhoto,
@@ -4872,7 +4872,7 @@ const products: Product[] = [
     color: ['Молочный', 'Многоцветный', 'Золотой'],
     collection: '',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       rosenthalSanssouciSugarBowlPrimaryPhoto,
       rosenthalSanssouciSugarBowlDetailPhoto,
@@ -5434,7 +5434,7 @@ const products: Product[] = [
     color: ['Белый'],
     collection: '',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     shortDescription: '',
     itemDescription: '',
     collectionDescription: '',
@@ -5826,7 +5826,7 @@ const products: Product[] = [
   },
   {
     id: '228',
-    name: 'Баночка - сахарница',
+    name: 'Баночка-сахарница',
     brand: 'Schumann',
     series: 'Dresden',
     article: 'JAR-002',
@@ -5838,7 +5838,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: '',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       schumannDresdenSugarBowlPrimaryPhoto,
       schumannDresdenSugarBowlDetailPhoto,
@@ -5879,7 +5879,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: '',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       kaiserIndigoSugarBowlPrimaryPhoto,
       kaiserIndigoSugarBowlDetailPhoto,
@@ -6065,7 +6065,7 @@ const products: Product[] = [
     color: ['Молочный', 'Красный'],
     collection: '',
     country: 'Германия',
-    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая.',
     images: [
       villeroyRusticanaDessertPlatePl009PrimaryPhoto,
       villeroyRusticanaDinnerPlateDetailPhoto,
@@ -6106,7 +6106,7 @@ const products: Product[] = [
     color: ['Молочный', 'Красный'],
     collection: '',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       villeroyRusticanaSugarBowlPrimaryPhoto,
       villeroyRusticanaSugarBowlPhoto2,
@@ -7051,7 +7051,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: '',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       villeroyValeriaSugarBowlPrimaryPhoto,
       villeroyValeriaSugarBowlDetailPhoto,
@@ -7220,7 +7220,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: '',
     country: 'Англия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       enochWedgwoodCountrysideSugarBowlDetailPhoto,
       enochWedgwoodCountrysideSugarBowlPrimaryPhoto,
@@ -7576,7 +7576,7 @@ const products: Product[] = [
   },
   {
     id: '310',
-    name: 'Шкатулка - таблетница',
+    name: 'Шкатулка-таблетница',
     brand: '',
     article: 'BX-015',
     height: '5 см',
@@ -7763,7 +7763,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: '',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       villeroyOldLuxembourgSugarBowlPrimaryPhoto,
       villeroyOldLuxembourgSugarBowlDetailPhoto,
@@ -8130,7 +8130,7 @@ const products: Product[] = [
     color: ['Молочный', 'Красный'],
     collection: '',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       villeroyBurgenlandRedSugarBowlPrimaryPhoto,
       villeroyBurgenlandRedSugarBowlDetailPhoto,
@@ -8195,7 +8195,7 @@ const products: Product[] = [
     color: ['Молочный', 'Красный'],
     collection: '',
     country: 'Германия',
-    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая.',
     images: [
       villeroyBurgenlandRedDessertPlate19Photo,
       villeroyBurgenlandRedDessertPlate19DetailPhoto,
@@ -8238,7 +8238,7 @@ const products: Product[] = [
     color: ['Молочный', 'Красный'],
     collection: '',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       villeroyBurgenlandRedSugarBowl330PrimaryPhoto,
       villeroyBurgenlandRedSugarBowl330DetailPhoto,
@@ -8473,7 +8473,7 @@ const products: Product[] = [
     color: ['Молочный', 'Красный'],
     collection: '',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       villeroyBurgenlandRedSugarBowl150SG001PrimaryPhoto,
       villeroyBurgenlandRedSugarBowl150SG001DetailPhoto,
@@ -8806,7 +8806,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: '',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       rosenthalBlueSugarBowlPrimaryPhoto,
       rosenthalBlueSugarBowlDetailPhoto,
@@ -9056,7 +9056,7 @@ const products: Product[] = [
     color: ['Прозрачный', 'Серебристый'],
     collection: '',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       miniatureSugarBowlSP007PrimaryPhoto,
       miniatureSugarBowlSP007DetailPhoto,
@@ -9513,7 +9513,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: '',
     country: 'Германия',
-    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая.',
     images: [
       seltmannWeidenChinaBlauDessertPlatePrimaryPhoto,
       seltmannWeidenChinaBlauDessertPlateContextPhoto,
@@ -9617,7 +9617,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: '',
     country: 'Германия',
-    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю',
+    description: 'Для подачи сахара и маленьких сладостей к утреннему кофе или чаю.',
     images: [
       seltmannWeidenChinaBlauSugarBowlSg022PrimaryPhoto,
       seltmannWeidenChinaBlauSugarBowlSg022DetailPhoto,
@@ -9678,7 +9678,7 @@ const products: Product[] = [
     color: ['Белый', 'Синий'],
     collection: '',
     country: 'Германия',
-    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая.',
     images: [
       seltmannWeidenChinaBlauDessertPlatePl047PrimaryPhoto,
       seltmannWeidenChinaBlauDessertPlatePl047DetailPhoto,
@@ -9832,7 +9832,7 @@ const products: Product[] = [
     filterColors: ['Золотой'],
     collection: '',
     country: 'Германия',
-    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая.',
     images: [
       seltmannWeidenChinaBlauDessertPlatePl048PrimaryPhoto,
       seltmannWeidenChinaBlauDessertPlatePl048ContextPhoto,
@@ -9865,7 +9865,7 @@ const products: Product[] = [
       { label: 'Десертная тарелка', value: 'Ø 18 см' },
     ],
     description: '',
-    itemDescription: 'Коллекционное чайное трио баварской мануфактуры Moschendorf, основанной в 1878 году и окончательно прекратившей производство в 1957 году. С 1909 по 1929 год в наблюдательный совет мануфактуры входил Филипп Розенталь — основатель Rosenthal.\n\nОсобую коллекционную ценность представляет историческое происхождение трио: оно принадлежит наследию ныне не существующей немецкой мануфактуры, а его возраст составляет не менее 69 лет',
+    itemDescription: 'Коллекционное чайное трио баварской мануфактуры Moschendorf, основанной в 1878 году и окончательно прекратившей производство в 1957 году. С 1909 по 1929 год в наблюдательный совет мануфактуры входил Филипп Розенталь — основатель Rosenthal.\n\nОсобую коллекционную ценность представляет историческое происхождение трио: оно принадлежит наследию ныне не существующей немецкой мануфактуры, а его возраст составляет не менее 69 лет.',
     images: [
       moschendorfChinaBlauTrioTt011PrimaryPhoto,
       moschendorfChinaBlauTrioTt011DetailPhoto,
@@ -9981,7 +9981,7 @@ const products: Product[] = [
     filterColors: ['Золотой'],
     collection: '',
     country: 'Германия',
-    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая.',
     images: [
       kronesterChinaBlauDessertPlatePl045PrimaryPhoto,
       kronesterChinaBlauDessertPlatePl045DetailPhoto,
@@ -10096,7 +10096,7 @@ const products: Product[] = [
     filterColors: ['Золотой'],
     collection: '',
     country: 'Германия',
-    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая',
+    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая.',
     images: [
       chinaBlauDessertPlatePl046PrimaryPhoto,
       chinaBlauDessertPlatePl046ContextPhoto,

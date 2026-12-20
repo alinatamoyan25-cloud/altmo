@@ -258,7 +258,7 @@ export default function About() {
           <FadeUp>
             <blockquote className="font-serif text-3xl md:text-5xl text-white leading-[1.2] mb-10">
               «Роскошь — это не цена предмета,{' '}
-              <span className="italic">а его история.</span>»
+              <span className="italic">а его история</span>».
             </blockquote>
           </FadeUp>
           <FadeIn delay={0.3}>

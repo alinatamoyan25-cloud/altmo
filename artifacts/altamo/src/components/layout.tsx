@@ -166,7 +166,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               Узнавайте первыми о новых редких поступлениях.
             </p>
             <div className="flex border-b border-[#F3EEE5]/20 pb-2">
-              <input type="email" placeholder="Ваш Email" className="bg-transparent border-none outline-none w-full text-sm font-light placeholder:text-[#F3EEE5]/30 text-[#F3EEE5]" />
+              <input type="email" placeholder="Ваш email" className="bg-transparent border-none outline-none w-full text-sm font-light placeholder:text-[#F3EEE5]/30 text-[#F3EEE5]" />
               <button className="uppercase tracking-widest text-[10px] font-medium hover:opacity-60 transition-opacity">Подписаться</button>
             </div>
           </div>

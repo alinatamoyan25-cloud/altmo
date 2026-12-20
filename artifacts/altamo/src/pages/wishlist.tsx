@@ -6,6 +6,16 @@ import { publicProducts } from '@/data/products';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 
+function formatWishlistCount(count: number) {
+  const lastTwoDigits = count % 100;
+  const lastDigit = count % 10;
+
+  if (lastTwoDigits >= 11 && lastTwoDigits <= 14) return `${count} предметов`;
+  if (lastDigit === 1) return `${count} предмет`;
+  if (lastDigit >= 2 && lastDigit <= 4) return `${count} предмета`;
+  return `${count} предметов`;
+}
+
 export default function Wishlist() {
   const { wishlist } = useShop();
 
@@ -17,7 +27,7 @@ export default function Wishlist() {
     <Layout>
       <div className="container mx-auto px-4 py-12">
         <h1 className="font-serif text-4xl mb-4">Избранное</h1>
-        <p className="text-muted-foreground mb-12">{wishlistProducts.length} предметов</p>
+        <p className="text-muted-foreground mb-12">{formatWishlistCount(wishlistProducts.length)}</p>
 
         {wishlistProducts.length === 0 ? (
           <div className="py-24 text-center border-t border-border">

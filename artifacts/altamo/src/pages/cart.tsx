@@ -623,16 +623,12 @@ export default function Cart() {
 
                 <div className="space-y-4 text-sm font-light mb-8 pt-6 border-t border-border">
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Подытог</span>
+                    <span className="text-muted-foreground">Стоимость товаров</span>
                     <span>{formatPrice(subtotal)}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">
-                      {deliveryMethod === 'pickup'
-                        ? 'Самовывоз'
-                        : deliveryMethod === 'mkad'
-                          ? 'Доставка по МКАД'
-                          : 'Доставка'}
+                      {deliveryMethod === 'pickup' ? 'Самовывоз' : 'Доставка'}
                     </span>
                     <span className="text-right">
                       {delivery === null
@@ -643,7 +639,7 @@ export default function Cart() {
                     </span>
                   </div>
                   <div className="border-t border-border pt-4 mt-4 flex justify-between font-serif text-2xl text-foreground">
-                    <span>Итого</span>
+                    <span>К оплате</span>
                     <span>{total === null ? 'После расчёта' : formatPrice(total)}</span>
                   </div>
                 </div>

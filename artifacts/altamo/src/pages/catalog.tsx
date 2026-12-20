@@ -27,7 +27,7 @@ type CatalogCategory = {
 
 const catalogCategories: CatalogCategory[] = [
   { slug: 'tea-coffee-pairs-trios', label: 'Чайные пары / Кофейные пары / Трио', subcategories: ['Чайные пары', 'Кофейные пары', 'Трио'] },
-  { slug: 'teapots', label: 'Чайники/ Кофейники', subcategories: ['Чайники', 'Кофейники'] },
+  { slug: 'teapots', label: 'Чайники / Кофейники', subcategories: ['Чайники', 'Кофейники'] },
   { slug: 'sets', label: 'Наборы', subcategories: ['Наборы'] },
   { slug: 'sugar-bowls', label: 'Сахарницы', subcategories: ['Сахарницы'] },
   { slug: 'milk-jugs', label: 'Молочники', subcategories: ['Молочники', 'Кувшины'], productNameIncludes: ['молочник'] },
@@ -37,7 +37,7 @@ const catalogCategories: CatalogCategory[] = [
   { slug: 'soup-tureens', label: 'Супницы', subcategories: ['Супницы'] },
   { slug: 'sauceboats', label: 'Соусники', subcategories: ['Соусники'] },
   { slug: 'salt-cellars', label: 'Солонки', subcategories: ['Солонки'] },
-  { slug: 'butter-dishes', label: 'Масленки', subcategories: ['Масленки'], productNameIncludes: ['для масла'] },
+  { slug: 'butter-dishes', label: 'Маслёнки', subcategories: ['Масленки'], productNameIncludes: ['для масла'] },
   { slug: 'egg-cups', label: 'Пашотницы', subcategories: ['Пашотница'], productNameIncludes: ['пашотница'] },
   { slug: 'pials', label: 'Пиалы', subcategories: ['Пиалы'] },
   { slug: 'rosettes', label: 'Розетки', subcategories: ['Розетки'] },
@@ -838,7 +838,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
               {isSearchOpen && (
                 <Input
                   autoFocus
-                  placeholder="Поиск..."
+                  placeholder="Поиск…"
                   value={search}
                   onChange={event => setSearch(event.target.value)}
                   onKeyDown={event => {
@@ -868,7 +868,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                 {renderCatalogViewToggle()}
               </div>
               <Input
-                placeholder="Поиск..."
+                placeholder="Поиск…"
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 className="hidden md:block rounded-xl border-border bg-transparent w-full sm:w-64 h-10"

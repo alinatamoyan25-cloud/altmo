@@ -693,7 +693,7 @@ export default function Home() {
             <div className="flex max-w-md mx-auto border border-white/40 bg-white/10 backdrop-blur-sm">
               <input
                 type="email"
-                placeholder="Ваш Email"
+                placeholder="Ваш email"
                 className="bg-transparent border-none outline-none flex-1 px-6 py-4 text-sm text-white placeholder:text-white/55"
               />
               <button className="px-6 py-4 text-white text-[10px] uppercase tracking-[0.2em] transition-colors border-l border-white/40 bg-white/10 hover:bg-white/20 font-medium whitespace-nowrap">
