@@ -10,12 +10,10 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 const ENV_FILE = process.env.ENV_FILE || "/opt/altamo/.env";
+// Strictly TEST passwords only until separate live-payment approval and deploy-path hardening.
 const ALLOWED_KEYS = new Set([
   "ROBOKASSA_TEST_PASSWORD_1",
   "ROBOKASSA_TEST_PASSWORD_2",
-  "ROBOKASSA_PASSWORD_1",
-  "ROBOKASSA_PASSWORD_2",
-  "ROBOKASSA_PASSWORD_3",
 ]);
 
 function parseEnvFile(raw) {
@@ -97,13 +95,13 @@ async function main() {
   const rawEnv = fs.readFileSync(ENV_FILE, "utf8");
   const currentEnv = parseEnvFile(rawEnv);
   const secretId = (
-    process.env.ALTAMO_LOCKBOX_ROBOKASSA_SECRET_ID ||
-    currentEnv.get("ALTAMO_LOCKBOX_ROBOKASSA_SECRET_ID") ||
+    process.env.ALTAMO_LOCKBOX_ROBOKASSA_TEST_SECRET_ID ||
+    currentEnv.get("ALTAMO_LOCKBOX_ROBOKASSA_TEST_SECRET_ID") ||
     ""
   ).trim();
 
   if (!secretId) {
-    console.log("[lockbox-sync] ALTAMO_LOCKBOX_ROBOKASSA_SECRET_ID is not configured yet; skipping.");
+    console.log("[lockbox-sync] ALTAMO_LOCKBOX_ROBOKASSA_TEST_SECRET_ID is not configured yet; skipping.");
     return;
   }
 
