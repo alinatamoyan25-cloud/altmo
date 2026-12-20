@@ -602,3 +602,17 @@ mtime_ms = 1797583755165
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/13ccc03f-96fa-4c94-ac95-2d5b7c6577f8/bf10b3ed-1175-4385-8fdd-749cdf984c1a"
 storage_version_token = "1797583800834685"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "ccAwCkig9YaX9RegkJwog"
+uri = "file://artifacts/altamo/public/apple-touch-icon.png"
+type = "image"
+title = "Фирменная иконка ALTAMO (монограмма)"
+description = "Кремовая монограмма ALTAMO (#F3EEE5) на глубоком тёмном фоне (#141210) — подключена как favicon, apple-touch-icon и manifest-иконка в Preview."
+logical_id = "8d56b8e3-fe7a-486a-8027-216977c9ed87"
+content_hash = "sha256:8c2ad7672dc128a933a2ace4a0f8869e23c36464e90b649cfa1c4a3c6f3a578e"
+size = 17124
+mtime_ms = 1797774602645
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/8d56b8e3-fe7a-486a-8027-216977c9ed87/d8f6eae0-0492-4b52-af48-5c08076cd377"
+storage_version_token = "1797774627657134"
+content_type = "image/png"
