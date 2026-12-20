@@ -665,7 +665,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── NEWSLETTER CTA ───────────────────────────────────────────────── */}
+      {/* ── NEWSLETTER CTA (temporarily hidden until real subscription backend is enabled) ── */}
+      {false && (
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-[#050505]" />
         <FadeIn className="absolute inset-0 opacity-15">
@@ -703,6 +704,7 @@ export default function Home() {
           </FadeUp>
         </div>
       </section>
+      )}
     </Layout>
   );
 }

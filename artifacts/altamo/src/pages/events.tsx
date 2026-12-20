@@ -20,9 +20,6 @@ export default function Events() {
     <Layout>
       <div className="container mx-auto max-w-5xl px-4 py-12">
         <div className="mb-8 text-center">
-          <span className="mb-4 block text-xs uppercase tracking-[0.3em] text-muted-foreground">
-            Салон ALTAMO
-          </span>
           <h1 className="mb-0 font-serif text-4xl md:text-5xl">Мероприятия</h1>
         </div>
 
@@ -76,7 +73,7 @@ export default function Events() {
               До скорой встречи
             </h2>
             <p className="max-w-xl font-light leading-relaxed text-muted-foreground md:text-lg">
-              Здесь совсем скоро появится афиша наших лекций, мастер-классов и камерных встреч.
+              Здесь будут публиковаться анонсы мероприятий ALTAMO
             </p>
           </section>
         )}

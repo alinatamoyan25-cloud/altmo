@@ -126,7 +126,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       <footer className="bg-[#1a1a1a] text-[#F3EEE5] py-20">
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8">
-          <div className="col-span-1 md:col-span-12 lg:col-span-5 flex flex-col items-start">
+          <div className="col-span-1 md:col-span-12 lg:col-span-6 flex flex-col items-start">
             <img src={logoWhite} alt="ALTAMO" className="h-24 object-contain mb-8" style={{ mixBlendMode: 'screen' }} />
             <p className="text-[#F3EEE5]/60 max-w-sm leading-relaxed font-light text-sm">
               Коллекция винтажной посуды и декора. Мы находим редкие предметы с историей для вашего дома.
@@ -139,7 +139,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <a href="mailto:info@altamo.store" className="hover:opacity-70">info@altamo.store</a>
             </p>
           </div>
-          <div className="col-span-1 md:col-span-4 lg:col-span-2">
+          <div className="col-span-1 md:col-span-6 lg:col-span-3">
             <h4 className="font-sans text-xs uppercase tracking-widest mb-8 text-[#F3EEE5]/50">Навигация</h4>
             <ul className="space-y-4 text-sm font-light">
               <li><Link href="/catalog" className="hover:opacity-60 transition-opacity">Каталог</Link></li>
@@ -147,7 +147,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <li><Link href="/gift-cards" className="hover:opacity-60 transition-opacity">Подарочные карты</Link></li>
             </ul>
           </div>
-          <div className="col-span-1 md:col-span-4 lg:col-span-2">
+          <div className="col-span-1 md:col-span-6 lg:col-span-3">
             <h4 className="font-sans text-xs uppercase tracking-widest mb-8 text-[#F3EEE5]/50">Информация</h4>
             <ul className="space-y-4 text-sm font-light">
               <li><Link href="/about" className="hover:opacity-60 transition-opacity">О нас</Link></li>
@@ -160,6 +160,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <li><Link href="/login" className="hover:opacity-60 transition-opacity">Личный кабинет</Link></li>
             </ul>
           </div>
+          {/* Temporarily hidden until real newsletter subscription backend is enabled */}
+          {false && (
           <div className="col-span-1 md:col-span-4 lg:col-span-3">
             <h4 className="font-sans text-xs uppercase tracking-widest mb-8 text-[#F3EEE5]/50">Рассылка</h4>
             <p className="text-sm font-light text-[#F3EEE5]/60 mb-4">
@@ -170,6 +172,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <button className="uppercase tracking-widest text-[10px] font-medium hover:opacity-60 transition-opacity">Подписаться</button>
             </div>
           </div>
+          )}
         </div>
         <div className="container mx-auto px-4 mt-20 pt-8 border-t border-[#F3EEE5]/10 text-center text-xs tracking-widest uppercase text-[#F3EEE5]/40">
           © {new Date().getFullYear()} ALTAMO Moscow. Все права защищены.

@@ -16,7 +16,8 @@ const PaymentSuccess = lazy(() => import("@/pages/payment-success"));
 const PaymentFail = lazy(() => import("@/pages/payment-fail"));
 const Wishlist = lazy(() => import("@/pages/wishlist"));
 const Events = lazy(() => import("@/pages/events"));
-const EventDetail = lazy(() => import("@/pages/event-detail"));
+// EventDetail (@/pages/event-detail) is intentionally preserved as the approved
+// template for future ALTAMO lectures/events and temporarily excluded from public routes.
 const Contacts = lazy(() => import("@/pages/contacts"));
 const PaymentDelivery = lazy(() => import("@/pages/payment-delivery"));
 const GiftCards = lazy(() => import("@/pages/gift-cards"));
@@ -54,7 +55,6 @@ function Router() {
         <Route path="/payment/fail" component={PaymentFail} />
         <Route path="/wishlist" component={Wishlist} />
         <Route path="/events" component={Events} />
-        <Route path="/events/:id" component={EventDetail} />
         <Route path="/contacts" component={Contacts} />
         <Route path="/contacts-requisites" component={ContactsAndRequisites} />
         <Route path="/payment-delivery" component={PaymentDelivery} />
