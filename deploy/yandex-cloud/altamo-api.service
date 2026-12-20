@@ -11,6 +11,7 @@ Type=simple
 User=altamo
 WorkingDirectory=/opt/altamo
 EnvironmentFile=/opt/altamo/.env
+EnvironmentFile=-/etc/altamo/robokassa-live.env
 ExecStart=/usr/bin/node --enable-source-maps /opt/altamo/artifacts/api-server/dist/index.mjs
 Restart=always
 RestartSec=5

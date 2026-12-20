@@ -3,17 +3,29 @@
 // Russian Yandex Cloud VM using the VM's attached least-privilege service account
 // metadata token (zero static cloud keys stored on disk, zero secrets in Replit).
 //
-// Never prints secret values. Never enables live payments or PII collection.
+// Security boundaries:
+// - Runs from root-owned /usr/local/libexec/altamo/sync-lockbox-robokassa.mjs (outside Git-synced /opt/altamo).
+// - Test passwords sync into /opt/altamo/.env (root:altamo 0640).
+// - Live passwords sync ONLY into isolated /etc/altamo/robokassa-live.env (root:altamo 0640),
+//   and ONLY when root-owned /etc/altamo/lockbox-live.conf explicitly sets ALTAMO_LOCKBOX_ROBOKASSA_LIVE_SECRET_ID.
+// - Never prints secret values. Never enables live payments or PII collection.
 
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 const ENV_FILE = process.env.ENV_FILE || "/opt/altamo/.env";
-// Strictly TEST passwords only until separate live-payment approval and deploy-path hardening.
-const ALLOWED_KEYS = new Set([
+const LIVE_CONFIG_FILE = process.env.LIVE_CONFIG_FILE || "/etc/altamo/lockbox-live.conf";
+const LIVE_ENV_FILE = process.env.LIVE_ENV_FILE || "/etc/altamo/robokassa-live.env";
+
+const ALLOWED_TEST_KEYS = new Set([
   "ROBOKASSA_TEST_PASSWORD_1",
   "ROBOKASSA_TEST_PASSWORD_2",
+]);
+
+const ALLOWED_LIVE_KEYS = new Set([
+  "ROBOKASSA_PASSWORD_1",
+  "ROBOKASSA_PASSWORD_2",
 ]);
 
 function parseEnvFile(raw) {
@@ -86,30 +98,35 @@ async function fetchLockboxPayload(secretId, iamToken) {
   return await resp.json();
 }
 
-async function main() {
-  if (!fs.existsSync(ENV_FILE)) {
-    console.error(`[lockbox-sync] Env file not found: ${ENV_FILE}`);
-    process.exit(1);
+function writeAtomicEnvFile(targetFile, content, mode, groupOwner) {
+  fs.mkdirSync(path.dirname(targetFile), { recursive: true });
+  const tmpPath = path.join(path.dirname(targetFile), `.${path.basename(targetFile)}.lockbox.tmp.${process.pid}`);
+  fs.writeFileSync(tmpPath, content, { mode });
+  fs.renameSync(tmpPath, targetFile);
+  fs.chmodSync(targetFile, mode);
+  if (groupOwner) {
+    try {
+      execFileSync("chown", [groupOwner, targetFile], { stdio: "ignore" });
+    } catch {
+      // non-fatal in unprivileged unit tests
+    }
   }
+}
 
-  const rawEnv = fs.readFileSync(ENV_FILE, "utf8");
-  const currentEnv = parseEnvFile(rawEnv);
-  const secretId = (
-    process.env.ALTAMO_LOCKBOX_ROBOKASSA_TEST_SECRET_ID ||
-    currentEnv.get("ALTAMO_LOCKBOX_ROBOKASSA_TEST_SECRET_ID") ||
-    ""
-  ).trim();
-
+async function syncSecretGroup({ label, secretId, targetFile, allowedKeys, mockFile, getToken, fileMode, owner }) {
   if (!secretId) {
-    console.log("[lockbox-sync] ALTAMO_LOCKBOX_ROBOKASSA_TEST_SECRET_ID is not configured yet; skipping.");
-    return;
+    console.log(`[lockbox-sync:${label}] Secret ID not configured; skipping.`);
+    return false;
   }
+
+  const rawExisting = fs.existsSync(targetFile) ? fs.readFileSync(targetFile, "utf8") : "";
+  const currentEnv = parseEnvFile(rawExisting);
 
   let payload;
-  if (process.env.LOCKBOX_MOCK_PAYLOAD_FILE) {
-    payload = JSON.parse(fs.readFileSync(process.env.LOCKBOX_MOCK_PAYLOAD_FILE, "utf8"));
+  if (mockFile) {
+    payload = JSON.parse(fs.readFileSync(mockFile, "utf8"));
   } else {
-    const iamToken = await getVmMetadataToken();
+    const iamToken = await getToken();
     payload = await fetchLockboxPayload(secretId, iamToken);
   }
 
@@ -119,7 +136,7 @@ async function main() {
 
   for (const entry of entries) {
     const key = typeof entry?.key === "string" ? entry.key.trim() : "";
-    if (!ALLOWED_KEYS.has(key)) continue;
+    if (!allowedKeys.has(key)) continue;
     const val = typeof entry?.textValue === "string" ? entry.textValue.trim() : "";
     if (!val) continue;
     summary.push(`${key}=set(${val.length})`);
@@ -129,28 +146,69 @@ async function main() {
   }
 
   if (updates.size === 0) {
-    console.log(`[lockbox-sync] No changes (${summary.join(", ") || "no whitelisted keys populated"}).`);
-    return;
+    console.log(`[lockbox-sync:${label}] No changes (${summary.join(", ") || "no whitelisted keys populated"}).`);
+    return false;
   }
 
-  const nextRaw = applyUpdatesToEnv(rawEnv, updates);
-  const tmpPath = path.join(path.dirname(ENV_FILE), `.env.lockbox.tmp.${process.pid}`);
-  fs.writeFileSync(tmpPath, nextRaw, { mode: 0o600 });
-  fs.renameSync(tmpPath, ENV_FILE);
-  fs.chmodSync(ENV_FILE, 0o600);
+  const nextRaw = applyUpdatesToEnv(rawExisting, updates);
+  writeAtomicEnvFile(targetFile, nextRaw, fileMode, owner);
+  console.log(`[lockbox-sync:${label}] Updated ${updates.size} key(s) (${summary.join(", ")}).`);
+  return true;
+}
 
-  if (ENV_FILE === "/opt/altamo/.env") {
-    try {
-      execFileSync("chown", ["altamo:altamo", ENV_FILE], { stdio: "ignore" });
-    } catch {
-      // non-fatal if user absent in tests
-    }
-    if (process.env.LOCKBOX_SKIP_RESTART !== "true") {
-      execFileSync("systemctl", ["restart", "altamo-api"], { stdio: "inherit" });
-    }
+async function main() {
+  if (!fs.existsSync(ENV_FILE)) {
+    console.error(`[lockbox-sync] Env file not found: ${ENV_FILE}`);
+    process.exit(1);
   }
 
-  console.log(`[lockbox-sync] Updated ${updates.size} key(s) from Lockbox (${summary.join(", ")}).`);
+  const currentEnv = parseEnvFile(fs.readFileSync(ENV_FILE, "utf8"));
+  const testSecretId = (
+    process.env.ALTAMO_LOCKBOX_ROBOKASSA_TEST_SECRET_ID ||
+    currentEnv.get("ALTAMO_LOCKBOX_ROBOKASSA_TEST_SECRET_ID") ||
+    ""
+  ).trim();
+
+  let liveSecretId = "";
+  if (fs.existsSync(LIVE_CONFIG_FILE)) {
+    const liveCfg = parseEnvFile(fs.readFileSync(LIVE_CONFIG_FILE, "utf8"));
+    liveSecretId = (liveCfg.get("ALTAMO_LOCKBOX_ROBOKASSA_LIVE_SECRET_ID") || "").trim();
+  }
+
+  let cachedToken = null;
+  const getToken = async () => {
+    if (!cachedToken) cachedToken = await getVmMetadataToken();
+    return cachedToken;
+  };
+
+  let changed = false;
+  changed = (await syncSecretGroup({
+    label: "test",
+    secretId: testSecretId,
+    targetFile: ENV_FILE,
+    allowedKeys: ALLOWED_TEST_KEYS,
+    mockFile: process.env.LOCKBOX_MOCK_PAYLOAD_FILE || "",
+    getToken,
+    fileMode: 0o640,
+    owner: ENV_FILE === "/opt/altamo/.env" ? "root:altamo" : "",
+  })) || changed;
+
+  if (liveSecretId) {
+    changed = (await syncSecretGroup({
+      label: "live",
+      secretId: liveSecretId,
+      targetFile: LIVE_ENV_FILE,
+      allowedKeys: ALLOWED_LIVE_KEYS,
+      mockFile: process.env.LOCKBOX_MOCK_LIVE_PAYLOAD_FILE || "",
+      getToken,
+      fileMode: 0o640,
+      owner: LIVE_ENV_FILE === "/etc/altamo/robokassa-live.env" ? "root:altamo" : "",
+    })) || changed;
+  }
+
+  if (changed && ENV_FILE === "/opt/altamo/.env" && process.env.LOCKBOX_SKIP_RESTART !== "true") {
+    execFileSync("systemctl", ["restart", "altamo-api"], { stdio: "inherit" });
+  }
 }
 
 main().catch((err) => {

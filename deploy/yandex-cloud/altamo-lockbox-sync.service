@@ -5,7 +5,8 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/node /opt/altamo/deploy/yandex-cloud/sync-lockbox-robokassa.mjs
+User=root
+ExecStart=/usr/bin/node /usr/local/libexec/altamo/sync-lockbox-robokassa.mjs
 Nice=10
 StandardOutput=journal
 StandardError=journal
