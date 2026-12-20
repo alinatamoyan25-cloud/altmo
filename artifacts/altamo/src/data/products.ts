@@ -10754,6 +10754,24 @@ catalogProducts.splice(
   ...catalogWithoutReorderedAfterRandolffBlocks,
 );
 
+const moveCatalogProductAfter = (productId: string, anchorProductId: string) => {
+  const sourceIndex = catalogProducts.findIndex(product => product.id === productId);
+  if (sourceIndex < 0) {
+    throw new Error(`Cannot move missing catalog product: ${productId}`);
+  }
+  const [movedProduct] = catalogProducts.splice(sourceIndex, 1);
+  const anchorIndex = catalogProducts.findIndex(product => product.id === anchorProductId);
+  if (anchorIndex < 0) {
+    throw new Error(`Cannot place product ${productId} after missing anchor ${anchorProductId}`);
+  }
+  catalogProducts.splice(anchorIndex + 1, 0, movedProduct);
+};
+
+// Move "Антре-блюдо с крышкой-клошем" (SD-001, id 372) right after Thomas Ivory vase (VZ-007, id 144),
+// and place "Стопка" Villeroy & Boch Artemis (SH-004, id 439) in its previous spot right after "Столовый нож" (VP-009, id 371).
+moveCatalogProductAfter('372', '144');
+moveCatalogProductAfter('439', '371');
+
 export const publicProducts = publicProductCatalog;
 
 export default products;
