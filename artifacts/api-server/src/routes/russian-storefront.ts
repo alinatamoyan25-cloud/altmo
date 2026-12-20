@@ -17,6 +17,7 @@ import {
 } from "../lib/stock";
 import { piiCollectionEnabled } from "../lib/processing-gates";
 import { robokassaFiscalSettingsFromEnv } from "../lib/robokassa";
+import { getRobokassaSignerHealth, robokassaSignerSocketPath } from "../lib/robokassa-signer-client";
 import { requireOwner } from "./inventory";
 
 const router: IRouter = Router();
@@ -30,7 +31,7 @@ type QuoteItemInput = {
 /**
  * Non-sensitive readiness probe for the Russian API contour.
  */
-router.get("/storefront/readiness", (_req, res) => {
+router.get("/storefront/readiness", async (_req, res) => {
   const robokassaTestMode = process.env.ROBOKASSA_TEST_MODE === "true";
   let robokassaFiscalSettingsReady = false;
   try {
@@ -39,23 +40,25 @@ router.get("/storefront/readiness", (_req, res) => {
   } catch {
     // Invalid overrides keep fiscal checkout unavailable.
   }
+  const signerSocket = robokassaSignerSocketPath();
+  const signerHealth = signerSocket ? await getRobokassaSignerHealth(signerSocket) : null;
+  const livePasswordsReady = signerSocket
+    ? Boolean(signerHealth?.ok && signerHealth.liveConfigured)
+    : Boolean(process.env.ROBOKASSA_PASSWORD_1 && process.env.ROBOKASSA_PASSWORD_2);
   res.set("Cache-Control", "no-store").json({
     piiCollectionEnabled: piiCollectionEnabled(),
     orderProcessingEnabled: process.env.NODE_ENV === "production"
       && piiCollectionEnabled()
       && process.env.ALTAMO_ORDER_PROCESSING_APPROVED === "true",
     robokassaFiscalSettingsReady,
+    robokassaSignerIsolated: Boolean(signerHealth?.ok),
     robokassaConfigured: robokassaTestMode
       ? Boolean(
         process.env.ROBOKASSA_TEST_MERCHANT_LOGIN
         && process.env.ROBOKASSA_TEST_PASSWORD_1
         && process.env.ROBOKASSA_TEST_PASSWORD_2,
       )
-      : Boolean(
-        process.env.ROBOKASSA_MERCHANT_LOGIN
-        && process.env.ROBOKASSA_PASSWORD_1
-        && process.env.ROBOKASSA_PASSWORD_2,
-      ),
+      : Boolean(process.env.ROBOKASSA_MERCHANT_LOGIN && livePasswordsReady),
     robokassaTestMode,
     robokassaLivePaymentsEnabled: process.env.NODE_ENV === "production"
       && piiCollectionEnabled()

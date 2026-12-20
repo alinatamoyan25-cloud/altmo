@@ -20,8 +20,10 @@ import {
   createRobokassaPaymentForm,
   createRobokassaRefundJwt,
   createRobokassaSecondReceiptRequest,
+  formatRobokassaAmount,
   getRobokassaOperationState,
   isRobokassaResultAlreadyApplied,
+  parseRobokassaOperationState,
   rubleAmountFromRobokassa,
   robokassaOperationStatusFromCode,
   robokassaRefundAmountMatches,
@@ -34,6 +36,17 @@ import {
   type RobokassaPaymentMethod,
   type RobokassaReceiptItem,
 } from "../lib/robokassa";
+import {
+  getRobokassaSignerHealth,
+  robokassaSignerSocketPath,
+  signerSignFiscalJwt,
+  signerSignOpState,
+  signerSignPayment,
+  signerSignRefundJwt,
+  signerSignSecondReceipt,
+  signerVerifyResult,
+  signerVerifyReturn,
+} from "../lib/robokassa-signer-client";
 import { requireOwner } from "./inventory";
 
 const router: IRouter = Router();
@@ -64,21 +77,40 @@ function livePaymentsEnabled() {
     && process.env.ROBOKASSA_LIVE_MODE_APPROVED === "true";
 }
 
-function getRobokassaConfig(): RobokassaConfig {
+type RobokassaRuntimeConfig = {
+  merchantLogin: string;
+  hashAlgorithm: RobokassaHashAlgorithm;
+  testMode: boolean;
+  signerSocket?: string;
+  password1?: string;
+  password2?: string;
+  password3?: string;
+};
+
+function getRobokassaConfig(): RobokassaRuntimeConfig {
   const testMode = testModeEnabled();
   const merchantLogin = (testMode
     ? process.env.ROBOKASSA_TEST_MERCHANT_LOGIN
     : process.env.ROBOKASSA_MERCHANT_LOGIN)?.trim();
+  const hashAlgorithm = (process.env.ROBOKASSA_HASH_ALGORITHM ?? "MD5").toUpperCase();
+  if (!merchantLogin || !["MD5", "SHA1", "SHA256", "SHA384", "SHA512"].includes(hashAlgorithm)) {
+    throw new Error("Robokassa credentials and hash algorithm are not configured.");
+  }
+
+  const signerSocket = !testMode ? robokassaSignerSocketPath() : null;
+  if (signerSocket) {
+    return {
+      merchantLogin,
+      hashAlgorithm: hashAlgorithm as RobokassaHashAlgorithm,
+      testMode: false,
+      signerSocket,
+    };
+  }
+
   const password1 = testMode ? process.env.ROBOKASSA_TEST_PASSWORD_1 : process.env.ROBOKASSA_PASSWORD_1;
   const password2 = testMode ? process.env.ROBOKASSA_TEST_PASSWORD_2 : process.env.ROBOKASSA_PASSWORD_2;
   const password3 = testMode ? undefined : process.env.ROBOKASSA_PASSWORD_3;
-  const hashAlgorithm = (process.env.ROBOKASSA_HASH_ALGORITHM ?? "MD5").toUpperCase();
-  if (
-    !merchantLogin
-    || !password1
-    || !password2
-    || !["MD5", "SHA1", "SHA256", "SHA384", "SHA512"].includes(hashAlgorithm)
-  ) {
+  if (!password1 || !password2) {
     throw new Error("Robokassa credentials and hash algorithm are not configured.");
   }
   return {
@@ -89,6 +121,155 @@ function getRobokassaConfig(): RobokassaConfig {
     hashAlgorithm: hashAlgorithm as RobokassaHashAlgorithm,
     testMode,
   };
+}
+
+async function buildPaymentForm(input: {
+  config: RobokassaRuntimeConfig;
+  invoiceId: number;
+  amountRub: number;
+  description: string;
+  receiptJson: string;
+  email?: string;
+  paymentMethod?: RobokassaPaymentMethod;
+  returnUrls?: { successUrl: string; failUrl: string };
+  shopParameters?: Record<string, string>;
+}) {
+  if (!input.config.signerSocket) {
+    return createRobokassaPaymentForm({
+      ...input,
+      config: input.config as Pick<RobokassaConfig, "merchantLogin" | "password1" | "hashAlgorithm" | "testMode">,
+    });
+  }
+  if (!Number.isSafeInteger(input.invoiceId) || input.invoiceId <= 0) {
+    throw new Error("Robokassa invoice ID must be a positive integer.");
+  }
+  const outSum = formatRobokassaAmount(input.amountRub);
+  const encodedReceipt = encodeURIComponent(input.receiptJson);
+  const shopParameters = input.shopParameters ?? {};
+  const useDirectSbp = input.paymentMethod === "sbp"
+    && !input.config.testMode
+    && !input.returnUrls;
+  const returnUrlParts: string[] = [];
+  const returnUrlFields: Record<string, string> = {};
+  if (input.returnUrls) {
+    const { successUrl, failUrl } = input.returnUrls;
+    for (const value of [successUrl, failUrl]) {
+      const url = new URL(value);
+      if (
+        url.protocol !== "https:"
+        || !["altamo.store", "www.altamo.store", "api.altamo.store"].includes(url.hostname)
+        || url.username
+        || url.password
+      ) {
+        throw new Error("Robokassa return URLs must use HTTPS on an ALTAMO domain.");
+      }
+    }
+    returnUrlParts.push(successUrl, "GET", failUrl, "GET");
+    returnUrlFields.SuccessUrl2 = successUrl;
+    returnUrlFields.SuccessUrl2Method = "GET";
+    returnUrlFields.FailUrl2 = failUrl;
+    returnUrlFields.FailUrl2Method = "GET";
+  }
+  const signature = await signerSignPayment(input.config.signerSocket, {
+    merchantLogin: input.config.merchantLogin,
+    outSum,
+    invoiceId: input.invoiceId,
+    encodedReceipt,
+    returnUrlParts,
+    shopParameters,
+    hashAlgorithm: input.config.hashAlgorithm,
+  });
+  const fields: Record<string, string> = {
+    MerchantLogin: input.config.merchantLogin,
+    OutSum: outSum,
+    ...(useDirectSbp ? { InvoiceID: String(input.invoiceId) } : { InvId: String(input.invoiceId) }),
+    Description: input.description.slice(0, 100),
+    Receipt: input.receiptJson,
+    SignatureValue: signature,
+    ...returnUrlFields,
+  };
+  if (input.paymentMethod === "card") {
+    fields.IncCurrLabel = "BankCard";
+    fields.Culture = "ru";
+  } else if (input.paymentMethod === "sbp") {
+    fields.IncCurrLabel = "SBP";
+    fields.Culture = "ru";
+  }
+  if (input.email) fields.Email = input.email;
+  for (const [key, value] of Object.entries(shopParameters)) fields[key] = value;
+  return {
+    action: useDirectSbp
+      ? "https://auth.robokassa.ru/Merchant/Payment/DirectPayment"
+      : "https://auth.robokassa.ru/Merchant/Index.aspx",
+    method: "POST" as const,
+    fields,
+  };
+}
+
+async function verifyResultSig(config: RobokassaRuntimeConfig, payload: Record<string, unknown>): Promise<boolean> {
+  if (config.signerSocket) {
+    return signerVerifyResult(config.signerSocket, payload, config.hashAlgorithm);
+  }
+  return verifyRobokassaResultSignature(payload, config.password2!, config.hashAlgorithm);
+}
+
+async function verifyReturnSig(config: RobokassaRuntimeConfig, payload: Record<string, unknown>): Promise<boolean> {
+  if (config.signerSocket) {
+    return signerVerifyReturn(config.signerSocket, payload, config.hashAlgorithm);
+  }
+  return verifyRobokassaReturnSignature(payload, config.password1!, config.hashAlgorithm);
+}
+
+async function fetchOperationState(config: RobokassaRuntimeConfig, invoiceId: number) {
+  if (!config.signerSocket) {
+    return getRobokassaOperationState({
+      merchantLogin: config.merchantLogin,
+      invoiceId,
+      password2: config.password2!,
+      hashAlgorithm: config.hashAlgorithm,
+    });
+  }
+  const signature = await signerSignOpState(config.signerSocket, {
+    merchantLogin: config.merchantLogin,
+    invoiceId,
+    hashAlgorithm: config.hashAlgorithm,
+  });
+  const url = new URL("https://auth.robokassa.ru/Merchant/WebService/Service.asmx/OpStateExt");
+  url.searchParams.set("MerchantLogin", config.merchantLogin);
+  url.searchParams.set("InvoiceID", String(invoiceId));
+  url.searchParams.set("Signature", signature);
+  const response = await fetch(url, { method: "GET" });
+  if (!response.ok) throw new Error(`Robokassa status endpoint returned HTTP ${response.status}.`);
+  return parseRobokassaOperationState(await response.text());
+}
+
+async function hasRefundSecret(config: RobokassaRuntimeConfig): Promise<boolean> {
+  if (config.signerSocket) {
+    const health = await getRobokassaSignerHealth(config.signerSocket);
+    return Boolean(health?.ok && health.hasPassword3);
+  }
+  return Boolean(config.password3);
+}
+
+async function buildRefundJwt(config: RobokassaRuntimeConfig, payload: Record<string, unknown>): Promise<string> {
+  if (config.signerSocket) {
+    return signerSignRefundJwt(config.signerSocket, payload);
+  }
+  return createRobokassaRefundJwt(payload, config.password3!);
+}
+
+async function buildFiscalJwt(config: RobokassaRuntimeConfig, payload: Record<string, unknown>): Promise<string> {
+  if (config.signerSocket) {
+    return signerSignFiscalJwt(config.signerSocket, payload, config.merchantLogin);
+  }
+  return createRobokassaFiscalJwt(payload, config.merchantLogin, config.password1!);
+}
+
+async function buildSecondReceiptRequest(config: RobokassaRuntimeConfig, payload: Record<string, unknown>): Promise<string> {
+  if (config.signerSocket) {
+    return signerSignSecondReceipt(config.signerSocket, payload, config.hashAlgorithm);
+  }
+  return createRobokassaSecondReceiptRequest(payload, config.password1!, config.hashAlgorithm);
 }
 
 function getFiscalSettings() {
@@ -280,7 +461,7 @@ function statusCodeForPaymentError(message: string) {
   return 500;
 }
 
-router.post("/storefront/payments/robokassa/test", (req, res, next) => {
+router.post("/storefront/payments/robokassa/test", async (req, res, next) => {
   if (piiCollectionEnabled() || !testModeEnabled()) {
     res.status(404).json({ error: "Этот тестовый маршрут недоступен." });
     return;
@@ -333,7 +514,7 @@ router.post("/storefront/payments/robokassa/test", (req, res, next) => {
       expiresAt: Date.now() + 30 * 60 * 1000,
       paymentStatus: "pending",
     });
-    const paymentForm = createRobokassaPaymentForm({
+    const paymentForm = await buildPaymentForm({
       config,
       invoiceId,
       amountRub,
@@ -469,7 +650,7 @@ router.post("/storefront/payments/robokassa/create", async (req, res, next) => {
       throw error;
     }
 
-    const paymentForm = createRobokassaPaymentForm({
+    const paymentForm = await buildPaymentForm({
       config,
       invoiceId: payment.invoiceId,
       amountRub: payment.amountRub,
@@ -512,7 +693,7 @@ async function processResultNotification(payload: Record<string, unknown>, res: 
       if (
         invoice
         && amount === invoice.amountRub
-        && verifyRobokassaResultSignature(payload, config.password2, config.hashAlgorithm)
+        && await verifyResultSig(config, payload)
       ) {
         invoice.paymentStatus = "succeeded";
         res.type("text/plain").send(`OK${invoiceId}`);
@@ -524,7 +705,7 @@ async function processResultNotification(payload: Record<string, unknown>, res: 
   }
 
   const config = getRobokassaConfig();
-  if (!verifyRobokassaResultSignature(payload, config.password2, config.hashAlgorithm)) {
+  if (!(await verifyResultSig(config, payload))) {
     res.status(400).type("text/plain").send("Invalid signature");
     return;
   }
@@ -594,7 +775,7 @@ async function handleRobokassaCustomerReturn(req: Request, res: Response) {
       ? { ...req.query, ...(req.body ?? {}) }
       : req.query as Record<string, unknown>;
     const config = getRobokassaConfig();
-    if (!verifyRobokassaReturnSignature(payload, config.password1, config.hashAlgorithm)) {
+    if (!(await verifyReturnSig(config, payload))) {
       res.redirect(303, failPageUrl);
       return;
     }
@@ -632,12 +813,7 @@ async function handleRobokassaCustomerReturn(req: Request, res: Response) {
     }
     let paymentStatus = payment.paymentStatus;
     if (paymentStatus === "pending") {
-      const providerState = await getRobokassaOperationState({
-        merchantLogin: config.merchantLogin,
-        invoiceId,
-        password2: config.password2,
-        hashAlgorithm: config.hashAlgorithm,
-      });
+      const providerState = await fetchOperationState(config, invoiceId);
       paymentStatus = await reconcilePaymentFromProvider(payment.id, providerState.stateCode, providerState.operationId);
     }
     res.redirect(303, paymentStatus === "succeeded" ? successPageUrl : failPageUrl);
@@ -668,7 +844,7 @@ router.get("/storefront/payments/robokassa/return-status", async (req, res, next
     }
     const payload = req.query as Record<string, unknown>;
     const config = getRobokassaConfig();
-    if (!verifyRobokassaReturnSignature(payload, config.password1, config.hashAlgorithm)) {
+    if (!(await verifyReturnSig(config, payload))) {
       res.status(400).set("Cache-Control", "no-store").json({ error: "Не удалось подтвердить подпись возврата." });
       return;
     }
@@ -711,12 +887,7 @@ router.get("/storefront/payments/robokassa/return-status", async (req, res, next
     let paymentStatus = payment.paymentStatus;
     let providerStatus: string | undefined;
     if (paymentStatus === "pending") {
-      const providerState = await getRobokassaOperationState({
-        merchantLogin: config.merchantLogin,
-        invoiceId,
-        password2: config.password2,
-        hashAlgorithm: config.hashAlgorithm,
-      });
+      const providerState = await fetchOperationState(config, invoiceId);
       providerStatus = robokassaOperationStatusFromCode(providerState.stateCode);
       paymentStatus = await reconcilePaymentFromProvider(payment.id, providerState.stateCode, providerState.operationId);
     }
@@ -758,12 +929,7 @@ router.get("/storefront/owner/payments/robokassa/:orderId/status", requireOwner,
       res.status(404).json({ error: "Платёж не найден." });
       return;
     }
-    const providerState = await getRobokassaOperationState({
-      merchantLogin: config.merchantLogin,
-      invoiceId: payment.invoiceId,
-      password2: config.password2,
-      hashAlgorithm: config.hashAlgorithm,
-    });
+    const providerState = await fetchOperationState(config, payment.invoiceId);
     const paymentStatus = await reconcilePaymentFromProvider(payment.id, providerState.stateCode, providerState.operationId);
     res.set("Cache-Control", "no-store").json({
       paymentStatus,
@@ -791,7 +957,7 @@ router.post("/storefront/owner/payments/robokassa/:paymentId/refunds", requireOw
   try {
     const config = getRobokassaConfig();
     const { tax } = getFiscalSettings();
-    if (!config.password3) {
+    if (!(await hasRefundSecret(config))) {
       res.status(503).json({ error: "Для API возвратов требуется отдельный Robokassa Password3." });
       return;
     }
@@ -887,12 +1053,7 @@ router.post("/storefront/owner/payments/robokassa/:paymentId/refunds", requireOw
 
     let operationId = payment.operationId;
     if (!operationId) {
-      const state = await getRobokassaOperationState({
-        merchantLogin: config.merchantLogin,
-        invoiceId: payment.invoiceId,
-        password2: config.password2,
-        hashAlgorithm: config.hashAlgorithm,
-      });
+      const state = await fetchOperationState(config, payment.invoiceId);
       operationId = state.operationId;
       if (!operationId) {
         res.status(409).json({ error: "Robokassa ещё не вернула идентификатор операции для возврата." });
@@ -1067,7 +1228,7 @@ router.post("/storefront/owner/payments/robokassa/:paymentId/refunds", requireOw
     }
     const refundPayload: Record<string, unknown> = { OpKey: operationId, InvoiceItems: refundItems };
     if (isPartial) refundPayload.RefundSum = Number(amountRub.toFixed(2));
-    const jwt = createRobokassaRefundJwt(refundPayload, config.password3);
+    const jwt = await buildRefundJwt(config, refundPayload);
     const response = await fetch("https://services.robokassa.ru/RefundService/Refund/Create", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -1187,10 +1348,10 @@ router.get("/storefront/owner/payments/robokassa/:orderId/receipt", requireOwner
       res.status(409).json({ error: "Сначала проверьте платёж и сохраните идентификатор операции Robokassa." });
       return;
     }
-    const jwt = createRobokassaFiscalJwt({
+    const jwt = await buildFiscalJwt(config, {
       ShopLocator: { Identifier: fiscalShopIdentifier },
       ReceiptLocators: [{ OpKey: payment.operationId }],
-    }, config.merchantLogin, config.password1);
+    });
     const response = await fetch("https://services.robokassa.ru/Fiscalization.Api.External/Receipt/List", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -1316,7 +1477,7 @@ router.post("/storefront/owner/payments/robokassa/:orderId/final-receipt", requi
       const attachResponse = await fetch("https://ws.roboxchange.com/RoboFiscal/Receipt/Attach", {
         method: "POST",
         headers: { "Content-Type": "text/plain; charset=utf-8" },
-        body: createRobokassaSecondReceiptRequest(receiptPayload, config.password1, config.hashAlgorithm),
+        body: await buildSecondReceiptRequest(config, receiptPayload),
       });
       attachResult = await attachResponse.json().catch(() => null);
       const resultCode = attachResult && typeof attachResult === "object"
@@ -1335,7 +1496,7 @@ router.post("/storefront/owner/payments/robokassa/:orderId/final-receipt", requi
     const statusResponse = await fetch("https://ws.roboxchange.com/RoboFiscal/Receipt/Status", {
       method: "POST",
       headers: { "Content-Type": "text/plain; charset=utf-8" },
-      body: createRobokassaSecondReceiptRequest(statusPayload, config.password1, config.hashAlgorithm),
+      body: await buildSecondReceiptRequest(config, statusPayload),
     });
     const status = await statusResponse.json().catch(() => null);
     if (!statusResponse.ok) {

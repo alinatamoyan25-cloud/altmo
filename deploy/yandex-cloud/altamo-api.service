@@ -3,15 +3,16 @@
 
 [Unit]
 Description=ALTAMO API Server (Russian 152-FZ Contour)
-After=network.target postgresql.service
+After=network.target postgresql.service altamo-metadata-guard.service altamo-robokassa-signer.service
 Requires=postgresql.service
+Wants=altamo-metadata-guard.service altamo-robokassa-signer.service
 
 [Service]
 Type=simple
 User=altamo
 WorkingDirectory=/opt/altamo
 EnvironmentFile=/opt/altamo/.env
-EnvironmentFile=-/etc/altamo/robokassa-live.env
+Environment=ROBOKASSA_SIGNER_SOCKET=/run/altamo-pay/signer.sock
 ExecStart=/usr/bin/node --enable-source-maps /opt/altamo/artifacts/api-server/dist/index.mjs
 Restart=always
 RestartSec=5

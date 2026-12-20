@@ -26,6 +26,7 @@ const ALLOWED_TEST_KEYS = new Set([
 const ALLOWED_LIVE_KEYS = new Set([
   "ROBOKASSA_PASSWORD_1",
   "ROBOKASSA_PASSWORD_2",
+  "ROBOKASSA_PASSWORD_3",
 ]);
 
 function parseEnvFile(raw) {
@@ -181,8 +182,9 @@ async function main() {
     return cachedToken;
   };
 
-  let changed = false;
-  changed = (await syncSecretGroup({
+  let testChanged = false;
+  let liveChanged = false;
+  testChanged = await syncSecretGroup({
     label: "test",
     secretId: testSecretId,
     targetFile: ENV_FILE,
@@ -191,10 +193,10 @@ async function main() {
     getToken,
     fileMode: 0o640,
     owner: ENV_FILE === "/opt/altamo/.env" ? "root:altamo" : "",
-  })) || changed;
+  });
 
   if (liveSecretId) {
-    changed = (await syncSecretGroup({
+    liveChanged = await syncSecretGroup({
       label: "live",
       secretId: liveSecretId,
       targetFile: LIVE_ENV_FILE,
@@ -202,12 +204,17 @@ async function main() {
       mockFile: process.env.LOCKBOX_MOCK_LIVE_PAYLOAD_FILE || "",
       getToken,
       fileMode: 0o640,
-      owner: LIVE_ENV_FILE === "/etc/altamo/robokassa-live.env" ? "root:altamo" : "",
-    })) || changed;
+      owner: LIVE_ENV_FILE === "/etc/altamo/robokassa-live.env" ? "root:altamo-pay" : "",
+    });
   }
 
-  if (changed && ENV_FILE === "/opt/altamo/.env" && process.env.LOCKBOX_SKIP_RESTART !== "true") {
-    execFileSync("systemctl", ["restart", "altamo-api"], { stdio: "inherit" });
+  if (ENV_FILE === "/opt/altamo/.env" && process.env.LOCKBOX_SKIP_RESTART !== "true") {
+    if (testChanged) {
+      execFileSync("systemctl", ["restart", "altamo-api"], { stdio: "inherit" });
+    }
+    if (liveChanged) {
+      execFileSync("systemctl", ["restart", "altamo-robokassa-signer"], { stdio: "inherit" });
+    }
   }
 }
 

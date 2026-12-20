@@ -7,6 +7,8 @@
 # - Takes a pre-sync local PostgreSQL backup (retaining latest 10 snapshots).
 # - NEVER overwrites real stock counts or customer orders.
 # - Automatically rolls back to the previous commit if build or health check fails.
+# - Performs one-time self-hardening (harden-live-secrets.sh) if still running as root
+#   and /etc/altamo/.hardening-v2-installed is not yet present, permanently dropping root.
 
 set -euo pipefail
 
@@ -32,6 +34,15 @@ fi
 exec 9>"$LOCK_FILE"
 if ! flock -n 9; then
   echo "Sync already running; skipping."
+  exit 0
+fi
+
+# One-time self-hardening bootstrap: executes ONLY while still running as root and
+# before /etc/altamo/.hardening-v2-installed exists. Permanently switches altamo-sync
+# to unprivileged User=altamo-deploy and installs isolated altamo-robokassa-signer.
+if [[ ! -f /etc/altamo/.hardening-v2-installed && -x "${APP_DIR}/deploy/yandex-cloud/harden-live-secrets.sh" ]]; then
+  echo "[hardening] Applying one-time live-secret isolation (with automatic rollback on error)..."
+  bash "${APP_DIR}/deploy/yandex-cloud/harden-live-secrets.sh"
   exit 0
 fi
 

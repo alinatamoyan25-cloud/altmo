@@ -1,0 +1,27 @@
+[Unit]
+Description=ALTAMO Isolated Robokassa Live-Secret Signer Daemon
+After=network.target altamo-metadata-guard.service
+Wants=altamo-metadata-guard.service
+
+[Service]
+Type=simple
+User=altamo-pay
+Group=altamo-pay
+UMask=0007
+RuntimeDirectory=altamo-pay
+RuntimeDirectoryMode=0750
+Environment=ROBOKASSA_SIGNER_SOCKET=/run/altamo-pay/signer.sock
+EnvironmentFile=-/etc/altamo/robokassa-live.env
+ExecStart=/usr/bin/node /usr/local/libexec/altamo/robokassa-signer.mjs
+ExecStartPost=+/bin/sh -c 'for _i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do [ -S /run/altamo-pay/signer.sock ] && break; sleep 0.2; done; chgrp altamo /run/altamo-pay /run/altamo-pay/signer.sock && chmod 0750 /run/altamo-pay && chmod 0660 /run/altamo-pay/signer.sock'
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ReadOnlyPaths=/etc/altamo/robokassa-live.env
+
+[Install]
+WantedBy=multi-user.target
