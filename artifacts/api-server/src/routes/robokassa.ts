@@ -31,6 +31,7 @@ import {
   verifyRobokassaReturnSignature,
   type RobokassaConfig,
   type RobokassaHashAlgorithm,
+  type RobokassaPaymentMethod,
   type RobokassaReceiptItem,
 } from "../lib/robokassa";
 import { requireOwner } from "./inventory";
@@ -284,7 +285,12 @@ router.post("/storefront/payments/robokassa/test", (req, res, next) => {
     res.status(404).json({ error: "Этот тестовый маршрут недоступен." });
     return;
   }
-  const { items, deliveryMethod } = req.body ?? {};
+  const { items, deliveryMethod, paymentMethod } = req.body ?? {};
+  if (paymentMethod !== undefined && paymentMethod !== "card" && paymentMethod !== "sbp") {
+    res.status(400).json({ error: "Выберите способ оплаты: банковская карта или СБП." });
+    return;
+  }
+  const selectedPaymentMethod = paymentMethod as RobokassaPaymentMethod | undefined;
   if (!["mkad", "pickup", "outside_mkad", "russia_cdek"].includes(deliveryMethod)) {
     res.status(400).json({ error: "Выберите способ получения заказа." });
     return;
@@ -334,6 +340,7 @@ router.post("/storefront/payments/robokassa/test", (req, res, next) => {
       description: "Тестовый заказ ALTAMO",
       receiptJson,
       email: "test@example.com",
+      paymentMethod: selectedPaymentMethod,
       returnUrls: getReturnUrls(),
     });
     res.set("Cache-Control", "no-store").json({
@@ -384,7 +391,13 @@ router.post("/storefront/payments/robokassa/create", async (req, res, next) => {
     return;
   }
   const orderId = req.body?.orderId;
+  const paymentMethod = req.body?.paymentMethod;
   const idempotencyKey = requestIdempotencyKey(req);
+  if (paymentMethod !== undefined && paymentMethod !== "card" && paymentMethod !== "sbp") {
+    res.status(400).json({ error: "Выберите способ оплаты: банковская карта или СБП." });
+    return;
+  }
+  const selectedPaymentMethod = paymentMethod as RobokassaPaymentMethod | undefined;
   if (typeof orderId !== "string" || !idempotencyKey) {
     res.status(400).json({ error: "Укажите заказ и корректный ключ идемпотентности." });
     return;
@@ -463,6 +476,7 @@ router.post("/storefront/payments/robokassa/create", async (req, res, next) => {
       description: "Оплата заказа ALTAMO",
       receiptJson: payment.receiptJson,
       email: details.email,
+      paymentMethod: selectedPaymentMethod,
       returnUrls,
     });
     res.set("Cache-Control", "no-store").json({

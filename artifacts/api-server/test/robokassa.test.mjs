@@ -56,6 +56,77 @@ test("payment form signs the URL-encoded receipt and marks only sandbox payments
   assert.equal(form.fields.Receipt, receiptJson);
 });
 
+test("payment form pre-selects BankCard on Index.aspx and routes live SBP via DirectPayment", () => {
+  const receiptJson = JSON.stringify({
+    sno: "usn_income",
+    items: [{
+      name: "Тарелка",
+      quantity: 1,
+      sum: 5500,
+      payment_method: "full_prepayment",
+      payment_object: "commodity",
+      tax: "none",
+    }],
+  });
+
+  const cardForm = createRobokassaPaymentForm({
+    config: {
+      merchantLogin: "altamo",
+      password1: "live_pass_1",
+      hashAlgorithm: "SHA256",
+      testMode: false,
+    },
+    invoiceId: 1001,
+    amountRub: 5500,
+    description: "Оплата заказа ALTAMO",
+    receiptJson,
+    email: "buyer@example.com",
+    paymentMethod: "card",
+  });
+  assert.equal(cardForm.action, "https://auth.robokassa.ru/Merchant/Index.aspx");
+  assert.equal(cardForm.fields.IncCurrLabel, "BankCard");
+  assert.equal(cardForm.fields.Culture, "ru");
+  assert.equal(cardForm.fields.InvId, "1001");
+
+  const sbpLiveForm = createRobokassaPaymentForm({
+    config: {
+      merchantLogin: "altamo",
+      password1: "live_pass_1",
+      hashAlgorithm: "SHA256",
+      testMode: false,
+    },
+    invoiceId: 1002,
+    amountRub: 5500,
+    description: "Оплата заказа ALTAMO",
+    receiptJson,
+    email: "buyer@example.com",
+    paymentMethod: "sbp",
+  });
+  assert.equal(sbpLiveForm.action, "https://auth.robokassa.ru/Merchant/Payment/DirectPayment");
+  assert.equal(sbpLiveForm.fields.IncCurrLabel, "SBP");
+  assert.equal(sbpLiveForm.fields.Culture, "ru");
+  assert.equal(sbpLiveForm.fields.InvoiceID, "1002");
+  assert.equal(sbpLiveForm.fields.InvId, undefined);
+
+  const sbpTestForm = createRobokassaPaymentForm({
+    config: {
+      merchantLogin: "altamo",
+      password1: "test_pass_1",
+      hashAlgorithm: "SHA256",
+      testMode: true,
+    },
+    invoiceId: 1003,
+    amountRub: 5500,
+    description: "Тестовый заказ ALTAMO",
+    receiptJson,
+    email: "test@example.com",
+    paymentMethod: "sbp",
+  });
+  assert.equal(sbpTestForm.action, "https://auth.robokassa.ru/Merchant/Index.aspx");
+  assert.equal(sbpTestForm.fields.IncCurrLabel, "SBP");
+  assert.equal(sbpTestForm.fields.IsTest, "1");
+});
+
 test("payment form signs both documented secondary redirect URLs in the prescribed order", () => {
   const receiptJson = '{"items":[]}';
   const returnUrls = {

@@ -1,6 +1,7 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 export type RobokassaHashAlgorithm = "MD5" | "SHA1" | "SHA256" | "SHA384" | "SHA512";
+export type RobokassaPaymentMethod = "card" | "sbp";
 
 const hashAlgorithms: Record<RobokassaHashAlgorithm, string> = {
   MD5: "md5",
@@ -131,6 +132,7 @@ export function createRobokassaPaymentForm(input: {
   description: string;
   receiptJson: string;
   email?: string;
+  paymentMethod?: RobokassaPaymentMethod;
   returnUrls?: { successUrl: string; failUrl: string };
   shopParameters?: Record<string, string>;
 }) {
@@ -140,6 +142,9 @@ export function createRobokassaPaymentForm(input: {
   const outSum = formatRobokassaAmount(input.amountRub);
   const encodedReceipt = encodeURIComponent(input.receiptJson);
   const shopParameters = input.shopParameters ?? {};
+  const useDirectSbp = input.paymentMethod === "sbp"
+    && !input.config.testMode
+    && !input.returnUrls;
   const returnUrlParts: string[] = [];
   const returnUrlFields: Record<string, string> = {};
   if (input.returnUrls) {
@@ -173,17 +178,26 @@ export function createRobokassaPaymentForm(input: {
   const fields: Record<string, string> = {
     MerchantLogin: input.config.merchantLogin,
     OutSum: outSum,
-    InvId: String(input.invoiceId),
+    ...(useDirectSbp ? { InvoiceID: String(input.invoiceId) } : { InvId: String(input.invoiceId) }),
     Description: input.description.slice(0, 100),
     Receipt: input.receiptJson,
     SignatureValue: digest(signatureParts.join(":"), input.config.hashAlgorithm),
     ...returnUrlFields,
   };
+  if (input.paymentMethod === "card") {
+    fields.IncCurrLabel = "BankCard";
+    fields.Culture = "ru";
+  } else if (input.paymentMethod === "sbp") {
+    fields.IncCurrLabel = "SBP";
+    fields.Culture = "ru";
+  }
   if (input.email) fields.Email = input.email;
   if (input.config.testMode) fields.IsTest = "1";
   for (const [key, value] of Object.entries(shopParameters)) fields[key] = value;
   return {
-    action: "https://auth.robokassa.ru/Merchant/Index.aspx",
+    action: useDirectSbp
+      ? "https://auth.robokassa.ru/Merchant/Payment/DirectPayment"
+      : "https://auth.robokassa.ru/Merchant/Index.aspx",
     method: "POST" as const,
     fields,
   };

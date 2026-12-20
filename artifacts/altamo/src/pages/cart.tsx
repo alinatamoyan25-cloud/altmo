@@ -7,18 +7,24 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Link } from 'wouter';
-import { Trash2, Plus, Minus, ArrowRight } from 'lucide-react';
+import { Trash2, Plus, Minus, ArrowRight, CreditCard, QrCode } from 'lucide-react';
 import { useInventory } from '@/hooks/use-inventory';
 import { apiCredentials, apiUrl } from '@/lib/api-url';
 import { calculateDeliveryCost, type DeliveryMethod } from '@/lib/delivery-cost';
 
 type RobokassaForm = { action: string; method: "POST"; fields: Record<string, string> };
+type PaymentMethod = "card" | "sbp";
+
+const ALLOWED_ROBOKASSA_ACTIONS = new Set([
+  "https://auth.robokassa.ru/Merchant/Index.aspx",
+  "https://auth.robokassa.ru/Merchant/Payment/DirectPayment",
+]);
 
 function submitRobokassaForm(value: unknown) {
   if (
     !value
     || typeof value !== "object"
-    || (value as RobokassaForm).action !== "https://auth.robokassa.ru/Merchant/Index.aspx"
+    || !ALLOWED_ROBOKASSA_ACTIONS.has((value as RobokassaForm).action)
     || (value as RobokassaForm).method !== "POST"
     || !((value as RobokassaForm).fields && typeof (value as RobokassaForm).fields === "object")
   ) {
@@ -46,7 +52,10 @@ function submitRobokassaForm(value: unknown) {
 export default function Cart() {
   const { cart, updateQuantity, removeFromCart, clearCart, canIncreaseQuantity, quantityIsAllowed, isCheckingQuantity } = useShop();
   const { soldOutIds, refresh: refreshInventory } = useInventory();
-  const [step, setStep] = useState<'cart' | 'checkout' | 'success'>('cart');
+  const isDevCheckoutPreview = import.meta.env.DEV
+    && typeof window !== 'undefined'
+    && new URLSearchParams(window.location.search).get('previewCheckout') === '1';
+  const [step, setStep] = useState<'cart' | 'checkout' | 'success'>(isDevCheckoutPreview ? 'checkout' : 'cart');
   const [checkoutError, setCheckoutError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [orderId, setOrderId] = useState('');
@@ -55,13 +64,18 @@ export default function Cart() {
   const [privacyConsent, setPrivacyConsent] = useState(false);
   const [deliveryWithinMkadConfirmed, setDeliveryWithinMkadConfirmed] = useState(false);
   const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>('mkad');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('card');
   const idempotencyKey = useRef<string | null>(null);
 
   useEffect(() => {
     idempotencyKey.current = null;
   }, [cart]);
 
-  const cartItems = cart.map(item => {
+  const effectiveCart = cart.length === 0 && isDevCheckoutPreview
+    ? [{ id: products.find(p => p.price !== null)?.id ?? '10', quantity: 1 }]
+    : cart;
+
+  const cartItems = effectiveCart.map(item => {
     const product = products.find(p => p.id === item.id);
     return { ...item, product };
   }).filter(item => item.product !== undefined) as (typeof cart[0] & { product: typeof products[0] })[];
@@ -106,6 +120,7 @@ export default function Cart() {
           body: JSON.stringify({
             items: cartItems.map(item => ({ productId: item.id, quantity: item.quantity })),
             deliveryMethod,
+            paymentMethod,
           }),
         });
         const result = await response.json().catch(() => ({}));
@@ -157,7 +172,7 @@ export default function Cart() {
             'Content-Type': 'application/json',
             'Idempotency-Key': idempotencyKey.current,
           },
-          body: JSON.stringify({ orderId: result.orderId, idempotencyKey: idempotencyKey.current }),
+          body: JSON.stringify({ orderId: result.orderId, idempotencyKey: idempotencyKey.current, paymentMethod }),
         });
         const paymentResult = await paymentResponse.json().catch(() => ({}));
         if (!paymentResponse.ok) {
@@ -446,10 +461,84 @@ export default function Cart() {
                     ) : null}
                   </div>
 
-                  <div className="space-y-4">
-                    <h3 className="font-serif text-2xl border-b border-border pb-4">Оплата</h3>
-                    <p className="text-sm leading-relaxed text-foreground/80">
-                      Оплата производится онлайн на условиях 100% предоплаты. Оплата курьеру и при самовывозе не предусмотрена.
+                  <div className="space-y-6">
+                    <h3 className="font-serif text-2xl border-b border-border pb-4">Способ оплаты</h3>
+                    <fieldset className="grid grid-cols-1 sm:grid-cols-2 gap-3" data-testid="fieldset-payment-method">
+                      <legend className="sr-only">Выберите способ оплаты</legend>
+                      <label
+                        data-testid="label-payment-card"
+                        className={`flex cursor-pointer items-start gap-3.5 border p-5 transition-colors bg-white ${
+                          paymentMethod === 'card'
+                            ? 'border-black bg-neutral-50/60'
+                            : 'border-border hover:border-foreground/50'
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="paymentMethod"
+                          value="card"
+                          checked={paymentMethod === 'card'}
+                          onChange={() => setPaymentMethod('card')}
+                          data-testid="radio-payment-card"
+                          className="sr-only"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                            paymentMethod === 'card' ? 'border-black' : 'border-neutral-400'
+                          }`}
+                        >
+                          {paymentMethod === 'card' && <span className="h-2 w-2 rounded-full bg-black" />}
+                        </span>
+                        <span className="flex-1 min-w-0">
+                          <span className="flex items-center gap-2 font-medium text-sm text-black">
+                            <CreditCard className="h-4 w-4 stroke-[1.5] shrink-0 text-black" />
+                            <span>Банковская карта</span>
+                          </span>
+                          <span className="mt-1.5 block text-xs leading-relaxed text-neutral-600">
+                            Мир, Visa, Mastercard · прямой переход к вводу данных карты
+                          </span>
+                        </span>
+                      </label>
+
+                      <label
+                        data-testid="label-payment-sbp"
+                        className={`flex cursor-pointer items-start gap-3.5 border p-5 transition-colors bg-white ${
+                          paymentMethod === 'sbp'
+                            ? 'border-black bg-neutral-50/60'
+                            : 'border-border hover:border-foreground/50'
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="paymentMethod"
+                          value="sbp"
+                          checked={paymentMethod === 'sbp'}
+                          onChange={() => setPaymentMethod('sbp')}
+                          data-testid="radio-payment-sbp"
+                          className="sr-only"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
+                            paymentMethod === 'sbp' ? 'border-black' : 'border-neutral-400'
+                          }`}
+                        >
+                          {paymentMethod === 'sbp' && <span className="h-2 w-2 rounded-full bg-black" />}
+                        </span>
+                        <span className="flex-1 min-w-0">
+                          <span className="flex items-center gap-2 font-medium text-sm text-black">
+                            <QrCode className="h-4 w-4 stroke-[1.5] shrink-0 text-black" />
+                            <span>СБП</span>
+                          </span>
+                          <span className="mt-1.5 block text-xs leading-relaxed text-neutral-600">
+                            Система быстрых платежей · QR-код или приложение банка
+                          </span>
+                        </span>
+                      </label>
+                    </fieldset>
+                    <p className="text-xs leading-relaxed text-muted-foreground">
+                      100% предоплата онлайн. Оплата курьеру и при самовывозе не предусмотрена.
                     </p>
                     {isRobokassaTestUi && (
                       <p className="border border-[#a58a57]/40 bg-[#a58a57]/10 p-4 text-xs leading-relaxed text-foreground">
@@ -590,18 +679,18 @@ export default function Cart() {
                         || (deliveryMethod === 'mkad' && !deliveryWithinMkadConfirmed)
                       ))
                     }
-                    className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-none h-14 uppercase tracking-widest text-xs"
+                    className="w-full bg-black text-white hover:bg-black/90 rounded-none h-14 uppercase tracking-widest text-xs"
                   >
                     {submitting
                       ? (isRobokassaTestUi ? 'Готовим тестовую оплату…' : 'Проверяем наличие…')
                       : delivery === null
                         ? 'Сначала согласуйте доставку'
                         : isRobokassaTestUi
-                          ? 'Перейти к тестовой оплате'
+                          ? (paymentMethod === 'sbp' ? 'Тестовая оплата · СБП' : 'Тестовая оплата · Карта')
                           : isRealCheckoutEnabled
-                            ? 'Перейти к оплате'
+                            ? (paymentMethod === 'sbp' ? 'Оплатить через СБП' : 'Оплатить картой')
                         : isTestReservationMode
-                          ? 'Проверить и зарезервировать'
+                          ? (paymentMethod === 'sbp' ? 'Проверить и зарезервировать · СБП' : 'Проверить и зарезервировать · Карта')
                           : 'Оплата пока недоступна'}
                   </Button>
                 )}
