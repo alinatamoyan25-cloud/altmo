@@ -27,7 +27,7 @@ export default function Login() {
             )}
             <div className="space-y-2">
               <Label htmlFor="email" className="text-xs uppercase tracking-widest text-muted-foreground">Email</Label>
-              <Input id="email" type="email" placeholder="Ваш email" className="rounded-none h-12 bg-transparent border-border focus-visible:ring-primary" />
+              <Input id="email" type="email" placeholder="Электронная почта" className="rounded-none h-12 bg-transparent border-border focus-visible:ring-primary" />
             </div>
             <div className="space-y-2">
               <Label htmlFor="password" className="text-xs uppercase tracking-widest text-muted-foreground">Пароль</Label>

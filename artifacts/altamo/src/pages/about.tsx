@@ -384,8 +384,8 @@ export default function About() {
         </FadeUp>
         <FadeUp delay={0.25}>
           <p className="font-light text-foreground/50 leading-relaxed mb-14 max-w-xl mx-auto">
-            Мы рады каждому, кто ценит не блеск, а глубину. 
-            Приходите в наш бутик или познакомьтесь с коллекцией онлайн.
+            Мы рады каждому, кто ценит не блеск, а глубину.
+            Познакомьтесь с нашей коллекцией онлайн.
           </p>
         </FadeUp>
         <FadeUp delay={0.35}>
