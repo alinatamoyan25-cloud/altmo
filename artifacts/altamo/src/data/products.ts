@@ -1073,6 +1073,10 @@ import jamRosetteRoz008PrimaryPhoto from '@assets/IMG_1470_1797419121982.jpeg';
 import jamRosetteRoz008DetailPhoto from '@assets/IMG_1483_1797419121982.jpeg';
 import villeroyBochArtemisShotSetPrimaryPhoto from '@assets/IMG_9696_1797419438621.jpeg';
 import villeroyBochArtemisShotSetDetailPhoto from '@assets/IMG_9694_1797419438621.jpeg';
+import villeroyBochArtemisCoffeePairPrimaryPhoto from '@assets/IMG_3124_1797886637957.jpeg';
+import villeroyBochArtemisCoffeePairContextPhoto from '@assets/IMG_3125_1797886637957.jpeg';
+import villeroyBochArtemisAshtrayPrimaryPhoto from '@assets/IMG_3123_1797886759818.jpeg';
+import villeroyBochArtemisAshtrayDetailPhoto from '@assets/IMG_3126_1797886759818.jpeg';
 import krautheimVaseVz002PrimaryPhoto from '@assets/0_IMG_2336_1797421222732.png';
 import krautheimVaseVz002DetailPhoto from '@assets/1_IMG_2335_1797421222732.png';
 import krautheimVaseVz002MarkPhoto from '@assets/0_IMG_0827_1797421247811.jpeg';
@@ -10400,6 +10404,49 @@ const products: Product[] = [
       krautheimVaseVz002PrimaryPhoto,
       krautheimVaseVz002DetailPhoto,
       krautheimVaseVz002MarkPhoto,
+    ],
+  },
+  {
+    id: '442',
+    name: 'Кофейная пара · Artemis',
+    brand: 'VILLEROY & BOCH',
+    series: 'Artemis',
+    article: 'EP-007',
+    volume: '100 мл',
+    saucerDiameter: '13 см',
+    category: 'Посуда',
+    subcategory: 'Кофейные пары',
+    price: 6000,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Чёрный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBochArtemisCoffeePairPrimaryPhoto,
+      villeroyBochArtemisCoffeePairContextPhoto,
+    ],
+  },
+  {
+    id: '443',
+    name: 'Пепельница · Artemis',
+    brand: 'VILLEROY & BOCH',
+    series: 'Artemis',
+    article: 'AS-003',
+    length: '9 см',
+    width: '9 см',
+    category: 'Посуда',
+    subcategory: 'Пепельницы',
+    price: 11000,
+    material: 'Витрофарфор',
+    color: ['Молочный', 'Чёрный'],
+    collection: '',
+    country: 'Германия',
+    description: '',
+    images: [
+      villeroyBochArtemisAshtrayPrimaryPhoto,
+      villeroyBochArtemisCoffeePairContextPhoto,
+      villeroyBochArtemisAshtrayDetailPhoto,
     ],
   },
 ];

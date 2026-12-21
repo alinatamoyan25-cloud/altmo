@@ -434,6 +434,8 @@ export const CATALOG_UNIT_PRICES_RUB: Readonly<Record<string, number>> = {
   "438": 2300,
   "439": 3200,
   "440": 90000,
+  "442": 6000,
+  "443": 11000,
 };
 
 export const CATALOG_PRODUCT_NAMES: Readonly<Record<string, string>> = {
@@ -521,7 +523,7 @@ export const CATALOG_PRODUCT_NAMES: Readonly<Record<string, string>> = {
   "85": "Сервировочное блюдо",
   "92": "Глубокое сервировочное блюдо",
   "91": "Розетка · Maria",
-  "83": "Масленка · Maria",
+  "83": "Маслёнка · Maria",
   "94": "Набор для крепких напитков · Artemis",
   "95": "Чайное трио · Göta",
   "96": "Тарелка · Burgenland",
@@ -657,7 +659,7 @@ export const CATALOG_PRODUCT_NAMES: Readonly<Record<string, string>> = {
   "225": "Розетка",
   "226": "Набор из 3 розеток",
   "227": "Сервировочное блюдо на ножке",
-  "228": "Баночка - сахарница",
+  "228": "Баночка-сахарница",
   "229": "Блюдо с ручками",
   "230": "Сахарница",
   "231": "Миниатюрная интерьерная ваза",
@@ -740,7 +742,7 @@ export const CATALOG_PRODUCT_NAMES: Readonly<Record<string, string>> = {
   "305": "Подсвечник",
   "308": "Поднос",
   "309": "Костеры в оригинальной коробке",
-  "310": "Шкатулка - таблетница",
+  "310": "Шкатулка-таблетница",
   "311": "Набор столовых приборов в футляре",
   "312": "Поднос",
   "313": "Молочник",
@@ -870,4 +872,6 @@ export const CATALOG_PRODUCT_NAMES: Readonly<Record<string, string>> = {
   "438": "Розетка",
   "439": "Стопка",
   "440": "Ваза",
+  "442": "Кофейная пара · Artemis",
+  "443": "Пепельница · Artemis",
 };
