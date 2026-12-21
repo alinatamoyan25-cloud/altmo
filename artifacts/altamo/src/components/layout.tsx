@@ -77,6 +77,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <img
                   src={logoWhite}
                   alt="ALTAMO"
+                  fetchPriority="high"
+                  decoding="async"
                   className="h-full max-h-16 object-contain"
                   style={{ mixBlendMode: 'screen' }}
                 />
@@ -84,6 +86,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <img
                   src={logoBlack}
                   alt="ALTAMO"
+                  fetchPriority="high"
+                  decoding="async"
                   className="h-full max-h-16 object-contain"
                 />
               )}
@@ -127,7 +131,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <footer className="bg-[#1a1a1a] text-[#F3EEE5] py-20">
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8">
           <div className="col-span-1 md:col-span-12 lg:col-span-6 flex flex-col items-start">
-            <img src={logoWhite} alt="ALTAMO" className="h-24 object-contain mb-8" style={{ mixBlendMode: 'screen' }} />
+            <img src={logoWhite} alt="ALTAMO" loading="lazy" decoding="async" className="h-24 object-contain mb-8" style={{ mixBlendMode: 'screen' }} />
             <p className="text-[#F3EEE5]/60 max-w-sm leading-relaxed font-light text-sm">
               Коллекция винтажной посуды и декора. Мы находим редкие предметы с историей для вашего дома.
             </p>

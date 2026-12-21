@@ -1,11 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import { Layout } from '@/components/layout';
-import { ProductCard } from '@/components/product-card';
-import { getProductColors, getProductSeries, publicProducts } from '@/data/products';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
 import { ArrowRight } from 'lucide-react';
+
+const HomeCuratorGallery = lazy(() => import('@/components/home-curator-gallery'));
 
 // Hero & atmospheric
 import heroImg from '@assets/IMG_7231_1786577335236.jpeg';
@@ -119,12 +119,6 @@ const SHOW_HOMEPAGE_EDITORIAL_SECTIONS = false;
 // ─── Home Page ───────────────────────────────────────────────────────────────
 
 export default function Home() {
-  const featuredProducts = publicProducts.filter(
-    product =>
-      getProductSeries(product) === 'Burgenland' &&
-      getProductColors(product).includes('Синий'),
-  );
-
   // Hero parallax
   const heroRef = useRef(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -134,6 +128,20 @@ export default function Home() {
       : '/hero2-desktop.mp4',
   );
   const [heroVideoReady, setHeroVideoReady] = useState(false);
+
+  const tryStartHeroVideo = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    if (video.readyState >= 2) {
+      setHeroVideoReady(true);
+    }
+    if (video.paused) {
+      void video.play().catch(() => {
+        // Low Power Mode or autoplay restriction: poster remains visible.
+      });
+    }
+  };
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 768px)');
@@ -146,12 +154,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = true;
-    void video.play().catch(() => {
-      // Low Power Mode or autoplay restriction: poster remains visible.
-    });
+    tryStartHeroVideo();
   }, [heroVideoSrc]);
 
   const { scrollYProgress: heroScroll } = useScroll({
@@ -181,22 +184,27 @@ export default function Home() {
           />
           <video
             ref={videoRef}
-            key={heroVideoSrc}
+            src={heroVideoSrc}
             autoPlay
             muted
             loop
             playsInline
             preload="auto"
             poster="/images/hero2-poster.webp"
-            onCanPlay={() => setHeroVideoReady(true)}
+            onLoadedData={() => {
+              setHeroVideoReady(true);
+              tryStartHeroVideo();
+            }}
+            onCanPlay={() => {
+              setHeroVideoReady(true);
+              tryStartHeroVideo();
+            }}
             onPlaying={() => setHeroVideoReady(true)}
-            className={`relative w-full h-full object-cover transition-opacity duration-500 ${
+            className={`relative w-full h-full object-cover transition-opacity duration-200 ${
               heroVideoReady ? 'opacity-100' : 'opacity-0'
             }`}
             style={{ objectPosition: 'center center' }}
-          >
-            <source src={heroVideoSrc} type="video/mp4" />
-          </video>
+          />
           <div
             className="absolute inset-0"
             style={{
@@ -357,20 +365,9 @@ export default function Home() {
             </div>
           </FadeUp>
 
-          <div className="curator-gallery-rail flex snap-x snap-proximity flex-nowrap gap-6 overflow-x-auto overflow-y-hidden pb-4 sm:gap-7">
-            {featuredProducts.map((product, i) => (
-              <motion.div
-                key={product.id}
-                className="w-[144px] shrink-0 snap-start sm:w-[175px] lg:w-[200px]"
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px 0px' }}
-                transition={{ duration: 0.8, delay: Math.min(i, 5) * 0.08, ease: [0.25, 0.1, 0.25, 1] }}
-              >
-                <ProductCard product={product} inHorizontalScroller mobileEditorial curatorGallery />
-              </motion.div>
-            ))}
-          </div>
+          <Suspense fallback={<div className="min-h-[290px] sm:min-h-[340px] lg:min-h-[380px]" />}>
+            <HomeCuratorGallery />
+          </Suspense>
           <div className="mt-10 flex justify-center md:mt-10 md:justify-end">
             <Link
               href="/catalog"

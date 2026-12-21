@@ -48,7 +48,7 @@ function wasRecentlyDismissed() {
   }
 }
 
-export function HolidayDeliveryPopup() {
+export function HolidayDeliveryPopup({ delayMs = ENTRY_DELAY }: { delayMs?: number }) {
   const [location] = useLocation();
   const [timerElapsed, setTimerElapsed] = useState(false);
   const [open, setOpen] = useState(false);
@@ -57,9 +57,9 @@ export function HolidayDeliveryPopup() {
 
   useEffect(() => {
     if (!HOLIDAY_DELIVERY_POPUP_ENABLED) return;
-    const timer = window.setTimeout(() => setTimerElapsed(true), ENTRY_DELAY);
+    const timer = window.setTimeout(() => setTimerElapsed(true), Math.max(0, delayMs));
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [delayMs]);
 
   useEffect(() => {
     if (!showHolidayDates) return;

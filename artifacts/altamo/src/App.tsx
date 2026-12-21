@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -40,7 +40,34 @@ const HolidayDeliveryPopup = lazy(() => import("@/components/holiday-delivery-po
 
 const PrivacyPolicyDraft = lazy(() => import("@/pages/privacy-policy-draft"));
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 5 * 60 * 1000,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
+
+const POPUP_CHUNK_DEFER_MS = 4000;
+const POPUP_REMAINING_DELAY_MS = 8000;
+
+function DeferredHolidayDeliveryPopup() {
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShouldLoad(true), POPUP_CHUNK_DEFER_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  if (!shouldLoad) return null;
+
+  return (
+    <Suspense fallback={null}>
+      <HolidayDeliveryPopup delayMs={POPUP_REMAINING_DELAY_MS} />
+    </Suspense>
+  );
+}
 
 function Router() {
   return (
@@ -82,9 +109,7 @@ function App() {
           <TooltipProvider>
             <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
               <ScrollRestoration />
-              <Suspense fallback={null}>
-                <HolidayDeliveryPopup />
-              </Suspense>
+              <DeferredHolidayDeliveryPopup />
               <Router />
             </WouterRouter>
             <Toaster />

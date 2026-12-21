@@ -17,6 +17,7 @@ type ProductCardProps = {
   mobileEditorial?: boolean;
   showCountryWhenBrandMissing?: boolean;
   curatorGallery?: boolean;
+  imagePriority?: 'high' | 'eager' | 'auto';
 };
 
 export function ProductCard({
@@ -27,6 +28,7 @@ export function ProductCard({
   mobileEditorial = false,
   showCountryWhenBrandMissing = false,
   curatorGallery = false,
+  imagePriority = 'auto',
 }: ProductCardProps) {
   const { wishlist, toggleWishlist, addToCart } = useShop();
   const { soldOutIds } = useInventory();
@@ -34,7 +36,7 @@ export function ProductCard({
   const imageSwipeStart = React.useRef<{ x: number; y: number } | null>(null);
   const suppressImageClick = React.useRef(false);
   const preloadRef = React.useRef<HTMLDivElement>(null);
-  const isNearCatalogViewport = useInView(preloadRef, { once: true, margin: '720px 0px' });
+  const isNearCatalogViewport = useInView(preloadRef, { once: true, margin: '1500px 0px' });
   const catalogImageSizes = featured
     ? '(max-width: 1280px) 95vw, 1200px'
     : '(max-width: 1023px) 50vw, 25vw';
@@ -144,6 +146,13 @@ export function ProductCard({
                 {(() => {
                   const sources = mobileCatalog ? getCatalogImageSources(image) : { src: image };
                   const shouldLoad = loadedImageIndexes.has(index);
+                  const isPrimaryCover = index === 0;
+                  const isHighPriority = isPrimaryCover && imagePriority === 'high';
+                  const isEager = isPrimaryCover && (
+                    imagePriority === 'high'
+                    || imagePriority === 'eager'
+                    || (mobileCatalog && isNearCatalogViewport)
+                  );
                   return (
                     <img
                       src={shouldLoad ? sources.src : undefined}
@@ -151,7 +160,8 @@ export function ProductCard({
                       sizes={mobileCatalog ? catalogImageSizes : undefined}
                       alt=""
                       draggable={false}
-                      loading={mobileCatalog && isNearCatalogViewport ? 'eager' : 'lazy'}
+                      loading={isEager ? 'eager' : 'lazy'}
+                      fetchPriority={isHighPriority ? 'high' : undefined}
                       decoding="async"
                       className={`absolute inset-0 h-full w-full ${curatorGallery ? 'object-cover' : 'object-contain'}`}
                     />

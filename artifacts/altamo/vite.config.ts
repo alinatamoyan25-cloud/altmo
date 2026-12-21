@@ -68,6 +68,19 @@ export default defineConfig(async ({ command }) => ({
   build: {
     outDir: path.resolve(appDir, "dist/public"),
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes("node_modules/react/") || id.includes("node_modules/react-dom/") || id.includes("node_modules/wouter/") || id.includes("node_modules/@tanstack/")) {
+            return "vendor-react";
+          }
+          if (id.includes("node_modules/framer-motion/")) {
+            return "vendor-motion";
+          }
+          return undefined;
+        },
+      },
+    },
   },
   server: {
     port,

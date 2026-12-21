@@ -249,23 +249,53 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     if (b) setSelectedBrands([decodeURIComponent(b)]);
   }, []);
 
-  const allBrands    = [...new Set(catalogProducts.map(p => p.brand))]
-    .filter(brand => Boolean(brand))
-    .sort((first, second) => first.localeCompare(second, 'ru-RU', { sensitivity: 'base' }));
-  const allCollections = [...new Set(catalogProducts.map(getProductSeries))]
-    .filter(Boolean)
-    .sort((first, second) => first.localeCompare(second, 'ru-RU', { sensitivity: 'base' }));
-  const visibleCollections = allCollections.filter(collection =>
-    collection.toLocaleLowerCase('ru-RU').includes(seriesSearch.trim().toLocaleLowerCase('ru-RU')),
+  const allBrands = useMemo(
+    () =>
+      [...new Set(catalogProducts.map(p => p.brand))]
+        .filter(brand => Boolean(brand))
+        .sort((first, second) => first.localeCompare(second, 'ru-RU', { sensitivity: 'base' })),
+    [],
   );
-  const allProductMaterials = catalogProducts.flatMap(getProductMaterials);
-  const allMaterials = sortMaterialFilterOptions([
-    ...new Set(catalogProducts.flatMap(product => getMaterialFilterOptions(getProductMaterials(product)))),
-  ]);
-  const allCoatings = getCoatingFilterOptions(allProductMaterials);
-  const filterColorsFor = (product: Product) => getProductFilterColors(product, filterColorsByProductId.get(product.id));
-  const allColors = sortProductFilterColors([...new Set(catalogProducts.flatMap(filterColorsFor))]);
-  const allCountries = [...new Set(catalogProducts.map(p => p.country).filter(Boolean))];
+  const allCollections = useMemo(
+    () =>
+      [...new Set(catalogProducts.map(getProductSeries))]
+        .filter(Boolean)
+        .sort((first, second) => first.localeCompare(second, 'ru-RU', { sensitivity: 'base' })),
+    [],
+  );
+  const visibleCollections = useMemo(
+    () =>
+      allCollections.filter(collection =>
+        collection.toLocaleLowerCase('ru-RU').includes(seriesSearch.trim().toLocaleLowerCase('ru-RU')),
+      ),
+    [allCollections, seriesSearch],
+  );
+  const allMaterials = useMemo(
+    () =>
+      sortMaterialFilterOptions([
+        ...new Set(catalogProducts.flatMap(product => getMaterialFilterOptions(getProductMaterials(product)))),
+      ]),
+    [],
+  );
+  const allCoatings = useMemo(
+    () => getCoatingFilterOptions(catalogProducts.flatMap(getProductMaterials)),
+    [],
+  );
+  const allColors = useMemo(
+    () =>
+      sortProductFilterColors([
+        ...new Set(
+          catalogProducts.flatMap(product =>
+            getProductFilterColors(product, filterColorsByProductId.get(product.id)),
+          ),
+        ),
+      ]),
+    [filterColorsByProductId],
+  );
+  const allCountries = useMemo(
+    () => [...new Set(catalogProducts.map(p => p.country).filter(Boolean))],
+    [],
+  );
   const selectedCollectionName = selectedCollections.length === 1 ? selectedCollections[0] : null;
   const isCollectionDescriptionExpanded = selectedCollectionName !== null
     && expandedCollectionDescriptionName === selectedCollectionName;
@@ -406,46 +436,65 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     }
   }
 
-  const filteredProducts = catalogProducts.filter(p => {
-    if (activeQuickCategory === 'rarities') return false;
-    if (selectedCategories.length > 0) {
-      const matchesAnySelectedCategory = selectedCategories.some(slug => {
-        const category = catalogCategories.find(option => option.slug === slug);
-        return category ? matchesCatalogCategory(p, category) : false;
-      });
-      if (!matchesAnySelectedCategory) return false;
-    } else if (categoryFilter && selectedCatalogCategory) {
-      if (!matchesCatalogCategory(p, selectedCatalogCategory)) return false;
-    } else if (categoryFilter && p.category.toLowerCase() !== categoryFilter.toLowerCase() && p.subcategory.toLowerCase() !== categoryFilter.toLowerCase()) {
-      return false;
-    }
-    if (search && !p.name.toLowerCase().includes(search.toLowerCase()) && !p.brand.toLowerCase().includes(search.toLowerCase()) && !getProductSeries(p).toLowerCase().includes(search.toLowerCase())) return false;
-    if (selectedBrands.length > 0 && !selectedBrands.includes(p.brand)) return false;
-    if (selectedCollections.length > 0 && !selectedCollections.includes(getProductSeries(p))) return false;
-    if (selectedMaterials.length > 0 && !selectedMaterials.some(material => getMaterialFilterOptions(getProductMaterials(p)).includes(material))) return false;
-    if (selectedCoatings.length > 0 && !selectedCoatings.some(coating => getCoatingFilterOptions(getProductMaterials(p)).includes(coating))) return false;
-    if (selectedColors.length > 0) {
-      const productColors = filterColorsFor(p);
-      if (!selectedColors.some(color => productColors.includes(color))) return false;
-    }
-    if (selectedCountries.length > 0 && !selectedCountries.includes(p.country)) return false;
-    if ((minPrice || maxPrice) && p.price === null) return false;
-    if (minPrice && p.price !== null && p.price < Number(minPrice)) return false;
-    if (maxPrice && p.price !== null && p.price > Number(maxPrice)) return false;
-    return true;
-  });
-  if (categoryFilter === 'decor' && sort === 'newest') {
-    filteredProducts.sort(
-      (a, b) => Number(b.subcategory === 'Вазы') - Number(a.subcategory === 'Вазы'),
-    );
-  }
-  if (sort !== 'newest') {
-    filteredProducts.sort((a, b) => {
-      if (a.price === null) return b.price === null ? 0 : 1;
-      if (b.price === null) return -1;
-      return sort === 'price-asc' ? a.price - b.price : b.price - a.price;
+  const filteredProducts = useMemo(() => {
+    const result = catalogProducts.filter(p => {
+      if (activeQuickCategory === 'rarities') return false;
+      if (selectedCategories.length > 0) {
+        const matchesAnySelectedCategory = selectedCategories.some(slug => {
+          const category = catalogCategories.find(option => option.slug === slug);
+          return category ? matchesCatalogCategory(p, category) : false;
+        });
+        if (!matchesAnySelectedCategory) return false;
+      } else if (categoryFilter && selectedCatalogCategory) {
+        if (!matchesCatalogCategory(p, selectedCatalogCategory)) return false;
+      } else if (categoryFilter && p.category.toLowerCase() !== categoryFilter.toLowerCase() && p.subcategory.toLowerCase() !== categoryFilter.toLowerCase()) {
+        return false;
+      }
+      if (search && !p.name.toLowerCase().includes(search.toLowerCase()) && !p.brand.toLowerCase().includes(search.toLowerCase()) && !getProductSeries(p).toLowerCase().includes(search.toLowerCase())) return false;
+      if (selectedBrands.length > 0 && !selectedBrands.includes(p.brand)) return false;
+      if (selectedCollections.length > 0 && !selectedCollections.includes(getProductSeries(p))) return false;
+      if (selectedMaterials.length > 0 && !selectedMaterials.some(material => getMaterialFilterOptions(getProductMaterials(p)).includes(material))) return false;
+      if (selectedCoatings.length > 0 && !selectedCoatings.some(coating => getCoatingFilterOptions(getProductMaterials(p)).includes(coating))) return false;
+      if (selectedColors.length > 0) {
+        const productColors = getProductFilterColors(p, filterColorsByProductId.get(p.id));
+        if (!selectedColors.some(color => productColors.includes(color))) return false;
+      }
+      if (selectedCountries.length > 0 && !selectedCountries.includes(p.country)) return false;
+      if ((minPrice || maxPrice) && p.price === null) return false;
+      if (minPrice && p.price !== null && p.price < Number(minPrice)) return false;
+      if (maxPrice && p.price !== null && p.price > Number(maxPrice)) return false;
+      return true;
     });
-  }
+    if (categoryFilter === 'decor' && sort === 'newest') {
+      result.sort(
+        (a, b) => Number(b.subcategory === 'Вазы') - Number(a.subcategory === 'Вазы'),
+      );
+    }
+    if (sort !== 'newest') {
+      result.sort((a, b) => {
+        if (a.price === null) return b.price === null ? 0 : 1;
+        if (b.price === null) return -1;
+        return sort === 'price-asc' ? a.price - b.price : b.price - a.price;
+      });
+    }
+    return result;
+  }, [
+    activeQuickCategory,
+    selectedCategories,
+    categoryFilter,
+    selectedCatalogCategory,
+    search,
+    selectedBrands,
+    selectedCollections,
+    selectedMaterials,
+    selectedCoatings,
+    selectedColors,
+    filterColorsByProductId,
+    selectedCountries,
+    minPrice,
+    maxPrice,
+    sort,
+  ]);
 
   const renderCatalogViewToggle = (mobileSubtle = false) => (
     <div className="flex items-center gap-2" role="group" aria-label="Вид каталога">
@@ -942,19 +991,25 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                   ? 'grid grid-cols-1 gap-y-14'
                   : 'grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4'}
                 >
-                  {filteredProducts.map((product, index) => (
-                    <ProductCard
-                      key={product.id}
-                      product={product}
-                      mobileCatalog
-                      showCountryWhenBrandMissing
-                      featured={
-                        activeQuickCategory === 'rarities'
-                        && catalogView === 'compact'
-                        && (index + 1) % 5 === 0
-                      }
-                    />
-                  ))}
+                  {filteredProducts.map((product, index) => {
+                    const highCount = catalogView === 'large' ? 2 : 4;
+                    const eagerCount = catalogView === 'large' ? 4 : 12;
+                    const imagePriority = index < highCount ? 'high' : index < eagerCount ? 'eager' : 'auto';
+                    return (
+                      <ProductCard
+                        key={product.id}
+                        product={product}
+                        mobileCatalog
+                        showCountryWhenBrandMissing
+                        imagePriority={imagePriority}
+                        featured={
+                          activeQuickCategory === 'rarities'
+                          && catalogView === 'compact'
+                          && (index + 1) % 5 === 0
+                        }
+                      />
+                    );
+                  })}
                 </div>
               ) : (
                 <div className="py-24 text-center bg-secondary/50 border border-border rounded-2xl">

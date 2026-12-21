@@ -19,16 +19,25 @@ function dismissInitialLoader() {
   document.getElementById("altamo-initial-loader")?.classList.add("is-dismissed");
 }
 
-function revealInitialLoader() {
-  document.getElementById("altamo-initial-loader")?.classList.remove("is-dismissed");
-}
-
 async function readJson<T>(response: Response): Promise<T> {
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
     throw new Error(typeof body.error === "string" ? body.error : "Не удалось проверить наличие товаров");
   }
   return body as T;
+}
+
+let initialInventoryPromise: Promise<InventoryStatus> | null = null;
+
+function fetchInventoryStatus(): Promise<InventoryStatus> {
+  return fetch(apiUrl("/api/inventory/status"), { cache: "no-store" }).then((response) =>
+    readJson<InventoryStatus>(response),
+  );
+}
+
+if (typeof window !== "undefined") {
+  initialInventoryPromise = fetchInventoryStatus();
+  initialInventoryPromise.catch(() => undefined);
 }
 
 export function InventoryProvider({ children }: { children: React.ReactNode }) {
@@ -39,8 +48,9 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
   const refresh = useCallback(async () => {
     setError(null);
     try {
-      const response = await fetch(apiUrl("/api/inventory/status"), { cache: "no-store" });
-      const data = await readJson<InventoryStatus>(response);
+      const pending = initialInventoryPromise ?? fetchInventoryStatus();
+      initialInventoryPromise = null;
+      const data = await pending;
       setStatus(data);
       setReady(true);
     } catch {
@@ -59,38 +69,12 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    void refresh();
-  }, [refresh]);
-
-  useEffect(() => {
-    if (ready || error) {
+    const frameId = window.requestAnimationFrame(() => {
       dismissInitialLoader();
-    }
-  }, [ready, error]);
-
-  if (error && !ready) {
-    return (
-      <main className="min-h-screen flex items-center justify-center bg-[#F3EEE5] px-6 text-center">
-        <div className="max-w-md">
-          <p className="font-serif text-2xl mb-4">Проверка наличия временно недоступна</p>
-          <p className="text-sm text-muted-foreground mb-6">{error}</p>
-          <button
-            className="underline underline-offset-4"
-            onClick={() => {
-              revealInitialLoader();
-              void refresh();
-            }}
-          >
-            Повторить
-          </button>
-        </div>
-      </main>
-    );
-  }
-
-  if (!ready) {
-    return null;
-  }
+    });
+    void refresh();
+    return () => window.cancelAnimationFrame(frameId);
+  }, [refresh]);
 
   return (
     <InventoryContext.Provider value={{ ...status, ready, error, refresh, checkQuantity }}>
