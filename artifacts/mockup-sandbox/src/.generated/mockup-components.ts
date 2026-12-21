@@ -4,10 +4,10 @@ export const modules: ModuleMap = {
   "./components/mockups/FontComparison.tsx": () => import("../components/mockups/FontComparison.tsx"),
   "./components/mockups/altamo-about-crest/BlueCrest.tsx": () => import("../components/mockups/altamo-about-crest/BlueCrest.tsx"),
   "./components/mockups/altamo-about-crest/Current.tsx": () => import("../components/mockups/altamo-about-crest/Current.tsx"),
-  "./components/mockups/altamo-footer-crest/BlueFooter.tsx": () => import("../components/mockups/altamo-footer-crest/BlueFooter.tsx"),
-  "./components/mockups/altamo-footer-crest/Current.tsx": () => import("../components/mockups/altamo-footer-crest/Current.tsx"),
   "./components/mockups/product-header-exploration/CollectorFolio.tsx": () => import("../components/mockups/product-header-exploration/CollectorFolio.tsx"),
   "./components/mockups/product-header-exploration/Current.tsx": () => import("../components/mockups/product-header-exploration/Current.tsx"),
   "./components/mockups/product-header-exploration/EditorialRail.tsx": () => import("../components/mockups/product-header-exploration/EditorialRail.tsx"),
-  "./components/mockups/product-header-exploration/ProvenanceLed.tsx": () => import("../components/mockups/product-header-exploration/ProvenanceLed.tsx")
+  "./components/mockups/product-header-exploration/ProvenanceLed.tsx": () => import("../components/mockups/product-header-exploration/ProvenanceLed.tsx"),
+  "./components/mockups/altamo-footer-crest/BlueFooter.tsx": () => import("../components/mockups/altamo-footer-crest/BlueFooter.tsx"),
+  "./components/mockups/altamo-footer-crest/Current.tsx": () => import("../components/mockups/altamo-footer-crest/Current.tsx")
 };
