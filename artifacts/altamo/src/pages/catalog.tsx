@@ -105,7 +105,7 @@ function loadSavedCatalogState(storageKey: string): Partial<SavedCatalogState> {
       selectedMaterials: readStringArray(parsed.selectedMaterials),
       selectedCoatings: readStringArray(parsed.selectedCoatings),
       selectedColors: readStringArray(parsed.selectedColors),
-      selectedCountries: readStringArray(parsed.selectedCountries),
+      selectedCountries: [...new Set(readStringArray(parsed.selectedCountries).flatMap(getProductFilterCountries))],
       minPrice: typeof parsed.minPrice === 'string' ? parsed.minPrice : '',
       maxPrice: typeof parsed.maxPrice === 'string' ? parsed.maxPrice : '',
       expandedCollectionDescriptionName:
@@ -155,6 +155,16 @@ function normalizeSearchText(value: string): string {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/gu, '')
     .toLocaleLowerCase('ru-RU');
+}
+
+export function getProductFilterCountries(country: string): string[] {
+  if (!country) return [];
+  const countries = country
+    .split(',')
+    .map(part => part.trim())
+    .filter(Boolean)
+    .map(part => (part === 'Англия' ? 'Великобритания' : part));
+  return [...new Set(countries)];
 }
 
 function formatProductCount(count: number) {
@@ -332,7 +342,9 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     [filterColorsByProductId],
   );
   const allCountries = useMemo(
-    () => [...new Set(catalogProducts.map(p => p.country).filter(Boolean))],
+    () =>
+      [...new Set(catalogProducts.flatMap(p => getProductFilterCountries(p.country)))]
+        .sort((first, second) => first.localeCompare(second, 'ru-RU', { sensitivity: 'base' })),
     [],
   );
   const selectedCollectionName = selectedCollections.length === 1 ? selectedCollections[0] : null;
@@ -499,7 +511,10 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
         const productColors = getProductFilterColors(p, filterColorsByProductId.get(p.id));
         if (!selectedColors.some(color => productColors.includes(color))) return false;
       }
-      if (selectedCountries.length > 0 && !selectedCountries.includes(p.country)) return false;
+      if (
+        selectedCountries.length > 0
+        && !getProductFilterCountries(p.country).some(country => selectedCountries.includes(country))
+      ) return false;
       if ((minPrice || maxPrice) && p.price === null) return false;
       if (minPrice && p.price !== null && p.price < Number(minPrice)) return false;
       if (maxPrice && p.price !== null && p.price > Number(maxPrice)) return false;
