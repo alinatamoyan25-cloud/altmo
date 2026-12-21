@@ -63,6 +63,7 @@ type SavedCatalogState = {
   sort: string;
   selectedCategories: string[];
   selectedBrands: string[];
+  brandSearch: string;
   selectedCollections: string[];
   seriesSearch: string;
   selectedMaterials: string[];
@@ -98,6 +99,7 @@ function loadSavedCatalogState(storageKey: string): Partial<SavedCatalogState> {
         catalogCategories.some(category => category.slug === slug),
       ),
       selectedBrands: [...new Set(readStringArray(parsed.selectedBrands).map(normalizeBrandValue))],
+      brandSearch: typeof parsed.brandSearch === 'string' ? parsed.brandSearch : '',
       selectedCollections: readStringArray(parsed.selectedCollections),
       seriesSearch: typeof parsed.seriesSearch === 'string' ? parsed.seriesSearch : '',
       selectedMaterials: readStringArray(parsed.selectedMaterials),
@@ -148,6 +150,13 @@ function formatManufacturerName(brand: string) {
   return brand;
 }
 
+function normalizeSearchText(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/gu, '')
+    .toLocaleLowerCase('ru-RU');
+}
+
 function formatProductCount(count: number) {
   const lastTwoDigits = count % 100;
   const lastDigit = count % 10;
@@ -194,6 +203,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     }
     return initialSavedState.selectedBrands ?? [];
   });
+  const [brandSearch, setBrandSearch]             = useState(() => initialSavedState.brandSearch ?? '');
   const [selectedCollections, setSelectedCollections] = useState<string[]>(() => initialSavedState.selectedCollections ?? []);
   const [seriesSearch, setSeriesSearch]           = useState(() => initialSavedState.seriesSearch ?? '');
   const [selectedMaterials, setSelectedMaterials] = useState<string[]>(() => initialSavedState.selectedMaterials ?? []);
@@ -217,6 +227,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
         sort,
         selectedCategories,
         selectedBrands,
+        brandSearch,
         selectedCollections,
         seriesSearch,
         selectedMaterials,
@@ -239,6 +250,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     sort,
     selectedCategories,
     selectedBrands,
+    brandSearch,
     selectedCollections,
     seriesSearch,
     selectedMaterials,
@@ -272,6 +284,16 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
         .filter(brand => Boolean(brand))
         .sort((first, second) => first.localeCompare(second, 'ru-RU', { sensitivity: 'base' })),
     [],
+  );
+  const visibleBrands = useMemo(
+    () => {
+      const normalizedQuery = normalizeSearchText(brandSearch.trim());
+      if (!normalizedQuery) return allBrands;
+      return allBrands.filter(brand =>
+        normalizeSearchText(formatManufacturerName(brand)).includes(normalizedQuery),
+      );
+    },
+    [allBrands, brandSearch],
   );
   const allCollections = useMemo(
     () =>
@@ -438,6 +460,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   function resetFilters() {
     setSelectedCategories([]);
     setSelectedBrands([]);
+    setBrandSearch('');
     setSelectedCollections([]);
     setSeriesSearch('');
     setSelectedMaterials([]);
@@ -608,7 +631,15 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
         <AccordionTrigger className="font-serif text-lg hover:no-underline">Мануфактура</AccordionTrigger>
         <AccordionContent>
           <div className="space-y-3 mt-2">
-            {allBrands.map(brand => (
+            <Input
+              type="search"
+              aria-label="Поиск по мануфактуре"
+              placeholder="Найти мануфактуру…"
+              value={brandSearch}
+              onChange={event => setBrandSearch(event.target.value)}
+              className="h-9 rounded-lg border-border bg-transparent text-sm"
+            />
+            {visibleBrands.map(brand => (
               <div key={brand} className="flex items-center space-x-3">
                 <Checkbox
                   id={`${idPrefix}-brand-${brand}`}
@@ -621,6 +652,9 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                 </Label>
               </div>
             ))}
+            {visibleBrands.length === 0 && (
+              <p className="text-sm font-light text-muted-foreground">Мануфактуры не найдены</p>
+            )}
           </div>
         </AccordionContent>
       </AccordionItem>
