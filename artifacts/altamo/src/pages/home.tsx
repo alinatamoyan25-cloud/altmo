@@ -254,7 +254,7 @@ export default function Home() {
             <Link href="/catalog">
               <Button
                 variant="ghost"
-                className="group h-[38px] min-h-[38px] gap-3 border-0 rounded-none bg-[#F3ECE0] px-6 text-xs tracking-[0.15em] text-[#504532] shadow-none hover:bg-[#E9E0D2] active:bg-[#E9E0D2]"
+                className="group h-[38px] min-h-[38px] gap-3 border-0 rounded-none bg-[#F3ECE0] px-[19.25px] text-xs tracking-[0.15em] text-[#504532] shadow-none hover:bg-[#E9E0D2] active:bg-[#E9E0D2]"
               >
                 <span>К редкостям</span>
                 <ArrowRight
