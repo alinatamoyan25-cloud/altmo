@@ -10814,10 +10814,32 @@ const moveCatalogProductAfter = (productId: string, anchorProductId: string) => 
   catalogProducts.splice(anchorIndex + 1, 0, movedProduct);
 };
 
-// Move "Антре-блюдо с крышкой-клошем" (SD-001, id 372) right after Thomas Ivory vase (VZ-007, id 144),
-// and place "Стопка" Villeroy & Boch Artemis (SH-004, id 439) in its previous spot right after "Столовый нож" (VP-009, id 371).
-moveCatalogProductAfter('372', '144');
+// Keep the requested swaps and placements limited to the general catalog order.
+swapCatalogProductPositions('372', '146');
 moveCatalogProductAfter('439', '371');
+moveCatalogProductAfter('442', '146');
+swapCatalogProductPositions('440', '170');
+moveCatalogProductAfter('437', '299');
+
+const finalCatalogProductIds = ['149', '178', '179', '180', '174', '182', '155', '157'];
+if (new Set(finalCatalogProductIds).size !== finalCatalogProductIds.length) {
+  throw new Error('Final catalog product list contains duplicate IDs');
+}
+const finalCatalogProducts = finalCatalogProductIds.map(productId => {
+  const product = catalogProducts.find(item => item.id === productId);
+  if (!product) throw new Error(`Cannot move missing product to catalog end: ${productId}`);
+  return product;
+});
+const finalCatalogProductIdSet = new Set(finalCatalogProductIds);
+const catalogWithoutFinalProducts = catalogProducts.filter(
+  product => !finalCatalogProductIdSet.has(product.id),
+);
+catalogProducts.splice(
+  0,
+  catalogProducts.length,
+  ...catalogWithoutFinalProducts,
+  ...finalCatalogProducts,
+);
 
 export const publicProducts = publicProductCatalog;
 
