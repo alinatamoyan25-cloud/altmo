@@ -254,14 +254,10 @@ export default function Home() {
             <Link href="/catalog">
               <Button
                 variant="ghost"
-                className="group h-[38px] min-h-[38px] gap-3 border-0 rounded-none bg-[#F3ECE0] px-[19.25px] text-xs tracking-[0.15em] text-[#504532] shadow-none hover:bg-[#E9E0D2] active:bg-[#E9E0D2]"
+                className="h-10 min-h-10 gap-3 border-0 rounded-none bg-[#F3ECE0] px-4 text-xs tracking-[0.15em] text-[#504532] shadow-none hover:bg-[#E9E0D2] active:bg-[#E9E0D2]"
               >
                 <span>К редкостям</span>
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5"
-                  strokeWidth={0.9}
-                  aria-hidden="true"
-                />
+                <ArrowRight className="h-4 w-4" strokeWidth={1.2} aria-hidden="true" />
               </Button>
             </Link>
           </motion.div>
