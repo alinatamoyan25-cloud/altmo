@@ -251,14 +251,14 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
           >
-            <Link href="/catalog">
-              <Button
-                variant="ghost"
-                className="h-[38px] min-h-[38px] gap-3 border-0 rounded-none bg-[#F3ECE0] px-3 text-xs tracking-[0.15em] text-[#504532] shadow-none hover:bg-[#E9E0D2] active:bg-[#E9E0D2]"
-              >
+            <Link
+              href="/catalog"
+              className="group relative inline-flex h-[38px] min-h-[38px] items-center justify-center rounded-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring before:absolute before:inset-x-0 before:-inset-y-[3px] before:content-['']"
+            >
+              <span className="relative z-10 inline-flex h-[30px] items-center justify-center gap-2 rounded-none bg-[#F3ECE0] px-[14px] text-xs tracking-[0.15em] text-[#504532] shadow-none transition-colors group-hover:bg-[#E9E0D2] group-active:bg-[#E9E0D2]">
                 <span>К редкостям</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.2} aria-hidden="true" />
-              </Button>
+              </span>
             </Link>
           </motion.div>
         </motion.div>
