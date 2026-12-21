@@ -247,7 +247,7 @@ export default function Home() {
             Европейский винтаж
           </motion.p>
           <motion.div
-            className="relative top-[45px]"
+            className="relative top-[22.5px]"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
