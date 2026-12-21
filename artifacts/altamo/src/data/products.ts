@@ -10815,6 +10815,7 @@ const moveCatalogProductAfter = (productId: string, anchorProductId: string) => 
 };
 
 // Keep the requested swaps and placements limited to the general catalog order.
+moveCatalogProductAfter('372', '144');
 swapCatalogProductPositions('372', '146');
 moveCatalogProductAfter('439', '371');
 moveCatalogProductAfter('442', '146');
