@@ -46,10 +46,7 @@ export function ProductCard({
   const series = getProductSeries(product);
   const cardName = getProductDisplayName(product);
   const [loadedImageIndexes, setLoadedImageIndexes] = React.useState(() => new Set([0]));
-  const formatCuratorBrand = (brand: string) =>
-    brand === brand.toUpperCase()
-      ? brand.replace(/\p{L}+/gu, word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
-      : brand;
+  const formatCuratorBrand = (brand: string) => brand;
   const cardMetadataParts = product.brand
     ? [product.brand, series]
     : [showCountryWhenBrandMissing ? getCountryNameInEnglish(product.country) : '', series];

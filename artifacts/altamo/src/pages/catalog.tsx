@@ -97,7 +97,7 @@ function loadSavedCatalogState(storageKey: string): Partial<SavedCatalogState> {
       selectedCategories: readStringArray(parsed.selectedCategories).filter(slug =>
         catalogCategories.some(category => category.slug === slug),
       ),
-      selectedBrands: readStringArray(parsed.selectedBrands),
+      selectedBrands: [...new Set(readStringArray(parsed.selectedBrands).map(normalizeBrandValue))],
       selectedCollections: readStringArray(parsed.selectedCollections),
       seriesSearch: typeof parsed.seriesSearch === 'string' ? parsed.seriesSearch : '',
       selectedMaterials: readStringArray(parsed.selectedMaterials),
@@ -133,10 +133,19 @@ export function matchesCatalogCategory(product: Product, category: CatalogCatego
   return matchesSubcategory || matchesProductCategory || matchesProductName;
 }
 
+const legacyBrandAliases: Record<string, string> = {
+  'VILLEROY & BOCH': 'Villeroy & Boch',
+  'WMF (вилочка)': 'WMF',
+  'Rudolf Kammer': 'Rudolf Kämmer',
+  'Gebruder Reiner': 'Gebrüder Reiner',
+};
+
+function normalizeBrandValue(brand: string): string {
+  return legacyBrandAliases[brand] ?? brand;
+}
+
 function formatManufacturerName(brand: string) {
-  return brand
-    .toLocaleLowerCase('ru-RU')
-    .replace(/(^|\s)\S/gu, character => character.toLocaleUpperCase('ru-RU'));
+  return brand;
 }
 
 function formatProductCount(count: number) {
@@ -181,7 +190,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   const [selectedBrands, setSelectedBrands]       = useState<string[]>(() => {
     if (typeof window !== 'undefined') {
       const b = new URLSearchParams(window.location.search).get('brand');
-      if (b) return [decodeURIComponent(b)];
+      if (b) return [normalizeBrandValue(decodeURIComponent(b))];
     }
     return initialSavedState.selectedBrands ?? [];
   });
@@ -254,7 +263,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const b = q.get('brand');
-    if (b) setSelectedBrands([decodeURIComponent(b)]);
+    if (b) setSelectedBrands([normalizeBrandValue(decodeURIComponent(b))]);
   }, []);
 
   const allBrands = useMemo(

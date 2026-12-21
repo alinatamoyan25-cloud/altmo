@@ -26,7 +26,7 @@ export function getDefaultProductCopy(product: Product): ProductCopyFields {
     && productSeries === "Maria"
     && product.color.length === 1
     && product.color[0] === "Белый";
-  const isRedVilleroyBurgenland = product.brand === "VILLEROY & BOCH"
+  const isRedVilleroyBurgenland = product.brand === "Villeroy & Boch"
     && productSeries === "Burgenland"
     && product.color.includes("Красный");
   const collectionName = product.collection && product.collection !== "Винтажная коллекция"

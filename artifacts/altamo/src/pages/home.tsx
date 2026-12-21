@@ -491,7 +491,7 @@ export default function Home() {
             {
               src: eggCutoutImg,
               id: 147,
-              title: 'Шкатулка • Rudolf Kammer',
+              title: 'Шкатулка • Rudolf Kämmer',
               delay: 0.24,
             },
           ].map(({ src, id, title, delay }) => (

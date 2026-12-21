@@ -1270,7 +1270,7 @@ const products: Product[] = [
   {
     id: '10',
     name: 'Чайная пара · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'TP-004',
     volume: '185 мл',
     category: 'Посуда',
@@ -1286,7 +1286,7 @@ const products: Product[] = [
   {
     id: '11',
     name: 'Чайник · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'TK-002',
     volume: '1.1 л',
     height: '19 см',
@@ -1303,7 +1303,7 @@ const products: Product[] = [
   {
     id: '12',
     name: 'Рулетница · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'DS-005',
     length: '35 см',
     width: '16 см',
@@ -1320,7 +1320,7 @@ const products: Product[] = [
   {
     id: '13',
     name: 'Сахарница · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'SG-004',
     volume: '230 мл',
     height: '10 см',
@@ -1337,7 +1337,7 @@ const products: Product[] = [
   {
     id: '14',
     name: 'Десертная тарелка',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'PL-004',
     diameter: '19 см',
     category: 'Посуда',
@@ -1353,7 +1353,7 @@ const products: Product[] = [
   {
     id: '15',
     name: 'Молочник · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'MJ-002',
     volume: '400 мл',
     height: '7 см',
@@ -1370,7 +1370,7 @@ const products: Product[] = [
   {
     id: '16',
     name: 'Блюдо для масла и сыра · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'DS-006',
     length: '20 см',
     width: '16 см',
@@ -1387,7 +1387,7 @@ const products: Product[] = [
   {
     id: '17',
     name: 'Блюдо с ушками',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'DS-007',
     diameter: '28 см',
     category: 'Посуда',
@@ -1403,7 +1403,7 @@ const products: Product[] = [
   {
     id: '18',
     name: 'Пашотница · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'EG-002',
     height: '5 см',
     category: 'Посуда',
@@ -1419,7 +1419,7 @@ const products: Product[] = [
   {
     id: '19',
     name: 'Кофейная пара · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'TP-005',
     volume: '150 мл',
     saucerDiameter: '14 см',
@@ -1436,7 +1436,7 @@ const products: Product[] = [
   {
     id: '20',
     name: 'Этажерка · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'FR-002',
     height: '35 см',
     diameter: '16 / 21 / 25 см',
@@ -1453,7 +1453,7 @@ const products: Product[] = [
   {
     id: '21',
     name: 'Чайник · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'TK-003',
     volume: '1.1 л',
     height: '19 см',
@@ -1470,7 +1470,7 @@ const products: Product[] = [
   {
     id: '22',
     name: 'Бульонная пара · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'BP-002',
     volume: '330 мл',
     saucerDiameter: '17 см',
@@ -1487,7 +1487,7 @@ const products: Product[] = [
   {
     id: '23',
     name: 'Подсвечник · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'CH-003',
     height: '11 см',
     category: 'Посуда',
@@ -1503,7 +1503,7 @@ const products: Product[] = [
   {
     id: '25',
     name: 'Солонки · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'SP-002',
     height: '8 см',
     category: 'Посуда',
@@ -1519,7 +1519,7 @@ const products: Product[] = [
   {
     id: '24',
     name: 'Обеденная тарелка',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'PL-057',
     diameter: '24 см',
     category: 'Посуда',
@@ -1535,7 +1535,7 @@ const products: Product[] = [
   {
     id: '27',
     name: 'Салатник · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'SB-004',
     length: '15 см',
     width: '15 см',
@@ -1552,7 +1552,7 @@ const products: Product[] = [
   {
     id: '26',
     name: 'Сахарница · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'SG-006',
     volume: '100 мл',
     category: 'Посуда',
@@ -1572,7 +1572,7 @@ const products: Product[] = [
   {
     id: '28',
     name: 'Маслёнка · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'MS-001',
     length: '15 см',
     width: '12 см',
@@ -1590,7 +1590,7 @@ const products: Product[] = [
   {
     id: '29',
     name: 'Пиала · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'BV-003',
     diameter: '15 см',
     category: 'Посуда',
@@ -1606,7 +1606,7 @@ const products: Product[] = [
   {
     id: '30',
     name: 'Пиала · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'BV-002',
     diameter: '12 см',
     category: 'Посуда',
@@ -1622,7 +1622,7 @@ const products: Product[] = [
   {
     id: '31',
     name: 'Чайник · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'TK-004',
     volume: '1.1 л',
     height: '15 см',
@@ -1639,7 +1639,7 @@ const products: Product[] = [
   {
     id: '32',
     name: 'Пашотница · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'EG-003',
     height: '5 см',
     category: 'Посуда',
@@ -1655,7 +1655,7 @@ const products: Product[] = [
   {
     id: '33',
     name: 'Сервировочное блюдо',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'DS-010',
     length: '28 см',
     width: '18 см',
@@ -1672,7 +1672,7 @@ const products: Product[] = [
   {
     id: '35',
     name: 'Молочник · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'MJ-003',
     volume: '150 мл',
     category: 'Посуда',
@@ -1688,7 +1688,7 @@ const products: Product[] = [
   {
     id: '34',
     name: 'Молочник · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'MJ-004',
     volume: '100 мл',
     category: 'Посуда',
@@ -1704,7 +1704,7 @@ const products: Product[] = [
   {
     id: '36',
     name: 'Салатник · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'SB-005',
     length: '18 см',
     width: '18 см',
@@ -1721,7 +1721,7 @@ const products: Product[] = [
   {
     id: '37',
     name: 'Солонка · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'SP-003',
     height: '8 см',
     category: 'Посуда',
@@ -1737,7 +1737,7 @@ const products: Product[] = [
   {
     id: '38',
     name: 'Сервировочное блюдо',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'DS-009',
     length: '36 см',
     width: '24 см',
@@ -1754,7 +1754,7 @@ const products: Product[] = [
   {
     id: '43',
     name: 'Кофейник · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'TK-027',
     volume: '320 мл',
     height: '10 см',
@@ -1771,7 +1771,7 @@ const products: Product[] = [
   {
     id: '40',
     name: 'Сахарница · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'SG-007',
     volume: '100 мл',
     category: 'Посуда',
@@ -1787,7 +1787,7 @@ const products: Product[] = [
   {
     id: '41',
     name: 'Обеденная тарелка',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'DS-011',
     diameter: '27 см',
     category: 'Посуда',
@@ -1803,7 +1803,7 @@ const products: Product[] = [
   {
     id: '39',
     name: 'Соусник · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'SA-003',
     volume: '300 мл',
     category: 'Посуда',
@@ -1819,7 +1819,7 @@ const products: Product[] = [
   {
     id: '42',
     name: 'Салатник · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'SB-006',
     length: '22 см',
     width: '22 см',
@@ -1836,7 +1836,7 @@ const products: Product[] = [
   {
     id: '44',
     name: 'Блюдо для масла · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'DS-008',
     length: '20 см',
     width: '16 см',
@@ -1853,7 +1853,7 @@ const products: Product[] = [
   {
     id: '392',
     name: 'Сахарница · Fasan',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'SG-005',
     volume: '200 мл',
     category: 'Посуда',
@@ -2868,7 +2868,7 @@ const products: Product[] = [
   {
     id: '94',
     name: 'Набор для крепких напитков · Artemis',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'SH-003',
     catalogHighlight: '7 предметов',
     category: 'Посуда',
@@ -2923,7 +2923,7 @@ const products: Product[] = [
   {
     id: '96',
     name: 'Тарелка · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'PL-060',
     diameter: '25 см',
     category: 'Посуда',
@@ -3448,7 +3448,7 @@ const products: Product[] = [
   {
     id: '122',
     name: 'Чайная пара · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'TP-015',
     volume: '150 мл',
     saucerDiameter: '14 см',
@@ -3469,7 +3469,7 @@ const products: Product[] = [
   {
     id: '123',
     name: 'Чайная пара · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'TP-016',
     volume: '350 мл',
     saucerDiameter: '14 см',
@@ -3490,7 +3490,7 @@ const products: Product[] = [
   {
     id: '124',
     name: 'Десертная тарелка',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'PL-025',
     diameter: '16 см',
     category: 'Посуда',
@@ -3510,7 +3510,7 @@ const products: Product[] = [
   {
     id: '125',
     name: 'Салатник · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'SB-009',
     diameter: '23 см',
     category: 'Посуда',
@@ -3529,7 +3529,7 @@ const products: Product[] = [
   {
     id: '126',
     name: 'Чайник · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'TK-015',
     volume: '1 л',
     height: '14 см',
@@ -3550,7 +3550,7 @@ const products: Product[] = [
   {
     id: '127',
     name: 'Набор из 6 пиал · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'SET-003',
     diameter: '13 см',
     category: 'Посуда',
@@ -3572,7 +3572,7 @@ const products: Product[] = [
   {
     id: '128',
     name: 'Молочник · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'MJ-013',
     volume: '200 мл',
     height: '7 см',
@@ -3593,7 +3593,7 @@ const products: Product[] = [
   {
     id: '129',
     name: 'Супница · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'TU-006',
     volume: '1,6 л',
     category: 'Посуда',
@@ -3612,7 +3612,7 @@ const products: Product[] = [
   {
     id: '130',
     name: 'Обеденная тарелка',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'PL-024',
     diameter: '27 см',
     category: 'Посуда',
@@ -3628,7 +3628,7 @@ const products: Product[] = [
   {
     id: '131',
     name: 'Соусник · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'SA-008',
     volume: '420 мл',
     category: 'Посуда',
@@ -3648,7 +3648,7 @@ const products: Product[] = [
   {
     id: '132',
     name: 'Закусочное блюдо · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'DS-022',
     length: '23 см',
     width: '14 см',
@@ -3668,7 +3668,7 @@ const products: Product[] = [
   {
     id: '133',
     name: 'Сервировочное блюдо · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'DS-021',
     length: '34 см',
     width: '22 см',
@@ -3688,7 +3688,7 @@ const products: Product[] = [
   {
     id: '134',
     name: 'Чайник · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'TK-014',
     volume: '1,1 л',
     height: '19 см',
@@ -3708,7 +3708,7 @@ const products: Product[] = [
   {
     id: '135',
     name: 'Салатник · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'SB-011',
     length: '19 см',
     width: '19 см',
@@ -3728,7 +3728,7 @@ const products: Product[] = [
   {
     id: '136',
     name: 'Десертная тарелка · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'PL-022',
     diameter: '19 см',
     category: 'Посуда',
@@ -3744,7 +3744,7 @@ const products: Product[] = [
   {
     id: '137',
     name: 'Сахарница · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'SG-014',
     volume: '150 мл',
     category: 'Посуда',
@@ -3764,7 +3764,7 @@ const products: Product[] = [
   {
     id: '138',
     name: 'Молочник · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'MJ-012',
     volume: '120 мл',
     height: '6 см',
@@ -3786,7 +3786,7 @@ const products: Product[] = [
   {
     id: '139',
     name: 'Закусочная тарелка · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'PL-021',
     diameter: '21 см',
     category: 'Посуда',
@@ -3802,7 +3802,7 @@ const products: Product[] = [
   {
     id: '140',
     name: 'Салатник · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'SB-010',
     diameter: '20 см',
     category: 'Посуда',
@@ -3822,7 +3822,7 @@ const products: Product[] = [
   {
     id: '141',
     name: 'Обеденная тарелка · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'PL-023',
     diameter: '25 см',
     category: 'Посуда',
@@ -3838,7 +3838,7 @@ const products: Product[] = [
   {
     id: '142',
     name: 'Набор из 6 тарелок',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'SET-002',
     diameter: '16 см',
     category: 'Посуда',
@@ -3857,7 +3857,7 @@ const products: Product[] = [
   {
     id: '143',
     name: 'Пиала · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'BV-006',
     diameter: '13 см',
     category: 'Посуда',
@@ -3923,7 +3923,7 @@ const products: Product[] = [
   {
     id: '146',
     name: 'Настольная лампа · Alt-Mettlach',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'DEC-010',
     category: 'Декор',
     subcategory: 'Декор',
@@ -3945,7 +3945,7 @@ const products: Product[] = [
   {
     id: '147',
     name: 'Шкатулка',
-    brand: 'Rudolf Kammer',
+    brand: 'Rudolf Kämmer',
     article: 'BX-002',
     height: '7 см',
     category: 'Посуда',
@@ -5935,7 +5935,7 @@ const products: Product[] = [
   {
     id: '233',
     name: 'Чайник',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'TK-007',
     volume: '1,5 л',
@@ -5957,7 +5957,7 @@ const products: Product[] = [
   {
     id: '234',
     name: 'Обеденная тарелка',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'PL-008',
     diameter: '26 см',
@@ -5977,7 +5977,7 @@ const products: Product[] = [
   {
     id: '249',
     name: 'Супница',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'TU-002',
     volume: '1,6 л',
@@ -5999,7 +5999,7 @@ const products: Product[] = [
   {
     id: '236',
     name: 'Чайная пара',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'TP-010',
     volume: '200 мл',
@@ -6020,7 +6020,7 @@ const products: Product[] = [
   {
     id: '237',
     name: 'Салатник',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'SB-007',
     length: '23 см',
@@ -6040,7 +6040,7 @@ const products: Product[] = [
   {
     id: '238',
     name: 'Молочник',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'MJ-007',
     volume: '420 мл',
@@ -6062,7 +6062,7 @@ const products: Product[] = [
   {
     id: '251',
     name: 'Десертная тарелка',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'PL-009',
     diameter: '20 см',
@@ -6082,7 +6082,7 @@ const products: Product[] = [
   {
     id: '240',
     name: 'Пиала',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'BV-005',
     diameter: '16 см',
@@ -6102,7 +6102,7 @@ const products: Product[] = [
   {
     id: '241',
     name: 'Сахарница',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'SG-010',
     volume: '200 мл',
@@ -6124,7 +6124,7 @@ const products: Product[] = [
   {
     id: '242',
     name: 'Бульонная пара',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'BP-003',
     volume: '350 мл',
@@ -6146,7 +6146,7 @@ const products: Product[] = [
   {
     id: '243',
     name: 'Супница',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'TU-012',
     volume: '1,5 л',
@@ -6167,7 +6167,7 @@ const products: Product[] = [
   {
     id: '244',
     name: 'Тортница с ушками',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'DS-014',
     diameter: '28 см',
@@ -6187,7 +6187,7 @@ const products: Product[] = [
   {
     id: '245',
     name: 'Солонки',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'SP-004',
     height: '9 см',
@@ -6208,7 +6208,7 @@ const products: Product[] = [
   {
     id: '246',
     name: 'Чайная пара',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'TP-011',
     volume: '180 мл',
@@ -6230,7 +6230,7 @@ const products: Product[] = [
   {
     id: '247',
     name: 'Соусник',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'SA-004',
     volume: '500 мл',
@@ -6250,7 +6250,7 @@ const products: Product[] = [
   {
     id: '248',
     name: 'Пашотница',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'EG-004',
     height: '5 см',
@@ -6271,7 +6271,7 @@ const products: Product[] = [
   {
     id: '235',
     name: 'Супница',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'TU-011',
     volume: '2,5 л',
@@ -6293,7 +6293,7 @@ const products: Product[] = [
   {
     id: '250',
     name: 'Закусочная тарелка',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'PL-010',
     diameter: '23 см',
@@ -6310,7 +6310,7 @@ const products: Product[] = [
   {
     id: '239',
     name: 'Подсвечник',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'CH-004',
     height: '9 см',
@@ -6330,7 +6330,7 @@ const products: Product[] = [
   {
     id: '252',
     name: 'Пирожковая тарелка',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'PL-011',
     diameter: '15 см',
@@ -6351,7 +6351,7 @@ const products: Product[] = [
   {
     id: '253',
     name: 'Пиала',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'BV-004',
     diameter: '13 см',
@@ -6372,7 +6372,7 @@ const products: Product[] = [
   {
     id: '254',
     name: 'Тортовница',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'TRT-002',
     diameter: '32 см',
@@ -6393,7 +6393,7 @@ const products: Product[] = [
   {
     id: '255',
     name: 'Набор из 6 десертных тарелок',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'SET-004',
     catalogHighlight: '20 см',
@@ -6417,7 +6417,7 @@ const products: Product[] = [
   {
     id: '391',
     name: 'Сервировочное блюдо',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Rusticana',
     article: 'DS-051',
     length: '36 см',
@@ -6560,7 +6560,7 @@ const products: Product[] = [
   {
     id: '262',
     name: 'Кофейная пара',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'EP-003',
     volume: '160 мл',
@@ -6582,7 +6582,7 @@ const products: Product[] = [
   {
     id: '263',
     name: 'Обеденная тарелка',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'PL-027',
     diameter: '24 см',
@@ -6603,7 +6603,7 @@ const products: Product[] = [
   {
     id: '264',
     name: 'Набор из 6 обеденных тарелок',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'SET-005',
     catalogHighlight: 'Ø 24 см',
@@ -6627,7 +6627,7 @@ const products: Product[] = [
   {
     id: '265',
     name: 'Супница',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'TU-013',
     volume: '3 л',
@@ -6648,7 +6648,7 @@ const products: Product[] = [
   {
     id: '266',
     name: 'Сервировочное блюдо',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'DS-025',
     length: '27 см',
@@ -6670,7 +6670,7 @@ const products: Product[] = [
   {
     id: '267',
     name: 'Подсвечник',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'CH-006',
     height: '11 см',
@@ -6691,7 +6691,7 @@ const products: Product[] = [
   {
     id: '268',
     name: 'Салатник',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'SB-013',
     length: '19 см',
@@ -6713,7 +6713,7 @@ const products: Product[] = [
   {
     id: '269',
     name: 'Кофейник',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'TK-016',
     volume: '350 мл',
@@ -6734,7 +6734,7 @@ const products: Product[] = [
   {
     id: '270',
     name: 'Пирожковая тарелка',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'PL-029',
     diameter: '15 см',
@@ -6754,7 +6754,7 @@ const products: Product[] = [
   {
     id: '271',
     name: 'Соусник',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'SA-010',
     volume: '400 мл',
@@ -6775,7 +6775,7 @@ const products: Product[] = [
   {
     id: '272',
     name: 'Сервировочная миска',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'TU-007',
     volume: '500 мл',
@@ -6795,7 +6795,7 @@ const products: Product[] = [
   {
     id: '274',
     name: 'Молочник',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'MJ-014',
     volume: '180 мл',
@@ -6816,7 +6816,7 @@ const products: Product[] = [
   {
     id: '273',
     name: 'Глубокая закусочная тарелка',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'PL-026',
     diameter: '22 см',
@@ -6836,7 +6836,7 @@ const products: Product[] = [
   {
     id: '275',
     name: 'Солонки',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'SP-005',
     height: '8 см',
@@ -6856,7 +6856,7 @@ const products: Product[] = [
   {
     id: '276',
     name: 'Сервировочное блюдо',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'DS-024',
     length: '32 см',
@@ -6878,7 +6878,7 @@ const products: Product[] = [
   {
     id: '277',
     name: 'Набор из 6 пирожковых тарелок',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'SET-006',
     catalogHighlight: '15 см',
@@ -6902,7 +6902,7 @@ const products: Product[] = [
   {
     id: '279',
     name: 'Салатник',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'SB-012',
     length: '22 см',
@@ -6923,7 +6923,7 @@ const products: Product[] = [
   {
     id: '278',
     name: 'Чайная пара',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'TP-017',
     volume: '180 мл',
@@ -6944,7 +6944,7 @@ const products: Product[] = [
   {
     id: '280',
     name: 'Соусник',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'SA-009',
     volume: '130 мл',
@@ -6965,7 +6965,7 @@ const products: Product[] = [
   {
     id: '281',
     name: 'Пиала',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'BV-007',
     diameter: '15 см',
@@ -6986,7 +6986,7 @@ const products: Product[] = [
   {
     id: '282',
     name: 'Салатник',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'SB-014',
     length: '15 см',
@@ -7007,7 +7007,7 @@ const products: Product[] = [
   {
     id: '283',
     name: 'Супница',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'TU-008',
     volume: '1,5 л',
@@ -7028,7 +7028,7 @@ const products: Product[] = [
   {
     id: '284',
     name: 'Закусочная тарелка',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'PL-028',
     diameter: '20 см',
@@ -7048,7 +7048,7 @@ const products: Product[] = [
   {
     id: '285',
     name: 'Сахарница',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'SG-015',
     volume: '230 мл',
@@ -7069,7 +7069,7 @@ const products: Product[] = [
   {
     id: '286',
     name: 'Тортовница с ушками',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'DS-027',
     diameter: '27 см',
@@ -7090,7 +7090,7 @@ const products: Product[] = [
   {
     id: '287',
     name: 'Сервировочное блюдо',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'PL-058',
     length: '23 см',
@@ -7112,7 +7112,7 @@ const products: Product[] = [
   {
     id: '288',
     name: 'Сервировочное блюдо',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'DS-023',
     length: '36 см',
@@ -7134,7 +7134,7 @@ const products: Product[] = [
   {
     id: '289',
     name: 'Блюдо для масла и сыра',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'DS-026',
     length: '20 см',
@@ -7155,7 +7155,7 @@ const products: Product[] = [
   {
     id: '290',
     name: 'Салатник',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'SB-015',
     length: '18 см',
@@ -7173,7 +7173,7 @@ const products: Product[] = [
   {
     id: '291',
     name: 'Бульонная пара',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'TU-009',
     volume: '280 мл',
@@ -7353,7 +7353,7 @@ const products: Product[] = [
   {
     id: '299',
     name: 'Лопатка для торта',
-    brand: 'Gebruder Reiner',
+    brand: 'Gebrüder Reiner',
     series: 'Hildesheimer Rose',
     article: 'VP-001',
     length: '18 см',
@@ -7442,7 +7442,7 @@ const products: Product[] = [
   {
     id: '303',
     name: 'Чайная пара',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     article: 'TP-029',
     volume: '200 мл',
     saucerDiameter: '14 см',
@@ -7463,7 +7463,7 @@ const products: Product[] = [
   {
     id: '304',
     name: 'Пиала',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'BV-013',
     diameter: '13 см',
@@ -7480,7 +7480,7 @@ const products: Product[] = [
   {
     id: '307',
     name: 'Миниатюрная ваза',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Fasan',
     article: 'VZ-001',
     height: '12 см',
@@ -7500,7 +7500,7 @@ const products: Product[] = [
   {
     id: '306',
     name: 'Пашотница',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Fasan',
     article: 'EG-007',
     height: '5 см',
@@ -7521,7 +7521,7 @@ const products: Product[] = [
   {
     id: '305',
     name: 'Подсвечник',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Valeria',
     article: 'CH-002',
     height: '11 см',
@@ -7653,7 +7653,7 @@ const products: Product[] = [
   {
     id: '313',
     name: 'Молочник',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Old Luxembourg',
     article: 'MJ-016',
     volume: '360 мл',
@@ -7674,7 +7674,7 @@ const products: Product[] = [
   {
     id: '314',
     name: 'Кофейная пара',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Old Luxembourg',
     article: 'TP-022',
     volume: '160 мл',
@@ -7695,7 +7695,7 @@ const products: Product[] = [
   {
     id: '315',
     name: 'Глубокая тарелка',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Old Luxembourg',
     article: 'DS-032',
     length: '22 см',
@@ -7717,7 +7717,7 @@ const products: Product[] = [
   {
     id: '316',
     name: 'Молочник',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Old Luxembourg',
     article: 'MJ-017',
     volume: '180 мл',
@@ -7738,7 +7738,7 @@ const products: Product[] = [
   {
     id: '317',
     name: 'Закусочная тарелка',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Old Luxembourg',
     article: 'PL-035',
     diameter: '20 см',
@@ -7759,7 +7759,7 @@ const products: Product[] = [
   {
     id: '318',
     name: 'Сахарница',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Old Luxembourg',
     article: 'SG-020',
     volume: '210 мл',
@@ -7781,7 +7781,7 @@ const products: Product[] = [
   {
     id: '319',
     name: 'Пашотница · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'EG-001',
     height: '5 см',
@@ -7801,7 +7801,7 @@ const products: Product[] = [
   {
     id: '320',
     name: 'Этажерка · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'FR-001',
     category: 'Посуда',
@@ -7824,7 +7824,7 @@ const products: Product[] = [
   {
     id: '321',
     name: 'Чайная пара · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'TP-001',
     volume: '250 мл',
@@ -7845,7 +7845,7 @@ const products: Product[] = [
   {
     id: '322',
     name: 'Салатник · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'SB-023',
     diameter: '19 см',
@@ -7866,7 +7866,7 @@ const products: Product[] = [
   {
     id: '323',
     name: 'Чайник · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'TK-001',
     volume: '1.1 л',
@@ -7887,7 +7887,7 @@ const products: Product[] = [
   {
     id: '324',
     name: 'Соусник · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'SA-002',
     volume: '400 мл',
@@ -7908,7 +7908,7 @@ const products: Product[] = [
   {
     id: '325',
     name: 'Солонки · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'SP-001',
     height: '9 см',
@@ -7929,7 +7929,7 @@ const products: Product[] = [
   {
     id: '326',
     name: 'Набор из 12 пашотниц · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'EG-SET001',
     catalogHighlight: '5 см',
@@ -7953,7 +7953,7 @@ const products: Product[] = [
   {
     id: '327',
     name: 'Обеденная тарелка · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'PL-001',
     diameter: '25 см',
@@ -7974,7 +7974,7 @@ const products: Product[] = [
   {
     id: '328',
     name: 'Супница · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'TU-001',
     volume: '1.8 л',
@@ -7994,7 +7994,7 @@ const products: Product[] = [
   {
     id: '329',
     name: 'Закусочное блюдо · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'DS-041',
     length: '23 см',
@@ -8015,7 +8015,7 @@ const products: Product[] = [
   {
     id: '330',
     name: 'Кофейная пара · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'TP-003',
     volume: '185 мл',
@@ -8037,7 +8037,7 @@ const products: Product[] = [
   {
     id: '331',
     name: 'Подсвечник · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'CH-001',
     height: '12 см',
@@ -8059,7 +8059,7 @@ const products: Product[] = [
   {
     id: '332',
     name: 'Подставка под горячее · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'TRV-001',
     length: '16 см',
@@ -8080,7 +8080,7 @@ const products: Product[] = [
   {
     id: '333',
     name: 'Салатник · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'SB-001',
     length: '19 см',
@@ -8101,7 +8101,7 @@ const products: Product[] = [
   {
     id: '334',
     name: 'Кофейные чашки в оригинальной коробке',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'TP-SET003',
     catalogHighlight: '6 предметов',
@@ -8126,7 +8126,7 @@ const products: Product[] = [
   {
     id: '335',
     name: 'Сахарница · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'SG-002',
     volume: '230 мл',
@@ -8147,7 +8147,7 @@ const products: Product[] = [
   {
     id: '336',
     name: 'Набор из 6 десертных тарелок · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'PL-064',
     catalogHighlight: 'Ø 19 см',
@@ -8171,7 +8171,7 @@ const products: Product[] = [
   {
     id: '337',
     name: 'Блюдо для масла · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'DS-040',
     length: '20 см',
@@ -8192,7 +8192,7 @@ const products: Product[] = [
   {
     id: '338',
     name: 'Десертная тарелка · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'PL-002',
     diameter: '19 см',
@@ -8213,7 +8213,7 @@ const products: Product[] = [
   {
     id: '339',
     name: 'Рулетница · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'DS-002',
     length: '35 см',
@@ -8234,7 +8234,7 @@ const products: Product[] = [
   {
     id: '340',
     name: 'Сахарница · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'SG-003',
     volume: '330 мл',
@@ -8256,7 +8256,7 @@ const products: Product[] = [
   {
     id: '341',
     name: 'Подставка для чайника · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'TRV-002',
     diameter: '15 см',
@@ -8279,7 +8279,7 @@ const products: Product[] = [
   {
     id: '342',
     name: 'Чайная пара · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'ТР-002',
     volume: '180 мл',
@@ -8300,7 +8300,7 @@ const products: Product[] = [
   {
     id: '343',
     name: 'Сервировочное блюдо · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'DS-001',
     length: '26 см',
@@ -8321,7 +8321,7 @@ const products: Product[] = [
   {
     id: '344',
     name: 'Салатник · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'SB-003',
     diameter: '23 см',
@@ -8343,7 +8343,7 @@ const products: Product[] = [
   {
     id: '345',
     name: 'Салатник · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'SB-002',
     length: '22 см',
@@ -8365,7 +8365,7 @@ const products: Product[] = [
   {
     id: '346',
     name: 'Пепельница · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'AS-001',
     diameter: '15 см',
@@ -8386,7 +8386,7 @@ const products: Product[] = [
   {
     id: '347',
     name: 'Соусник · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'SA-001',
     volume: '180 мл',
@@ -8403,7 +8403,7 @@ const products: Product[] = [
   {
     id: '348',
     name: 'Молочник · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'MJ-001',
     volume: '200 мл',
@@ -8425,7 +8425,7 @@ const products: Product[] = [
   {
     id: '349',
     name: 'Сервировочное блюдо · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'DS-046',
     length: '34 см',
@@ -8447,7 +8447,7 @@ const products: Product[] = [
   {
     id: '350',
     name: 'Бульонная пара · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'BP-001',
     volume: '330 мл',
@@ -8469,7 +8469,7 @@ const products: Product[] = [
   {
     id: '351',
     name: 'Сахарница · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'SG-001',
     volume: '150 мл',
@@ -8491,7 +8491,7 @@ const products: Product[] = [
   {
     id: '352',
     name: 'Пиала · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'BV-001',
     diameter: '16 см',
@@ -8508,7 +8508,7 @@ const products: Product[] = [
   {
     id: '353',
     name: 'Салатник · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'SB-024',
     length: '15 см',
@@ -8530,7 +8530,7 @@ const products: Product[] = [
   {
     id: '354',
     name: 'Закусочная тарелка · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'PL-003',
     diameter: '21 см',
@@ -8551,7 +8551,7 @@ const products: Product[] = [
   {
     id: '355',
     name: 'Блюдо для масла и сыра · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'DS-004',
     length: '19 см',
@@ -8573,7 +8573,7 @@ const products: Product[] = [
   {
     id: '356',
     name: 'Сервировочное блюдо · Burgenland',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Burgenland',
     article: 'DS-003',
     length: '31 см',
@@ -9271,7 +9271,7 @@ const products: Product[] = [
   {
     id: '387',
     name: 'Блюдо для сардин с сервировочной вилкой',
-    brand: 'WMF (вилочка)',
+    brand: 'WMF',
     article: 'DS-048',
     catalogHighlight: '2 предмета',
     length: '25 см',
@@ -10379,7 +10379,7 @@ const products: Product[] = [
   {
     id: '439',
     name: 'Стопка',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Artemis',
     article: 'SH-004',
     volume: '50 мл',
@@ -10419,7 +10419,7 @@ const products: Product[] = [
   {
     id: '442',
     name: 'Кофейная пара · Artemis',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Artemis',
     article: 'EP-007',
     volume: '100 мл',
@@ -10440,7 +10440,7 @@ const products: Product[] = [
   {
     id: '443',
     name: 'Пепельница · Artemis',
-    brand: 'VILLEROY & BOCH',
+    brand: 'Villeroy & Boch',
     series: 'Artemis',
     article: 'AS-003',
     length: '9 см',
@@ -10487,7 +10487,7 @@ for (const product of products) {
 
 for (const product of products) {
   if (
-    product.brand !== 'VILLEROY & BOCH' ||
+    product.brand !== 'Villeroy & Boch' ||
     (product.collection !== 'Burgenland' && product.series !== 'Burgenland')
   ) {
     continue;
@@ -10569,7 +10569,7 @@ const productsWithoutAndrea = publicProductCatalog.filter(
   product => !andreaProductIds.has(product.id),
 );
 const firstRusticanaIndex = productsWithoutAndrea.findIndex(
-  product => product.brand === 'VILLEROY & BOCH' && product.series === 'Rusticana',
+  product => product.brand === 'Villeroy & Boch' && product.series === 'Rusticana',
 );
 if (andreaProducts.length > 0 && firstRusticanaIndex >= 0) {
   productsWithoutAndrea.splice(firstRusticanaIndex, 0, ...andreaProducts);
@@ -10642,31 +10642,31 @@ const requestedCatalogBlocks = [
   getInclusiveCatalogBlock('183', '213', 'Rosenthal Sanssouci PL-014 to DS-015'),
   getMatchingCatalogBlock(
     'Villeroy & Boch Fasan green',
-    product => product.brand === 'VILLEROY & BOCH'
+    product => product.brand === 'Villeroy & Boch'
       && getProductSeries(product) === 'Fasan'
       && getProductColors(product).includes('Зелёный'),
   ),
   getMatchingCatalogBlock(
     'Villeroy & Boch Burgenland green',
-    product => product.brand === 'VILLEROY & BOCH'
+    product => product.brand === 'Villeroy & Boch'
       && getProductSeries(product) === 'Burgenland'
       && getProductColors(product).includes('Зелёный'),
   ),
   getMatchingCatalogBlock(
     'Villeroy & Boch Rusticana',
-    product => product.brand === 'VILLEROY & BOCH'
+    product => product.brand === 'Villeroy & Boch'
       && getProductSeries(product) === 'Rusticana',
   ),
   getMatchingCatalogBlock(
     'Villeroy & Boch Valeria blue',
-    product => product.brand === 'VILLEROY & BOCH'
+    product => product.brand === 'Villeroy & Boch'
       && getProductSeries(product) === 'Valeria'
       && getProductColors(product).includes('Синий'),
   ),
   getInclusiveCatalogBlock('292', '296', 'Coffee pair 80 ml to Myott tea pair'),
   getMatchingCatalogBlock(
     'Villeroy & Boch Burgenland red',
-    product => product.brand === 'VILLEROY & BOCH'
+    product => product.brand === 'Villeroy & Boch'
       && getProductSeries(product) === 'Burgenland'
       && getProductColors(product).includes('Красный'),
   ),
@@ -10750,7 +10750,7 @@ let lastGreenBurgenlandIndex = -1;
 for (let index = 0; index < catalogWithoutMovedProducts.length; index += 1) {
   const product = catalogWithoutMovedProducts[index];
   if (
-    product.brand === 'VILLEROY & BOCH'
+    product.brand === 'Villeroy & Boch'
     && getProductSeries(product) === 'Burgenland'
     && getProductColors(product).includes('Зелёный')
   ) {
