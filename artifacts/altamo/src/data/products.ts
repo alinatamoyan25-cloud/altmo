@@ -10852,6 +10852,33 @@ catalogProducts.splice(
   ...finalCatalogProducts,
 );
 
+const requestedServingToGermanyTrayStartIndex = catalogProducts.findIndex(
+  product => product.id === '357',
+);
+const requestedServingToGermanyTrayEndIndex = catalogProducts.findIndex(
+  product => product.id === '390',
+);
+const valeriaCandlestickIndex = catalogProducts.findIndex(product => product.id === '305');
+if (
+  requestedServingToGermanyTrayStartIndex < 0
+  || requestedServingToGermanyTrayEndIndex < requestedServingToGermanyTrayStartIndex
+  || valeriaCandlestickIndex < 0
+) {
+  throw new Error('Cannot place the requested serving-dish-to-tray catalog block');
+}
+const requestedServingToGermanyTrayBlock = catalogProducts.splice(
+  requestedServingToGermanyTrayStartIndex,
+  requestedServingToGermanyTrayEndIndex - requestedServingToGermanyTrayStartIndex + 1,
+);
+const candlestickIndexAfterBlockRemoval = catalogProducts.findIndex(
+  product => product.id === '305',
+);
+catalogProducts.splice(
+  candlestickIndexAfterBlockRemoval + 1,
+  0,
+  ...requestedServingToGermanyTrayBlock,
+);
+
 export const publicProducts = publicProductCatalog;
 
 export default products;
