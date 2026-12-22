@@ -8050,9 +8050,9 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Фарфоровый подсвечник, одинаково уместный на накрытом к ужину столе и на комоде среди любимых вещей.',
     images: [
+      villeroyBurgenlandRedCandlestickDetailPhoto,
       villeroyBurgenlandRedCandlestickTeapotPhoto,
       villeroyBurgenlandRedCandlestickLifestylePhoto,
-      villeroyBurgenlandRedCandlestickDetailPhoto,
       villeroyBurgenlandRedCandlestickAdditionalPhoto,
     ],
   },
@@ -8118,9 +8118,9 @@ const products: Product[] = [
       { label: 'В наборе', value: '6 кофейных пар, коллекционная коробка' },
     ],
     images: [
+      villeroyBurgenlandRedCoffeePairSetBoxPhoto,
       villeroyBurgenlandRedCoffeePairSetPrimaryPhoto,
       villeroyBurgenlandRedCoffeePairSetLabelPhoto,
-      villeroyBurgenlandRedCoffeePairSetBoxPhoto,
     ],
   },
   {
@@ -10832,7 +10832,19 @@ moveCatalogProductAfter('442', '146');
 swapCatalogProductPositions('440', '170');
 moveCatalogProductAfter('437', '299');
 
-const finalCatalogProductIds = ['149', '178', '179', '180', '174', '182', '155', '157'];
+const finalCatalogProductIds = [
+  '149',
+  '178',
+  '179',
+  '180',
+  '174',
+  '182',
+  '155',
+  '157',
+  '146',
+  '442',
+  '181',
+];
 if (new Set(finalCatalogProductIds).size !== finalCatalogProductIds.length) {
   throw new Error('Final catalog product list contains duplicate IDs');
 }
@@ -10852,32 +10864,45 @@ catalogProducts.splice(
   ...finalCatalogProducts,
 );
 
-const requestedServingToGermanyTrayStartIndex = catalogProducts.findIndex(
-  product => product.id === '357',
-);
-const requestedServingToGermanyTrayEndIndex = catalogProducts.findIndex(
-  product => product.id === '390',
-);
-const valeriaCandlestickIndex = catalogProducts.findIndex(product => product.id === '305');
-if (
-  requestedServingToGermanyTrayStartIndex < 0
-  || requestedServingToGermanyTrayEndIndex < requestedServingToGermanyTrayStartIndex
-  || valeriaCandlestickIndex < 0
-) {
-  throw new Error('Cannot place the requested serving-dish-to-tray catalog block');
-}
-const requestedServingToGermanyTrayBlock = catalogProducts.splice(
-  requestedServingToGermanyTrayStartIndex,
-  requestedServingToGermanyTrayEndIndex - requestedServingToGermanyTrayStartIndex + 1,
-);
-const candlestickIndexAfterBlockRemoval = catalogProducts.findIndex(
-  product => product.id === '305',
-);
-catalogProducts.splice(
-  candlestickIndexAfterBlockRemoval + 1,
-  0,
-  ...requestedServingToGermanyTrayBlock,
-);
+const moveCatalogProductBefore = (productId: string, anchorProductId: string) => {
+  const sourceIndex = catalogProducts.findIndex(product => product.id === productId);
+  if (sourceIndex < 0) {
+    throw new Error(`Cannot move missing catalog product: ${productId}`);
+  }
+  const [movedProduct] = catalogProducts.splice(sourceIndex, 1);
+  const anchorIndex = catalogProducts.findIndex(product => product.id === anchorProductId);
+  if (anchorIndex < 0) {
+    throw new Error(`Cannot place product ${productId} before missing anchor ${anchorProductId}`);
+  }
+  catalogProducts.splice(anchorIndex, 0, movedProduct);
+};
+
+const moveCatalogBlockAfter = (
+  startProductId: string,
+  endProductId: string,
+  anchorProductId: string,
+  label: string,
+) => {
+  const startIndex = catalogProducts.findIndex(product => product.id === startProductId);
+  const endIndex = catalogProducts.findIndex(product => product.id === endProductId);
+  if (startIndex < 0 || endIndex < startIndex) {
+    throw new Error(`Cannot find catalog block: ${label}`);
+  }
+  const block = catalogProducts.splice(startIndex, endIndex - startIndex + 1);
+  if (block.some(product => product.id === anchorProductId)) {
+    throw new Error(`Catalog block overlaps its anchor: ${label}`);
+  }
+  const anchorIndex = catalogProducts.findIndex(product => product.id === anchorProductId);
+  if (anchorIndex < 0) {
+    throw new Error(`Cannot place catalog block after missing anchor: ${label}`);
+  }
+  catalogProducts.splice(anchorIndex + 1, 0, ...block);
+};
+
+swapCatalogProductPositions('389', '390');
+moveCatalogProductBefore('372', '390');
+moveCatalogBlockAfter('393', '431', '389', 'Seltmann Weiden China Blau');
+swapCatalogProductPositions('175', '167');
 
 export const publicProducts = publicProductCatalog;
 
