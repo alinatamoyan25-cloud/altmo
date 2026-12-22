@@ -1071,7 +1071,7 @@ import hutschenreutherBlueOnionSnackPlatePl032Photo from '@assets/IMG_0662_17974
 import paltPorcelainAshtrayAs002Photo from '@assets/IMG_2321_1797418903322.jpeg';
 import jamRosetteRoz008PrimaryPhoto from '@assets/IMG_1470_1797419121982.jpeg';
 import jamRosetteRoz008DetailPhoto from '@assets/IMG_1483_1797419121982.jpeg';
-import villeroyBochArtemisShotSetPrimaryPhoto from '@assets/IMG_9696_1797419438621.jpeg';
+import villeroyBochArtemisShotSetPrimaryPhoto from '@assets/IMG_9696_1797978961498.jpeg';
 import villeroyBochArtemisShotSetDetailPhoto from '@assets/IMG_9694_1797419438621.jpeg';
 import villeroyBochArtemisCoffeePairPrimaryPhoto from '@assets/IMG_3124_1797886637957.jpeg';
 import villeroyBochArtemisCoffeePairContextPhoto from '@assets/IMG_3125_1797886637957.jpeg';
