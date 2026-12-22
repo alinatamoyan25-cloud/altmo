@@ -10904,6 +10904,12 @@ swapCatalogProductPositions('389', '390');
 moveCatalogProductBefore('372', '390');
 moveCatalogBlockAfter('393', '431', '389', 'Seltmann Weiden China Blau');
 swapCatalogProductPositions('175', '167');
+// Place the newly requested product group immediately after the China Blau collection.
+moveCatalogProductAfter('385', '431');
+moveCatalogProductAfter('384', '431');
+moveCatalogProductAfter('386', '431');
+moveCatalogProductAfter('375', '431');
+moveCatalogProductAfter('373', '431');
 
 export const publicProducts = publicProductCatalog;
 
