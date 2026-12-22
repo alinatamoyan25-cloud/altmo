@@ -3,6 +3,7 @@ import { useLocation } from 'wouter';
 import { Layout } from '@/components/layout';
 import { ProductCard } from '@/components/product-card';
 import { catalogProducts, getProductFilterColors, getProductMaterials, getProductSeries, type Product } from '@/data/products';
+import { rarityArticles } from '@/data/rarity-articles';
 import { collectionDescriptions } from '@/data/collections';
 import { splitDescriptionParagraphs } from '@/data/product-copy';
 import { Button } from '@/components/ui/button';
@@ -490,7 +491,7 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
 
   const filteredProducts = useMemo(() => {
     const result = catalogProducts.filter(p => {
-      if (activeQuickCategory === 'rarities') return false;
+      if (activeQuickCategory === 'rarities' && !rarityArticles.has(p.article ?? '')) return false;
       if (selectedCategories.length > 0) {
         const matchesAnySelectedCategory = selectedCategories.some(slug => {
           const category = catalogCategories.find(option => option.slug === slug);
