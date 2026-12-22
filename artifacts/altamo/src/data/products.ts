@@ -10899,6 +10899,7 @@ const moveCatalogBlockAfter = (
   catalogProducts.splice(anchorIndex + 1, 0, ...block);
 };
 
+moveCatalogBlockAfter('357', '390', '305', 'prior DS-039 to TR-005 group placement');
 swapCatalogProductPositions('389', '390');
 moveCatalogProductBefore('372', '390');
 moveCatalogBlockAfter('393', '431', '389', 'Seltmann Weiden China Blau');
