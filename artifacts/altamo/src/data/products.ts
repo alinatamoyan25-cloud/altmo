@@ -10911,6 +10911,38 @@ moveCatalogProductAfter('386', '431');
 moveCatalogProductAfter('375', '431');
 moveCatalogProductAfter('373', '431');
 
+const moveCatalogCollectionAfter = (
+  brand: string,
+  collection: string,
+  anchorProductId: string,
+) => {
+  const collectionProducts = catalogProducts.filter(
+    product => product.brand === brand && product.collection === collection,
+  );
+  if (collectionProducts.length === 0) {
+    throw new Error(`Cannot find catalog collection: ${brand} ${collection}`);
+  }
+  if (new Set(collectionProducts.map(product => product.id)).size !== collectionProducts.length) {
+    throw new Error(`Catalog collection contains duplicate products: ${brand} ${collection}`);
+  }
+
+  const collectionProductIds = new Set(collectionProducts.map(product => product.id));
+  const productsWithoutCollection = catalogProducts.filter(
+    product => !collectionProductIds.has(product.id),
+  );
+  const anchorIndex = productsWithoutCollection.findIndex(
+    product => product.id === anchorProductId,
+  );
+  if (anchorIndex < 0) {
+    throw new Error(`Cannot place ${brand} ${collection} after missing product ${anchorProductId}`);
+  }
+
+  productsWithoutCollection.splice(anchorIndex + 1, 0, ...collectionProducts);
+  catalogProducts.splice(0, catalogProducts.length, ...productsWithoutCollection);
+};
+
+moveCatalogCollectionAfter('Rosenthal', 'Romance', '385');
+
 export const publicProducts = publicProductCatalog;
 
 export default products;
