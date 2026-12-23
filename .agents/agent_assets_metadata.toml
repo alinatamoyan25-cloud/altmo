@@ -630,3 +630,17 @@ mtime_ms = 1798050876649
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/aa8de59c-ce36-4d74-aea4-b0dcd196829a/fd774a8e-677c-41c6-80b8-3a55e2948eb5"
 storage_version_token = "1798050928739885"
 content_type = "application/pdf"
+
+[[outputs]]
+id = "lQGCnOmqMdJA9uy2CWDgP"
+uri = "file://generated-artifacts/altamo-catalog-sequence-from-rosenthal-romance-lite.pdf"
+type = "pdf"
+title = "ALTAMO — Последовательность каталога (облегчённый PDF, 7 МБ)"
+description = "Облегчённая версия PDF (7 МБ вместо 26 МБ) для быстрой загрузки на телефоне: все 140 карточек от последних 4 позиций Rosenthal Romance до конца каталога, по 4 в ряд."
+logical_id = "3fe5cb0d-c71f-461b-b5e9-775f0d72b323"
+content_hash = "sha256:579cccc62a36acbb3dcc2829f63450f879fd4a2141fbc4b3ae3ce225af4edb74"
+size = 7279766
+mtime_ms = 1798051435473
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/3fe5cb0d-c71f-461b-b5e9-775f0d72b323/1aaf8196-d3c3-441b-b715-d18edce4c018"
+storage_version_token = "1798051445056414"
+content_type = "application/pdf"
