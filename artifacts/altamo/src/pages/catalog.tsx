@@ -5,6 +5,8 @@ import { ProductCard } from '@/components/product-card';
 import { catalogProducts, getProductFilterColors, getProductMaterials, getProductSeries, type Product } from '@/data/products';
 import { rarityArticles } from '@/data/rarity-articles';
 import { collectionDescriptions } from '@/data/collections';
+import { catalogCategories, matchesCatalogCategory } from '@/data/catalog-categories';
+import { findCollectionBySlug } from '@/seo/collection-slug';
 import { splitDescriptionParagraphs } from '@/data/product-copy';
 import { CollectionDescriptionParagraph } from '@/components/collection-description-paragraph';
 import { Button } from '@/components/ui/button';
@@ -19,43 +21,6 @@ import { sortProductFilterColors } from '@/lib/product-color';
 import { useGetProductFilterColors } from '@workspace/api-client-react';
 
 type CatalogView = 'large' | 'compact';
-type CatalogCategory = {
-  slug: string;
-  label: string;
-  subcategories: string[];
-  productCategories?: string[];
-  productNameIncludes?: string[];
-};
-
-export const catalogCategories: CatalogCategory[] = [
-  { slug: 'tea-coffee-pairs-trios', label: 'Чайные пары / Кофейные пары / Трио', subcategories: ['Чайные пары', 'Кофейные пары', 'Трио'] },
-  { slug: 'teapots', label: 'Чайники / Кофейники', subcategories: ['Чайники', 'Кофейники'] },
-  { slug: 'sugar-bowls', label: 'Сахарницы', subcategories: ['Сахарницы'] },
-  { slug: 'milk-jugs', label: 'Молочники', subcategories: ['Молочники', 'Кувшины'], productNameIncludes: ['молочник'] },
-  { slug: 'plates', label: 'Тарелки', subcategories: ['Тарелки'] },
-  { slug: 'dishes', label: 'Блюда', subcategories: ['Блюда'] },
-  { slug: 'salad-bowls', label: 'Салатники', subcategories: ['Салатники'] },
-  { slug: 'bowls', label: 'Чаши', subcategories: ['Чаши'] },
-  { slug: 'soup-tureens', label: 'Супницы', subcategories: ['Супницы'] },
-  { slug: 'sauceboats', label: 'Соусники', subcategories: ['Соусники'] },
-  { slug: 'salt-cellars', label: 'Солонки', subcategories: ['Солонки'] },
-  { slug: 'spice-jars', label: 'Банки для специй', subcategories: ['Банки для специй'] },
-  { slug: 'butter-dishes', label: 'Маслёнки', subcategories: ['Масленки'], productNameIncludes: ['для масла'] },
-  { slug: 'egg-cups', label: 'Пашотницы', subcategories: ['Пашотница'], productNameIncludes: ['пашотница'] },
-  { slug: 'pials', label: 'Пиалы', subcategories: ['Пиалы'] },
-  { slug: 'rosettes', label: 'Розетки', subcategories: ['Розетки'] },
-  { slug: 'glassware', label: 'Бокалы / Стопки / Рюмки', subcategories: ['Бокалы', 'Стопки', 'Рюмки'] },
-  { slug: 'decanters', label: 'Штофы', subcategories: ['Штофы'] },
-  { slug: 'cutlery', label: 'Приборы', subcategories: ['Приборы'] },
-  { slug: 'cake-stands', label: 'Тортницы', subcategories: ['Тортницы'] },
-  { slug: 'trays', label: 'Подносы', subcategories: ['Подносы'] },
-  { slug: 'tiered-stands', label: 'Этажерки', subcategories: ['Этажерки'] },
-  { slug: 'candlesticks', label: 'Подсвечники', subcategories: ['Подсвечники'] },
-  { slug: 'vases', label: 'Вазы', subcategories: ['Вазы'] },
-  { slug: 'decor', label: 'Декор', subcategories: ['Декор'], productCategories: ['Декор'] },
-  { slug: 'bathroom', label: 'Для ванной', subcategories: ['Предметы для ванной'] },
-];
-
 const catalogViewStorageKey = 'altamo-catalog-view-preference';
 
 type SavedCatalogState = {
@@ -115,23 +80,6 @@ function loadSavedCatalogState(storageKey: string): Partial<SavedCatalogState> {
   }
 }
 
-export function matchesCatalogCategory(product: Product, category: CatalogCategory) {
-  const productSubcategories = [product.subcategory, ...(product.additionalFilterSubcategories ?? [])];
-  const matchesSubcategory = category.subcategories.some(subcategory =>
-    productSubcategories.some(productSubcategory =>
-      subcategory.toLowerCase() === productSubcategory.toLowerCase(),
-    ),
-  );
-  const matchesProductCategory = category.productCategories?.some(
-    productCategory => productCategory.toLowerCase() === product.category.toLowerCase(),
-  ) ?? false;
-  const matchesProductName = category.productNameIncludes?.some(
-    phrase => product.name.toLowerCase().includes(phrase.toLowerCase()),
-  ) ?? false;
-
-  return matchesSubcategory || matchesProductCategory || matchesProductName;
-}
-
 const legacyBrandAliases: Record<string, string> = {
   'VILLEROY & BOCH': 'Villeroy & Boch',
   'WMF (вилочка)': 'WMF',
@@ -181,7 +129,7 @@ function getInitialCatalogView(): CatalogView {
   return 'compact';
 }
 
-export default function Catalog({ params }: { params?: { category?: string } }) {
+export default function Catalog({ params }: { params?: { category?: string; collection?: string } }) {
   const filterColorsQuery = useGetProductFilterColors();
   const filterColorsByProductId = useMemo(
     () => new Map((filterColorsQuery.data?.items ?? []).map(item => [item.productId, item.colors])),
@@ -189,7 +137,11 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   );
   const [, setLocation]                            = useLocation();
   const categoryFilter                            = params?.category ? decodeURIComponent(params.category) : null;
-  const catalogStateStorageKey                    = `altamo-catalog-state-v1:${categoryFilter ?? 'all'}`;
+  const routeCollection                           = useMemo(
+    () => params?.collection ? findCollectionBySlug(params.collection, catalogProducts.map(getProductSeries)) : undefined,
+    [params?.collection],
+  );
+  const catalogStateStorageKey                    = `altamo-catalog-state-v1:${routeCollection ? `collection:${routeCollection}` : categoryFilter ?? 'all'}`;
   const initialSavedState                         = useMemo(
     () => loadSavedCatalogState(catalogStateStorageKey),
     [catalogStateStorageKey],
@@ -211,7 +163,9 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     return initialSavedState.selectedBrands ?? [];
   });
   const [brandSearch, setBrandSearch]             = useState(() => initialSavedState.brandSearch ?? '');
-  const [selectedCollections, setSelectedCollections] = useState<string[]>(() => initialSavedState.selectedCollections ?? []);
+  const [selectedCollections, setSelectedCollections] = useState<string[]>(
+    () => routeCollection ? [routeCollection] : initialSavedState.selectedCollections ?? [],
+  );
   const [seriesSearch, setSeriesSearch]           = useState(() => initialSavedState.seriesSearch ?? '');
   const [selectedMaterials, setSelectedMaterials] = useState<string[]>(() => initialSavedState.selectedMaterials ?? []);
   const [selectedCoatings, setSelectedCoatings]   = useState<string[]>(() => initialSavedState.selectedCoatings ?? []);

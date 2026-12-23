@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 import { productPhotoAliasResolver, productPhotoLinksPlugin } from "./vite-product-photo-links";
+import { seoPlugin } from "./vite-seo-plugin";
 
 const appDir = existsSync(path.resolve(import.meta.dirname, "index.html"))
   ? path.resolve(import.meta.dirname)
@@ -38,6 +39,7 @@ export default defineConfig(async ({ command }) => ({
     react(),
     tailwindcss(),
     productPhotoLinksPlugin(basePath),
+    seoPlugin(appDir),
     runtimeErrorOverlay(),
     ...(process.env.NODE_ENV !== "production" &&
     process.env.REPL_ID !== undefined

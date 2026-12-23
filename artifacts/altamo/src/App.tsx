@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ShopProvider } from "@/hooks/use-shop";
 import { InventoryProvider } from "@/hooks/use-inventory";
 import Home from "@/pages/home";
+import { SeoManager } from "@/components/seo-manager";
 import { ScrollRestoration } from "@/components/scroll-restoration";
 
 const NotFound = lazy(() => import("@/pages/not-found"));
@@ -76,6 +77,7 @@ function Router() {
         <Route path="/" component={Home} />
         <Route path="/catalog" component={Catalog} />
         <Route path="/catalog/:category" component={Catalog} />
+        <Route path="/collections/:collection" component={Catalog} />
         <Route path="/product/:id" component={ProductDetail} />
         <Route path="/cart" component={Cart} />
         <Route path="/payment/success" component={PaymentSuccess} />
@@ -109,6 +111,7 @@ function App() {
           <TooltipProvider>
             <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
               <ScrollRestoration />
+              <SeoManager />
               <DeferredHolidayDeliveryPopup />
               <Router />
             </WouterRouter>
