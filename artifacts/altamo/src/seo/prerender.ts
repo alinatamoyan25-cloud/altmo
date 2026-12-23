@@ -5,6 +5,7 @@ import {
   categoryMeta, categoryPages, collectionMeta, collectionNames, collectionProducts,
   productFacts, productJsonLd, productMeta, productName,
 } from './catalog-meta';
+import { publicUrl } from './public-url';
 import { staticPages, type PageMeta } from './static-meta';
 
 export function escapeHtml(value: string) {
@@ -14,7 +15,7 @@ export function escapeHtml(value: string) {
 const heading = (text: string) => `<h1>${escapeHtml(text)}</h1>`;
 const paragraphs = (text: string) => splitDescriptionParagraphs(text).map(p => `<p>${escapeHtml(p)}</p>`).join('');
 const links = (items: { href: string; text: string }[]) =>
-  `<ul>${items.map(({ href, text }) => `<li><a href="${escapeHtml(encodeURI(href))}">${escapeHtml(text)}</a></li>`).join('')}</ul>`;
+  `<ul>${items.map(({ href, text }) => `<li><a href="${escapeHtml(publicUrl('', href))}">${escapeHtml(text)}</a></li>`).join('')}</ul>`;
 const productLinks = (items: Product[]) =>
   links(items.map(product => ({ href: `/product/${product.id}`, text: productName(product) })));
 

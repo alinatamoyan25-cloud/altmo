@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { useInventory } from '@/hooks/use-inventory';
+import { publicUrl } from '@/seo/public-url';
 import { homeDescription, staticPages, type PageMeta } from '@/seo/static-meta';
 
 const origin = `https://${import.meta.env.VITE_CANONICAL_HOST || 'altamo.store'}`;
@@ -15,7 +16,7 @@ function setTag(selector: string, tag: 'meta' | 'link', attributes: Record<strin
 }
 
 function applyMeta(meta: PageMeta) {
-  const url = `${origin}${encodeURI(meta.path)}`;
+  const url = publicUrl(origin, meta.path);
   const image = `${origin}${meta.image}`;
   document.title = meta.title;
   setTag('meta[name="description"]', 'meta', { name: 'description', content: meta.description });

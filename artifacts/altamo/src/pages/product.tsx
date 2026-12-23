@@ -16,10 +16,17 @@ import { useQuery } from '@tanstack/react-query';
 import { WishlistButton } from '@/components/wishlist-button';
 import { DeliveryExceptionsNotice } from '@/components/delivery-exceptions-notice';
 import { CollectionDescriptionParagraph } from '@/components/collection-description-paragraph';
+import { RelatedCollection } from '@/components/related-collection';
 
 export default function ProductDetail({ params }: { params: { id: string } }) {
+  // A fresh view per product resets the selected photo and tab when moving between cards.
+  return <ProductView key={params.id} params={params} />;
+}
+
+function ProductView({ params }: { params: { id: string } }) {
   const [, setLocation] = useLocation();
   const [activeImg, setActiveImg] = useState(0);
+  const [activeTab, setActiveTab] = useState('attributes');
   const productCopiesQuery = useGetProductCopies();
   const productArticleQuery = useQuery({
     queryKey: ['product-article', params.id],
@@ -76,6 +83,20 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
   const formatPriceNumber = (price: number) => {
     return new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 }).format(price);
   };
+
+  const hasOwnDescription = Boolean(shortDescription.trim() || itemDescription.trim());
+  const collectionBlock = collectionDescription.trim() ? (
+    <section className={hasOwnDescription ? 'mt-10' : 'mb-10'} aria-labelledby="product-collection-description-title">
+      <h2 id="product-collection-description-title" className="font-serif text-2xl mb-3">
+        {collectionName ? `О коллекции ${collectionName}` : 'О коллекции'}
+      </h2>
+      <div className="space-y-4 text-sm leading-[1.8] font-light text-muted-foreground font-serif italic">
+        {splitDescriptionParagraphs(collectionDescription).map((paragraph, index) => (
+          <CollectionDescriptionParagraph key={index} text={paragraph} />
+        ))}
+      </div>
+    </section>
+  ) : null;
 
   return (
     <Layout>
@@ -193,20 +214,9 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 </div>
               </section>
             )}
-            {collectionDescription && (
-              <section className="mb-10" aria-labelledby="product-collection-description-title">
-                <h2 id="product-collection-description-title" className="font-serif text-2xl mb-3">
-                  {collectionName ? `О коллекции ${collectionName}` : 'О коллекции'}
-                </h2>
-                <div className="space-y-4 text-sm leading-[1.8] font-light text-muted-foreground font-serif italic">
-                  {splitDescriptionParagraphs(collectionDescription).map((paragraph, index) => (
-                    <CollectionDescriptionParagraph key={index} text={paragraph} />
-                  ))}
-                </div>
-              </section>
-            )}
+            {!hasOwnDescription && collectionBlock}
 
-            <Tabs defaultValue="attributes" className="w-full">
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
               <TabsList className="mb-8 h-auto w-full justify-start rounded-none border-b border-border bg-transparent p-0">
                 <TabsTrigger value="attributes" className="mr-8 rounded-none bg-transparent px-0 pb-4 pt-0 text-xs font-normal uppercase tracking-widest text-muted-foreground shadow-none data-[state=active]:bg-transparent data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-none">Характеристики</TabsTrigger>
                 <TabsTrigger value="delivery" className="rounded-none bg-transparent px-0 pb-4 pt-0 text-xs font-normal uppercase tracking-widest text-muted-foreground shadow-none data-[state=active]:bg-transparent data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-none">Доставка</TabsTrigger>
@@ -284,22 +294,6 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                     <span>{article}</span>
                   </div>
                 )}
-                <div className="flex items-start gap-2 pt-3 pl-3 border-l-2 border-border">
-                  <span className="text-muted-foreground/60 text-xs leading-relaxed italic">
-                    <span className="block font-semibold not-italic text-foreground/70 mb-1">Дорогой друг,</span>
-                    мы дарим вторую жизнь вещам, у которых уже есть своя история. Мы тщательно отбираем для вас самое лучшее, но просим помнить: некоторые предметы могут иметь следы времени и бытования — для винтажных вещей это абсолютно естественно.
-                  </span>
-                  <TooltipProvider>
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-muted-foreground/20 text-muted-foreground/60 text-[9px] font-medium cursor-default leading-none mt-0.5 flex-shrink-0">!</span>
-                      </TooltipTrigger>
-                      <TooltipContent className="max-w-xs text-xs leading-relaxed">
-                        Из любви и большого уважения к нашим покупателям, по вашему желанию, после оформления заказа наш менеджер свяжется с вами для направления самых детальных фото со всех возможных ракурсов.
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
-                </div>
               </TabsContent>
               <TabsContent value="delivery" className="text-sm font-light leading-relaxed text-foreground/80">
                 <div className="space-y-6">
@@ -355,8 +349,30 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 </div>
               </TabsContent>
             </Tabs>
+            {hasOwnDescription && collectionBlock}
+            {activeTab === 'attributes' && (
+              <div className={hasOwnDescription && collectionBlock ? 'mt-10' : 'mt-4'}>
+                <div className="flex items-start gap-2 pt-3 pl-3 border-l-2 border-border">
+                  <span className="text-muted-foreground/60 text-xs leading-relaxed italic">
+                    <span className="block font-semibold not-italic text-foreground/70 mb-1">Дорогой друг,</span>
+                    мы дарим вторую жизнь вещам, у которых уже есть своя история. Мы тщательно отбираем для вас самое лучшее, но просим помнить: некоторые предметы могут иметь следы времени и бытования — для винтажных вещей это абсолютно естественно.
+                  </span>
+                  <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-muted-foreground/20 text-muted-foreground/60 text-[9px] font-medium cursor-default leading-none mt-0.5 flex-shrink-0">!</span>
+                      </TooltipTrigger>
+                      <TooltipContent className="max-w-xs text-xs leading-relaxed">
+                        Из любви и большого уважения к нашим покупателям, по вашему желанию, после оформления заказа наш менеджер свяжется с вами для направления самых детальных фото со всех возможных ракурсов.
+                      </TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
+                </div>
+              </div>
+            )}
           </div>
         </div>
+        <RelatedCollection product={product} />
       </div>
     </Layout>
   );

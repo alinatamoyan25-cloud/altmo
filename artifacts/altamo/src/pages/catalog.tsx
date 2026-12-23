@@ -6,6 +6,7 @@ import { catalogProducts, getProductFilterColors, getProductMaterials, getProduc
 import { rarityArticles } from '@/data/rarity-articles';
 import { collectionDescriptions } from '@/data/collections';
 import { catalogCategories, matchesCatalogCategory } from '@/data/catalog-categories';
+import { isSameVariant } from '@/data/collection-variants';
 import { findCollectionBySlug } from '@/seo/collection-slug';
 import { splitDescriptionParagraphs } from '@/data/product-copy';
 import { CollectionDescriptionParagraph } from '@/components/collection-description-paragraph';
@@ -141,7 +142,10 @@ export default function Catalog({ params }: { params?: { category?: string; coll
     () => params?.collection ? findCollectionBySlug(params.collection, catalogProducts.map(getProductSeries)) : undefined,
     [params?.collection],
   );
-  const catalogStateStorageKey                    = `altamo-catalog-state-v1:${routeCollection ? `collection:${routeCollection}` : categoryFilter ?? 'all'}`;
+  const variantItemId                             = routeCollection
+    ? new URLSearchParams(window.location.search).get('item')
+    : null;
+  const catalogStateStorageKey                    = `altamo-catalog-state-v1:${routeCollection ? `collection:${routeCollection}:${variantItemId ?? ''}` : categoryFilter ?? 'all'}`;
   const initialSavedState                         = useMemo(
     () => loadSavedCatalogState(catalogStateStorageKey),
     [catalogStateStorageKey],
@@ -395,6 +399,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
     }
   }
 
+  const variantAnchor = variantItemId ? catalogProducts.find(product => product.id === variantItemId) : undefined;
   const filteredProducts = useMemo(() => {
     const result = catalogProducts.filter(p => {
       if (activeQuickCategory === 'rarities' && !rarityArticles.has(p.article ?? '')) return false;
@@ -412,6 +417,9 @@ export default function Catalog({ params }: { params?: { category?: string; coll
       if (search && !p.name.toLowerCase().includes(search.toLowerCase()) && !p.brand.toLowerCase().includes(search.toLowerCase()) && !getProductSeries(p).toLowerCase().includes(search.toLowerCase())) return false;
       if (selectedBrands.length > 0 && !selectedBrands.includes(p.brand)) return false;
       if (selectedCollections.length > 0 && !selectedCollections.includes(getProductSeries(p))) return false;
+      // Opened from a product card: keep to that card's colour variant while its series is selected.
+      if (variantAnchor && selectedCollections.length === 1 && selectedCollections[0] === routeCollection
+        && !isSameVariant(variantAnchor, p)) return false;
       if (selectedMaterials.length > 0 && !selectedMaterials.some(material => getMaterialFilterOptions(getProductMaterials(p)).includes(material))) return false;
       if (selectedCoatings.length > 0 && !selectedCoatings.some(coating => getCoatingFilterOptions(getProductMaterials(p)).includes(coating))) return false;
       if (selectedColors.length > 0) {
@@ -448,6 +456,8 @@ export default function Catalog({ params }: { params?: { category?: string; coll
     search,
     selectedBrands,
     selectedCollections,
+    variantAnchor,
+    routeCollection,
     selectedMaterials,
     selectedCoatings,
     selectedColors,

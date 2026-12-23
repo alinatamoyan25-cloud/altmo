@@ -11,6 +11,7 @@ import {
 } from '@/data/products';
 import { catalogCategories, matchesCatalogCategory } from '@/data/catalog-categories';
 import { collectionSlug } from './collection-slug';
+import { publicUrl } from './public-url';
 import { defaultImage, type PageMeta } from './static-meta';
 
 export function productImage(product: Product) {
@@ -99,7 +100,7 @@ export function productMeta(product: Product): PageMeta {
 
 export function productJsonLd(product: Product, origin: string, availability?: 'InStock' | 'SoldOut') {
   const meta = productMeta(product);
-  const url = `${origin}${meta.path}`;
+  const url = publicUrl(origin, meta.path);
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',

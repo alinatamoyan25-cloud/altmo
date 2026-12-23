@@ -4,6 +4,7 @@ import { mkdir, readFile, rm, stat, copyFile, writeFile } from "node:fs/promises
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { build, type Plugin } from "vite";
+import { publicUrl } from "./src/seo/public-url";
 
 const assetPrefix = "\0altamo-seo-asset:";
 
@@ -39,7 +40,7 @@ const escapeHtml = (value: string) =>
   value.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;").replace(/"/gu, "&quot;");
 
 function buildHtml(template: string, page: Rendered["pages"][number], origin: string) {
-  const url = `${origin}${encodeURI(page.path)}`;
+  const url = publicUrl(origin, page.path);
   const image = `${origin}${page.image}`;
   const head = [
     `<title>${escapeHtml(page.title)}</title>`,
@@ -148,7 +149,7 @@ export function seoPlugin(appDir: string): Plugin {
         }
 
         const urls = pages.filter((page) => !page.noindex)
-          .map((page) => `  <url><loc>${origin}${encodeURI(page.path)}</loc></url>`);
+          .map((page) => `  <url><loc>${publicUrl(origin, page.path)}</loc></url>`);
         await writeFile(path.join(outDir, "sitemap.xml"),
           `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
         await rm(ssrDir, { recursive: true, force: true });
