@@ -4005,8 +4005,8 @@ const products: Product[] = [
       { label: 'Диаметр подноса', value: '25 см' },
     ],
     images: [
-      nachtmannCrystalBowlPrimaryPhoto,
       nachtmannCrystalBowlOnTrayPhoto,
+      nachtmannCrystalBowlPrimaryPhoto,
       nachtmannCrystalBowlDetailPhoto,
     ],
   },
@@ -11042,6 +11042,9 @@ catalogProducts.splice(
   ...productsOutsideApprovedCatalogTail,
   ...approvedCatalogTailProducts,
 );
+
+moveCatalogProductAfter('149', '370');
+assertCatalogProductImmediatelyAfter('149', '370');
 
 export const publicProducts = publicProductCatalog;
 
