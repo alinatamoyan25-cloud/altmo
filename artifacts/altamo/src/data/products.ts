@@ -10951,6 +10951,12 @@ swapCatalogProductPositions('372', '387');
 swapCatalogProductPositions('53', '54');
 swapCatalogProductPositions('53', '56');
 
+// Apply the newest placements in the order requested.
+moveCatalogProductAfter('174', '176');
+moveCatalogProductAfter('170', '176');
+moveCatalogBlockAfter('443', '181', '372', 'Artemis ashtray through Royal Porzellan vase');
+moveCatalogBlockAfter('214', '223', '62', 'Thomas Ivory through Rosenthal Perlrand tea trio');
+
 export const publicProducts = publicProductCatalog;
 
 export default products;
