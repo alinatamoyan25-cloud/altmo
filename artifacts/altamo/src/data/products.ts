@@ -11046,6 +11046,10 @@ catalogProducts.splice(
 moveCatalogProductAfter('149', '370');
 assertCatalogProductImmediatelyAfter('149', '370');
 
+// Apply the latest requested mutual catalog swaps without moving other cards.
+swapCatalogProductPositions('90', '81');
+swapCatalogProductPositions('177', '440');
+
 export const publicProducts = publicProductCatalog;
 
 export default products;
