@@ -896,3 +896,17 @@ mtime_ms = 1798056373107
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/a417399a-a5de-421a-bc4c-9a6584aa594d/4593cd35-a326-48ea-a8d0-781308ebdd9b"
 storage_version_token = "1798056555296301"
 content_type = "application/pdf"
+
+[[outputs]]
+id = "GJ6Z9Tp5HEqnUcKpHiKVI"
+uri = "file://generated-artifacts/altamo-curated-proposals/catalog-sequence-preview.html"
+type = "html"
+title = "Предложенная последовательность ALTAMO"
+description = "Автономная HTML-страница для телефона: 140 карточек в двух колонках; порядок не утверждён."
+logical_id = "4df18cde-e89e-4e69-a585-702a1cd99fd2"
+content_hash = "sha256:03082cdb3b59ba29dafe46be07e7621fee3dfbb4202863bad9fc5f9a6a7433e5"
+size = 2413464
+mtime_ms = 1798058595521
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/4df18cde-e89e-4e69-a585-702a1cd99fd2/f75d6ba9-5012-4f85-9d32-a7916b217b06"
+storage_version_token = "1798058653831680"
+content_type = "text/html"
