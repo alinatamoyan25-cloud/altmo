@@ -700,3 +700,171 @@ mtime_ms = 1798051570949
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/d434d6a6-f5b6-4765-a992-c8774273dd29/39cce4b6-ed34-491d-b868-d86a4129e083"
 storage_version_token = "1798051586532072"
 content_type = "application/pdf"
+
+[[outputs]]
+id = "tIrqgcHmBx_ag9VPYhx_c"
+uri = "file://generated-artifacts/altamo-catalog-pages/altamo-catalog-page-01-of-12.pdf"
+type = "pdf"
+title = "PDF 1/12 — карточки 1–12 (536 КБ)"
+description = "Первая страница последовательности, начинается с последних четырёх карточек Rosenthal Romance."
+logical_id = "92c73f30-8f95-47a3-a3e6-36380974d8a2"
+content_hash = "sha256:30fe497c96190d2a757e5f8fb09a0c3d024a9ae708c4b5664a1c70a92ab2f98d"
+size = 548447
+mtime_ms = 1798051918998
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/92c73f30-8f95-47a3-a3e6-36380974d8a2/1fab7ee8-5a35-4819-a878-cd48aff818d0"
+storage_version_token = "1798051947273157"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "rb5opioAwXVuLOdbI_Sdh"
+uri = "file://generated-artifacts/altamo-catalog-pages/altamo-catalog-page-02-of-12.pdf"
+type = "pdf"
+title = "PDF 2/12 — карточки 13–24 (631 КБ)"
+description = "Продолжение каталога в прежнем порядке."
+logical_id = "49980d0a-ed71-49d8-8617-a892cf22ca64"
+content_hash = "sha256:cfcace3d61694a3c00f2ba3c5603687a0848c0e9dbde0f9108a4af79759c30c1"
+size = 646351
+mtime_ms = 1798051919854
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/49980d0a-ed71-49d8-8617-a892cf22ca64/45b596eb-1a88-42f3-8c75-3851e50016e0"
+storage_version_token = "1798051948624860"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "Vg-5RGw_maMS3hIBS_ZHG"
+uri = "file://generated-artifacts/altamo-catalog-pages/altamo-catalog-page-03-of-12.pdf"
+type = "pdf"
+title = "PDF 3/12 — карточки 25–36 (701 КБ)"
+description = "Продолжение каталога в прежнем порядке."
+logical_id = "1976b563-4c91-4bf5-9582-8d2eb203856f"
+content_hash = "sha256:9a37bbaec8f349bcb3c90a4b299ec8f0d0a8832e2d62b42d02f605328f8e82dd"
+size = 717807
+mtime_ms = 1798051920662
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/1976b563-4c91-4bf5-9582-8d2eb203856f/07ba8da5-0eae-4e30-8c2e-a53c4bafad9e"
+storage_version_token = "1798051950068672"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "6Mv52I2D8qT95VkkRpYqP"
+uri = "file://generated-artifacts/altamo-catalog-pages/altamo-catalog-page-04-of-12.pdf"
+type = "pdf"
+title = "PDF 4/12 — карточки 37–48 (716 КБ)"
+description = "Продолжение каталога в прежнем порядке."
+logical_id = "de8ac11d-a9cd-4e23-b9bf-28e4a4eeaf67"
+content_hash = "sha256:da1d7bde8561f0d2280725dd52f77ae693db21b8100d1ff2f4803c7a48264db2"
+size = 733260
+mtime_ms = 1798051921490
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/de8ac11d-a9cd-4e23-b9bf-28e4a4eeaf67/28093a06-7751-4461-8147-d4e9cc40bda2"
+storage_version_token = "1798051951415678"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "A1zVjDOt_vGrcGq6Hgjw-"
+uri = "file://generated-artifacts/altamo-catalog-pages/altamo-catalog-page-05-of-12.pdf"
+type = "pdf"
+title = "PDF 5/12 — карточки 49–60 (689 КБ)"
+description = "Продолжение каталога в прежнем порядке."
+logical_id = "3fff0995-f86a-4155-bb3b-e426057d0371"
+content_hash = "sha256:f0d32a0edca7fb70be53e454523d818666cac569c1d7ed8662f40aeeb30e9294"
+size = 705805
+mtime_ms = 1798051922266
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/3fff0995-f86a-4155-bb3b-e426057d0371/25f8636e-69da-4d0b-82c4-c589ea8bbc5e"
+storage_version_token = "1798051952777465"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "dmdYr9PVnmzoATywN-E3H"
+uri = "file://generated-artifacts/altamo-catalog-pages/altamo-catalog-page-06-of-12.pdf"
+type = "pdf"
+title = "PDF 6/12 — карточки 61–72 (713 КБ)"
+description = "Продолжение каталога в прежнем порядке."
+logical_id = "8c8396f2-7da0-4b70-84c5-77aa3ea6be5b"
+content_hash = "sha256:cf090d28a94fe71835db10e13ec9a45828a38dde55d7d181c4c0e6a86dd5723a"
+size = 729682
+mtime_ms = 1798051923022
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/8c8396f2-7da0-4b70-84c5-77aa3ea6be5b/281d543e-ade1-41a5-bc3b-b641d9f88adc"
+storage_version_token = "1798051954166172"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "pD4rN4VaGWYnR2pTHVwTb"
+uri = "file://generated-artifacts/altamo-catalog-pages/altamo-catalog-page-07-of-12.pdf"
+type = "pdf"
+title = "PDF 7/12 — карточки 73–84 (622 КБ)"
+description = "Продолжение каталога в прежнем порядке."
+logical_id = "600c4f40-00c8-497d-8036-a1fe6875c7fc"
+content_hash = "sha256:206e9e396c315b56fb3a74636af008dadf77cf25dbe12811df263a8b1f70ddfe"
+size = 636611
+mtime_ms = 1798051923778
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/600c4f40-00c8-497d-8036-a1fe6875c7fc/4b24bf47-16c4-4e38-a5e6-828cdbe53d1c"
+storage_version_token = "1798051955540863"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "6ErCf1-xZg6_5BKGTnNuC"
+uri = "file://generated-artifacts/altamo-catalog-pages/altamo-catalog-page-08-of-12.pdf"
+type = "pdf"
+title = "PDF 8/12 — карточки 85–96 (581 КБ)"
+description = "Продолжение каталога в прежнем порядке."
+logical_id = "2952c273-df78-4b37-a45d-328e63e4dabc"
+content_hash = "sha256:49f13cf695640232a3873c3807040d3049937de358eeb990399f6a5591cf48da"
+size = 595215
+mtime_ms = 1798051925066
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/2952c273-df78-4b37-a45d-328e63e4dabc/4faca1a9-7d58-45dc-aa3a-38dc2ede7f21"
+storage_version_token = "1798051956904418"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "2JNdEc3QSAKqv2g00-KOS"
+uri = "file://generated-artifacts/altamo-catalog-pages/altamo-catalog-page-09-of-12.pdf"
+type = "pdf"
+title = "PDF 9/12 — карточки 97–108 (582 КБ)"
+description = "Продолжение каталога в прежнем порядке."
+logical_id = "109a4359-518c-4235-a938-3dbab88c3191"
+content_hash = "sha256:0e9307d70ba3dcebf93293dc9aec1226814d1fe220b37646c0f21c3c314ed4bd"
+size = 596181
+mtime_ms = 1798051925810
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/109a4359-518c-4235-a938-3dbab88c3191/d2f17c63-5ef2-44d4-b36a-b6d56b364454"
+storage_version_token = "1798051959362621"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "r-2C75fQeebndCZEluQO0"
+uri = "file://generated-artifacts/altamo-catalog-pages/altamo-catalog-page-10-of-12.pdf"
+type = "pdf"
+title = "PDF 10/12 — карточки 109–120 (613 КБ)"
+description = "Продолжение каталога в прежнем порядке."
+logical_id = "998394a7-ec17-49b1-a847-c62c30158939"
+content_hash = "sha256:62163f698f13b8ad0f7df1c8fe91f15178144ef61db63574b00a7b3118c8cdeb"
+size = 627230
+mtime_ms = 1798051926646
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/998394a7-ec17-49b1-a847-c62c30158939/8f183e6d-4e6d-48ff-aed0-a0a0333b45db"
+storage_version_token = "1798051960720672"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "SyY1vUAltu9RQOetm-Brn"
+uri = "file://generated-artifacts/altamo-catalog-pages/altamo-catalog-page-11-of-12.pdf"
+type = "pdf"
+title = "PDF 11/12 — карточки 121–132 (538 КБ)"
+description = "Продолжение каталога в прежнем порядке."
+logical_id = "254596a7-be75-46b0-98b8-84ca03dcf647"
+content_hash = "sha256:bb90032565dfbd338bef5bcf094af007313c2f885ed287b9eb38e8cf43c28648"
+size = 551305
+mtime_ms = 1798051927406
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/254596a7-be75-46b0-98b8-84ca03dcf647/914d44e4-f31a-46c9-a9fd-071645c900c6"
+storage_version_token = "1798051962750116"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "_ImEpEJcn8WEJ0EWDQCRL"
+uri = "file://generated-artifacts/altamo-catalog-pages/altamo-catalog-page-12-of-12.pdf"
+type = "pdf"
+title = "PDF 12/12 — карточки 133–140 (485 КБ)"
+description = "Последняя страница — до конца каталога."
+logical_id = "95e1816c-dbce-49cf-afb3-78e415ea4516"
+content_hash = "sha256:a88f024589622e2f6547387e4bd30425586df90d1741f69d45a2d3e977a57ac1"
+size = 496320
+mtime_ms = 1798051928194
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/95e1816c-dbce-49cf-afb3-78e415ea4516/47083068-bc87-4d6c-b5b3-8242791cc9fd"
+storage_version_token = "1798051964098922"
+content_type = "application/pdf"
