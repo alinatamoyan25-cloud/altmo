@@ -616,3 +616,17 @@ mtime_ms = 1797774602645
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/8d56b8e3-fe7a-486a-8027-216977c9ed87/d8f6eae0-0492-4b52-af48-5c08076cd377"
 storage_version_token = "1797774627657134"
 content_type = "image/png"
+
+[[outputs]]
+id = "Hs4_fN_9M6WIJLNrozNIx"
+uri = "file://generated-artifacts/altamo-catalog-sequence-from-rosenthal-romance.pdf"
+type = "pdf"
+title = "ALTAMO — Последовательность каталога (с Rosenthal Romance до конца)"
+description = "PDF для визуального анализа последовательности 140 карточек каталога ALTAMO по 4 в ряд: от последних 4 карточек Rosenthal Romance до конца каталога."
+logical_id = "aa8de59c-ce36-4d74-aea4-b0dcd196829a"
+content_hash = "sha256:edf4dbb4b3ecb67641914ed7970de6d7642f90af39da666c3a56e83c7d037ffb"
+size = 26464791
+mtime_ms = 1798050876649
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/aa8de59c-ce36-4d74-aea4-b0dcd196829a/fd774a8e-677c-41c6-80b8-3a55e2948eb5"
+storage_version_token = "1798050928739885"
+content_type = "application/pdf"
