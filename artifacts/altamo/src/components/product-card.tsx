@@ -74,8 +74,8 @@ export function ProductCard({
       ref={preloadRef}
       data-catalog-product-id={mobileCatalog ? product.id : undefined}
       className={`group flex flex-col gap-4 ${featured ? 'col-span-full' : ''}`}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={inHorizontalScroller ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+      whileInView={inHorizontalScroller ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: inHorizontalScroller ? '-60px 0px' : '-60px' }}
       transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
     >
@@ -91,14 +91,14 @@ export function ProductCard({
           aria-label={`Открыть ${product.name}`}
           className={`absolute inset-0 z-0 block ${inHorizontalScroller ? 'touch-auto' : 'touch-pan-y'}`}
           onPointerDown={event => {
-            if (product.images.length < 2) return;
+            if (inHorizontalScroller || product.images.length < 2) return;
             imageSwipeStart.current = { x: event.clientX, y: event.clientY };
             event.currentTarget.setPointerCapture(event.pointerId);
           }}
           onPointerUp={event => {
             const start = imageSwipeStart.current;
             imageSwipeStart.current = null;
-            if (!start || product.images.length < 2) return;
+            if (inHorizontalScroller || !start || product.images.length < 2) return;
             const deltaX = event.clientX - start.x;
             const deltaY = event.clientY - start.y;
             if (Math.abs(deltaX) < 36 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.2) return;

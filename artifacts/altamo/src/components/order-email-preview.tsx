@@ -62,7 +62,7 @@ export function OrderEmailPreview() {
       <div className="grid min-w-0 grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)]">
         <aside className="min-w-0 border-b border-[#d5cdbf] p-4 sm:p-5 lg:border-b-0 lg:border-r">
           <p className="mb-3 px-1 text-[10px] uppercase tracking-[0.17em] text-[#817969]">Сценарий письма</p>
-          <div className="flex gap-2 overflow-x-auto pb-1 lg:flex-col">
+          <div className="flex gap-2 overflow-x-auto overflow-y-hidden touch-auto pb-1 lg:flex-col">
             {templateOrder.map((kind, index) => {
               const item = ORDER_EMAIL_TEMPLATES[kind];
               const active = selected === kind;
