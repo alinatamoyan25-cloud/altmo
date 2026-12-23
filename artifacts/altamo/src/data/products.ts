@@ -10957,6 +10957,57 @@ moveCatalogProductAfter('170', '176');
 moveCatalogBlockAfter('443', '181', '372', 'Artemis ashtray through Royal Porzellan vase');
 moveCatalogBlockAfter('214', '223', '62', 'Thomas Ivory through Rosenthal Perlrand tea trio');
 
+const moveCatalogBlockToEnd = (
+  startProductId: string,
+  endProductId: string,
+  label: string,
+) => {
+  const startIndex = catalogProducts.findIndex(product => product.id === startProductId);
+  const endIndex = catalogProducts.findIndex(product => product.id === endProductId);
+  if (startIndex < 0 || endIndex < startIndex) {
+    throw new Error(`Cannot find catalog block to move to the end: ${label}`);
+  }
+
+  const block = catalogProducts.splice(startIndex, endIndex - startIndex + 1);
+  catalogProducts.push(...block);
+};
+
+const assertCatalogProductImmediatelyAfter = (
+  productId: string,
+  anchorProductId: string,
+) => {
+  const productIndex = catalogProducts.findIndex(product => product.id === productId);
+  const anchorIndex = catalogProducts.findIndex(product => product.id === anchorProductId);
+  if (productIndex !== anchorIndex + 1) {
+    throw new Error(`Catalog product ${productId} must immediately follow ${anchorProductId}`);
+  }
+};
+
+// Apply the new catalog movements in the exact sequence requested.
+moveCatalogBlockToEnd('443', '181', 'Artemis ashtray through Royal Porzellan vase');
+moveCatalogProductAfter('149', '386');
+moveCatalogProductAfter('155', '149');
+moveCatalogProductAfter('157', '155');
+moveCatalogProductAfter('375', '376');
+moveCatalogProductAfter('146', '439');
+
+assertCatalogProductImmediatelyAfter('149', '386');
+assertCatalogProductImmediatelyAfter('155', '149');
+assertCatalogProductImmediatelyAfter('157', '155');
+assertCatalogProductImmediatelyAfter('375', '376');
+assertCatalogProductImmediatelyAfter('146', '439');
+
+const expectedCatalogEndAfterMovements = ['443', '178', '179', '180', '182', '442', '181'];
+const actualCatalogEndAfterMovements = catalogProducts
+  .slice(-expectedCatalogEndAfterMovements.length)
+  .map(product => product.id);
+if (actualCatalogEndAfterMovements.join(',') !== expectedCatalogEndAfterMovements.join(',')) {
+  throw new Error('Remaining catalog cards from the moved group must stay at the catalog end');
+}
+if (new Set(catalogProducts.map(product => product.id)).size !== catalogProducts.length) {
+  throw new Error('Catalog product movements introduced duplicate product IDs');
+}
+
 export const publicProducts = publicProductCatalog;
 
 export default products;
