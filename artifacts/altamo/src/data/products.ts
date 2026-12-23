@@ -2933,7 +2933,8 @@ const products: Product[] = [
     color: ['Коричневый', 'Молочный'],
     collection: 'Burgenland',
     country: 'Германия',
-    description: 'Кусочек торта, сезонные ягоды или тёплая выпечка — для всего, чем приятно дополнить чашку чая.',
+    description: '',
+    itemDescription: 'Коллекционный экземпляр 1947–1956 годов. Особую ценность представляет исключительно редкое коричневое исполнение Burgenland, которое сегодня практически невозможно встретить на антикварном рынке.',
     images: [burgenlandPlate25PrimaryPhoto, burgenlandPlate25DetailPhoto],
   },
   {
