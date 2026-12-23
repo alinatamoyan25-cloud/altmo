@@ -644,3 +644,59 @@ mtime_ms = 1798051435473
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/3fe5cb0d-c71f-461b-b5e9-775f0d72b323/1aaf8196-d3c3-441b-b715-d18edce4c018"
 storage_version_token = "1798051445056414"
 content_type = "application/pdf"
+
+[[outputs]]
+id = "t_az4VWbyJBPoQ5_5GX59"
+uri = "file://generated-artifacts/altamo-catalog-parts/altamo-catalog-sequence-part-01-of-04.pdf"
+type = "pdf"
+title = "ALTAMO — Каталог, часть 1 из 4 (3 стр., 1,8 МБ)"
+description = "Карточки 1–36: от последних четырёх позиций Rosenthal Romance."
+logical_id = "7723758d-7574-4d96-8db7-ac1a95157255"
+content_hash = "sha256:a4aac176e2634b7ab3acef8933512ccae1bc1718765283fdea45a53f29388953"
+size = 1858073
+mtime_ms = 1798051567925
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/7723758d-7574-4d96-8db7-ac1a95157255/95bcd1a0-ebc9-482a-80e4-3939832fb92e"
+storage_version_token = "1798051582428850"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "a86VBw7IzCmlc5MuJgqSm"
+uri = "file://generated-artifacts/altamo-catalog-parts/altamo-catalog-sequence-part-02-of-04.pdf"
+type = "pdf"
+title = "ALTAMO — Каталог, часть 2 из 4 (3 стр., 2,1 МБ)"
+description = "Карточки 37–72; продолжение последовательности каталога."
+logical_id = "33c92c83-f17a-4883-9d0b-fd752546a607"
+content_hash = "sha256:f3a5a6417e7a4462baaab705019da78be9cd366280d82314d04ae17b40c07190"
+size = 2114278
+mtime_ms = 1798051569025
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/33c92c83-f17a-4883-9d0b-fd752546a607/443011aa-bf5f-42cb-b2f0-cfaccec233c9"
+storage_version_token = "1798051583785448"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "445jN0toqZhkfLHm3O4fG"
+uri = "file://generated-artifacts/altamo-catalog-parts/altamo-catalog-sequence-part-03-of-04.pdf"
+type = "pdf"
+title = "ALTAMO — Каталог, часть 3 из 4 (3 стр., 1,7 МБ)"
+description = "Карточки 73–108; продолжение последовательности каталога."
+logical_id = "1d6cf7e8-98ed-4072-a06f-ddc748bbd9ac"
+content_hash = "sha256:687d523ec620956d141b59c7fe5eecac34a75d6084de116b28c55c56b920ded8"
+size = 1772847
+mtime_ms = 1798051570005
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/1d6cf7e8-98ed-4072-a06f-ddc748bbd9ac/636730a1-735b-45ac-b10e-7f4bf28f5813"
+storage_version_token = "1798051585156414"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "eKISoOwld0qK8mxtkD-gG"
+uri = "file://generated-artifacts/altamo-catalog-parts/altamo-catalog-sequence-part-04-of-04.pdf"
+type = "pdf"
+title = "ALTAMO — Каталог, часть 4 из 4 (3 стр., 1,6 МБ)"
+description = "Карточки 109–140 до конца каталога."
+logical_id = "d434d6a6-f5b6-4765-a992-c8774273dd29"
+content_hash = "sha256:41a23ccc47097b4067f379ebe3977338294a641b9ed532b1c6ce11f7f0684e74"
+size = 1618013
+mtime_ms = 1798051570949
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/d434d6a6-f5b6-4765-a992-c8774273dd29/39cce4b6-ed34-491d-b868-d86a4129e083"
+storage_version_token = "1798051586532072"
+content_type = "application/pdf"
