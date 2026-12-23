@@ -15,6 +15,7 @@ import { useGetProductCopies } from '@workspace/api-client-react';
 import { useQuery } from '@tanstack/react-query';
 import { WishlistButton } from '@/components/wishlist-button';
 import { DeliveryExceptionsNotice } from '@/components/delivery-exceptions-notice';
+import { CollectionDescriptionParagraph } from '@/components/collection-description-paragraph';
 
 export default function ProductDetail({ params }: { params: { id: string } }) {
   const [, setLocation] = useLocation();
@@ -199,7 +200,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                 </h2>
                 <div className="space-y-4 text-sm leading-[1.8] font-light text-muted-foreground font-serif italic">
                   {splitDescriptionParagraphs(collectionDescription).map((paragraph, index) => (
-                    <p key={index}>{paragraph}</p>
+                    <CollectionDescriptionParagraph key={index} text={paragraph} />
                   ))}
                 </div>
               </section>

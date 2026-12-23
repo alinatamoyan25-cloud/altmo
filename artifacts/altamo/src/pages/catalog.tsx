@@ -6,6 +6,7 @@ import { catalogProducts, getProductFilterColors, getProductMaterials, getProduc
 import { rarityArticles } from '@/data/rarity-articles';
 import { collectionDescriptions } from '@/data/collections';
 import { splitDescriptionParagraphs } from '@/data/product-copy';
+import { CollectionDescriptionParagraph } from '@/components/collection-description-paragraph';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -1026,7 +1027,11 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                     }`}
                   >
                     {selectedCollectionDescriptionParagraphs.map((paragraph, index) => (
-                      <p key={index} className="whitespace-pre-line">{paragraph}</p>
+                      <CollectionDescriptionParagraph
+                        key={index}
+                        text={paragraph}
+                        className="whitespace-pre-line"
+                      />
                     ))}
                   </div>
                   {isCollectionDescriptionExpandable && (
@@ -1048,7 +1053,11 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
                     className={`pointer-events-none invisible absolute inset-x-0 top-0 w-full ${collectionDescriptionTextClass}`}
                   >
                     {selectedCollectionDescriptionParagraphs.map((paragraph, index) => (
-                      <p key={index} className="whitespace-pre-line">{paragraph}</p>
+                      <CollectionDescriptionParagraph
+                        key={index}
+                        text={paragraph}
+                        className="whitespace-pre-line"
+                      />
                     ))}
                   </div>
                 </section>

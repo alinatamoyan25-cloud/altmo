@@ -31,6 +31,16 @@
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 
+.collection-description-paragraph {
+  text-wrap: pretty;
+}
+
+@supports not (text-wrap: pretty) {
+  .collection-description-widow-fallback {
+    white-space: nowrap;
+  }
+}
+
 .wishlist-heart-icon {
   position: relative;
   display: block;
