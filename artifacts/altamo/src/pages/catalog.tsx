@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'wouter';
 import { Layout } from '@/components/layout';
 import { ProductCard } from '@/components/product-card';
@@ -74,7 +74,6 @@ type SavedCatalogState = {
   selectedCountries: string[];
   minPrice: string;
   maxPrice: string;
-  expandedCollectionDescriptionName: string | null;
 };
 
 function readStringArray(value: unknown): string[] {
@@ -110,10 +109,6 @@ function loadSavedCatalogState(storageKey: string): Partial<SavedCatalogState> {
       selectedCountries: [...new Set(readStringArray(parsed.selectedCountries).flatMap(getProductFilterCountries))],
       minPrice: typeof parsed.minPrice === 'string' ? parsed.minPrice : '',
       maxPrice: typeof parsed.maxPrice === 'string' ? parsed.maxPrice : '',
-      expandedCollectionDescriptionName:
-        typeof parsed.expandedCollectionDescriptionName === 'string'
-          ? parsed.expandedCollectionDescriptionName
-          : null,
     };
   } catch {
     return {};
@@ -224,11 +219,6 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
   const [selectedCountries, setSelectedCountries] = useState<string[]>(() => initialSavedState.selectedCountries ?? []);
   const [minPrice, setMinPrice]                   = useState(() => initialSavedState.minPrice ?? '');
   const [maxPrice, setMaxPrice]                   = useState(() => initialSavedState.maxPrice ?? '');
-  const [expandedCollectionDescriptionName, setExpandedCollectionDescriptionName] = useState<string | null>(
-    () => initialSavedState.expandedCollectionDescriptionName ?? null,
-  );
-  const [isCollectionDescriptionExpandable, setIsCollectionDescriptionExpandable] = useState(false);
-  const collectionDescriptionMeasureRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     try {
@@ -248,7 +238,6 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
         selectedCountries,
         minPrice,
         maxPrice,
-        expandedCollectionDescriptionName,
       };
       window.sessionStorage.setItem(catalogStateStorageKey, JSON.stringify(snapshot));
     } catch {
@@ -271,7 +260,6 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     selectedCountries,
     minPrice,
     maxPrice,
-    expandedCollectionDescriptionName,
   ]);
   const selectedCatalogCategory = catalogCategories.find(category => category.slug === categoryFilter);
   const activeQuickCategory = selectedCategories.length > 0
@@ -350,50 +338,13 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
     [],
   );
   const selectedCollectionName = selectedCollections.length === 1 ? selectedCollections[0] : null;
-  const isCollectionDescriptionExpanded = selectedCollectionName !== null
-    && expandedCollectionDescriptionName === selectedCollectionName;
   const selectedCollectionDescription = selectedCollectionName
     ? collectionDescriptions[selectedCollectionName]
     : undefined;
   const selectedCollectionDescriptionParagraphs = selectedCollectionDescription
     ? splitDescriptionParagraphs(selectedCollectionDescription)
     : [];
-  const collectionDescriptionTextClass = 'space-y-2 text-sm font-serif italic font-light leading-[1.55] text-[#504532]';
 
-  useEffect(() => {
-    setExpandedCollectionDescriptionName(current =>
-      current === selectedCollectionName ? current : null,
-    );
-    setIsCollectionDescriptionExpandable(false);
-
-    const measureElement = collectionDescriptionMeasureRef.current;
-    if (!measureElement || selectedCollectionDescriptionParagraphs.length === 0) return;
-
-    const updateExpandableState = () => {
-      const styles = window.getComputedStyle(measureElement);
-      const lineHeight = Number.parseFloat(styles.lineHeight);
-      const paragraphGap = measureElement.children.length > 1
-        ? Number.parseFloat(window.getComputedStyle(measureElement.children[1]).marginTop) || 0
-        : 0;
-      if (!Number.isFinite(lineHeight)) return;
-
-      const paragraphSpacing = paragraphGap * Math.min(measureElement.children.length - 1, 3);
-      const fourLineHeight = lineHeight * 4 + paragraphSpacing;
-      setIsCollectionDescriptionExpandable(measureElement.scrollHeight > fourLineHeight + 1);
-    };
-
-    updateExpandableState();
-    const resizeObserver = typeof ResizeObserver === 'undefined'
-      ? null
-      : new ResizeObserver(updateExpandableState);
-    resizeObserver?.observe(measureElement);
-    window.addEventListener('resize', updateExpandableState);
-
-    return () => {
-      resizeObserver?.disconnect();
-      window.removeEventListener('resize', updateExpandableState);
-    };
-  }, [selectedCollectionName, selectedCollectionDescriptionParagraphs.length]);
   const mobileCatalogTitle = selectedCollections.length === 1
     ? selectedCollections[0]
     : selectedBrands.length === 1
@@ -1016,41 +967,13 @@ export default function Catalog({ params }: { params?: { category?: string } }) 
 
             <div className="flex-1">
               {selectedCollectionDescription && (
-                <section className="relative mb-7 max-w-3xl" aria-labelledby="collection-description-title">
+                <section className="mb-7 max-w-3xl" aria-labelledby="collection-description-title">
                   <h2 id="collection-description-title" className="hidden font-serif text-3xl mb-3 md:block">
                     {selectedCollectionName}
                   </h2>
                   <div
                     id="collection-description-copy"
-                    className={`${collectionDescriptionTextClass} ${
-                      isCollectionDescriptionExpanded ? 'line-clamp-none' : 'line-clamp-4 md:line-clamp-none'
-                    }`}
-                  >
-                    {selectedCollectionDescriptionParagraphs.map((paragraph, index) => (
-                      <CollectionDescriptionParagraph
-                        key={index}
-                        text={paragraph}
-                        className="whitespace-pre-line"
-                      />
-                    ))}
-                  </div>
-                  {isCollectionDescriptionExpandable && (
-                    <button
-                      type="button"
-                      aria-controls="collection-description-copy"
-                      aria-expanded={isCollectionDescriptionExpanded}
-                      onClick={() => setExpandedCollectionDescriptionName(
-                        isCollectionDescriptionExpanded ? null : selectedCollectionName,
-                      )}
-                      className="mt-2 text-xs font-light text-[#6F6454] underline-offset-4 transition-opacity hover:opacity-70 hover:underline md:hidden"
-                    >
-                      {isCollectionDescriptionExpanded ? 'Свернуть' : 'Читать далее'}
-                    </button>
-                  )}
-                  <div
-                    ref={collectionDescriptionMeasureRef}
-                    aria-hidden="true"
-                    className={`pointer-events-none invisible absolute inset-x-0 top-0 w-full ${collectionDescriptionTextClass}`}
+                    className="space-y-2 text-sm font-serif italic font-light leading-[1.55] text-[#504532]"
                   >
                     {selectedCollectionDescriptionParagraphs.map((paragraph, index) => (
                       <CollectionDescriptionParagraph
