@@ -31,6 +31,9 @@ const photoRequestSchema = z.object({
     required_error: "Выберите способ связи",
   }),
   contactValue: z.string().trim().min(1, "Укажите контактные данные").max(254, "Слишком длинное значение"),
+  messenger: z.enum(["telegram", "whatsapp", "max"], {
+    required_error: "Выберите мессенджер",
+  }).optional(),
   message: z.string().trim().max(1000, "Сообщение должно быть короче 1000 символов").optional(),
   consent: z.boolean().refine((value) => value, "Необходимо дать согласие на обработку персональных данных"),
 }).superRefine((values, context) => {
@@ -51,6 +54,13 @@ const photoRequestSchema = z.object({
         message: "Укажите корректный номер телефона",
       });
     }
+    if (!values.messenger) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["messenger"],
+        message: "Выберите мессенджер",
+      });
+    }
   }
 });
 
@@ -69,6 +79,7 @@ export function PhotoRequestDialog({ product, productTitle }: PhotoRequestDialog
     defaultValues: {
       name: "",
       contactValue: "",
+      messenger: undefined,
       message: "",
       consent: false,
     },
@@ -161,6 +172,7 @@ export function PhotoRequestDialog({ product, productTitle }: PhotoRequestDialog
                                 onChange={() => {
                                   field.onChange("phone");
                                   form.setValue("contactValue", "", { shouldValidate: true });
+                                  form.setValue("messenger", undefined, { shouldValidate: false });
                                 }}
                                 data-testid="radio-photo-request-phone"
                                 className="h-4 w-4 accent-primary"
@@ -176,6 +188,7 @@ export function PhotoRequestDialog({ product, productTitle }: PhotoRequestDialog
                                 onChange={() => {
                                   field.onChange("email");
                                   form.setValue("contactValue", "", { shouldValidate: true });
+                                  form.setValue("messenger", undefined, { shouldValidate: false });
                                 }}
                                 data-testid="radio-photo-request-email"
                                 className="h-4 w-4 accent-primary"
@@ -211,6 +224,43 @@ export function PhotoRequestDialog({ product, productTitle }: PhotoRequestDialog
                       </FormItem>
                     )}
                   />
+                )}
+
+                {contactMethod === "phone" && (
+                  <fieldset className="space-y-3" data-testid="photo-request-messenger-group">
+                    <legend className="text-sm">Куда вам удобнее получить фотографии?</legend>
+                    <FormField
+                      control={form.control}
+                      name="messenger"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormControl>
+                            <div className="flex flex-wrap gap-x-5 gap-y-2">
+                              {([
+                                ["telegram", "Telegram"],
+                                ["whatsapp", "WhatsApp"],
+                                ["max", "MAX"],
+                              ] as const).map(([value, label]) => (
+                                <label key={value} className="inline-flex cursor-pointer items-center gap-2 text-sm">
+                                  <input
+                                    type="radio"
+                                    name={field.name}
+                                    value={value}
+                                    checked={field.value === value}
+                                    onChange={() => field.onChange(value)}
+                                    data-testid={`radio-photo-request-messenger-${value}`}
+                                    className="h-4 w-4 accent-primary"
+                                  />
+                                  {label}
+                                </label>
+                              ))}
+                            </div>
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </fieldset>
                 )}
 
                 <FormField
