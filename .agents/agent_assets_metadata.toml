@@ -868,3 +868,31 @@ mtime_ms = 1798051928194
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/95e1816c-dbce-49cf-afb3-78e415ea4516/47083068-bc87-4d6c-b5b3-8242791cc9fd"
 storage_version_token = "1798051964098922"
 content_type = "application/pdf"
+
+[[outputs]]
+id = "MDV7lDJar8zqFOy_b0rwb"
+uri = "file://generated-artifacts/altamo-curated-proposals/altamo-catalog-mobile-sequence.pdf"
+type = "pdf"
+title = "Каталог ALTAMO — мобильная последовательность"
+description = "35 страниц, 140 карточек, по две карточки в ряд."
+logical_id = "f1e2c2ec-0c38-40e9-bd8a-cd1ad9cd7b5d"
+content_hash = "sha256:5fbc9b88662667bbd0005f5da174019124fa58ffe769476c743cc5e8384c79cd"
+size = 54729208
+mtime_ms = 1798056447095
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/f1e2c2ec-0c38-40e9-bd8a-cd1ad9cd7b5d/cd493801-66ef-4d92-8c6a-2f5e57aa5672"
+storage_version_token = "1798056553361627"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "ZuUPFDdZvijI3bBYxANmu"
+uri = "file://generated-artifacts/altamo-curated-proposals/altamo-catalog-junction-review.pdf"
+type = "pdf"
+title = "ALTAMO — проверка стыков коллекций"
+description = "28 страниц, последние и первые карточки соседних серий."
+logical_id = "a417399a-a5de-421a-bc4c-9a6584aa594d"
+content_hash = "sha256:19a867319c3218dd0f5a8afa6dbf7c8ecef64e8ccd68ea461b86c635fc74af5a"
+size = 26832514
+mtime_ms = 1798056373107
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:9d5c08a5-dc68-40e4-be16-30becf65bc1f/a417399a-a5de-421a-bc4c-9a6584aa594d/4593cd35-a326-48ea-a8d0-781308ebdd9b"
+storage_version_token = "1798056555296301"
+content_type = "application/pdf"
