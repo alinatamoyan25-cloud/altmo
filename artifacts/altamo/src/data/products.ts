@@ -10943,6 +10943,14 @@ const moveCatalogCollectionAfter = (
 
 moveCatalogCollectionAfter('Rosenthal', 'Romance', '385');
 
+// Apply the latest requested catalog changes on top of all earlier placements.
+swapCatalogProductPositions('168', '440');
+swapCatalogProductPositions('314', '316');
+moveCatalogProductAfter('439', '94');
+swapCatalogProductPositions('372', '387');
+swapCatalogProductPositions('53', '54');
+swapCatalogProductPositions('53', '56');
+
 export const publicProducts = publicProductCatalog;
 
 export default products;
