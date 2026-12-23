@@ -5,7 +5,7 @@
 - [ALTAMO Product Materials](product-materials.md) — «Витрофарфор» отображается в фильтре «Фарфор»
 - [Серия Maria Theresia](maria-theresia-series.md) — использовать единое название серии «Maria Theresia», без дефиса
 - [ALTAMO Old Luxembourg](old-luxembourg-series.md) — белый и синий цвета, Германия, материал «Витрофарфор»
-- [ALTAMO Catalog Category Order](catalog-category-order.md) — сохранять порядок категорий в той последовательности, в которой пользователь перечислил их
+- [ALTAMO Catalog Order](catalog-category-order.md) — сохранять порядок категорий и утверждённую последовательность карточек
 - [ALTAMO Catalog Visibility](inventory-visibility.md) — не скрывать товары из публичного каталога без прямой просьбы пользовательницы; остатки доступны только владелице
 - [Назначение товаров в «Раритеты»](rarities-assignment.md) — не присваивать товарам принадлежность к «Раритетам» без прямого указания пользовательницы
 - [ALTAMO Catalog Featured Layout](catalog-featured-layout.md) — чередование четырёх обычных карточек с одной широкой действует только в «Редкостях»

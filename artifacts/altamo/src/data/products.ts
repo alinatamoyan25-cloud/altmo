@@ -1,5 +1,6 @@
 import darkFloralTeaSetPhoto from '@assets/IMG_9057_1795204633081_3x4.jpeg';
 import { productPhotoFilterColors } from "./product-photo-filter-colors";
+import { approvedCatalogTailArticles } from "./approved-catalog-sequence";
 import darkFloralTeaPotPhoto from '@assets/IMG_9102_1795205280000_3x4.jpeg';
 import hutschenreutherBlueOnionTrioPrimaryPhoto from '@assets/IMG_9780_1795878050112.jpeg';
 import hutschenreutherBlueOnionTrioDetailPhoto from '@assets/IMG_9806_1795878050112.jpeg';
@@ -11008,6 +11009,39 @@ if (actualCatalogEndAfterMovements.join(',') !== expectedCatalogEndAfterMovement
 if (new Set(catalogProducts.map(product => product.id)).size !== catalogProducts.length) {
   throw new Error('Catalog product movements introduced duplicate product IDs');
 }
+
+const approvedCatalogTailArticleSet = new Set<string>(approvedCatalogTailArticles);
+if (approvedCatalogTailArticleSet.size !== approvedCatalogTailArticles.length) {
+  throw new Error('Approved catalog sequence contains duplicate articles');
+}
+
+const approvedCatalogProductsByArticle = new Map<string, Product>();
+for (const product of catalogProducts) {
+  if (!product.article || !approvedCatalogTailArticleSet.has(product.article)) continue;
+  if (approvedCatalogProductsByArticle.has(product.article)) {
+    throw new Error(`Approved catalog sequence matches duplicate article: ${product.article}`);
+  }
+  approvedCatalogProductsByArticle.set(product.article, product);
+}
+
+const approvedCatalogTailProducts = approvedCatalogTailArticles.map(article => {
+  const product = approvedCatalogProductsByArticle.get(article);
+  if (!product) throw new Error(`Approved catalog sequence references missing article: ${article}`);
+  return product;
+});
+if (approvedCatalogTailProducts.length !== 140) {
+  throw new Error('Approved catalog sequence must contain exactly 140 products');
+}
+
+const productsOutsideApprovedCatalogTail = catalogProducts.filter(
+  product => !product.article || !approvedCatalogTailArticleSet.has(product.article),
+);
+catalogProducts.splice(
+  0,
+  catalogProducts.length,
+  ...productsOutsideApprovedCatalogTail,
+  ...approvedCatalogTailProducts,
+);
 
 export const publicProducts = publicProductCatalog;
 
