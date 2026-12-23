@@ -6,6 +6,7 @@ import productFilterColorsRouter from "./product-filter-colors";
 import productArticlesRouter from "./product-articles";
 import russianStorefrontRouter from "./russian-storefront";
 import robokassaRouter from "./robokassa";
+import seoRouter from "./seo";
 
 const router: IRouter = Router();
 
@@ -16,5 +17,6 @@ router.use(productFilterColorsRouter);
 router.use(productArticlesRouter);
 router.use(russianStorefrontRouter);
 router.use(robokassaRouter);
+router.use(seoRouter);
 
 export default router;

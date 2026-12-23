@@ -65,7 +65,7 @@ export function SeoManager() {
         const script = document.createElement('script');
         script.id = 'altamo-product-jsonld';
         script.type = 'application/ld+json';
-        const availability = ready ? (soldOutIds.includes(product.id) ? 'SoldOut' : 'InStock') : undefined;
+        const availability = ready ? (soldOutIds.includes(product.id) ? 'OutOfStock' : 'InStock') : undefined;
         script.textContent = JSON.stringify(productJsonLd(product, origin, availability));
         document.head.append(script);
       }),

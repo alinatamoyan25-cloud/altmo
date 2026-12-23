@@ -12,7 +12,9 @@ function convert(binary: string, source: string, output: string): Promise<void> 
   return new Promise((resolve, reject) => {
     const child = spawn(binary, [
       `${source}[0]`, "-auto-orient", "-resize", "1200x1200>",
-      "-background", "white", "-flatten", "-strip", "-quality", "80", output,
+      "-background", "white", "-flatten", "-strip", "-quality", "80",
+      // Messengers skip heavy preview images.
+      "-define", "jpeg:extent=290kb", output,
     ], { stdio: "ignore" });
     child.once("error", reject);
     child.once("close", (code) => code === 0 ? resolve() : reject(new Error(`Preview image failed: ${source}`)));
@@ -49,6 +51,8 @@ function buildHtml(template: string, page: Rendered["pages"][number], origin: st
     `<link rel="canonical" href="${url}" />`,
     ...Object.entries({ title: page.title, description: page.description, image, url, type: page.type ?? "website", site_name: "ALTAMO", locale: "ru_RU" })
       .map(([name, content]) => `<meta property="og:${name}" content="${escapeHtml(content)}" />`),
+    `<meta property="og:image:type" content="image/jpeg" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(page.title)}" />`,
     ...Object.entries({ card: "summary_large_image", title: page.title, description: page.description, image })
       .map(([name, content]) => `<meta name="twitter:${name}" content="${escapeHtml(content)}" />`),
     page.jsonLd
@@ -134,7 +138,7 @@ export function seoPlugin(appDir: string): Plugin {
             const file = pathname.startsWith("/catalog-photos/")
               ? path.join(assetsDir, decodeURIComponent(pathname.slice("/catalog-photos/".length)))
               : path.join(appDir, "public", pathname);
-            const cached = path.join(cacheDir, `${id}.${version}.jpg`);
+            const cached = path.join(cacheDir, `${id}.${version}.v2.jpg`);
             if (!existsSync(cached)) await createPreview(file, cached);
             await copyFile(cached, path.join(previewDir, `${id}.jpg`));
           }

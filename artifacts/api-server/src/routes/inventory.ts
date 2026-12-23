@@ -101,29 +101,34 @@ const ensuredSingleCopyDefaultsPromise = db
   .onConflictDoNothing()
   .catch(() => undefined);
 
+export async function readInventoryStatus() {
+  await ensuredSingleCopyDefaultsPromise;
+  const [stockRows, componentRows, limitRows] = await Promise.all([
+    db.select().from(productInventory),
+    db.select().from(productBundleComponents),
+    db.select().from(productBundleLimits),
+  ]);
+  const stock = new Map(stockRows.map((row) => [row.productId, row.quantity]));
+  const bundles = bundleMapFromRows(componentRows);
+  const maxQuantities = bundleLimitMapFromRows(limitRows);
+  const productIds = new Set([...stock.keys(), ...bundles.keys()]);
+  const soldOutIds: string[] = [];
+  const singleCopyIds: string[] = [];
+
+  for (const productId of productIds) {
+    const quantity = availableQuantity(productId, bundles, stock, maxQuantities);
+    if (quantity === null) continue;
+    if (quantity === 0) soldOutIds.push(productId);
+    if (quantity === 1) singleCopyIds.push(productId);
+  }
+
+  return { soldOutIds, singleCopyIds };
+}
+
 router.get("/inventory/status", async (_req, res, next) => {
   try {
-    await ensuredSingleCopyDefaultsPromise;
-    const [stockRows, componentRows, limitRows] = await Promise.all([
-      db.select().from(productInventory),
-      db.select().from(productBundleComponents),
-      db.select().from(productBundleLimits),
-    ]);
-    const stock = new Map(stockRows.map((row) => [row.productId, row.quantity]));
-    const bundles = bundleMapFromRows(componentRows);
-    const maxQuantities = bundleLimitMapFromRows(limitRows);
-    const productIds = new Set([...stock.keys(), ...bundles.keys()]);
-    const soldOutIds: string[] = [];
-    const singleCopyIds: string[] = [];
-
-    for (const productId of productIds) {
-      const quantity = availableQuantity(productId, bundles, stock, maxQuantities);
-      if (quantity === null) continue;
-      if (quantity === 0) soldOutIds.push(productId);
-      if (quantity === 1) singleCopyIds.push(productId);
-    }
-
-    res.set("Cache-Control", "no-store").json({ soldOutIds, singleCopyIds });
+    const status = await readInventoryStatus();
+    res.set("Cache-Control", "no-store").json(status);
   } catch (error) {
     next(error);
   }

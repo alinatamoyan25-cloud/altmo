@@ -98,7 +98,7 @@ export function productMeta(product: Product): PageMeta {
   };
 }
 
-export function productJsonLd(product: Product, origin: string, availability?: 'InStock' | 'SoldOut') {
+export function productJsonLd(product: Product, origin: string, availability?: 'InStock' | 'OutOfStock') {
   const meta = productMeta(product);
   const url = publicUrl(origin, meta.path);
   return {
@@ -106,7 +106,8 @@ export function productJsonLd(product: Product, origin: string, availability?: '
     '@type': 'Product',
     name: productName(product),
     description: meta.description,
-    image: `${origin}${meta.image}`,
+    // A product without its own photo must not claim the generic preview as its image.
+    ...(product.images.length > 0 ? { image: `${origin}${meta.image}` } : {}),
     url,
     ...(product.article ? { sku: product.article } : {}),
     ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
