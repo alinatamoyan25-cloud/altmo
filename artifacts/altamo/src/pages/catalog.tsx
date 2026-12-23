@@ -153,6 +153,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
   const [search, setSearch]                       = useState(() => initialSavedState.search ?? '');
   const [isSearchOpen, setIsSearchOpen]           = useState(() => initialSavedState.isSearchOpen ?? false);
   const [isFiltersOpen, setIsFiltersOpen]         = useState(false);
+  const [isTabletFiltersOpen, setIsTabletFiltersOpen] = useState(false);
   const [quickCategoryOverride, setQuickCategoryOverride] = useState<'all' | 'dishes' | 'decor' | 'rarities' | null>(
     () => initialSavedState.quickCategoryOverride ?? null,
   );
@@ -759,7 +760,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
         <div className="container mx-auto px-4 py-5 md:py-12">
 
           {/* Header */}
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 mb-[18px] md:flex md:justify-between md:items-end md:mb-12 md:gap-6 md:pb-6 md:border-b md:border-border">
+          <div className="catalog-page-header grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 mb-[18px] md:flex md:justify-between md:items-end md:mb-12 md:gap-6 md:pb-6 md:border-b md:border-border">
             <div className="col-span-2 row-start-1 flex min-w-0 items-center gap-3 md:col-span-1 md:block">
               <h1 className="min-w-0 font-serif text-[clamp(1.75rem,9vw,2.25rem)] md:text-5xl">
                 <span className="md:hidden">{mobileCatalogTitle}</span>
@@ -890,7 +891,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
               )}
             </div>
 
-            <div className="hidden md:flex flex-col sm:flex-row gap-4 w-full md:w-auto items-stretch sm:items-end">
+            <div className="catalog-desktop-toolbar hidden md:flex flex-col sm:flex-row gap-4 w-full md:w-auto items-stretch sm:items-end">
               <div className="flex items-center justify-between sm:justify-start gap-4">
                 {hasActiveFilters && (
                   <p className="text-xs uppercase tracking-widest text-muted-foreground md:mr-2">
@@ -899,6 +900,54 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                 )}
                 {renderCatalogViewToggle()}
               </div>
+              <Sheet open={isTabletFiltersOpen} onOpenChange={setIsTabletFiltersOpen}>
+                <SheetTrigger asChild>
+                  <button
+                    type="button"
+                    data-testid="button-open-tablet-filters"
+                    className="catalog-tablet-filter hidden h-10 shrink-0 items-center gap-1 text-sm font-light text-[#504532]/80"
+                  >
+                    {selectedFilterCount > 0 ? `Фильтры (${selectedFilterCount})` : 'Фильтры'}
+                    {selectedFilterCount === 0 && <Plus className="h-3.5 w-3.5" aria-hidden="true" />}
+                  </button>
+                </SheetTrigger>
+                <SheetContent
+                  side="right"
+                  className="flex h-[100dvh] max-h-[100dvh] w-[min(88vw,420px)] max-w-[420px] flex-col overflow-hidden rounded-l-2xl border-border bg-[#F3EEE5] p-0"
+                >
+                  <div className="flex h-16 shrink-0 items-center px-5 pr-16 pt-[env(safe-area-inset-top)]">
+                    <SheetTitle className="font-serif text-2xl font-normal text-[#504532]">
+                      Фильтры
+                    </SheetTitle>
+                  </div>
+                  <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4">
+                    {renderFilterControls('tablet')}
+                  </div>
+                  <div
+                    className="grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-3 border-t border-[#504532]/10 bg-[#F3EEE5] px-4 pt-3 sm:px-5"
+                    style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 1rem)' }}
+                  >
+                    <button
+                      type="button"
+                      data-testid="button-reset-tablet-filters"
+                      onClick={resetFilters}
+                      disabled={selectedFilterCount === 0}
+                      className="inline-flex h-12 min-w-[88px] items-center justify-center px-1 text-xs font-light text-[#504532] underline decoration-[#504532]/35 underline-offset-4 transition-opacity disabled:cursor-not-allowed disabled:opacity-35"
+                    >
+                      Сбросить всё
+                    </button>
+                    <button
+                      type="button"
+                      data-testid="button-show-tablet-filtered-products"
+                      onClick={() => setIsTabletFiltersOpen(false)}
+                      className="h-12 w-full min-w-0 bg-[#111111] px-2 text-[13px] font-light text-[#F3EEE5] transition-colors hover:bg-[#242424] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#504532] focus-visible:ring-offset-2 sm:px-4 sm:text-sm"
+                      aria-label={`Показать товары: ${formatProductCount(filteredProducts.length)}`}
+                    >
+                      Показать товары · {filteredProducts.length}
+                    </button>
+                  </div>
+                </SheetContent>
+              </Sheet>
               <Input
                 placeholder="Поиск…"
                 value={search}
@@ -911,7 +960,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
 
           {/* Sidebar + grid */}
           <div className="flex flex-col lg:flex-row gap-12">
-            <aside className="hidden w-full shrink-0 md:block lg:w-64">
+            <aside className="catalog-desktop-sidebar hidden w-full shrink-0 md:block lg:w-64">
               <div className="mb-4 flex items-center justify-between gap-3 border-b border-border pb-3">
                 <h2 className="font-serif text-xl font-normal">
                   {selectedFilterCount > 0 ? `Фильтры (${selectedFilterCount})` : 'Фильтры'}
@@ -952,7 +1001,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
               {filteredProducts.length > 0 ? (
                 <div className={catalogView === 'large'
                   ? 'grid grid-cols-1 gap-y-14'
-                  : 'grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4'}
+                  : 'catalog-results-grid grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4'}
                 >
                   {filteredProducts.map((product, index) => {
                     const highCount = catalogView === 'large' ? 2 : 4;

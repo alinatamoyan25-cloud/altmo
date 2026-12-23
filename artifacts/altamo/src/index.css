@@ -442,8 +442,71 @@ html {
   }
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    cursor: default;
+  }
+  a[href],
+  button:not(:disabled):not([aria-disabled="true"]),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="link"],
+  summary,
+  label[for],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    cursor: pointer;
+  }
+  input:not([type]),
+  input[type="text"],
+  input[type="email"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="password"],
+  input[type="number"],
+  input[type="date"],
+  textarea,
+  [contenteditable="true"],
+  [role="textbox"] {
+    cursor: text;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif font-medium tracking-normal;
+  }
+}
+
+@media (min-width: 768px) and (min-height: 600px) and (hover: none) and (pointer: coarse) {
+  .catalog-page-header {
+    align-items: flex-start !important;
+    flex-wrap: wrap !important;
+  }
+
+  .catalog-page-header > :first-child {
+    flex: 1 0 100%;
+  }
+
+  .catalog-desktop-toolbar {
+    align-items: center !important;
+    flex-wrap: wrap;
+    gap: 0.75rem !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+  }
+
+  .catalog-desktop-sidebar {
+    display: none !important;
+  }
+
+  .catalog-tablet-filter {
+    display: inline-flex !important;
+  }
+
+  .catalog-results-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (min-width: 768px) and (min-height: 600px) and (hover: none) and (pointer: coarse) and (orientation: landscape) {
+  .catalog-results-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   }
 }
