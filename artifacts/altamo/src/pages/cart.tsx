@@ -11,6 +11,7 @@ import { Trash2, Plus, Minus, ArrowRight, CreditCard, QrCode } from 'lucide-reac
 import { useInventory } from '@/hooks/use-inventory';
 import { apiCredentials, apiUrl } from '@/lib/api-url';
 import { calculateDeliveryCost, type DeliveryMethod } from '@/lib/delivery-cost';
+import { DeliveryExceptionsNotice } from '@/components/delivery-exceptions-notice';
 
 type RobokassaForm = { action: string; method: "POST"; fields: Record<string, string> };
 type PaymentMethod = "card" | "sbp";
@@ -439,9 +440,7 @@ export default function Cart() {
                           <Label htmlFor="comment" className="text-xs uppercase tracking-widest text-muted-foreground">Комментарий курьеру</Label>
                           <Input id="comment" className="rounded-none h-12 bg-transparent border-border" />
                         </div>
-                        <p className="text-xs italic leading-relaxed text-muted-foreground">
-                          21 и 28 декабря 2026 года, 11 января 2027 года — доставка на следующий день; в эти даты возможна индивидуальная договорённость.
-                        </p>
+                        <DeliveryExceptionsNotice className="text-xs italic leading-relaxed text-muted-foreground" />
                         {isRealCheckoutEnabled && (
                           <label className="flex items-start gap-3 text-xs leading-relaxed text-muted-foreground">
                             <Checkbox

@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
+import { DeliveryExceptionsNotice } from "@/components/delivery-exceptions-notice";
 
 export type LegalBlock =
   | { type: "heading"; level: number; text: string }
   | { type: "paragraph"; text: string }
-  | { type: "list"; ordered: boolean; items: string[] };
+  | { type: "list"; ordered: boolean; items: string[] }
+  | { type: "delivery-exceptions"; italic?: boolean };
 
 export function extractDocumentPage(source: string, marker: string): string {
   const start = source.indexOf(marker);
@@ -38,6 +40,19 @@ export function parseLegalMarkdown(markdown: string): LegalBlock[] {
 
   for (const rawLine of lines) {
     if (rawLine.trim().startsWith("# Служеб")) break;
+    const deliveryExceptionMarker = rawLine.trim();
+    if (
+      deliveryExceptionMarker === "{{delivery-exceptions}}"
+      || deliveryExceptionMarker === "*{{delivery-exceptions}}*"
+    ) {
+      flushParagraph();
+      flushList();
+      blocks.push({
+        type: "delivery-exceptions",
+        italic: deliveryExceptionMarker.startsWith("*"),
+      });
+      continue;
+    }
     if (rawLine.trim().startsWith("[") && rawLine.trim().endsWith("]")) {
       flushParagraph();
       flushList();
@@ -123,6 +138,15 @@ export function LegalContent({
   return (
     <div className="space-y-5 text-sm font-light leading-[1.85] text-foreground/85 md:text-base">
       {blocks.map((block, index) => {
+        if (block.type === "delivery-exceptions") {
+          return (
+            <DeliveryExceptionsNotice
+              key={index}
+              className={block.italic ? "text-xs italic leading-relaxed text-muted-foreground" : undefined}
+            />
+          );
+        }
+
         if (block.type === "heading") {
           if (block.level === 2) {
             const hasPreviousSection = blocks.slice(0, index).some(

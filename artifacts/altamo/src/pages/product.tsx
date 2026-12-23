@@ -14,6 +14,7 @@ import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@/comp
 import { useGetProductCopies } from '@workspace/api-client-react';
 import { useQuery } from '@tanstack/react-query';
 import { WishlistButton } from '@/components/wishlist-button';
+import { DeliveryExceptionsNotice } from '@/components/delivery-exceptions-notice';
 
 export default function ProductDetail({ params }: { params: { id: string } }) {
   const [, setLocation] = useLocation();
@@ -320,9 +321,7 @@ export default function ProductDetail({ params }: { params: { id: string } }) {
                         <li>Срочная и вечерняя доставка — по согласованию.</li>
                       </ul>
                     </div>
-                    <p className="text-xs italic leading-relaxed text-muted-foreground">
-                      21 и 28 декабря 2026 года, 11 января 2027 года — доставка на следующий день. В указанные даты доставка возможна по индивидуальной договорённости.
-                    </p>
+                    <DeliveryExceptionsNotice className="text-xs italic leading-relaxed text-muted-foreground" />
                   </section>
 
                   <section aria-labelledby="delivery-pickup-title" className="space-y-3 border-t border-border pt-6">
