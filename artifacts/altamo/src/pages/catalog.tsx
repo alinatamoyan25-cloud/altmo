@@ -807,6 +807,10 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                   <SheetContent
                     side="bottom"
                     className="flex h-[85dvh] max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-2xl border-border bg-background p-0"
+                    closeButtonAriaLabel="Закрыть фильтры"
+                    closeButtonClassName="right-2 top-2 inline-flex h-11 w-11 items-center justify-center rounded-none border-0 bg-transparent p-0 text-foreground shadow-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-transparent data-[state=open]:bg-transparent"
+                    closeIconClassName="h-[21px] w-[21px]"
+                    closeIconStrokeWidth={1.5}
                   >
                     <div className="flex h-16 shrink-0 items-center px-5 pr-16">
                       <SheetTitle className="font-serif text-2xl font-normal text-foreground">
@@ -906,6 +910,10 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                 <SheetContent
                   side="right"
                   className="flex h-[100dvh] max-h-[100dvh] w-[min(88vw,420px)] max-w-[420px] flex-col overflow-hidden rounded-l-2xl border-border bg-background p-0"
+                  closeButtonAriaLabel="Закрыть фильтры"
+                  closeButtonClassName="right-2 top-2 inline-flex h-11 w-11 items-center justify-center rounded-none border-0 bg-transparent p-0 text-foreground shadow-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-transparent data-[state=open]:bg-transparent"
+                  closeIconClassName="h-[21px] w-[21px]"
+                  closeIconStrokeWidth={1.5}
                 >
                   <div className="flex h-16 shrink-0 items-center px-5 pr-16 pt-[env(safe-area-inset-top)]">
                     <SheetTitle className="font-serif text-2xl font-normal text-foreground">
