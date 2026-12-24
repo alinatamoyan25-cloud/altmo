@@ -144,9 +144,9 @@ function ProductView({ params }: { params: { id: string } }) {
 
           {/* Details */}
           <div className="flex flex-col pt-4 md:pt-8">
-            <div className="mb-4 md:mb-5">
+            <div className="mb-[21px] md:mb-[25px]">
               {(product.brand || productSeries) && (
-                <span className="mb-4 block text-[0.68rem] uppercase tracking-[0.1em] text-muted-foreground md:mb-5">
+                <span className="mb-[21px] block text-[0.68rem] uppercase tracking-[0.1em] text-muted-foreground md:mb-[25px]">
                   {[product.brand, productSeries].filter(Boolean).join(' · ')}
                 </span>
               )}
@@ -162,7 +162,7 @@ function ProductView({ params }: { params: { id: string } }) {
                 Не удалось загрузить сохранённые тексты. Показаны исходные описания карточки.
               </p>
             )}
-            <div className="mb-3 flex items-baseline justify-between gap-4 md:mb-4">
+            <div className="mb-[17px] flex items-baseline justify-between gap-4 md:mb-[21px]">
               <div className="text-left text-[26px] font-normal tracking-tight md:text-[31px]">
                 {isSoldOut ? (
                   'Продан'
