@@ -42,6 +42,26 @@ type RobokassaOwnerResult = {
   error?: string;
 };
 
+// Sent by the API only on the Russian server once personal-data handling is approved.
+type OrderCustomer = {
+  fullName: string;
+  phone: string;
+  email: string;
+  deliveryMethod: string;
+  deliveryCity: string;
+  deliveryAddress: string;
+  totalAmountRub: number;
+  paymentStatus: string;
+};
+
+const deliveryLabels: Record<string, string> = { mkad: "Курьер по Москве", pickup: "Самовывоз" };
+const paymentLabels: Record<string, string> = {
+  succeeded: "Оплачен",
+  pending: "Не оплачен",
+  refunded: "Возвращён",
+  canceled: "Платёж отменён",
+};
+
 function readResponseError(error: unknown): string {
   return error instanceof Error ? error.message : "Не удалось сохранить изменения заказа.";
 }
@@ -214,6 +234,19 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
                     </li>
                   ))}
                 </ul>
+
+                {(() => {
+                  const customer = (order as OwnerOrder & { customerDetails?: OrderCustomer | null }).customerDetails;
+                  return customer ? (
+                    <div data-testid={`text-order-customer-${order.id}`} className="mt-4 space-y-1 border-t border-border pt-3 text-sm">
+                      <p className="font-medium">{paymentLabels[customer.paymentStatus] ?? customer.paymentStatus} · {customer.totalAmountRub.toLocaleString("ru-RU")} ₽</p>
+                      <p>{customer.fullName} · <a className="underline" href={`tel:${customer.phone}`}>{customer.phone}</a> · <a className="underline" href={`mailto:${customer.email}`}>{customer.email}</a></p>
+                      <p className="text-muted-foreground">
+                        {deliveryLabels[customer.deliveryMethod] ?? customer.deliveryMethod}: {customer.deliveryCity}, {customer.deliveryAddress}
+                      </p>
+                    </div>
+                  ) : null;
+                })()}
 
                 <div
                   data-testid={`text-additional-photos-request-${order.id}`}

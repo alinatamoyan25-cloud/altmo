@@ -1,14 +1,27 @@
+import { useEffect } from "react";
 import { Link } from "wouter";
 import { Layout } from "@/components/layout";
 import { Button } from "@/components/ui/button";
+import { useShop } from "@/hooks/use-shop";
+import { confirmedOrderNumber, takePendingOrder } from "@/lib/pending-order";
 
 type PaymentResultProps = { failed?: boolean };
 
 export default function PaymentResult({ failed = false }: PaymentResultProps) {
-  const heading = failed ? "Статус оплаты не подтверждён" : "Проверяем оплату";
+  const { clearCart } = useShop();
+  // The API adds the number only after it has verified the payment.
+  const orderNumber = failed ? null : confirmedOrderNumber(window.location.search);
+  useEffect(() => {
+    if (orderNumber && takePendingOrder(orderNumber)) clearCart();
+  }, [orderNumber, clearCart]);
+  const heading = failed
+    ? "Статус оплаты не подтверждён"
+    : orderNumber ? "Оплата подтверждена" : "Проверяем оплату";
   const message = failed
     ? "Возврат с платёжной страницы сам по себе не подтверждает ни отказ, ни списание. Пожалуйста, не оплачивайте заказ повторно до проверки статуса — при необходимости свяжитесь с ALTAMO."
-    : "Мы проверяем подтверждение оплаты от платёжной системы. Пожалуйста, не повторяйте платёж, пока статус не обновится.";
+    : orderNumber
+      ? `Номер заказа: ${orderNumber}. Сохраните его для связи с ALTAMO.`
+      : "Мы проверяем подтверждение оплаты от платёжной системы. Пожалуйста, не повторяйте платёж, пока статус не обновится.";
 
   return (
     <Layout>

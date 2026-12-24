@@ -10,6 +10,7 @@ import { Link } from 'wouter';
 import { Trash2, Plus, Minus, ArrowRight, CreditCard, QrCode } from 'lucide-react';
 import { useInventory } from '@/hooks/use-inventory';
 import { apiCredentials, apiUrl } from '@/lib/api-url';
+import { rememberPendingOrder } from '@/lib/pending-order';
 import { calculateDeliveryCost, type DeliveryMethod } from '@/lib/delivery-cost';
 import { DeliveryExceptionsNotice } from '@/components/delivery-exceptions-notice';
 
@@ -181,6 +182,7 @@ export default function Cart() {
         if (!paymentResponse.ok) {
           throw new Error(typeof paymentResult.error === 'string' ? paymentResult.error : 'Не удалось подготовить оплату.');
         }
+        rememberPendingOrder(String(result.orderId));
         submitRobokassaForm(paymentResult.paymentForm);
         return;
       }
@@ -436,10 +438,12 @@ export default function Cart() {
                           <Label htmlFor="address" className="text-xs uppercase tracking-widest text-muted-foreground">Улица, дом, квартира *</Label>
                           <Input id="address" name="address" autoComplete="street-address" required={isRealCheckoutEnabled} className="rounded-none h-12 bg-transparent border-border" />
                         </div>
-                        <div className="space-y-2">
-                          <Label htmlFor="comment" className="text-xs uppercase tracking-widest text-muted-foreground">Комментарий курьеру</Label>
-                          <Input id="comment" className="rounded-none h-12 bg-transparent border-border" />
-                        </div>
+                        {!isRealCheckoutEnabled && (
+                          <div className="space-y-2">
+                            <Label htmlFor="comment" className="text-xs uppercase tracking-widest text-muted-foreground">Комментарий курьеру</Label>
+                            <Input id="comment" className="rounded-none h-12 bg-transparent border-border" />
+                          </div>
+                        )}
                         <DeliveryExceptionsNotice className="text-xs italic leading-relaxed text-muted-foreground" />
                         {isRealCheckoutEnabled && (
                           <label className="flex items-start gap-3 text-xs leading-relaxed text-muted-foreground">

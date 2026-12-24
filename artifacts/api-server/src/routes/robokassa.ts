@@ -374,7 +374,8 @@ async function reconcilePaymentFromProvider(paymentId: string, stateCode: number
       await tx.update(orderCustomerDetails)
         .set({
           paymentProvider: "robokassa",
-          paymentStatus: nextStatus,
+          // The order table's check constraint uses the one-"l" spelling.
+          paymentStatus: nextStatus === "cancelled" ? "canceled" : nextStatus,
           externalPaymentId: String(payment.invoiceId),
         })
         .where(eq(orderCustomerDetails.orderId, payment.orderId));
@@ -856,6 +857,7 @@ async function handleRobokassaCustomerReturn(req: Request, res: Response) {
       id: robokassaPayments.id,
       paymentStatus: robokassaPayments.paymentStatus,
       amountRub: robokassaPayments.amountRub,
+      orderId: robokassaPayments.orderId,
     })
       .from(robokassaPayments)
       .where(eq(robokassaPayments.invoiceId, invoiceId))
@@ -869,7 +871,10 @@ async function handleRobokassaCustomerReturn(req: Request, res: Response) {
       const providerState = await fetchOperationState(config, invoiceId);
       paymentStatus = await reconcilePaymentFromProvider(payment.id, providerState.stateCode, providerState.operationId);
     }
-    res.redirect(303, paymentStatus === "succeeded" ? successPageUrl : failPageUrl);
+    // Same short number the owner sees in the order list; no personal data.
+    res.redirect(303, paymentStatus === "succeeded"
+      ? `${successPageUrl}?order=${payment.orderId.slice(0, 8).toUpperCase()}`
+      : failPageUrl);
   } catch {
     logger.warn("Robokassa return status could not be verified; redirecting to the unconfirmed-payment page.");
     res.redirect(303, failPageUrl);
