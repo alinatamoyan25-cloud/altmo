@@ -584,6 +584,11 @@ html {
   .catalog-results-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   }
+
+  #collection-description-copy {
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
 }
 
 @media (min-width: 768px) and (min-height: 600px) and (hover: none) and (pointer: coarse) and (orientation: landscape) {
