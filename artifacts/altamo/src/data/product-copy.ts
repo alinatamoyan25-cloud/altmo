@@ -46,6 +46,17 @@ export function getDefaultProductCopy(product: Product): ProductCopyFields {
   };
 }
 
+export function getCatalogCollectionDescription(
+  collectionName: string | null,
+  variantAnchor?: Product,
+): string {
+  if (!collectionName) return "";
+  if (variantAnchor && getProductSeries(variantAnchor) === collectionName) {
+    return getDefaultProductCopy(variantAnchor).collectionDescription;
+  }
+  return collectionDescriptions[collectionName] || "";
+}
+
 export function resolveProductCopy(
   product: Product,
   savedCopy?: Partial<ProductCopyFields> | null,
@@ -54,7 +65,9 @@ export function resolveProductCopy(
   return {
     shortDescription: savedCopy?.shortDescription ?? defaults.shortDescription,
     itemDescription: savedCopy?.itemDescription ?? defaults.itemDescription,
-    collectionDescription: savedCopy?.collectionDescription ?? defaults.collectionDescription,
+    collectionDescription: savedCopy?.collectionDescription?.trim()
+      ? savedCopy.collectionDescription
+      : defaults.collectionDescription,
   };
 }
 

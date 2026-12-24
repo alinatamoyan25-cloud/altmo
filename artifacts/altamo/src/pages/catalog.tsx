@@ -4,11 +4,10 @@ import { Layout } from '@/components/layout';
 import { ProductCard } from '@/components/product-card';
 import { catalogProducts, getProductFilterColors, getProductMaterials, getProductSeries, type Product } from '@/data/products';
 import { rarityArticles } from '@/data/rarity-articles';
-import { collectionDescriptions } from '@/data/collections';
 import { catalogCategories, matchesCatalogCategory } from '@/data/catalog-categories';
 import { isSameVariant } from '@/data/collection-variants';
 import { findCollectionBySlug } from '@/seo/collection-slug';
-import { splitDescriptionParagraphs } from '@/data/product-copy';
+import { getCatalogCollectionDescription, splitDescriptionParagraphs } from '@/data/product-copy';
 import { CollectionDescriptionParagraph } from '@/components/collection-description-paragraph';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -145,6 +144,9 @@ export default function Catalog({ params }: { params?: { category?: string; coll
   const variantItemId                             = routeCollection
     ? new URLSearchParams(window.location.search).get('item')
     : null;
+  const variantAnchor                             = variantItemId
+    ? catalogProducts.find(product => product.id === variantItemId)
+    : undefined;
   const catalogStateStorageKey                    = `altamo-catalog-state-v1:${routeCollection ? `collection:${routeCollection}:${variantItemId ?? ''}` : categoryFilter ?? 'all'}`;
   const initialSavedState                         = useMemo(
     () => loadSavedCatalogState(catalogStateStorageKey),
@@ -298,7 +300,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
   );
   const selectedCollectionName = selectedCollections.length === 1 ? selectedCollections[0] : null;
   const selectedCollectionDescription = selectedCollectionName
-    ? collectionDescriptions[selectedCollectionName]
+    ? getCatalogCollectionDescription(selectedCollectionName, variantAnchor)
     : undefined;
   const selectedCollectionDescriptionParagraphs = selectedCollectionDescription
     ? splitDescriptionParagraphs(selectedCollectionDescription)
@@ -400,7 +402,6 @@ export default function Catalog({ params }: { params?: { category?: string; coll
     }
   }
 
-  const variantAnchor = variantItemId ? catalogProducts.find(product => product.id === variantItemId) : undefined;
   const filteredProducts = useMemo(() => {
     const result = catalogProducts.filter(p => {
       if (activeQuickCategory === 'rarities' && !rarityArticles.has(p.article ?? '')) return false;
