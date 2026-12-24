@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { desc, eq } from "drizzle-orm";
 import { Router, type IRouter } from "express";
 import {
@@ -22,6 +23,16 @@ import { getRobokassaSignerHealth, robokassaSignerSocketPath } from "../lib/robo
 import { requireOwner } from "./inventory";
 
 const router: IRouter = Router();
+
+/** Written by the server backup job only after a successful test restore. */
+function backupVerifiedAt(): string | null {
+  try {
+    const status = JSON.parse(readFileSync("/var/lib/altamo-status/backup.json", "utf8"));
+    return typeof status.verifiedAt === "string" ? status.verifiedAt : null;
+  } catch {
+    return null;
+  }
+}
 
 type QuoteItemInput = {
   productId: string;
@@ -70,6 +81,7 @@ router.get("/storefront/readiness", async (_req, res) => {
     cdekConfigured: Boolean(process.env.CDEK_CLIENT_ID && process.env.CDEK_CLIENT_SECRET),
     smtpConfigured: Boolean(smtpConfigFromEnv()),
     orderEmailsEnabled: orderEmailsEnabled(),
+    backupVerifiedAt: backupVerifiedAt(),
   });
 });
 

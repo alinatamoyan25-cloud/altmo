@@ -53,7 +53,8 @@ test("payment form signs the URL-encoded receipt and marks only sandbox payments
   assert.equal(form.action, "https://auth.robokassa.ru/Merchant/Index.aspx");
   assert.equal(form.fields.SignatureValue, expectedSignature);
   assert.equal(form.fields.IsTest, "1");
-  assert.equal(form.fields.Receipt, receiptJson);
+  // Robokassa rejects the payment (error 29) unless the posted value equals the signed one.
+  assert.equal(form.fields.Receipt, encodeURIComponent(receiptJson));
 });
 
 test("payment form pre-selects BankCard on Index.aspx and routes live SBP via DirectPayment", () => {

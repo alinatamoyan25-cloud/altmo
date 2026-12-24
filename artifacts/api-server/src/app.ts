@@ -9,6 +9,7 @@ const app: Express = express();
 
 // Trust first proxy (Nginx on Yandex Cloud / Replit proxy) for accurate req.ip and Secure cookies.
 app.set("trust proxy", 1);
+app.disable("x-powered-by");
 
 const allowedOrigins = (process.env.CORS_ALLOWED_ORIGINS ?? "")
   .split(",")

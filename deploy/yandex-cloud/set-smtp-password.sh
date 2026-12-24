@@ -42,11 +42,13 @@ grep -Ev '^(ALTAMO_SMTP_(HOST|PORT|USER|PASSWORD)|ALTAMO_ORDER_EMAILS_ENABLED)='
 } >> "$TMP_FILE"
 # The API service must read it, but no other local user should.
 if [[ "$ENV_FILE" == "/opt/altamo/.env" ]] && id -u altamo >/dev/null 2>&1; then
-  chown altamo:altamo "$TMP_FILE"
+  # Same as the hardened layout: only root writes, the API group reads.
+  chown root:altamo "$TMP_FILE"
+  chmod 640 "$TMP_FILE"
 else
   chown --reference="$ENV_FILE" "$TMP_FILE"
+  chmod 600 "$TMP_FILE"
 fi
-chmod 600 "$TMP_FILE"
 mv -f "$TMP_FILE" "$ENV_FILE"
 TMP_FILE=""
 echo "Пароль сохранён. Письма покупателям выключены."

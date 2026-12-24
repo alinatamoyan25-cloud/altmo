@@ -187,7 +187,7 @@ async function buildPaymentForm(input: {
     OutSum: outSum,
     ...(useDirectSbp ? { InvoiceID: String(input.invoiceId) } : { InvId: String(input.invoiceId) }),
     Description: input.description.slice(0, 100),
-    Receipt: input.receiptJson,
+    Receipt: encodedReceipt,
     SignatureValue: signature,
     ...returnUrlFields,
   };
