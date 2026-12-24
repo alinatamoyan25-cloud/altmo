@@ -96,8 +96,8 @@ function createBrowserHarness({ instant, pathname = "/catalog", search = "" }) {
 const cases = [
   ["07:59 Moscow is dark", "2026-12-24T04:59:00.000Z", "dark"],
   ["08:00 Moscow is light", "2026-12-24T05:00:00.000Z", "light"],
-  ["18:59 Moscow is light", "2026-12-24T15:59:00.000Z", "light"],
-  ["19:00 Moscow is dark", "2026-12-24T16:00:00.000Z", "dark"],
+  ["19:59 Moscow is light", "2026-12-24T16:59:00.000Z", "light"],
+  ["20:00 Moscow is dark", "2026-12-24T17:00:00.000Z", "dark"],
   ["midnight Moscow is dark", "2026-12-24T21:00:00.000Z", "dark"],
 ];
 
@@ -127,12 +127,12 @@ test("the scheduled timer switches at 08:00 without a page reload", () => {
   assert.equal(browser.root.classList.contains("dark"), false);
 });
 
-test("the scheduled timer switches at 19:00 without a page reload", () => {
-  const browser = createBrowserHarness({ instant: "2026-12-24T15:59:30.000Z" });
+test("the scheduled timer switches at 20:00 without a page reload", () => {
+  const browser = createBrowserHarness({ instant: "2026-12-24T16:59:30.000Z" });
   const [{ callback, delay }] = browser.timers.values();
 
   assert.ok(delay >= 30_000 && delay <= 30_100);
-  browser.setNow(new Date("2026-12-24T15:59:30.000Z").getTime() + delay);
+  browser.setNow(new Date("2026-12-24T16:59:30.000Z").getTime() + delay);
   browser.timers.clear();
   callback();
 
@@ -148,7 +148,7 @@ test("visibility and pageshow recalculate Moscow time after a background pause",
   browser.dispatchDocument("visibilitychange");
   assert.equal(browser.root.dataset.altamoTheme, "light");
 
-  browser.setNow("2026-12-24T16:00:00.000Z");
+  browser.setNow("2026-12-24T17:00:00.000Z");
   browser.dispatchWindow("pageshow");
   assert.equal(browser.root.dataset.altamoTheme, "dark");
 });

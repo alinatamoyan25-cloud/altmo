@@ -35,7 +35,7 @@
   function getScheduledTheme(date) {
     const { hour, minute } = getMoscowClock(date);
     const minuteOfDay = hour * 60 + minute;
-    return minuteOfDay < 8 * 60 || minuteOfDay >= 19 * 60 ? "dark" : "light";
+    return minuteOfDay < 8 * 60 || minuteOfDay >= 20 * 60 ? "dark" : "light";
   }
 
   function getPreviewTheme() {
@@ -48,8 +48,8 @@
     const minuteOfDay = hour * 60 + minute;
     const nextBoundary = minuteOfDay < 8 * 60
       ? 8 * 60
-      : minuteOfDay < 19 * 60
-        ? 19 * 60
+      : minuteOfDay < 20 * 60
+        ? 20 * 60
         : 24 * 60 + 8 * 60;
     const millisecondsUntilBoundary =
       (nextBoundary - minuteOfDay) * 60_000 -
