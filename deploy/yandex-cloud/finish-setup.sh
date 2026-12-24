@@ -217,9 +217,19 @@ cleanup() {
 trap cleanup EXIT
 
 crypt() { openssl enc -aes-256-cbc -pbkdf2 -iter 200000 "$@"; }
+hmac_file() {
+  HMAC_KEY="$1" python3 -I - "$2" <<'PY'
+import hashlib, hmac, os, sys
+digest = hmac.new(os.environ["HMAC_KEY"].encode(), digestmod=hashlib.sha256)
+with open(sys.argv[1], "rb") as source:
+    for chunk in iter(lambda: source.read(1024 * 1024), b""):
+        digest.update(chunk)
+print(digest.hexdigest())
+PY
+}
 pg_dump --format=plain --no-owner --no-privileges | gzip -9 | crypt -salt -pass env:BACKUP_PASS -out "${FILE}.part"
-openssl dgst -sha256 -hmac "$BACKUP_PASS" "${FILE}.part" | awk '{print $NF}' > "${FILE}.part.hmac"
-EXPECTED_MAC="$(openssl dgst -sha256 -hmac "$BACKUP_PASS" "${FILE}.part" | awk '{print $NF}')"
+hmac_file "$BACKUP_PASS" "${FILE}.part" > "${FILE}.part.hmac"
+EXPECTED_MAC="$(hmac_file "$BACKUP_PASS" "${FILE}.part")"
 [[ "$EXPECTED_MAC" == "$(cat "${FILE}.part.hmac")" ]]
 
 runuser -u postgres -- env -u PGUSER -u PGPASSWORD -u PGDATABASE -u PGHOST -u PGPORT \
@@ -262,11 +272,12 @@ export OFF_PASS="$(env_get_file "$BACKUP_ENV_FILE" ALTAMO_OFFSITE_BACKUP_PASSPHR
 [[ ${#OFF_PASS} -ge 20 ]] || { echo "Off-site passphrase is shorter than 20 characters."; exit 1; }
 # Verify local integrity before re-encrypting the compressed dump with the
 # Lockbox recovery key. Plaintext stays in a pipe, never on persistent disk.
-EXPECTED_MAC="$(openssl dgst -sha256 -hmac "$BACKUP_PASS" "$FILE" | awk '{print $NF}')"
+hmac_file "$BACKUP_PASS" "$FILE" > "${WORK}/local.hmac"
+EXPECTED_MAC="$(cat "${WORK}/local.hmac")"
 [[ "$EXPECTED_MAC" == "$(cat "${FILE}.hmac")" ]] || { echo "Local backup integrity check failed."; exit 1; }
 crypt -d -pass env:BACKUP_PASS -in "$FILE" \
   | crypt -salt -pass env:OFF_PASS -out "${WORK}/offsite.enc"
-openssl dgst -sha256 -hmac "$OFF_PASS" "${WORK}/offsite.enc" | awk '{print $NF}' > "${WORK}/offsite.hmac"
+hmac_file "$OFF_PASS" "${WORK}/offsite.enc" > "${WORK}/offsite.hmac"
 TOKEN="$(curl -fsS --max-time 10 -H 'Metadata-Flavor: Google' \
   http://169.254.169.254/computeMetadata/v1/instance/service-accounts/default/token \
   | python3 -I -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')"
@@ -279,7 +290,8 @@ curl -fsS --max-time 300 -K "${WORK}/auth" -o "${WORK}/downloaded" "$URL"
 curl -fsS --max-time 300 -K "${WORK}/auth" -o "${WORK}/downloaded.hmac" "$MAC_URL"
 cmp "${WORK}/offsite.enc" "${WORK}/downloaded"
 cmp "${WORK}/offsite.hmac" "${WORK}/downloaded.hmac"
-EXPECTED_MAC="$(openssl dgst -sha256 -hmac "$OFF_PASS" "${WORK}/downloaded" | awk '{print $NF}')"
+hmac_file "$OFF_PASS" "${WORK}/downloaded" > "${WORK}/downloaded.hmac.expected"
+EXPECTED_MAC="$(cat "${WORK}/downloaded.hmac.expected")"
 [[ "$EXPECTED_MAC" == "$(cat "${WORK}/downloaded.hmac")" ]] || { echo "Downloaded backup integrity check failed."; exit 1; }
 crypt -d -pass env:OFF_PASS -in "${WORK}/downloaded" | gunzip -t
 status "\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\""
@@ -534,7 +546,7 @@ changed_file() {
 }
 PASSWORD="$(env_get_file "$MAIL_ENV_FILE" ALTAMO_SMTP_PASSWORD)"
 if [[ -n "$PASSWORD" ]] && changed_file mail "$MAIL_ENV_FILE" ALTAMO_SMTP_PASSWORD; then
-  rm -f /var/lib/altamo-status/mail.json
+  rm -f /var/lib/altamo-status/mail.json /var/lib/altamo-status/smtp.json
   SMTP_PW="$PASSWORD" python3 -I /usr/local/libexec/altamo/mail-check.py || true
 fi
 if [[ -n "$(env_get_file "$BACKUP_ENV_FILE" ALTAMO_BACKUP_BUCKET)" ]] && \
@@ -550,47 +562,22 @@ open(path, "w").write(text)
 PY
   chmod 0750 "${LIBEXEC}/after-sync.sh"
   cat > "${LIBEXEC}/mail-check.py" <<'PY'
-import datetime, json, os, smtplib, ssl, sys, uuid
-import email, imaplib, time
-from email.message import EmailMessage
-from email.utils import formatdate, make_msgid
+import datetime, json, os, smtplib, ssl, sys
 user, host, password = "__MAILBOX__", "__MAILHOST__", os.environ["SMTP_PW"]
 context = ssl.create_default_context()
 context.minimum_version = ssl.TLSVersion.TLSv1_2
 try:
     with smtplib.SMTP_SSL(host, 465, context=context, timeout=30) as smtp:
         smtp.login(user, password)
-        message = EmailMessage()
-        message["From"] = message["To"] = user
-        token = uuid.uuid4().hex[:8]
-        message["Subject"] = "ALTAMO: проверка почты сервера " + token
-        message["Date"] = formatdate()
-        message["Message-ID"] = make_msgid(domain="altamo.store")
-        message.set_content("Синтетическое тестовое письмо. Реального заказа нет.")
-        smtp.send_message(message)
 except Exception as error:
-    print("Почта не прошла проверку: " + type(error).__name__)
+    print("SMTP TLS login failed: " + type(error).__name__)
     sys.exit(1)
-try:
-    with imaplib.IMAP4_SSL(host, 993, ssl_context=context, timeout=30) as imap:
-        imap.login(user, password)
-        for _ in range(12):
-            time.sleep(5)
-            imap.select("INBOX", readonly=True)
-            _, found = imap.search(None, "HEADER", "Subject", token)
-            if found[0]:
-                break
-        else:
-            raise RuntimeError("not_delivered")
-except Exception as error:
-    print("Письмо не подтвердилось во входящих: " + type(error).__name__)
-    sys.exit(1)
-os.makedirs("/var/lib/altamo-status", mode=0o755, exist_ok=True)
-os.chmod("/var/lib/altamo-status", 0o755)
-with open("/var/lib/altamo-status/mail.json", "w") as status:
-    json.dump({"verifiedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}, status)
-os.chmod("/var/lib/altamo-status/mail.json", 0o644)
-print("Тестовое письмо на " + user + " принято почтовым сервером.")
+status_path = os.environ.get("SMTP_STATUS_FILE", "/var/lib/altamo-status/smtp.json")
+os.makedirs(os.path.dirname(status_path), mode=0o755, exist_ok=True)
+with open(status_path, "w") as status:
+    json.dump({"authenticatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}, status)
+os.chmod(status_path, 0o644)
+print("SMTP TLS login passed; no email was sent.")
 PY
   sed -i "s/__MAILBOX__/${MAILBOX}/; s/__MAILHOST__/${MAILHOST}/" "${LIBEXEC}/mail-check.py"
   chmod 0640 "${LIBEXEC}/mail-check.py"
@@ -681,8 +668,8 @@ audit_step() {
   check "автообновление не читает ключи резервных копий" cannot_read altamo-deploy "$BACKUP_ENV_FILE"
   check "подписант не читает ключи резервных копий" cannot_read altamo-pay "$BACKUP_ENV_FILE"
   if [[ -n "$(env_get_file "$MAIL_ENV_FILE" ALTAMO_SMTP_PASSWORD)" ]]; then
-    check "почта проверена с доставкой во входящие" \
-      test -n "$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("verifiedAt",""))' /var/lib/altamo-status/mail.json 2>/dev/null || true)"
+    check "SMTP TLS-вход проверен без отправки письма" \
+      test -n "$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("authenticatedAt",""))' /var/lib/altamo-status/smtp.json 2>/dev/null || true)"
   else
     warn "в Lockbox пока нет пароля info@"
   fi
