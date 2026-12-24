@@ -626,6 +626,19 @@ router.post("/storefront/payments/robokassa/create", async (req, res, next) => {
           return sameKey;
         }
 
+        // A successful payment must block a second invoice even if a client
+        // retries checkout with a new idempotency key. Refunded payments stay
+        // settled too; any further collection requires a separate, reviewed flow.
+        const [settled] = await tx
+          .select({ paymentStatus: robokassaPayments.paymentStatus })
+          .from(robokassaPayments)
+          .where(and(
+            eq(robokassaPayments.orderId, order.id),
+            inArray(robokassaPayments.paymentStatus, ["succeeded", "partially_refunded", "refunded"]),
+          ))
+          .limit(1);
+        if (settled) throw new Error("PAYMENT_ALREADY_SETTLED");
+
         const [pending] = await tx
           .select()
           .from(robokassaPayments)
