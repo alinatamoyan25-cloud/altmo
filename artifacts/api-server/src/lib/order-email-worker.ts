@@ -45,8 +45,16 @@ const store: NotificationStore<OrderEmailJob> = {
         ne(inventoryOrders.status, "cancelled"),
         or(
           and(eq(orderEmailNotifications.notificationType, "paid_confirmation"), eq(orderCustomerDetails.paymentStatus, "succeeded")),
-          and(eq(orderEmailNotifications.notificationType, "shipped"), isNotNull(inventoryOrders.trackingNumber), ne(inventoryOrders.trackingNumber, "")),
-          eq(orderEmailNotifications.notificationType, "pickup_ready"),
+          and(
+            eq(orderEmailNotifications.notificationType, "shipped"),
+            eq(inventoryOrders.orderStatus, "shipped"),
+            isNotNull(inventoryOrders.trackingNumber),
+            ne(inventoryOrders.trackingNumber, ""),
+          ),
+          and(
+            eq(orderEmailNotifications.notificationType, "pickup_ready"),
+            eq(inventoryOrders.orderStatus, "ready_for_pickup"),
+          ),
         ),
       ))
       .orderBy(asc(orderEmailNotifications.createdAt))

@@ -27,12 +27,12 @@ import { Link } from "wouter";
 
 const photoRequestSchema = z.object({
   name: z.string().trim().min(1, "Укажите ваше имя").max(120, "Имя слишком длинное"),
-  contactMethod: z.enum(["phone", "email"], {
-    required_error: "Выберите способ связи",
+  contactMethod: z.enum(["phone", "email"] as const, {
+    error: "Выберите способ связи",
   }),
   contactValue: z.string().trim().min(1, "Укажите контактные данные").max(254, "Слишком длинное значение"),
-  messenger: z.enum(["telegram", "whatsapp", "max"], {
-    required_error: "Выберите мессенджер",
+  messenger: z.enum(["telegram", "whatsapp", "max"] as const, {
+    error: "Выберите мессенджер",
   }).optional(),
   message: z.string().trim().max(1000, "Сообщение должно быть короче 1000 символов").optional(),
   consent: z.boolean().refine((value) => value, "Необходимо дать согласие на обработку персональных данных"),

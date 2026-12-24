@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  errorCode,
+  orderEmailsSince,
   orderEmailsEnabled,
   processOrderEmailQueue,
   smtpConfigFromEnv,
@@ -68,4 +70,12 @@ test("Robokassa never silently falls back to MD5", () => {
   assert.equal(resolveRobokassaHashAlgorithm(undefined, false), "SHA256");
   assert.equal(resolveRobokassaHashAlgorithm("md5", false), null);
   assert.equal(resolveRobokassaHashAlgorithm("md5", true), "MD5");
+});
+
+test("customer letters require a cutoff date and internal template errors remain actionable", () => {
+  assert.equal(orderEmailsSince({}), null);
+  assert.equal(orderEmailsSince({ ALTAMO_ORDER_EMAILS_SINCE: "invalid" }), null);
+  assert.equal(orderEmailsSince({ ALTAMO_ORDER_EMAILS_SINCE: "2027-01-01T00:00:00Z" }).toISOString(), "2027-01-01T00:00:00.000Z");
+  assert.equal(errorCode(new Error("ORDER_EMAIL_PRICE_CHANGED")), "ORDER_EMAIL_PRICE_CHANGED");
+  assert.equal(errorCode(new Error("recipient buyer@example.test denied")), "UNKNOWN");
 });

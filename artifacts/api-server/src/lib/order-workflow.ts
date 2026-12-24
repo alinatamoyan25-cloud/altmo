@@ -12,6 +12,13 @@ export type OwnerOrderStatus = (typeof ownerOrderStatuses)[number];
 export type InventoryReservationStatus = "reserved" | "completed" | "cancelled";
 export type OrderEmailNotificationType = "paid_confirmation" | "shipped" | "pickup_ready";
 
+export function isNewSuccessfulPayment(
+  currentStatus: string,
+  nextStatus: string | null,
+): boolean {
+  return currentStatus === "pending" && nextStatus === "succeeded";
+}
+
 export function resolveOwnerOrderStatus(
   orderStatus: OwnerOrderStatus | null,
   inventoryStatus: InventoryReservationStatus,

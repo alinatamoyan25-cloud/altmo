@@ -4,8 +4,16 @@
 set -euo pipefail
 
 ENV_FILE="${ENV_FILE:-/opt/altamo/.env}"
+if [[ "$ENV_FILE" == "/opt/altamo/.env" && $EUID -ne 0 ]]; then
+  echo "Запустите с sudo: sudo bash $0"
+  exit 1
+fi
 if [[ ! -f "$ENV_FILE" ]]; then
   echo "Файл настроек не найден: $ENV_FILE"
+  exit 1
+fi
+if [[ -L "$ENV_FILE" ]]; then
+  echo "Файл настроек не должен быть символической ссылкой."
   exit 1
 fi
 
@@ -23,6 +31,7 @@ fi
 
 umask 077
 TMP_FILE="$(mktemp "${ENV_FILE}.XXXXXX")"
+trap 'rm -f "${TMP_FILE:-}"' EXIT
 grep -Ev '^(ALTAMO_SMTP_(HOST|PORT|USER|PASSWORD)|ALTAMO_ORDER_EMAILS_ENABLED)=' "$ENV_FILE" > "$TMP_FILE" || true
 {
   echo "ALTAMO_SMTP_HOST=mail.hosting.reg.ru"
@@ -31,10 +40,15 @@ grep -Ev '^(ALTAMO_SMTP_(HOST|PORT|USER|PASSWORD)|ALTAMO_ORDER_EMAILS_ENABLED)='
   printf "ALTAMO_SMTP_PASSWORD='%s'\n" "$SMTP_PASSWORD"
   echo "ALTAMO_ORDER_EMAILS_ENABLED=false"
 } >> "$TMP_FILE"
-# Keep the original owner and permissions.
-chown --reference="$ENV_FILE" "$TMP_FILE"
-chmod --reference="$ENV_FILE" "$TMP_FILE"
+# The API service must read it, but no other local user should.
+if [[ "$ENV_FILE" == "/opt/altamo/.env" ]] && id -u altamo >/dev/null 2>&1; then
+  chown altamo:altamo "$TMP_FILE"
+else
+  chown --reference="$ENV_FILE" "$TMP_FILE"
+fi
+chmod 600 "$TMP_FILE"
 mv -f "$TMP_FILE" "$ENV_FILE"
+TMP_FILE=""
 echo "Пароль сохранён. Письма покупателям выключены."
 if command -v systemctl >/dev/null 2>&1 && [[ "$ENV_FILE" == "/opt/altamo/.env" ]]; then
   systemctl restart altamo-api

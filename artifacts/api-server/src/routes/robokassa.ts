@@ -5,11 +5,13 @@ import {
   db,
   inventoryOrderItems,
   inventoryOrders,
+  orderEmailNotifications,
   orderCustomerDetails,
   robokassaPayments,
   robokassaRefunds,
 } from "@workspace/db";
 import { CATALOG_PRODUCT_NAMES, CATALOG_UNIT_PRICES_RUB } from "../lib/catalog-prices";
+import { isNewSuccessfulPayment } from "../lib/order-workflow";
 import { orderProcessingEnabled, piiCollectionEnabled } from "../lib/processing-gates";
 import { quoteCatalogOrder, type CheckoutDeliveryMethod } from "../lib/order-quote";
 import { logger } from "../lib/logger";
@@ -374,6 +376,19 @@ async function reconcilePaymentFromProvider(paymentId: string, stateCode: number
         await tx.update(inventoryOrders)
           .set({ orderStatus: "paid" })
           .where(and(eq(inventoryOrders.id, payment.orderId), eq(inventoryOrders.status, "reserved")));
+        if (isNewSuccessfulPayment(payment.paymentStatus, nextStatus)) {
+          await tx
+            .insert(orderEmailNotifications)
+            .values({
+              id: randomUUID(),
+              orderId: payment.orderId,
+              notificationType: "paid_confirmation",
+              status: "prepared",
+            })
+            .onConflictDoNothing({
+              target: [orderEmailNotifications.orderId, orderEmailNotifications.notificationType],
+            });
+        }
       }
       return nextStatus;
     }

@@ -190,3 +190,41 @@ test("isolated robokassa-signer returns 503 when live passwords are not populate
     if (prev3 !== undefined) process.env.ROBOKASSA_PASSWORD_3 = prev3;
   }
 });
+
+test("isolated robokassa-signer defaults to SHA256 when no algorithm is configured", async () => {
+  const previous = {
+    password1: process.env.ROBOKASSA_PASSWORD_1,
+    algorithm: process.env.ROBOKASSA_HASH_ALGORITHM,
+  };
+  process.env.ROBOKASSA_PASSWORD_1 = "synthetic-signer-test-secret";
+  delete process.env.ROBOKASSA_HASH_ALGORITHM;
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "altamo-signer-sha256-"));
+  const socketPath = path.join(tmpDir, "signer.sock");
+  const server = createSignerServer();
+  await new Promise((resolve) => server.listen(socketPath, resolve));
+  try {
+    const encodedReceipt = "%7B%7D";
+    const result = await requestUnix(socketPath, "POST", "/sign-payment", {
+      merchantLogin: "altamo",
+      outSum: "100.00",
+      invoiceId: 123,
+      encodedReceipt,
+    });
+    assert.equal(result.status, 200);
+    assert.equal(
+      result.json.signature,
+      crypto.createHash("sha256")
+        .update(`altamo:100.00:123:${encodedReceipt}:synthetic-signer-test-secret`, "utf8")
+        .digest("hex")
+        .toUpperCase(),
+    );
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+    if (previous.password1 === undefined) delete process.env.ROBOKASSA_PASSWORD_1;
+    else process.env.ROBOKASSA_PASSWORD_1 = previous.password1;
+    if (previous.algorithm === undefined) delete process.env.ROBOKASSA_HASH_ALGORITHM;
+    else process.env.ROBOKASSA_HASH_ALGORITHM = previous.algorithm;
+  }
+});

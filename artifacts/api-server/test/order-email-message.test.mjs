@@ -16,6 +16,7 @@ test("builds the approved letter with a stable message id and escaped data", () 
   assert.equal(message.messageId, `<order-${job.id}@altamo.store>`);
   assert.match(message.subject, /ABCDEF12/);
   assert.ok(message.html.includes("Тест &lt;b&gt;"));
+  assert.doesNotMatch(message.html, /<img[^>]+src=["']\s*["']/);
 });
 
 test("refuses a paid letter whose lines no longer match the paid sum", () => {
