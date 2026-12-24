@@ -14,6 +14,9 @@ cd /tmp
 
 APP_DIR="/opt/altamo"
 ENV_FILE="${APP_DIR}/.env"
+MAIL_ENV_FILE="/etc/altamo-mail.env"
+BACKUP_ENV_FILE="/etc/altamo-backup.env"
+API_MAIL_DROPIN="/etc/systemd/system/altamo-api.service.d/10-altamo-mail.conf"
 LIBEXEC="/usr/local/libexec/altamo"
 BACKUPS="/var/backups/altamo"
 NGINX_DIR="${ALTAMO_NGINX_DIR:-/etc/nginx}"
@@ -23,9 +26,10 @@ STATE="${BACKUPS}/finish-state"
 SYNC_SCRIPT_SHA256="511afede1807224bc262a9466c3bc231515ecce6d91b9efa6d12299b55afdbab"
 SUMMARY=()
 
-# Reads one value from the settings file without executing it.
-env_get() {
-  python3 -I - "$ENV_FILE" "$1" <<'PY'
+# Reads one value from a settings file without executing it.
+env_get_file() {
+  [[ -f "$1" ]] || { printf '\n'; return 0; }
+  python3 -I - "$1" "$2" <<'PY'
 import json, sys
 value = ""
 for line in open(sys.argv[1], encoding="utf-8"):
@@ -42,16 +46,36 @@ print(value)
 PY
 }
 
+env_get() { env_get_file "$ENV_FILE" "$1"; }
+
+# Atomically sets a single key while enforcing the requested owner and mode.
+env_set_file() {
+  local file="$1" owner="$2" mode="$3" key="$4" value="$5" tmp encoded
+  [[ ! -L "$file" ]]
+  install -d -m 0755 "$(dirname "$file")"
+  tmp="$(mktemp "$(dirname "$file")/.$(basename "$file").XXXXXX")"
+  if [[ -f "$file" ]]; then grep -v "^${key}=" "$file" > "$tmp" || true; fi
+  encoded="$(printf '%s' "$value" | python3 -I -c 'import json,sys; print(json.dumps(sys.stdin.read()))')"
+  printf '%s=%s\n' "$key" "$encoded" >> "$tmp"
+  chown "$owner" "$tmp"
+  chmod "$mode" "$tmp"
+  mv -f "$tmp" "$file"
+}
+
 # Sets one non-secret or already-local value, keeping the root:altamo 0640 layout.
 env_set() {
-  local tmp
-  [[ ! -L "$ENV_FILE" ]]
-  tmp="$(mktemp "${ENV_FILE}.XXXXXX")"
-  grep -v "^$1=" "$ENV_FILE" > "$tmp" || true
-  printf '%s=%s\n' "$1" "$2" >> "$tmp"
-  chown root:altamo "$tmp"
-  chmod 0640 "$tmp"
-  mv -f "$tmp" "$ENV_FILE"
+  env_set_file "$ENV_FILE" root:altamo 0640 "$1" "$2"
+}
+
+env_remove_key() {
+  local file="$1" key="$2" owner="$3" mode="$4" tmp
+  [[ -f "$file" && ! -L "$file" ]] || return 0
+  grep -q "^${key}=" "$file" || return 0
+  tmp="$(mktemp "$(dirname "$file")/.$(basename "$file").XXXXXX")"
+  grep -v "^${key}=" "$file" > "$tmp" || true
+  chown "$owner" "$tmp"
+  chmod "$mode" "$tmp"
+  mv -f "$tmp" "$file"
 }
 
 ok() { echo "  OK        $1"; }
@@ -133,9 +157,16 @@ restore_app_dir() {
 }
 
 backup_step() {
-  if [[ -z "$(env_get BACKUP_ENCRYPTION_PASSPHRASE)" ]]; then
-    printf '\nBACKUP_ENCRYPTION_PASSPHRASE=%s\n' "$(openssl rand -hex 24)" >> "$ENV_FILE"
+  local backup_pass
+  backup_pass="$(env_get_file "$BACKUP_ENV_FILE" BACKUP_ENCRYPTION_PASSPHRASE)"
+  if [[ -z "$backup_pass" ]]; then
+    backup_pass="$(env_get BACKUP_ENCRYPTION_PASSPHRASE)"
+    [[ -n "$backup_pass" ]] || backup_pass="$(openssl rand -hex 24)"
+    env_set_file "$BACKUP_ENV_FILE" root:root 0600 BACKUP_ENCRYPTION_PASSPHRASE "$backup_pass"
   fi
+  env_remove_key "$ENV_FILE" BACKUP_ENCRYPTION_PASSPHRASE root:altamo 0640
+  chown root:root "$BACKUP_ENV_FILE"
+  chmod 0600 "$BACKUP_ENV_FILE"
   install -d -m 0755 -o root -g root "$LIBEXEC"
   for unit in service timer; do
     if [[ -f "/etc/systemd/system/altamo-backup.${unit}" && ! -f "${STATE}/backup-${unit}" ]]; then
@@ -153,10 +184,11 @@ set -euo pipefail
 umask 077
 cd /tmp
 ENV_FILE=/opt/altamo/.env
-__ENV_GET__
+BACKUP_ENV_FILE=/etc/altamo-backup.env
+__ENV_GET_FILE__
 # The dump comes from a database the web API controls, so it is restored by the
 # same unprivileged database role, never by the postgres superuser.
-DB_URL="$(env_get DATABASE_URL)"
+DB_URL="$(env_get_file "$ENV_FILE" DATABASE_URL)"
 eval "$(DB_URL="$DB_URL" python3 -I - <<'PY'
 import os, shlex
 from urllib.parse import urlsplit, unquote
@@ -167,7 +199,7 @@ for key, value in (("PGHOST", url.hostname or "127.0.0.1"), ("PGPORT", url.port 
     print("export %s=%s" % (key, shlex.quote(str(value))))
 PY
 )"
-export BACKUP_PASS="$(env_get BACKUP_ENCRYPTION_PASSPHRASE)"
+export BACKUP_PASS="$(env_get_file "$BACKUP_ENV_FILE" BACKUP_ENCRYPTION_PASSPHRASE)"
 [[ -n "$PGUSER" && -n "$PGDATABASE" && -n "$BACKUP_PASS" ]]
 DIR=/var/backups/altamo/daily
 STATUS=/var/lib/altamo-status
@@ -222,8 +254,8 @@ echo "Backup restored and verified: $FILE (rows: $TOTAL)"
 # Off-site copy: only when both the bucket and its recovery key came from Lockbox,
 # so the copy stays readable even if this server is lost. No static cloud keys:
 # the server's own short-lived token is used.
-BUCKET="$(env_get ALTAMO_BACKUP_BUCKET)"
-export OFF_PASS="$(env_get ALTAMO_OFFSITE_BACKUP_PASSPHRASE)"
+BUCKET="$(env_get_file "$BACKUP_ENV_FILE" ALTAMO_BACKUP_BUCKET)"
+export OFF_PASS="$(env_get_file "$BACKUP_ENV_FILE" ALTAMO_OFFSITE_BACKUP_PASSPHRASE)"
 [[ -n "$BUCKET" && -n "$OFF_PASS" ]] || { echo "Off-site copy is not configured."; exit 0; }
 [[ "$BUCKET" =~ ^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$ ]] || { echo "Invalid bucket name."; exit 1; }
 [[ ${#OFF_PASS} -ge 20 ]] || { echo "Off-site passphrase is shorter than 20 characters."; exit 1; }
@@ -253,10 +285,10 @@ status "\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\""
 echo "Off-site copy uploaded and read back."
 BACKUP
   # Same value parser as this script, so passwords are read identically.
-  python3 -I - "${LIBEXEC}/backup.sh" "$(declare -f env_get)" <<'PY'
+  python3 -I - "${LIBEXEC}/backup.sh" "$(declare -f env_get_file)" <<'PY'
 import sys
 path, function = sys.argv[1], sys.argv[2]
-text = open(path).read().replace("__ENV_GET__\n", function + "\n", 1)
+text = open(path).read().replace("__ENV_GET_FILE__\n", function + "\n", 1)
 open(path, "w").write(text)
 PY
   chmod 0750 "${LIBEXEC}/backup.sh"
@@ -378,14 +410,14 @@ lockbox_step() {
   fi
   mail_secret="$(env_get ALTAMO_LOCKBOX_MAIL_BACKUP_SECRET_ID)"
   if [[ -z "$mail_secret" ]]; then
-    echo "Вставьте идентификатор отдельного Lockbox-секрета для почты и резервных копий."
+    echo "Вставьте идентификатор Lockbox-секрета с разными ключами почты и резервных копий."
     echo "Не используйте секрет с паролями Robokassa."
     echo "Чтобы пока пропустить настройку Lockbox, просто нажмите Enter."
     IFS= read -r -p "Идентификатор: " mail_secret < /dev/tty || mail_secret=""
     [[ -n "$mail_secret" ]] || return 10
     [[ "$mail_secret" =~ ^[a-z0-9]{16,40}$ ]] || { echo "Это не похоже на идентификатор секрета."; return 1; }
   fi
-  [[ "$mail_secret" != "$secret" ]] || { echo "Для почты и копий нужен отдельный Lockbox-секрет."; return 1; }
+  [[ "$mail_secret" != "$secret" ]] || { echo "Для настроек почты и копий нужен отдельный от Robokassa секрет."; return 1; }
   # Install the newer sync program only if it is byte-for-byte the reviewed one.
   src="${APP_DIR}/deploy/yandex-cloud/sync-lockbox-robokassa.mjs"
   copy="$(mktemp /root/.sync.XXXXXX.mjs)"
@@ -409,6 +441,23 @@ lockbox_step() {
   env_set ALTAMO_SMTP_PORT 465
   env_set ALTAMO_SMTP_USER "$MAILBOX"
   env_set ALTAMO_ORDER_EMAILS_ENABLED false
+  # Keep SMTP authentication available only to the API process. The backup
+  # recovery key is written separately to a root-only file.
+  env_set_file "$MAIL_ENV_FILE" root:altamo 0640 ALTAMO_SMTP_HOST "$MAILHOST"
+  env_set_file "$MAIL_ENV_FILE" root:altamo 0640 ALTAMO_SMTP_PORT 465
+  env_set_file "$MAIL_ENV_FILE" root:altamo 0640 ALTAMO_SMTP_USER "$MAILBOX"
+  if [[ -e "$API_MAIL_DROPIN" && ! -f "${STATE}/api-mail-dropin" ]]; then
+    cp -p "$API_MAIL_DROPIN" "${STATE}/api-mail-dropin"
+  elif [[ ! -e "$API_MAIL_DROPIN" && ! -f "${STATE}/api-mail-dropin-absent" ]]; then
+    touch "${STATE}/api-mail-dropin-absent"
+  fi
+  install -d -m 0755 "$(dirname "$API_MAIL_DROPIN")"
+  cat > "$API_MAIL_DROPIN" <<'UNIT'
+[Service]
+EnvironmentFile=/etc/altamo-mail.env
+UNIT
+  chown root:root "$API_MAIL_DROPIN"
+  chmod 0644 "$API_MAIL_DROPIN"
   for file in after-sync.sh mail-check.py; do
     if [[ -f "${LIBEXEC}/${file}" && ! -f "${STATE}/${file}" ]]; then
       cp -p "${LIBEXEC}/${file}" "${STATE}/${file}"
@@ -449,6 +498,7 @@ OnUnitActiveSec=5min
 WantedBy=timers.target
 UNIT
   systemctl daemon-reload
+  systemctl restart altamo-api
   systemctl enable --now altamo-lockbox-sync.timer
   if ! systemctl start altamo-lockbox-sync.service; then
     journalctl -u altamo-lockbox-sync.service -n 10 --no-pager -o cat
@@ -456,7 +506,7 @@ UNIT
     return 1
   fi
   journalctl -u altamo-lockbox-sync.service -n 10 --no-pager -o cat
-  [[ -n "$(env_get ALTAMO_SMTP_PASSWORD)" ]] || echo "Пароля почты в Lockbox пока нет: добавьте его там, сервер подхватит сам."
+  [[ -n "$(env_get_file "$MAIL_ENV_FILE" ALTAMO_SMTP_PASSWORD)" ]] || echo "Пароля почты в Lockbox пока нет: добавьте его там, сервер подхватит сам."
 }
 
 write_after_sync() {
@@ -466,28 +516,31 @@ write_after_sync() {
 set -euo pipefail
 umask 077
 ENV_FILE=/opt/altamo/.env
+MAIL_ENV_FILE=/etc/altamo-mail.env
+BACKUP_ENV_FILE=/etc/altamo-backup.env
 __ENV_GET__
 MARKS=/var/backups/altamo/finish-state
 install -d -m 0700 "$MARKS"
-changed() {
-  local name="$1" sum
+changed_file() {
+  local name="$1" file="$2" sum
   shift
-  sum="$(for key in "$@"; do env_get "$key"; done | sha256sum | cut -d' ' -f1)"
+  shift
+  sum="$(for key in "$@"; do env_get_file "$file" "$key"; done | sha256sum | cut -d' ' -f1)"
   [[ "$(cat "${MARKS}/${name}.sum" 2>/dev/null)" != "$sum" ]] || return 1
   # Recorded before the attempt: a wrong password is not retried every 5 minutes.
   echo "$sum" > "${MARKS}/${name}.sum"
 }
-PASSWORD="$(env_get ALTAMO_SMTP_PASSWORD)"
-if [[ -n "$PASSWORD" ]] && changed mail ALTAMO_SMTP_PASSWORD; then
-  systemctl restart altamo-api
+PASSWORD="$(env_get_file "$MAIL_ENV_FILE" ALTAMO_SMTP_PASSWORD)"
+if [[ -n "$PASSWORD" ]] && changed_file mail "$MAIL_ENV_FILE" ALTAMO_SMTP_PASSWORD; then
   rm -f /var/lib/altamo-status/mail.json
   SMTP_PW="$PASSWORD" python3 -I /usr/local/libexec/altamo/mail-check.py || true
 fi
-if [[ -n "$(env_get ALTAMO_BACKUP_BUCKET)" ]] && changed backup ALTAMO_BACKUP_BUCKET ALTAMO_OFFSITE_BACKUP_PASSPHRASE; then
+if [[ -n "$(env_get_file "$BACKUP_ENV_FILE" ALTAMO_BACKUP_BUCKET)" ]] && \
+   changed_file backup "$BACKUP_ENV_FILE" ALTAMO_BACKUP_BUCKET ALTAMO_OFFSITE_BACKUP_PASSPHRASE; then
   systemctl start altamo-backup.service || echo "Проверка копии не прошла: journalctl -u altamo-backup"
 fi
 AFTER
-  python3 -I - "${LIBEXEC}/after-sync.sh" "$(declare -f env_get)" <<'PY'
+  python3 -I - "${LIBEXEC}/after-sync.sh" "$(declare -f env_get_file)" <<'PY'
 import sys
 path, function = sys.argv[1], sys.argv[2]
 text = open(path).read().replace("__ENV_GET__\n", function + "\n", 1)
@@ -552,6 +605,12 @@ rollback() {
     fi
   done
   [[ -f "${STATE}/backup-script" ]] && cp -p "${STATE}/backup-script" "${LIBEXEC}/backup.sh" || rm -f "${LIBEXEC}/backup.sh"
+  if [[ -f "${STATE}/api-mail-dropin" ]]; then
+    install -d -m 0755 "$(dirname "$API_MAIL_DROPIN")"
+    cp -p "${STATE}/api-mail-dropin" "$API_MAIL_DROPIN"
+  elif [[ -f "${STATE}/api-mail-dropin-absent" ]]; then
+    rm -f "$API_MAIL_DROPIN"
+  fi
   if [[ -f "${STATE}/sync-lockbox.mjs" ]]; then
     cp -p "${STATE}/sync-lockbox.mjs" "${LIBEXEC}/sync-lockbox-robokassa.mjs"
   elif [[ -f "${STATE}/sync-lockbox-absent" ]]; then
@@ -585,9 +644,10 @@ rollback() {
   fi
   restore_app_dir
   systemctl daemon-reload
-  for unit in altamo-backup.service altamo-backup.timer altamo-lockbox-sync.service altamo-lockbox-sync.timer unattended-upgrades; do
+  for unit in altamo-api.service altamo-backup.service altamo-backup.timer altamo-lockbox-sync.service altamo-lockbox-sync.timer unattended-upgrades; do
     restore_unit_state "$unit" "$STATE"
   done
+  systemctl restart altamo-api >/dev/null 2>&1 || true
   echo "Откат выполнен. Копии базы и значения в настройках сохранены."
   echo "Старое расписание копий не возвращается: оно запускало изменяемый файл от администратора."
 }
@@ -609,18 +669,27 @@ audit_step() {
     check "последнее чтение Lockbox прошло" \
       test "$(systemctl show -p Result --value altamo-lockbox-sync.service)" = success
   fi
-  if [[ -n "$(env_get ALTAMO_SMTP_PASSWORD)" ]]; then
+  check "почта и восстановление хранятся отдельно" \
+    not grep -Eq '^(ALTAMO_SMTP_PASSWORD|ALTAMO_OFFSITE_BACKUP_PASSPHRASE|BACKUP_ENCRYPTION_PASSPHRASE|ALTAMO_BACKUP_BUCKET)=' "$ENV_FILE"
+  check "SMTP-секрет доступен API-группе" \
+    test "$(stat -c '%U:%G:%a' "$MAIL_ENV_FILE" 2>/dev/null || true)" = "root:altamo:640"
+  check "API не читает ключи резервных копий" cannot_read altamo "$BACKUP_ENV_FILE"
+  check "автообновление не читает ключи резервных копий" cannot_read altamo-deploy "$BACKUP_ENV_FILE"
+  check "подписант не читает ключи резервных копий" cannot_read altamo-pay "$BACKUP_ENV_FILE"
+  if [[ -n "$(env_get_file "$MAIL_ENV_FILE" ALTAMO_SMTP_PASSWORD)" ]]; then
     check "почта проверена с доставкой во входящие" \
       test -n "$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("verifiedAt",""))' /var/lib/altamo-status/mail.json 2>/dev/null || true)"
   else
-    warn "в отдельном Lockbox-секрете пока нет пароля info@"
+    warn "в Lockbox пока нет пароля info@"
   fi
-  if [[ -n "$(env_get ALTAMO_BACKUP_BUCKET)" ]]; then
+  if [[ -n "$(env_get_file "$BACKUP_ENV_FILE" ALTAMO_BACKUP_BUCKET)" ]]; then
     check "внешняя резервная копия проверена" \
       test -n "$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("offsiteVerifiedAt") or "")' /var/lib/altamo-status/backup.json 2>/dev/null || true)"
   else
     warn "бакет для внешних копий пока не задан"
   fi
+  check "ключи резервных копий доступны только root" \
+    test "$(stat -c '%U:%G:%a' "$BACKUP_ENV_FILE" 2>/dev/null || true)" = "root:root:600"
   rules="$(ufw status verbose)"
   check "сетевой экран включён и закрывает входящие по умолчанию" \
     grep -Eqz 'Status: active.*deny \(incoming\)' <<<"$rules"

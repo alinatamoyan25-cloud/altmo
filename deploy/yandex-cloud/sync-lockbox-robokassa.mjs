@@ -5,7 +5,9 @@
 //
 // Security boundaries:
 // - Runs from root-owned /usr/local/libexec/altamo/sync-lockbox-robokassa.mjs (outside Git-synced /opt/altamo).
-// - Test passwords and separate mail/backup settings sync into /opt/altamo/.env (root:altamo 0640).
+// - Test passwords sync into /opt/altamo/.env (root:altamo 0640).
+// - Mail and backup values use separate protected files. The API can read mail
+//   settings, but cannot read the root-only backup/recovery keys.
 // - Live passwords sync ONLY into isolated /etc/altamo/robokassa-live.env (root:altamo 0640),
 //   and ONLY when root-owned /etc/altamo/lockbox-live.conf explicitly sets ALTAMO_LOCKBOX_ROBOKASSA_LIVE_SECRET_ID.
 // - Never prints secret values. Never enables live payments or PII collection.
@@ -17,14 +19,16 @@ import { execFileSync } from "node:child_process";
 const ENV_FILE = process.env.ENV_FILE || "/opt/altamo/.env";
 const LIVE_CONFIG_FILE = process.env.LIVE_CONFIG_FILE || "/etc/altamo/lockbox-live.conf";
 const LIVE_ENV_FILE = process.env.LIVE_ENV_FILE || "/etc/altamo/robokassa-live.env";
+const MAIL_ENV_FILE = process.env.MAIL_ENV_FILE || "/etc/altamo-mail.env";
+const BACKUP_ENV_FILE = process.env.BACKUP_ENV_FILE || "/etc/altamo-backup.env";
 
 const ALLOWED_TEST_KEYS = new Set([
   "ROBOKASSA_TEST_PASSWORD_1",
   "ROBOKASSA_TEST_PASSWORD_2",
 ]);
 
-const ALLOWED_MAIL_BACKUP_KEYS = new Set([
-  "ALTAMO_SMTP_PASSWORD",
+const ALLOWED_MAIL_KEYS = new Set(["ALTAMO_SMTP_PASSWORD"]);
+const ALLOWED_BACKUP_KEYS = new Set([
   "ALTAMO_OFFSITE_BACKUP_PASSPHRASE",
   "ALTAMO_BACKUP_BUCKET",
 ]);
@@ -81,6 +85,34 @@ function applyUpdatesToEnv(raw, updates) {
   return out.join("\n").replace(/\n*$/, "\n");
 }
 
+function removeEnvKeys(targetFile, keys, mode, owner) {
+  if (!fs.existsSync(targetFile)) return false;
+  const raw = fs.readFileSync(targetFile, "utf8");
+  const keySet = new Set(keys);
+  const next = raw
+    .split(/\r?\n/)
+    .filter((line) => {
+      const idx = line.indexOf("=");
+      return !(idx > 0 && !line.trimStart().startsWith("#") && keySet.has(line.slice(0, idx).trim()));
+    })
+    .join("\n")
+    .replace(/\n*$/, "\n");
+  if (next === raw) return false;
+  const tmpPath = path.join(path.dirname(targetFile), `.${path.basename(targetFile)}.clean.tmp.${process.pid}`);
+  fs.rmSync(tmpPath, { force: true });
+  fs.writeFileSync(tmpPath, next, { mode, flag: "wx" });
+  fs.renameSync(tmpPath, targetFile);
+  fs.chmodSync(targetFile, mode);
+  if (owner) {
+    try {
+      execFileSync("chown", [owner, targetFile], { stdio: "ignore" });
+    } catch {
+      // non-fatal in unprivileged unit tests
+    }
+  }
+  return true;
+}
+
 async function getVmMetadataToken() {
   const resp = await fetch(
     "http://169.254.169.254/computeMetadata/v1/instance/service-accounts/default/token",
@@ -122,7 +154,7 @@ function writeAtomicEnvFile(targetFile, content, mode, groupOwner) {
   }
 }
 
-async function syncSecretGroup({ label, secretId, targetFile, allowedKeys, mockFile, getToken, fileMode, owner }) {
+async function syncSecretGroup({ label, secretId, targetFile, allowedKeys, mockFile, getToken, fileMode, owner, payload: suppliedPayload }) {
   if (!secretId) {
     console.log(`[lockbox-sync:${label}] Secret ID not configured; skipping.`);
     return false;
@@ -131,12 +163,14 @@ async function syncSecretGroup({ label, secretId, targetFile, allowedKeys, mockF
   const rawExisting = fs.existsSync(targetFile) ? fs.readFileSync(targetFile, "utf8") : "";
   const currentEnv = parseEnvFile(rawExisting);
 
-  let payload;
-  if (mockFile) {
-    payload = JSON.parse(fs.readFileSync(mockFile, "utf8"));
-  } else {
-    const iamToken = await getToken();
-    payload = await fetchLockboxPayload(secretId, iamToken);
+  let payload = suppliedPayload;
+  if (!payload) {
+    if (mockFile) {
+      payload = JSON.parse(fs.readFileSync(mockFile, "utf8"));
+    } else {
+      const iamToken = await getToken();
+      payload = await fetchLockboxPayload(secretId, iamToken);
+    }
   }
 
   const entries = Array.isArray(payload.entries) ? payload.entries : [];
@@ -203,15 +237,46 @@ async function main() {
     fileMode: 0o640,
     owner: ENV_FILE === "/opt/altamo/.env" ? "root:altamo" : "",
   });
-  const mailBackupChanged = await syncSecretGroup({
-    label: "mail-backup",
+  let mailBackupPayload = null;
+  if (mailBackupSecretId) {
+    if (process.env.LOCKBOX_MOCK_MAIL_BACKUP_PAYLOAD_FILE) {
+      mailBackupPayload = JSON.parse(fs.readFileSync(process.env.LOCKBOX_MOCK_MAIL_BACKUP_PAYLOAD_FILE, "utf8"));
+    } else {
+      mailBackupPayload = await fetchLockboxPayload(mailBackupSecretId, await getToken());
+    }
+  }
+  const mailChanged = await syncSecretGroup({
+    label: "mail",
     secretId: mailBackupSecretId,
-    targetFile: ENV_FILE,
-    allowedKeys: ALLOWED_MAIL_BACKUP_KEYS,
+    targetFile: MAIL_ENV_FILE,
+    allowedKeys: ALLOWED_MAIL_KEYS,
     mockFile: process.env.LOCKBOX_MOCK_MAIL_BACKUP_PAYLOAD_FILE || "",
     getToken,
     fileMode: 0o640,
-    owner: ENV_FILE === "/opt/altamo/.env" ? "root:altamo" : "",
+    owner: MAIL_ENV_FILE === "/etc/altamo-mail.env" ? "root:altamo" : "",
+    payload: mailBackupPayload,
+  });
+  const mailEnv = fs.existsSync(MAIL_ENV_FILE)
+    ? parseEnvFile(fs.readFileSync(MAIL_ENV_FILE, "utf8"))
+    : new Map();
+  const legacyMailChanged = mailEnv.has("ALTAMO_SMTP_PASSWORD")
+    ? removeEnvKeys(
+        ENV_FILE,
+        ["ALTAMO_SMTP_PASSWORD", "ALTAMO_SMTP_HOST", "ALTAMO_SMTP_PORT", "ALTAMO_SMTP_USER"],
+        0o640,
+        ENV_FILE === "/opt/altamo/.env" ? "root:altamo" : "",
+      )
+    : false;
+  const backupChanged = await syncSecretGroup({
+    label: "backup",
+    secretId: mailBackupSecretId,
+    targetFile: BACKUP_ENV_FILE,
+    allowedKeys: ALLOWED_BACKUP_KEYS,
+    mockFile: process.env.LOCKBOX_MOCK_MAIL_BACKUP_PAYLOAD_FILE || "",
+    getToken,
+    fileMode: 0o600,
+    owner: BACKUP_ENV_FILE === "/etc/altamo-backup.env" ? "root:root" : "",
+    payload: mailBackupPayload,
   });
 
   if (liveSecretId) {
@@ -228,7 +293,7 @@ async function main() {
   }
 
   if (ENV_FILE === "/opt/altamo/.env" && process.env.LOCKBOX_SKIP_RESTART !== "true") {
-    if (testChanged || mailBackupChanged) {
+    if (testChanged || mailChanged || legacyMailChanged) {
       execFileSync("systemctl", ["restart", "altamo-api"], { stdio: "inherit" });
     }
     if (liveChanged) {

@@ -106,6 +106,8 @@ test("mail and backup settings sync, and a planted temporary link is not followe
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "altamo-lockbox-mail-"));
   try {
     const envFile = path.join(dir, ".env");
+    const mailEnv = path.join(dir, "mail.env");
+    const backupEnv = path.join(dir, "backup.env");
     const testPayload = path.join(dir, "test-payload.json");
     const mailPayload = path.join(dir, "mail-payload.json");
     const victim = path.join(dir, "victim");
@@ -128,6 +130,8 @@ test("mail and backup settings sync, and a planted temporary link is not followe
       env: {
         ...process.env,
         ENV_FILE: envFile,
+        MAIL_ENV_FILE: mailEnv,
+        BACKUP_ENV_FILE: backupEnv,
         LIVE_CONFIG_FILE: path.join(dir, "none"),
         LOCKBOX_MOCK_PAYLOAD_FILE: testPayload,
         LOCKBOX_MOCK_MAIL_BACKUP_PAYLOAD_FILE: mailPayload,
@@ -137,16 +141,24 @@ test("mail and backup settings sync, and a planted temporary link is not followe
     });
     assert.doesNotMatch(output, /p w"\$1|wrong-secret-boundary|random-long-backup-passphrase/);
     const written = fs.readFileSync(envFile, "utf8");
-    assert.match(written, /ALTAMO_SMTP_PASSWORD="p w\\"\$1"/);
-    assert.match(written, /ALTAMO_BACKUP_BUCKET=altamo-db-backups/);
-    assert.match(written, /ALTAMO_OFFSITE_BACKUP_PASSPHRASE=random-long-backup-passphrase/);
+    const writtenMail = fs.readFileSync(mailEnv, "utf8");
+    const writtenBackup = fs.readFileSync(backupEnv, "utf8");
+    assert.match(writtenMail, /ALTAMO_SMTP_PASSWORD="p w\\"\$1"/);
+    assert.doesNotMatch(writtenMail, /ALTAMO_BACKUP_BUCKET|ALTAMO_OFFSITE_BACKUP_PASSPHRASE/);
+    assert.match(writtenBackup, /ALTAMO_BACKUP_BUCKET=altamo-db-backups/);
+    assert.match(writtenBackup, /ALTAMO_OFFSITE_BACKUP_PASSPHRASE=random-long-backup-passphrase/);
+    assert.doesNotMatch(writtenBackup, /ALTAMO_SMTP_PASSWORD/);
     assert.match(written, /ROBOKASSA_TEST_PASSWORD_1=test-only/);
-    assert.doesNotMatch(written, /ENABLE_PII_COLLECTION/);
+    assert.doesNotMatch(written, /ALTAMO_SMTP_PASSWORD|ALTAMO_BACKUP_BUCKET|ALTAMO_OFFSITE_BACKUP_PASSPHRASE|ENABLE_PII_COLLECTION/);
+    assert.equal(fs.statSync(mailEnv).mode & 0o777, 0o640);
+    assert.equal(fs.statSync(backupEnv).mode & 0o777, 0o600);
     assert.equal(fs.readFileSync(victim, "utf8"), "untouched");
     const repeated = execFileSync(process.execPath, ["--require", preload, SCRIPT], {
       env: {
         ...process.env,
         ENV_FILE: envFile,
+        MAIL_ENV_FILE: mailEnv,
+        BACKUP_ENV_FILE: backupEnv,
         LIVE_CONFIG_FILE: path.join(dir, "none"),
         LOCKBOX_MOCK_PAYLOAD_FILE: testPayload,
         LOCKBOX_MOCK_MAIL_BACKUP_PAYLOAD_FILE: mailPayload,
@@ -156,6 +168,8 @@ test("mail and backup settings sync, and a planted temporary link is not followe
     });
     assert.match(repeated, /No changes/);
     assert.equal(fs.readFileSync(envFile, "utf8"), written);
+    assert.equal(fs.readFileSync(mailEnv, "utf8"), writtenMail);
+    assert.equal(fs.readFileSync(backupEnv, "utf8"), writtenBackup);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
