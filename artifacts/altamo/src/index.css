@@ -328,6 +328,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: 20 10% 15%;
   --foreground: 40 20% 97%;
   --border: 20 10% 25%;
@@ -357,6 +358,53 @@
   --sidebar-accent: 20 10% 25%;
   --sidebar-accent-foreground: 40 20% 97%;
   --sidebar-ring: 40 20% 97%;
+}
+
+.catalog-surface {
+  --foreground: 31 24% 22%;
+  --muted-foreground: 31 12% 46%;
+  --border: 31 14% 72%;
+  --input: 38 30% 90%;
+  --secondary: 38 30% 90%;
+  --primary: 31 24% 22%;
+  --primary-foreground: 38 37% 93%;
+  --ring: 31 24% 22%;
+  --catalog-image-background: #F3EEE5;
+  --catalog-image-outline: rgba(80, 69, 50, 0.10);
+  color: hsl(var(--foreground));
+}
+
+.dark .catalog-surface {
+  --foreground: 40 20% 97%;
+  --muted-foreground: 40 10% 72%;
+  --border: 20 10% 32%;
+  --input: 20 10% 25%;
+  --secondary: 20 10% 25%;
+  --primary: 40 20% 97%;
+  --primary-foreground: 20 10% 15%;
+  --ring: 40 20% 97%;
+  --catalog-image-background: #211F1C;
+  --catalog-image-outline: rgba(242, 237, 226, 0.18);
+}
+
+.catalog-theme-header {
+  --catalog-header-background: rgba(243, 238, 229, 0.55);
+  --catalog-header-border: rgba(80, 69, 50, 0.12);
+  --catalog-header-shadow: 0 4px 24px rgba(80, 69, 50, 0.06);
+}
+
+.dark .catalog-theme-header {
+  --catalog-header-background: rgba(20, 18, 16, 0.92);
+  --catalog-header-border: rgba(242, 237, 226, 0.12);
+  --catalog-header-shadow: 0 4px 24px rgba(0, 0, 0, 0.28);
+}
+
+.dark .catalog-theme-header .catalog-theme-logo-light {
+  display: none;
+}
+
+.dark .catalog-theme-header .catalog-theme-logo-dark {
+  display: block;
 }
 
 /* ─── LIQUID GLASS EFFECTS ───────────────────────────────────────────────── */

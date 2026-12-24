@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, useState } from "react";
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { lazy, Suspense, useEffect, useLayoutEffect, useState } from "react";
+import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -8,6 +8,7 @@ import { InventoryProvider } from "@/hooks/use-inventory";
 import Home from "@/pages/home";
 import { SeoManager } from "@/components/seo-manager";
 import { ScrollRestoration } from "@/components/scroll-restoration";
+import { setCatalogThemeActive } from "@/lib/catalog-theme";
 
 const NotFound = lazy(() => import("@/pages/not-found"));
 const Catalog = lazy(() => import("@/pages/catalog"));
@@ -70,9 +71,24 @@ function DeferredHolidayDeliveryPopup() {
   );
 }
 
+function CatalogThemeController() {
+  const [location] = useLocation();
+  const normalizedPath = location.replace(/\/+$/u, "") || "/";
+  const isCatalogRoute =
+    normalizedPath === "/catalog" ||
+    normalizedPath.startsWith("/catalog/") ||
+    normalizedPath.startsWith("/collections/");
+
+  useLayoutEffect(() => {
+    setCatalogThemeActive(isCatalogRoute);
+  }, [isCatalogRoute, location]);
+
+  return null;
+}
+
 function Router() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#0a0a0a]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/catalog" component={Catalog} />
@@ -110,6 +126,7 @@ function App() {
         <ShopProvider>
           <TooltipProvider>
             <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+              <CatalogThemeController />
               <ScrollRestoration />
               <SeoManager />
               <DeferredHolidayDeliveryPopup />

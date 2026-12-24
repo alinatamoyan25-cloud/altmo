@@ -479,13 +479,13 @@ export default function Catalog({ params }: { params?: { category?: string; coll
         aria-label="Показывать крупные карточки"
         aria-pressed={catalogView === 'large'}
         onClick={() => chooseCatalogView('large')}
-        className="inline-flex h-10 w-10 shrink-0 items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#504532]"
+        className="inline-flex h-10 w-10 shrink-0 items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
       >
         <Rows3
           className={`h-4 w-4 transition-colors ${
             catalogView === 'large'
-              ? mobileSubtle ? 'text-[#504532]/75' : 'text-[#504532]'
-              : mobileSubtle ? 'text-[#504532]/30 hover:text-[#504532]/65' : 'text-[#504532]/40 hover:text-[#504532]'
+              ? mobileSubtle ? 'text-foreground/75' : 'text-foreground'
+              : mobileSubtle ? 'text-foreground/30 hover:text-foreground/65' : 'text-foreground/40 hover:text-foreground'
           }`}
           aria-hidden="true"
         />
@@ -495,13 +495,13 @@ export default function Catalog({ params }: { params?: { category?: string; coll
         aria-label="Показывать компактную сетку"
         aria-pressed={catalogView === 'compact'}
         onClick={() => chooseCatalogView('compact')}
-        className="inline-flex h-10 w-10 shrink-0 items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#504532]"
+        className="inline-flex h-10 w-10 shrink-0 items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
       >
         <Grid2X2
           className={`h-4 w-4 transition-colors ${
             catalogView === 'compact'
-              ? mobileSubtle ? 'text-[#504532]/75' : 'text-[#504532]'
-              : mobileSubtle ? 'text-[#504532]/30 hover:text-[#504532]/65' : 'text-[#504532]/40 hover:text-[#504532]'
+              ? mobileSubtle ? 'text-foreground/75' : 'text-foreground'
+              : mobileSubtle ? 'text-foreground/30 hover:text-foreground/65' : 'text-foreground/40 hover:text-foreground'
           }`}
           aria-hidden="true"
         />
@@ -747,17 +747,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
   return (
     <Layout>
       <div
-        className="catalog-surface flex-1 bg-[#F3EEE5]"
-        style={{
-          '--foreground':         '31 24% 22%',   /* #504532 bolotny */
-          '--muted-foreground':   '31 12% 46%',   /* muted warm brown */
-          '--border':             '31 14% 72%',   /* soft warm border */
-          '--input':              '38 30% 90%',   /* light input bg */
-          '--secondary':          '38 30% 90%',
-          '--primary':            '31 24% 22%',
-          '--primary-foreground': '38 37% 93%',
-          color: '#504532',
-        } as React.CSSProperties}
+        className="catalog-surface flex-1 bg-background"
       >
         <div className="container mx-auto px-4 py-5 md:py-12">
 
@@ -780,7 +770,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
             </div>
 
             <div className="col-span-2 row-start-2 w-full md:hidden">
-              <nav className="grid grid-cols-4 items-center border-b-[0.5px] border-[#504532]/20" aria-label="Быстрая навигация по каталогу">
+              <nav className="grid grid-cols-4 items-center border-b-[0.5px] border-foreground/20" aria-label="Быстрая навигация по каталогу">
                 {([
                   ['all', 'Все'],
                   ['dishes', 'Посуда'],
@@ -792,10 +782,10 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                     type="button"
                     aria-current={activeQuickCategory === category ? 'page' : undefined}
                     onClick={() => chooseQuickCategory(category)}
-                    className={`relative flex h-11 items-center justify-center text-[13px] font-light transition-colors after:absolute after:inset-x-1/4 after:bottom-0 after:h-px after:bg-[#504532] after:transition-transform ${
+                    className={`relative flex h-11 items-center justify-center text-[13px] font-light transition-colors after:absolute after:inset-x-1/4 after:bottom-0 after:h-px after:bg-foreground after:transition-transform ${
                       activeQuickCategory === category
-                        ? 'text-[#504532] after:scale-x-100'
-                        : 'text-[#504532]/75 after:scale-x-0'
+                        ? 'text-foreground after:scale-x-100'
+                        : 'text-foreground/75 after:scale-x-0'
                     }`}
                   >
                     {label}
@@ -803,12 +793,12 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                 ))}
               </nav>
 
-              <div className="flex h-12 items-center gap-2 border-b-[0.5px] border-[#504532]/20">
+              <div className="flex h-12 items-center gap-2 border-b-[0.5px] border-foreground/20">
                 <Sheet open={isFiltersOpen} onOpenChange={setIsFiltersOpen}>
                   <SheetTrigger asChild>
                     <button
                       type="button"
-                      className="inline-flex h-10 shrink-0 items-center gap-1 text-[12px] font-light text-[#504532]/80"
+                      className="inline-flex h-10 shrink-0 items-center gap-1 text-[12px] font-light text-foreground/80"
                     >
                       {selectedFilterCount > 0 ? `Фильтры (${selectedFilterCount})` : 'Фильтры'}
                       {selectedFilterCount === 0 && <Plus className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -816,10 +806,10 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                   </SheetTrigger>
                   <SheetContent
                     side="bottom"
-                    className="flex h-[85dvh] max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-2xl border-border bg-[#F3EEE5] p-0"
+                    className="flex h-[85dvh] max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-2xl border-border bg-background p-0"
                   >
                     <div className="flex h-16 shrink-0 items-center px-5 pr-16">
-                      <SheetTitle className="font-serif text-2xl font-normal text-[#504532]">
+                      <SheetTitle className="font-serif text-2xl font-normal text-foreground">
                         Фильтры
                       </SheetTitle>
                     </div>
@@ -827,7 +817,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                       {renderFilterControls('mobile')}
                     </div>
                     <div
-                      className="grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-3 border-t border-[#504532]/10 bg-[#F3EEE5] px-4 pt-3 sm:px-5"
+                      className="grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-3 border-t border-foreground/10 bg-background px-4 pt-3 sm:px-5"
                       style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 1rem)' }}
                     >
                       <button
@@ -835,7 +825,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                         data-testid="button-reset-mobile-filters"
                         onClick={resetFilters}
                         disabled={selectedFilterCount === 0}
-                        className="inline-flex h-12 min-w-[88px] items-center justify-center px-1 text-xs font-light text-[#504532] underline decoration-[#504532]/35 underline-offset-4 transition-opacity disabled:cursor-not-allowed disabled:opacity-35"
+                        className="inline-flex h-12 min-w-[88px] items-center justify-center px-1 text-xs font-light text-foreground underline decoration-foreground/35 underline-offset-4 transition-opacity disabled:cursor-not-allowed disabled:opacity-35"
                       >
                         Сбросить всё
                       </button>
@@ -843,7 +833,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                         type="button"
                         data-testid="button-show-filtered-products"
                         onClick={() => setIsFiltersOpen(false)}
-                        className="h-12 w-full min-w-0 bg-[#111111] px-2 text-[13px] font-light text-[#F3EEE5] transition-colors hover:bg-[#242424] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#504532] focus-visible:ring-offset-2 sm:px-4 sm:text-sm"
+                        className="h-12 w-full min-w-0 bg-primary px-2 text-[13px] font-light text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-4 sm:text-sm"
                         aria-label={`Показать товары: ${formatProductCount(filteredProducts.length)}`}
                       >
                         Показать товары · {filteredProducts.length}
@@ -853,7 +843,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                 </Sheet>
 
                 <div className="flex min-w-0 flex-1 justify-center">
-                  {renderSortSelect('h-10 w-auto min-w-0 max-w-full border-0 bg-transparent px-1 text-center text-[10px] uppercase tracking-[0.08em] text-[#504532]/75 focus:outline-none focus:ring-0')}
+                  {renderSortSelect('h-10 w-auto min-w-0 max-w-full border-0 bg-transparent px-1 text-center text-[10px] uppercase tracking-[0.08em] text-foreground/75 focus:outline-none focus:ring-0')}
                 </div>
 
                 <button
@@ -864,7 +854,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                     if (isSearchOpen) setSearch('');
                     setIsSearchOpen(open => !open);
                   }}
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center text-[#504532]/65 transition-colors hover:text-[#504532]/80"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center text-foreground/65 transition-colors hover:text-foreground/80"
                 >
                   {isSearchOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
                 </button>
@@ -907,7 +897,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                   <button
                     type="button"
                     data-testid="button-open-tablet-filters"
-                    className="catalog-tablet-filter hidden h-10 shrink-0 items-center gap-1 text-sm font-light text-[#504532]/80"
+                    className="catalog-tablet-filter hidden h-10 shrink-0 items-center gap-1 text-sm font-light text-foreground/80"
                   >
                     {selectedFilterCount > 0 ? `Фильтры (${selectedFilterCount})` : 'Фильтры'}
                     {selectedFilterCount === 0 && <Plus className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -915,10 +905,10 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                 </SheetTrigger>
                 <SheetContent
                   side="right"
-                  className="flex h-[100dvh] max-h-[100dvh] w-[min(88vw,420px)] max-w-[420px] flex-col overflow-hidden rounded-l-2xl border-border bg-[#F3EEE5] p-0"
+                  className="flex h-[100dvh] max-h-[100dvh] w-[min(88vw,420px)] max-w-[420px] flex-col overflow-hidden rounded-l-2xl border-border bg-background p-0"
                 >
                   <div className="flex h-16 shrink-0 items-center px-5 pr-16 pt-[env(safe-area-inset-top)]">
-                    <SheetTitle className="font-serif text-2xl font-normal text-[#504532]">
+                    <SheetTitle className="font-serif text-2xl font-normal text-foreground">
                       Фильтры
                     </SheetTitle>
                   </div>
@@ -926,7 +916,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                     {renderFilterControls('tablet')}
                   </div>
                   <div
-                    className="grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-3 border-t border-[#504532]/10 bg-[#F3EEE5] px-4 pt-3 sm:px-5"
+                    className="grid shrink-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-3 border-t border-foreground/10 bg-background px-4 pt-3 sm:px-5"
                     style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 1rem)' }}
                   >
                     <button
@@ -934,7 +924,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                       data-testid="button-reset-tablet-filters"
                       onClick={resetFilters}
                       disabled={selectedFilterCount === 0}
-                      className="inline-flex h-12 min-w-[88px] items-center justify-center px-1 text-xs font-light text-[#504532] underline decoration-[#504532]/35 underline-offset-4 transition-opacity disabled:cursor-not-allowed disabled:opacity-35"
+                      className="inline-flex h-12 min-w-[88px] items-center justify-center px-1 text-xs font-light text-foreground underline decoration-foreground/35 underline-offset-4 transition-opacity disabled:cursor-not-allowed disabled:opacity-35"
                     >
                       Сбросить всё
                     </button>
@@ -942,7 +932,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                       type="button"
                       data-testid="button-show-tablet-filtered-products"
                       onClick={() => setIsTabletFiltersOpen(false)}
-                      className="h-12 w-full min-w-0 bg-[#111111] px-2 text-[13px] font-light text-[#F3EEE5] transition-colors hover:bg-[#242424] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#504532] focus-visible:ring-offset-2 sm:px-4 sm:text-sm"
+                      className="h-12 w-full min-w-0 bg-primary px-2 text-[13px] font-light text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-4 sm:text-sm"
                       aria-label={`Показать товары: ${formatProductCount(filteredProducts.length)}`}
                     >
                       Показать товары · {filteredProducts.length}
@@ -988,7 +978,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                   </h2>
                   <div
                     id="collection-description-copy"
-                    className="space-y-2 text-sm font-serif italic font-light leading-[1.55] text-[#504532]"
+                    className="space-y-2 text-sm font-serif italic font-light leading-[1.55] text-foreground"
                   >
                     {selectedCollectionDescriptionParagraphs.map((paragraph, index) => (
                       <CollectionDescriptionParagraph

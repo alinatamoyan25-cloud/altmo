@@ -31,6 +31,7 @@
     <link rel="manifest" href="/site.webmanifest?v=5" />
     <meta name="theme-color" content="#141210" />
     <meta name="apple-mobile-web-app-title" content="ALTAMO" />
+    <script src="/catalog-theme.js?v=1"></script>
     <style>
       #altamo-initial-loader {
         position: fixed;
@@ -47,6 +48,12 @@
         opacity: 1;
         visibility: visible;
         transition: opacity 220ms ease, visibility 0s linear 220ms;
+      }
+      html[data-altamo-theme="light"] #altamo-initial-loader {
+        background: #F3EEE5;
+      }
+      html[data-altamo-theme="dark"] #altamo-initial-loader {
+        background: #141210;
       }
       #altamo-initial-loader.is-dismissed {
         opacity: 0;

@@ -82,8 +82,18 @@ export function ProductCard({
       <div
         className={`relative overflow-hidden ${curatorGallery ? 'aspect-[2/3] rounded-md' : 'aspect-[3/4] rounded-2xl'}`}
         style={{
-          backgroundColor: curatorGallery ? '#11100F' : '#F3EEE5',
-          ...(curatorGallery ? {} : { outline: '1px solid rgba(80, 69, 50, 0.10)' }),
+          backgroundColor: curatorGallery
+            ? '#11100F'
+            : mobileCatalog
+              ? 'var(--catalog-image-background, #F3EEE5)'
+              : '#F3EEE5',
+          ...(curatorGallery
+            ? {}
+            : {
+                outline: mobileCatalog
+                  ? '1px solid var(--catalog-image-outline, rgba(80, 69, 50, 0.10))'
+                  : '1px solid rgba(80, 69, 50, 0.10)',
+              }),
         }}
       >
         <Link
