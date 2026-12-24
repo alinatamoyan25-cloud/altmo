@@ -532,6 +532,23 @@ html[data-altamo-theme="dark"] .catalog-card-media {
   border-radius: 8px;
 }
 
+html[data-altamo-theme="dark"] .product-gallery-thumbnail[data-active="true"] {
+  border-color: transparent;
+}
+
+html[data-altamo-theme="dark"] .product-gallery-thumbnail[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(243, 238, 229, 0.58);
+  pointer-events: none;
+}
+
+html[data-altamo-theme="dark"] .product-gallery-thumbnail:focus-visible {
+  outline: 2px solid rgba(243, 238, 229, 0.9);
+  outline-offset: 2px;
+}
+
 /* ─── LIQUID GLASS EFFECTS ───────────────────────────────────────────────── */
 
 .glass {

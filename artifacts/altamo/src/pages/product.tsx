@@ -124,8 +124,10 @@ function ProductView({ params }: { params: { id: string } }) {
                   <button
                     key={i}
                     onClick={() => setActiveImg(i)}
-                    className={`aspect-[4/5] overflow-hidden border-2 transition-colors ${activeImg === i ? 'border-primary' : 'border-transparent'} bg-muted`}
+                    className={`product-gallery-thumbnail relative aspect-[4/5] overflow-hidden border-2 transition-colors ${activeImg === i ? 'border-primary' : 'border-transparent'} bg-muted`}
                     aria-label={`Фото ${i + 1}`}
+                    aria-pressed={activeImg === i}
+                    data-active={activeImg === i ? 'true' : 'false'}
                   >
                     <img
                       src={sources.src}
