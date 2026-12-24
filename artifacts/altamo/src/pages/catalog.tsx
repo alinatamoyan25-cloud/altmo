@@ -300,13 +300,6 @@ export default function Catalog({ params }: { params?: { category?: string; coll
   );
   const selectedCollectionName = selectedCollections.length === 1 ? selectedCollections[0] : null;
 
-  const catalogTitle = selectedCollections.length === 1
-    ? selectedCollections[0]
-    : selectedBrands.length === 1
-      ? formatManufacturerName(selectedBrands[0])
-      : selectedMaterials.length === 1
-        ? selectedMaterials[0]
-        : 'Каталог';
   const hasActiveFilters = Boolean(
     categoryFilter
     || selectedCategories.length
@@ -464,6 +457,27 @@ export default function Catalog({ params }: { params?: { category?: string; coll
     sort,
   ]);
 
+  // One heading for every screen size. A selection that spans several product categories reads «Редкости».
+  const chosenCategoryTitle = activeQuickCategory === 'rarities'
+    ? 'Раритеты'
+    : selectedCategories.length === 1
+      ? catalogCategories.find(category => category.slug === selectedCategories[0])?.label
+      : selectedCategories.length === 0 && categoryFilter
+        ? selectedCatalogCategory?.label ?? categoryFilter.charAt(0).toUpperCase() + categoryFilter.slice(1)
+        : undefined;
+  const resultCategories = [...new Set(filteredProducts.map(product => product.category))];
+  const groupTitle = chosenCategoryTitle
+    ?? (resultCategories.length > 1 ? 'Редкости' : resultCategories[0] ?? 'Все предметы');
+  const hasSeveralSeriesOrBrands = selectedCollections.length > 1 || selectedBrands.length > 1;
+  const catalogTitle = !hasMobileAppliedFilters && !categoryFilter && activeQuickCategory !== 'rarities'
+    ? 'Все предметы'
+    : selectedCollections.length === 1
+      ? selectedCollections[0]
+      : selectedBrands.length === 1
+        ? formatManufacturerName(selectedBrands[0])
+        : !hasSeveralSeriesOrBrands && selectedMaterials.length === 1
+          ? selectedMaterials[0]
+          : groupTitle;
   const selectedCollectionDescription = selectedCollectionName
     ? getCatalogCollectionDescription(selectedCollectionName, filteredProducts)
     : "";
