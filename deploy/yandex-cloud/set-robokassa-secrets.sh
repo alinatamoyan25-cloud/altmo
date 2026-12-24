@@ -55,11 +55,13 @@ upsert_env() {
     }
     fs.writeFileSync(tmpPath, out.join("\n").replace(/\n*$/, "\n"), { mode: 0o600 });
   ' "$ENV_FILE" "$tmp_file" "$key" "$val"
-  mv "$tmp_file" "$ENV_FILE"
-  chmod 600 "$ENV_FILE"
-  if id -u altamo >/dev/null 2>&1 && [[ "$ENV_FILE" == "/opt/altamo/.env" ]]; then
-    chown altamo:altamo "$ENV_FILE"
+  chmod 600 "$tmp_file"
+  if [[ "$ENV_FILE" == "/opt/altamo/.env" ]] && id -u altamo >/dev/null 2>&1; then
+    # Keep the hardened ownership: the auto-updater must not read or rewrite it.
+    chown root:altamo "$tmp_file"
+    chmod 0640 "$tmp_file"
   fi
+  mv "$tmp_file" "$ENV_FILE"
 }
 
 prompt_secret() {
@@ -95,11 +97,10 @@ upsert_env "ROBOKASSA_TEST_MODE" "true"
 upsert_env "ROBOKASSA_LIVE_MODE_APPROVED" "false"
 upsert_env "ENABLE_PII_COLLECTION" "false"
 
-prompt_secret "1/5 Тестовый Пароль #1 (ROBOKASSA_TEST_PASSWORD_1)" "ROBOKASSA_TEST_PASSWORD_1"
-prompt_secret "2/5 Тестовый Пароль #2 (ROBOKASSA_TEST_PASSWORD_2)" "ROBOKASSA_TEST_PASSWORD_2"
-prompt_secret "3/5 Рабочий Пароль #1 (ROBOKASSA_PASSWORD_1)" "ROBOKASSA_PASSWORD_1"
-prompt_secret "4/5 Рабочий Пароль #2 (ROBOKASSA_PASSWORD_2)" "ROBOKASSA_PASSWORD_2"
-prompt_secret "5/5 Рабочий Пароль #3 для возвратов (ROBOKASSA_PASSWORD_3, необязательно)" "ROBOKASSA_PASSWORD_3"
+prompt_secret "1/2 Тестовый Пароль #1 (ROBOKASSA_TEST_PASSWORD_1)" "ROBOKASSA_TEST_PASSWORD_1"
+prompt_secret "2/2 Тестовый Пароль #2 (ROBOKASSA_TEST_PASSWORD_2)" "ROBOKASSA_TEST_PASSWORD_2"
+echo ""
+echo "Рабочие пароли здесь не вводятся: только через Yandex Lockbox (docs/robokassa-go-live.md)."
 
 echo ""
 echo "Перезапуск altamo-api и проверка..."

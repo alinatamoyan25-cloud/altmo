@@ -56,8 +56,11 @@ router.get("/storefront/readiness", async (_req, res) => {
   const signerHealth = signerSocket ? await getRobokassaSignerHealth(signerSocket) : null;
   const livePasswordsReady = signerSocket
     ? Boolean(signerHealth?.ok && signerHealth.liveConfigured)
-    : Boolean(process.env.ROBOKASSA_PASSWORD_1 && process.env.ROBOKASSA_PASSWORD_2);
+    : process.env.NODE_ENV !== "production"
+      && Boolean(process.env.ROBOKASSA_PASSWORD_1 && process.env.ROBOKASSA_PASSWORD_2);
   res.set("Cache-Control", "no-store").json({
+    // Git commit of the running build, embedded by build.mjs.
+    buildCommit: process.env.ALTAMO_BUILD_COMMIT || null,
     piiCollectionEnabled: piiCollectionEnabled(),
     orderProcessingEnabled: process.env.NODE_ENV === "production"
       && piiCollectionEnabled()

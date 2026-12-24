@@ -197,9 +197,11 @@ export function createRobokassaPaymentForm(input: {
   };
   if (input.paymentMethod === "card") {
     fields.IncCurrLabel = "BankCard";
+    fields.PaymentMethods = "BankCard";
     fields.Culture = "ru";
   } else if (input.paymentMethod === "sbp") {
     fields.IncCurrLabel = "SBP";
+    if (!useDirectSbp) fields.PaymentMethods = "SBP";
     fields.Culture = "ru";
   }
   if (input.email) fields.Email = input.email;

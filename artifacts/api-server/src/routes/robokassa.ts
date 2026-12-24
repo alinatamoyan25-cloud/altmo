@@ -101,6 +101,10 @@ function getRobokassaConfig(): RobokassaRuntimeConfig {
   }
 
   const signerSocket = !testMode ? robokassaSignerSocketPath() : null;
+  // Live passwords must never be available to the web API process on the server.
+  if (!testMode && !signerSocket && process.env.NODE_ENV === "production") {
+    throw new Error("Robokassa credentials require the isolated signer in production.");
+  }
   if (signerSocket) {
     return {
       merchantLogin,
@@ -193,9 +197,11 @@ async function buildPaymentForm(input: {
   };
   if (input.paymentMethod === "card") {
     fields.IncCurrLabel = "BankCard";
+    fields.PaymentMethods = "BankCard";
     fields.Culture = "ru";
   } else if (input.paymentMethod === "sbp") {
     fields.IncCurrLabel = "SBP";
+    if (!useDirectSbp) fields.PaymentMethods = "SBP";
     fields.Culture = "ru";
   }
   if (input.email) fields.Email = input.email;
@@ -583,18 +589,20 @@ router.post("/storefront/payments/robokassa/create", async (req, res, next) => {
     res.status(503).json({ error: "Создание платёжных заказов включится только на подготовленном российском сервере." });
     return;
   }
-  if (!testModeEnabled() && !livePaymentsEnabled()) {
+  // On the server real orders accept only live payments; sandbox money never settles them.
+  if (!livePaymentsEnabled() && (process.env.NODE_ENV === "production" || !testModeEnabled())) {
     res.status(503).json({ error: "Рабочий режим Robokassa не разрешён." });
     return;
   }
   const orderId = req.body?.orderId;
   const paymentMethod = req.body?.paymentMethod;
   const idempotencyKey = requestIdempotencyKey(req);
-  if (paymentMethod !== undefined && paymentMethod !== "card" && paymentMethod !== "sbp") {
+  // Required: without it the provider page would offer every method, including credit.
+  if (paymentMethod !== "card" && paymentMethod !== "sbp") {
     res.status(400).json({ error: "Выберите способ оплаты: банковская карта или СБП." });
     return;
   }
-  const selectedPaymentMethod = paymentMethod as RobokassaPaymentMethod | undefined;
+  const selectedPaymentMethod = paymentMethod as RobokassaPaymentMethod;
   if (typeof orderId !== "string" || !idempotencyKey) {
     res.status(400).json({ error: "Укажите заказ и корректный ключ идемпотентности." });
     return;
@@ -733,6 +741,11 @@ async function processResultNotification(payload: Record<string, unknown>, res: 
     return;
   }
 
+  if (process.env.NODE_ENV === "production" && testModeEnabled()) {
+    res.status(503).type("text/plain").send("Sandbox notifications cannot settle real orders.");
+    return;
+  }
+
   const config = getRobokassaConfig();
   if (!(await verifyResultSig(config, payload))) {
     res.status(400).type("text/plain").send("Invalid signature");
@@ -774,6 +787,17 @@ async function processResultNotification(payload: Record<string, unknown>, res: 
       await tx.update(inventoryOrders)
         .set({ orderStatus: "paid" })
         .where(and(eq(inventoryOrders.id, payment.orderId), eq(inventoryOrders.status, "reserved")));
+      await tx
+        .insert(orderEmailNotifications)
+        .values({
+          id: randomUUID(),
+          orderId: payment.orderId,
+          notificationType: "paid_confirmation",
+          status: "prepared",
+        })
+        .onConflictDoNothing({
+          target: [orderEmailNotifications.orderId, orderEmailNotifications.notificationType],
+        });
       return true;
     });
 

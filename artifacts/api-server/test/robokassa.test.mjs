@@ -86,6 +86,7 @@ test("payment form pre-selects BankCard on Index.aspx and routes live SBP via Di
   });
   assert.equal(cardForm.action, "https://auth.robokassa.ru/Merchant/Index.aspx");
   assert.equal(cardForm.fields.IncCurrLabel, "BankCard");
+  assert.equal(cardForm.fields.PaymentMethods, "BankCard");
   assert.equal(cardForm.fields.Culture, "ru");
   assert.equal(cardForm.fields.InvId, "1001");
 
@@ -125,6 +126,7 @@ test("payment form pre-selects BankCard on Index.aspx and routes live SBP via Di
   });
   assert.equal(sbpTestForm.action, "https://auth.robokassa.ru/Merchant/Index.aspx");
   assert.equal(sbpTestForm.fields.IncCurrLabel, "SBP");
+  assert.equal(sbpTestForm.fields.PaymentMethods, "SBP");
   assert.equal(sbpTestForm.fields.IsTest, "1");
 });
 
