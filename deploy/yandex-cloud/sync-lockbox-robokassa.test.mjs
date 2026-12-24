@@ -22,6 +22,7 @@ test("test sync writes only test keys and ignores live keys when live config is 
         entries: [
           { key: "ROBOKASSA_TEST_PASSWORD_1", textValue: "test_p1" },
           { key: "ROBOKASSA_TEST_PASSWORD_2", textValue: "test_p2" },
+          { key: "ALTAMO_SMTP_PASSWORD", textValue: "must_be_in_mail_secret" },
           { key: "ROBOKASSA_PASSWORD_1", textValue: "live_p1_must_not_leak" },
           { key: "ROBOKASSA_PASSWORD_2", textValue: "live_p2_must_not_leak" },
         ],
@@ -45,6 +46,7 @@ test("test sync writes only test keys and ignores live keys when live config is 
     assert.match(writtenEnv, /ROBOKASSA_TEST_PASSWORD_1=test_p1/);
     assert.match(writtenEnv, /ROBOKASSA_TEST_PASSWORD_2=test_p2/);
     assert.doesNotMatch(writtenEnv, /ROBOKASSA_PASSWORD_1/);
+    assert.doesNotMatch(writtenEnv, /ALTAMO_SMTP_PASSWORD/);
     assert.equal(fs.existsSync(liveEnv), false);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
@@ -104,26 +106,56 @@ test("mail and backup settings sync, and a planted temporary link is not followe
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "altamo-lockbox-mail-"));
   try {
     const envFile = path.join(dir, ".env");
-    const mockPayload = path.join(dir, "payload.json");
+    const testPayload = path.join(dir, "test-payload.json");
+    const mailPayload = path.join(dir, "mail-payload.json");
     const victim = path.join(dir, "victim");
     fs.writeFileSync(victim, "untouched");
-    fs.writeFileSync(envFile, "ALTAMO_LOCKBOX_ROBOKASSA_TEST_SECRET_ID=sec_test\n");
-    fs.writeFileSync(mockPayload, JSON.stringify({ entries: [
+    fs.writeFileSync(envFile, "ALTAMO_LOCKBOX_ROBOKASSA_TEST_SECRET_ID=sec_test\nALTAMO_LOCKBOX_MAIL_BACKUP_SECRET_ID=sec_mail\n");
+    fs.writeFileSync(testPayload, JSON.stringify({ entries: [
+      { key: "ROBOKASSA_TEST_PASSWORD_1", textValue: "test-only" },
+      { key: "ALTAMO_SMTP_PASSWORD", textValue: "wrong-secret-boundary" },
+    ] }));
+    fs.writeFileSync(mailPayload, JSON.stringify({ entries: [
       { key: "ALTAMO_SMTP_PASSWORD", textValue: 'p w"$1' },
       { key: "ALTAMO_BACKUP_BUCKET", textValue: "altamo-db-backups" },
+      { key: "ALTAMO_OFFSITE_BACKUP_PASSPHRASE", textValue: "random-long-backup-passphrase" },
       { key: "ENABLE_PII_COLLECTION", textValue: "true" },
     ] }));
     // The child knows its own pid, so plant the link from a preload inside it.
     const preload = path.join(dir, "plant.cjs");
     fs.writeFileSync(preload, `require("node:fs").symlinkSync(${JSON.stringify(victim)}, ${JSON.stringify(path.join(dir, "..env.lockbox.tmp."))} + process.pid);`);
-    execFileSync(process.execPath, ["--require", preload, SCRIPT], {
-      env: { ...process.env, ENV_FILE: envFile, LIVE_CONFIG_FILE: path.join(dir, "none"), LOCKBOX_MOCK_PAYLOAD_FILE: mockPayload, LOCKBOX_SKIP_RESTART: "true" },
+    const output = execFileSync(process.execPath, ["--require", preload, SCRIPT], {
+      env: {
+        ...process.env,
+        ENV_FILE: envFile,
+        LIVE_CONFIG_FILE: path.join(dir, "none"),
+        LOCKBOX_MOCK_PAYLOAD_FILE: testPayload,
+        LOCKBOX_MOCK_MAIL_BACKUP_PAYLOAD_FILE: mailPayload,
+        LOCKBOX_SKIP_RESTART: "true",
+      },
+      encoding: "utf8",
     });
+    assert.doesNotMatch(output, /p w"\$1|wrong-secret-boundary|random-long-backup-passphrase/);
     const written = fs.readFileSync(envFile, "utf8");
     assert.match(written, /ALTAMO_SMTP_PASSWORD="p w\\"\$1"/);
     assert.match(written, /ALTAMO_BACKUP_BUCKET=altamo-db-backups/);
+    assert.match(written, /ALTAMO_OFFSITE_BACKUP_PASSPHRASE=random-long-backup-passphrase/);
+    assert.match(written, /ROBOKASSA_TEST_PASSWORD_1=test-only/);
     assert.doesNotMatch(written, /ENABLE_PII_COLLECTION/);
     assert.equal(fs.readFileSync(victim, "utf8"), "untouched");
+    const repeated = execFileSync(process.execPath, ["--require", preload, SCRIPT], {
+      env: {
+        ...process.env,
+        ENV_FILE: envFile,
+        LIVE_CONFIG_FILE: path.join(dir, "none"),
+        LOCKBOX_MOCK_PAYLOAD_FILE: testPayload,
+        LOCKBOX_MOCK_MAIL_BACKUP_PAYLOAD_FILE: mailPayload,
+        LOCKBOX_SKIP_RESTART: "true",
+      },
+      encoding: "utf8",
+    });
+    assert.match(repeated, /No changes/);
+    assert.equal(fs.readFileSync(envFile, "utf8"), written);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

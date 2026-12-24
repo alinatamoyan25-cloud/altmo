@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Fetches ONLY whitelisted Robokassa password keys from Yandex Lockbox on the
-// Russian Yandex Cloud VM using the VM's attached least-privilege service account
-// metadata token (zero static cloud keys stored on disk, zero secrets in Replit).
+// Fetches ONLY whitelisted values from two separately permissioned Lockbox
+// secrets on the Russian VM using its short-lived metadata token (no static
+// cloud keys on disk and no secret values in Replit).
 //
 // Security boundaries:
 // - Runs from root-owned /usr/local/libexec/altamo/sync-lockbox-robokassa.mjs (outside Git-synced /opt/altamo).
-// - Test passwords sync into /opt/altamo/.env (root:altamo 0640).
+// - Test passwords and separate mail/backup settings sync into /opt/altamo/.env (root:altamo 0640).
 // - Live passwords sync ONLY into isolated /etc/altamo/robokassa-live.env (root:altamo 0640),
 //   and ONLY when root-owned /etc/altamo/lockbox-live.conf explicitly sets ALTAMO_LOCKBOX_ROBOKASSA_LIVE_SECRET_ID.
 // - Never prints secret values. Never enables live payments or PII collection.
@@ -21,8 +21,9 @@ const LIVE_ENV_FILE = process.env.LIVE_ENV_FILE || "/etc/altamo/robokassa-live.e
 const ALLOWED_TEST_KEYS = new Set([
   "ROBOKASSA_TEST_PASSWORD_1",
   "ROBOKASSA_TEST_PASSWORD_2",
-  // Mail and off-site backup settings live in the same secret, so the server
-  // needs no new cloud permissions to receive them.
+]);
+
+const ALLOWED_MAIL_BACKUP_KEYS = new Set([
   "ALTAMO_SMTP_PASSWORD",
   "ALTAMO_OFFSITE_BACKUP_PASSPHRASE",
   "ALTAMO_BACKUP_BUCKET",
@@ -176,6 +177,7 @@ async function main() {
     currentEnv.get("ALTAMO_LOCKBOX_ROBOKASSA_TEST_SECRET_ID") ||
     ""
   ).trim();
+  const mailBackupSecretId = (currentEnv.get("ALTAMO_LOCKBOX_MAIL_BACKUP_SECRET_ID") || "").trim();
 
   let liveSecretId = "";
   if (fs.existsSync(LIVE_CONFIG_FILE)) {
@@ -201,6 +203,16 @@ async function main() {
     fileMode: 0o640,
     owner: ENV_FILE === "/opt/altamo/.env" ? "root:altamo" : "",
   });
+  const mailBackupChanged = await syncSecretGroup({
+    label: "mail-backup",
+    secretId: mailBackupSecretId,
+    targetFile: ENV_FILE,
+    allowedKeys: ALLOWED_MAIL_BACKUP_KEYS,
+    mockFile: process.env.LOCKBOX_MOCK_MAIL_BACKUP_PAYLOAD_FILE || "",
+    getToken,
+    fileMode: 0o640,
+    owner: ENV_FILE === "/opt/altamo/.env" ? "root:altamo" : "",
+  });
 
   if (liveSecretId) {
     liveChanged = await syncSecretGroup({
@@ -216,7 +228,7 @@ async function main() {
   }
 
   if (ENV_FILE === "/opt/altamo/.env" && process.env.LOCKBOX_SKIP_RESTART !== "true") {
-    if (testChanged) {
+    if (testChanged || mailBackupChanged) {
       execFileSync("systemctl", ["restart", "altamo-api"], { stdio: "inherit" });
     }
     if (liveChanged) {

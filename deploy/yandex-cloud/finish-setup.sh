@@ -20,7 +20,7 @@ NGINX_DIR="${ALTAMO_NGINX_DIR:-/etc/nginx}"
 MAILBOX="info@altamo.store"
 MAILHOST="mail.hosting.reg.ru"
 STATE="${BACKUPS}/finish-state"
-SYNC_SCRIPT_SHA256="6b12dc28f327117f48e936260aa5d404f2292d01c4b37f3b80aefa2fa577e3fc"
+SYNC_SCRIPT_SHA256="511afede1807224bc262a9466c3bc231515ecce6d91b9efa6d12299b55afdbab"
 SUMMARY=()
 
 # Reads one value from the settings file without executing it.
@@ -71,9 +71,32 @@ step() {
   esac
 }
 
+record_unit_state() {
+  local unit="$1" state_dir="$2" enabled=disabled active=inactive
+  systemctl is-enabled --quiet "$unit" 2>/dev/null && enabled=enabled
+  systemctl is-active --quiet "$unit" 2>/dev/null && active=active
+  printf '%s %s\n' "$enabled" "$active" > "${state_dir}/${unit}.state"
+}
+
+restore_unit_state() {
+  local unit="$1" state_dir="$2" enabled active
+  [[ -f "${state_dir}/${unit}.state" ]] || return 0
+  read -r enabled active < "${state_dir}/${unit}.state"
+  if [[ "$enabled" == enabled ]]; then
+    systemctl enable "$unit" >/dev/null 2>&1 || true
+  else
+    systemctl disable "$unit" >/dev/null 2>&1 || true
+  fi
+  if [[ "$active" == active ]]; then
+    systemctl restart "$unit" >/dev/null 2>&1 || systemctl start "$unit" >/dev/null 2>&1 || true
+  else
+    systemctl stop "$unit" >/dev/null 2>&1 || true
+  fi
+}
+
 repo_usable() {
-  runuser -u altamo-deploy -- sh -c 'cd "$1" && t=$(mktemp .probe.XXXXXX) && rm "$t" \
-    && mv package.json .probe.package && mv .probe.package package.json \
+  runuser -u altamo-deploy -- sh -c 'cd "$1" && t=$(mktemp .probe.package.XXXXXX) && rm "$t" \
+    && mv package.json "$t" && mv "$t" package.json \
     && git status --porcelain >/dev/null' sh "$APP_DIR" \
     && runuser -u altamo -- test -r "${APP_DIR}/artifacts/api-server/dist/index.mjs"
 }
@@ -84,14 +107,14 @@ repo_usable() {
 protect_step() {
   id -u altamo-deploy >/dev/null 2>&1 || { echo "Нет пользователя автообновления: изоляция не установлена."; return 1; }
   [[ "$(stat -c %U "$ENV_FILE")" == root ]] || { echo "Файл настроек принадлежит не администратору. Остановлено, ничего не изменено."; return 1; }
-  command -v setfacl >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -y -qq acl
   [[ -f "${STATE}/app-dir" ]] || stat -c '%U:%G %a' "$APP_DIR" > "${STATE}/app-dir"
   git config --system --get-all safe.directory | grep -qxF "$APP_DIR" || git config --system --add safe.directory "$APP_DIR"
   rm -f "${APP_DIR}"/..env.lockbox.tmp.*
   find "$APP_DIR" -mindepth 1 -maxdepth 1 ! -name '.env*' ! -name .ssh -exec chown -R altamo-deploy:altamo {} +
   chown root:altamo-deploy "$APP_DIR"
-  chmod 1770 "$APP_DIR"
-  setfacl -m u:altamo:r-x "$APP_DIR"
+  # Other users get search-only access: the API can reach its readable code,
+  # while root-owned names remain protected by the sticky bit.
+  chmod 1771 "$APP_DIR"
   if ! repo_usable; then
     restore_app_dir
     echo "Автообновление не смогло бы работать; изменение отменено."
@@ -104,7 +127,6 @@ restore_app_dir() {
   local owner mode
   [[ -f "${STATE}/app-dir" ]] || return 0
   read -r owner mode < "${STATE}/app-dir"
-  setfacl -b "$APP_DIR"
   chown "$owner" "$APP_DIR"
   chmod -t "$APP_DIR"
   chmod "$mode" "$APP_DIR"
@@ -115,6 +137,15 @@ backup_step() {
     printf '\nBACKUP_ENCRYPTION_PASSPHRASE=%s\n' "$(openssl rand -hex 24)" >> "$ENV_FILE"
   fi
   install -d -m 0755 -o root -g root "$LIBEXEC"
+  for unit in service timer; do
+    if [[ -f "/etc/systemd/system/altamo-backup.${unit}" && ! -f "${STATE}/backup-${unit}" ]]; then
+      cp -a "/etc/systemd/system/altamo-backup.${unit}" "${STATE}/backup-${unit}"
+      record_unit_state "altamo-backup.${unit}" "$STATE"
+    fi
+  done
+  if [[ -f "${LIBEXEC}/backup.sh" && ! -f "${STATE}/backup-script" ]]; then
+    cp -p "${LIBEXEC}/backup.sh" "${STATE}/backup-script"
+  fi
   cat > "${LIBEXEC}/backup.sh" <<'BACKUP'
 #!/usr/bin/env bash
 # Encrypted dump + real restore into a temporary database. Installed by finish-setup.sh.
@@ -146,17 +177,22 @@ FILE="${DIR}/altamo-${STAMP}.sql.gz.enc"
 TEST_DB="altamo_restore_check_$$_$(date +%s)"
 WORK="$(mktemp -d)"
 cleanup() {
-  rm -rf "${FILE}.part" "$WORK"
-  runuser -u postgres -- dropdb --if-exists "$TEST_DB" >/dev/null 2>&1 || true
+  rm -rf "${FILE}.part" "${FILE}.part.hmac" "$WORK"
+  runuser -u postgres -- env -u PGUSER -u PGPASSWORD -u PGDATABASE -u PGHOST -u PGPORT \
+    dropdb --if-exists "$TEST_DB" >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
 
 crypt() { openssl enc -aes-256-cbc -pbkdf2 -iter 200000 "$@"; }
 pg_dump --format=plain --no-owner --no-privileges | gzip -9 | crypt -salt -pass env:BACKUP_PASS -out "${FILE}.part"
+openssl dgst -sha256 -hmac "$BACKUP_PASS" "${FILE}.part" | awk '{print $NF}' > "${FILE}.part.hmac"
+EXPECTED_MAC="$(openssl dgst -sha256 -hmac "$BACKUP_PASS" "${FILE}.part" | awk '{print $NF}')"
+[[ "$EXPECTED_MAC" == "$(cat "${FILE}.part.hmac")" ]]
 
-runuser -u postgres -- createdb -T template0 -O "$PGUSER" "$TEST_DB"
+runuser -u postgres -- env -u PGUSER -u PGPASSWORD -u PGDATABASE -u PGHOST -u PGPORT \
+  createdb -T template0 -O "$PGUSER" "$TEST_DB"
 crypt -d -pass env:BACKUP_PASS -in "${FILE}.part" | gunzip \
-  | runuser -u nobody -- psql -q -X -v ON_ERROR_STOP=1 -d "$TEST_DB" >/dev/null
+  | psql -q -X -v ON_ERROR_STOP=1 -d "$TEST_DB" >/dev/null
 
 TABLES="SELECT table_name FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE' ORDER BY 1"
 LIVE_TABLES="$(psql -X -tA -c "$TABLES")"
@@ -170,7 +206,10 @@ for t in $LIVE_TABLES; do
   TOTAL=$((TOTAL + copy))
 done
 mv "${FILE}.part" "$FILE"
-ls -1t "$DIR"/altamo-*.sql.gz.enc | tail -n +15 | xargs -r rm -f
+mv "${FILE}.part.hmac" "${FILE}.hmac"
+while IFS= read -r old; do
+  rm -f "$old" "${old}.hmac"
+done < <(ls -1t "$DIR"/altamo-*.sql.gz.enc | tail -n +15)
 
 install -d -m 0755 "$STATUS"
 status() {
@@ -188,15 +227,28 @@ export OFF_PASS="$(env_get ALTAMO_OFFSITE_BACKUP_PASSPHRASE)"
 [[ -n "$BUCKET" && -n "$OFF_PASS" ]] || { echo "Off-site copy is not configured."; exit 0; }
 [[ "$BUCKET" =~ ^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$ ]] || { echo "Invalid bucket name."; exit 1; }
 [[ ${#OFF_PASS} -ge 20 ]] || { echo "Off-site passphrase is shorter than 20 characters."; exit 1; }
-crypt -d -pass env:BACKUP_PASS -in "$FILE" | crypt -salt -pass env:OFF_PASS -out "${WORK}/offsite"
+# Verify local integrity before re-encrypting the compressed dump with the
+# Lockbox recovery key. Plaintext stays in a pipe, never on persistent disk.
+EXPECTED_MAC="$(openssl dgst -sha256 -hmac "$BACKUP_PASS" "$FILE" | awk '{print $NF}')"
+[[ "$EXPECTED_MAC" == "$(cat "${FILE}.hmac")" ]] || { echo "Local backup integrity check failed."; exit 1; }
+crypt -d -pass env:BACKUP_PASS -in "$FILE" \
+  | crypt -salt -pass env:OFF_PASS -out "${WORK}/offsite.enc"
+openssl dgst -sha256 -hmac "$OFF_PASS" "${WORK}/offsite.enc" | awk '{print $NF}' > "${WORK}/offsite.hmac"
 TOKEN="$(curl -fsS --max-time 10 -H 'Metadata-Flavor: Google' \
   http://169.254.169.254/computeMetadata/v1/instance/service-accounts/default/token \
   | python3 -I -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')"
 URL="https://storage.yandexcloud.net/${BUCKET}/postgres/altamo-${STAMP}.sql.gz.enc"
+MAC_URL="${URL}.hmac"
 printf 'header = "Authorization: Bearer %s"\n' "$TOKEN" > "${WORK}/auth"
-curl -fsS --max-time 300 -K "${WORK}/auth" --upload-file "${WORK}/offsite" "$URL"
+curl -fsS --max-time 300 -K "${WORK}/auth" --upload-file "${WORK}/offsite.enc" "$URL"
+curl -fsS --max-time 300 -K "${WORK}/auth" --upload-file "${WORK}/offsite.hmac" "$MAC_URL"
 curl -fsS --max-time 300 -K "${WORK}/auth" -o "${WORK}/downloaded" "$URL"
-cmp "${WORK}/offsite" "${WORK}/downloaded"
+curl -fsS --max-time 300 -K "${WORK}/auth" -o "${WORK}/downloaded.hmac" "$MAC_URL"
+cmp "${WORK}/offsite.enc" "${WORK}/downloaded"
+cmp "${WORK}/offsite.hmac" "${WORK}/downloaded.hmac"
+EXPECTED_MAC="$(openssl dgst -sha256 -hmac "$OFF_PASS" "${WORK}/downloaded" | awk '{print $NF}')"
+[[ "$EXPECTED_MAC" == "$(cat "${WORK}/downloaded.hmac")" ]] || { echo "Downloaded backup integrity check failed."; exit 1; }
+crypt -d -pass env:OFF_PASS -in "${WORK}/downloaded" | gunzip -t
 status "\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\""
 echo "Off-site copy uploaded and read back."
 BACKUP
@@ -258,8 +310,13 @@ headers_step() {
   local site copy snippet="${NGINX_DIR}/snippets/altamo-security.conf"
   site="$(find_site)" || { echo "Конфигурация витрины не найдена; ничего не изменено."; return 1; }
   mkdir -p "${NGINX_DIR}/snippets"
+  if [[ ! -f "${STATE}/nginx-site" ]]; then
+    printf '%s\n' "$site" > "${STATE}/nginx-site-path"
+    cp -p "$site" "${STATE}/nginx-site"
+    [[ -f "$snippet" ]] && cp -p "$snippet" "${STATE}/nginx-snippet" || touch "${STATE}/nginx-snippet-absent"
+  fi
   cat > "$snippet" <<'CONF'
-add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+add_header Strict-Transport-Security "max-age=31536000" always;
 add_header X-Content-Type-Options "nosniff" always;
 add_header X-Frame-Options "SAMEORIGIN" always;
 add_header Referrer-Policy "strict-origin-when-cross-origin" always;
@@ -270,7 +327,9 @@ CONF
   fi
   copy="$(mktemp)"
   cp -p "$site" "$copy"
-  # A location with its own add_header loses the server-wide headers, so repeat them there.
+  # Install at the storefront root and repeat for cache locations which define
+  # their own add_header (Nginx otherwise drops inherited security headers).
+  sed -i -E "s|(^[[:space:]]*root[[:space:]]+/var/www/altamo\\.store/?;)|\\1\\n    include ${snippet};|g" "$site"
   sed -i -E "s|add_header[[:space:]]+Cache-Control[^;]*;|& include ${snippet};|g" "$site"
   if ! nginx -t; then
     cp -p "$copy" "$site"
@@ -295,6 +354,10 @@ updates_step() {
   fi
   if [[ -f /etc/apt/apt.conf.d/20auto-upgrades && ! -f "${STATE}/auto-upgrades" ]]; then
     cp -p /etc/apt/apt.conf.d/20auto-upgrades "${STATE}/auto-upgrades"
+    record_unit_state unattended-upgrades "$STATE"
+  elif [[ ! -f /etc/apt/apt.conf.d/20auto-upgrades && ! -f "${STATE}/auto-upgrades-absent" ]]; then
+    touch "${STATE}/auto-upgrades-absent"
+    record_unit_state unattended-upgrades "$STATE"
   fi
   printf 'APT::Periodic::Update-Package-Lists "1";\nAPT::Periodic::Unattended-Upgrade "1";\n' \
     > /etc/apt/apt.conf.d/20auto-upgrades
@@ -303,7 +366,7 @@ updates_step() {
 }
 
 lockbox_step() {
-  local secret src copy
+  local secret mail_secret src copy
   id -u altamo >/dev/null
   secret="$(env_get ALTAMO_LOCKBOX_ROBOKASSA_TEST_SECRET_ID)"
   if [[ -z "$secret" ]]; then
@@ -313,6 +376,16 @@ lockbox_step() {
     [[ -n "$secret" ]] || return 10
     [[ "$secret" =~ ^[a-z0-9]{16,40}$ ]] || { echo "Это не похоже на идентификатор секрета."; return 1; }
   fi
+  mail_secret="$(env_get ALTAMO_LOCKBOX_MAIL_BACKUP_SECRET_ID)"
+  if [[ -z "$mail_secret" ]]; then
+    echo "Вставьте идентификатор отдельного Lockbox-секрета для почты и резервных копий."
+    echo "Не используйте секрет с паролями Robokassa."
+    echo "Чтобы пока пропустить настройку Lockbox, просто нажмите Enter."
+    IFS= read -r -p "Идентификатор: " mail_secret < /dev/tty || mail_secret=""
+    [[ -n "$mail_secret" ]] || return 10
+    [[ "$mail_secret" =~ ^[a-z0-9]{16,40}$ ]] || { echo "Это не похоже на идентификатор секрета."; return 1; }
+  fi
+  [[ "$mail_secret" != "$secret" ]] || { echo "Для почты и копий нужен отдельный Lockbox-секрет."; return 1; }
   # Install the newer sync program only if it is byte-for-byte the reviewed one.
   src="${APP_DIR}/deploy/yandex-cloud/sync-lockbox-robokassa.mjs"
   copy="$(mktemp /root/.sync.XXXXXX.mjs)"
@@ -325,17 +398,32 @@ lockbox_step() {
   install -d -m 0755 -o root -g root "$LIBEXEC"
   if [[ -f "${LIBEXEC}/sync-lockbox-robokassa.mjs" && ! -f "${STATE}/sync-lockbox.mjs" ]]; then
     cp -p "${LIBEXEC}/sync-lockbox-robokassa.mjs" "${STATE}/sync-lockbox.mjs"
+  elif [[ ! -f "${LIBEXEC}/sync-lockbox-robokassa.mjs" ]]; then
+    touch "${STATE}/sync-lockbox-absent"
   fi
   install -m 0750 -o root -g root "$copy" "${LIBEXEC}/sync-lockbox-robokassa.mjs"
   rm -f "$copy"
   env_set ALTAMO_LOCKBOX_ROBOKASSA_TEST_SECRET_ID "$secret"
+  env_set ALTAMO_LOCKBOX_MAIL_BACKUP_SECRET_ID "$mail_secret"
   env_set ALTAMO_SMTP_HOST "$MAILHOST"
   env_set ALTAMO_SMTP_PORT 465
   env_set ALTAMO_SMTP_USER "$MAILBOX"
   env_set ALTAMO_ORDER_EMAILS_ENABLED false
+  for file in after-sync.sh mail-check.py; do
+    if [[ -f "${LIBEXEC}/${file}" && ! -f "${STATE}/${file}" ]]; then
+      cp -p "${LIBEXEC}/${file}" "${STATE}/${file}"
+    fi
+  done
   write_after_sync
   for unit in service timer; do
-    [[ -f "/etc/systemd/system/altamo-lockbox-sync.${unit}" ]] || touch "${STATE}/created-lockbox-${unit}"
+    if [[ -f "/etc/systemd/system/altamo-lockbox-sync.${unit}" ]]; then
+      if [[ ! -f "${STATE}/lockbox-${unit}" ]]; then
+        cp -a "/etc/systemd/system/altamo-lockbox-sync.${unit}" "${STATE}/lockbox-${unit}"
+        record_unit_state "altamo-lockbox-sync.${unit}" "$STATE"
+      fi
+    else
+      touch "${STATE}/created-lockbox-${unit}"
+    fi
   done
   cat > /etc/systemd/system/altamo-lockbox-sync.service <<'UNIT'
 [Unit]
@@ -408,6 +496,7 @@ PY
   chmod 0750 "${LIBEXEC}/after-sync.sh"
   cat > "${LIBEXEC}/mail-check.py" <<'PY'
 import datetime, json, os, smtplib, ssl, sys, uuid
+import email, imaplib, time
 from email.message import EmailMessage
 from email.utils import formatdate, make_msgid
 user, host, password = "__MAILBOX__", "__MAILHOST__", os.environ["SMTP_PW"]
@@ -418,13 +507,28 @@ try:
         smtp.login(user, password)
         message = EmailMessage()
         message["From"] = message["To"] = user
-        message["Subject"] = "ALTAMO: проверка почты сервера " + uuid.uuid4().hex[:8]
+        token = uuid.uuid4().hex[:8]
+        message["Subject"] = "ALTAMO: проверка почты сервера " + token
         message["Date"] = formatdate()
         message["Message-ID"] = make_msgid(domain="altamo.store")
         message.set_content("Синтетическое тестовое письмо. Реального заказа нет.")
         smtp.send_message(message)
 except Exception as error:
     print("Почта не прошла проверку: " + type(error).__name__)
+    sys.exit(1)
+try:
+    with imaplib.IMAP4_SSL(host, 993, ssl_context=context, timeout=30) as imap:
+        imap.login(user, password)
+        for _ in range(12):
+            time.sleep(5)
+            imap.select("INBOX", readonly=True)
+            _, found = imap.search(None, "HEADER", "Subject", token)
+            if found[0]:
+                break
+        else:
+            raise RuntimeError("not_delivered")
+except Exception as error:
+    print("Письмо не подтвердилось во входящих: " + type(error).__name__)
     sys.exit(1)
 os.makedirs("/var/lib/altamo-status", mode=0o755, exist_ok=True)
 os.chmod("/var/lib/altamo-status", 0o755)
@@ -440,27 +544,50 @@ PY
 rollback() {
   local site unit
   systemctl disable --now altamo-backup.timer 2>/dev/null
-  rm -f /etc/systemd/system/altamo-backup.{service,timer} "${LIBEXEC}/backup.sh"
+  for unit in service timer; do
+    if [[ -f "${STATE}/backup-${unit}" ]]; then
+      cp -a "${STATE}/backup-${unit}" "/etc/systemd/system/altamo-backup.${unit}"
+    else
+      rm -f "/etc/systemd/system/altamo-backup.${unit}"
+    fi
+  done
+  [[ -f "${STATE}/backup-script" ]] && cp -p "${STATE}/backup-script" "${LIBEXEC}/backup.sh" || rm -f "${LIBEXEC}/backup.sh"
   if [[ -f "${STATE}/sync-lockbox.mjs" ]]; then
     cp -p "${STATE}/sync-lockbox.mjs" "${LIBEXEC}/sync-lockbox-robokassa.mjs"
+  elif [[ -f "${STATE}/sync-lockbox-absent" ]]; then
+    rm -f "${LIBEXEC}/sync-lockbox-robokassa.mjs"
   fi
-  sed -i '/^ExecStartPost=.*after-sync/d' /etc/systemd/system/altamo-lockbox-sync.service 2>/dev/null
   for unit in timer service; do
     if [[ -f "${STATE}/created-lockbox-${unit}" ]]; then
       systemctl disable --now "altamo-lockbox-sync.${unit}" 2>/dev/null
       rm -f "/etc/systemd/system/altamo-lockbox-sync.${unit}"
+    elif [[ -f "${STATE}/lockbox-${unit}" ]]; then
+      cp -a "${STATE}/lockbox-${unit}" "/etc/systemd/system/altamo-lockbox-sync.${unit}"
     fi
   done
-  rm -f "${LIBEXEC}/after-sync.sh" "${LIBEXEC}/mail-check.py"
-  if site="$(find_site)"; then
-    sed -i "s| include ${NGINX_DIR}/snippets/altamo-security.conf;||g" "$site"
+  for file in after-sync.sh mail-check.py; do
+    [[ -f "${STATE}/${file}" ]] && cp -p "${STATE}/${file}" "${LIBEXEC}/${file}" || rm -f "${LIBEXEC}/${file}"
+  done
+  if [[ -f "${STATE}/nginx-site" && -f "${STATE}/nginx-site-path" ]]; then
+    site="$(cat "${STATE}/nginx-site-path")"
+    cp -p "${STATE}/nginx-site" "$site"
+    if [[ -f "${STATE}/nginx-snippet" ]]; then
+      cp -p "${STATE}/nginx-snippet" "${NGINX_DIR}/snippets/altamo-security.conf"
+    else
+      rm -f "${NGINX_DIR}/snippets/altamo-security.conf"
+    fi
     nginx -t && systemctl reload nginx
   fi
   if [[ -f "${STATE}/auto-upgrades" ]]; then
     cp -p "${STATE}/auto-upgrades" /etc/apt/apt.conf.d/20auto-upgrades
+  elif [[ -f "${STATE}/auto-upgrades-absent" ]]; then
+    rm -f /etc/apt/apt.conf.d/20auto-upgrades
   fi
   restore_app_dir
   systemctl daemon-reload
+  for unit in altamo-backup.service altamo-backup.timer altamo-lockbox-sync.service altamo-lockbox-sync.timer unattended-upgrades; do
+    restore_unit_state "$unit" "$STATE"
+  done
   echo "Откат выполнен. Копии базы и значения в настройках сохранены."
   echo "Старое расписание копий не возвращается: оно запускало изменяемый файл от администратора."
 }
@@ -478,6 +605,22 @@ audit_step() {
   done
   check "последнее автообновление сайта прошло без ошибок" \
     test "$(systemctl show -p Result --value altamo-sync.service)" = success
+  if [[ -n "$(env_get ALTAMO_LOCKBOX_MAIL_BACKUP_SECRET_ID)" ]]; then
+    check "последнее чтение Lockbox прошло" \
+      test "$(systemctl show -p Result --value altamo-lockbox-sync.service)" = success
+  fi
+  if [[ -n "$(env_get ALTAMO_SMTP_PASSWORD)" ]]; then
+    check "почта проверена с доставкой во входящие" \
+      test -n "$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("verifiedAt",""))' /var/lib/altamo-status/mail.json 2>/dev/null || true)"
+  else
+    warn "в отдельном Lockbox-секрете пока нет пароля info@"
+  fi
+  if [[ -n "$(env_get ALTAMO_BACKUP_BUCKET)" ]]; then
+    check "внешняя резервная копия проверена" \
+      test -n "$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("offsiteVerifiedAt") or "")' /var/lib/altamo-status/backup.json 2>/dev/null || true)"
+  else
+    warn "бакет для внешних копий пока не задан"
+  fi
   rules="$(ufw status verbose)"
   check "сетевой экран включён и закрывает входящие по умолчанию" \
     grep -Eqz 'Status: active.*deny \(incoming\)' <<<"$rules"
@@ -488,9 +631,11 @@ audit_step() {
   sshd_config="$(sshd -T)"
   check "вход по паролю на сервер запрещён" grep -qx 'passwordauthentication no' <<<"$sshd_config"
   check "прямой вход root по паролю запрещён" not grep -qx 'permitrootlogin yes' <<<"$sshd_config"
-  check "файл настроек защищён от подмены" test "$(stat -c '%U %a' "$APP_DIR")" = "root 1770"
-  check "настройки с секретами недоступны посторонним" test "$(( $(stat -c %a "$ENV_FILE") % 10 ))" = 0
+  check "файл настроек защищён от подмены" test "$(stat -c '%U %a' "$APP_DIR")" = "root 1771"
+  check "настройки принадлежат root:altamo с режимом 0640" \
+    test "$(stat -c '%U:%G:%a' "$ENV_FILE")" = "root:altamo:640"
   check "автообновление не читает секреты сайта" cannot_read altamo-deploy "$ENV_FILE"
+  check "подписант не читает тестовые секреты сайта" cannot_read altamo-pay "$ENV_FILE"
   check "автообновление не читает ключи Робокассы" cannot_read altamo-deploy /etc/altamo/robokassa-live.env
   check "API не читает рабочие ключи Робокассы" cannot_read altamo /etc/altamo/robokassa-live.env
   for user in altamo-deploy altamo altamo-pay; do
