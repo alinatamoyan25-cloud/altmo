@@ -299,12 +299,6 @@ export default function Catalog({ params }: { params?: { category?: string; coll
     [],
   );
   const selectedCollectionName = selectedCollections.length === 1 ? selectedCollections[0] : null;
-  const selectedCollectionDescription = selectedCollectionName
-    ? getCatalogCollectionDescription(selectedCollectionName, variantAnchor)
-    : undefined;
-  const selectedCollectionDescriptionParagraphs = selectedCollectionDescription
-    ? splitDescriptionParagraphs(selectedCollectionDescription)
-    : [];
 
   const mobileCatalogTitle = selectedCollections.length === 1
     ? selectedCollections[0]
@@ -469,6 +463,13 @@ export default function Catalog({ params }: { params?: { category?: string; coll
     maxPrice,
     sort,
   ]);
+
+  const selectedCollectionDescription = selectedCollectionName
+    ? getCatalogCollectionDescription(selectedCollectionName, filteredProducts)
+    : "";
+  const selectedCollectionDescriptionParagraphs = selectedCollectionDescription
+    ? splitDescriptionParagraphs(selectedCollectionDescription)
+    : [];
 
   const renderCatalogViewToggle = (mobileSubtle = false) => (
     <div className="flex items-center gap-2" role="group" aria-label="Вид каталога">

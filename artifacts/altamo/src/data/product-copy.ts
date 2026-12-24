@@ -1,5 +1,5 @@
 import type { Product } from "@/data/products";
-import { getProductSeries } from "@/data/products";
+import { getProductColors, getProductSeries } from "@/data/products";
 import { collectionDescriptions } from "@/data/collections";
 
 const rosenthalMariaWhiteCollectionDescription = [
@@ -48,13 +48,43 @@ export function getDefaultProductCopy(product: Product): ProductCopyFields {
 
 export function getCatalogCollectionDescription(
   collectionName: string | null,
-  variantAnchor?: Product,
+  matchingProducts: readonly Product[],
 ): string {
   if (!collectionName) return "";
-  if (variantAnchor && getProductSeries(variantAnchor) === collectionName) {
-    return getDefaultProductCopy(variantAnchor).collectionDescription;
+
+  const productsInSeries = matchingProducts.filter(
+    product => getProductSeries(product) === collectionName,
+  );
+  if (productsInSeries.length === 0) return "";
+
+  const manufacturers = new Set(
+    productsInSeries.map(product => `${product.brand}\u0000${product.manufacturer ?? ""}`),
+  );
+  if (manufacturers.size !== 1) return "";
+
+  const descriptionsByVariant = new Map<string, Set<string>>();
+  for (const product of productsInSeries) {
+    const variantKey = JSON.stringify([
+      product.brand,
+      product.manufacturer ?? "",
+      getProductSeries(product),
+      getProductColors(product).sort((first, second) => first.localeCompare(second, "ru-RU")),
+    ]);
+    const description = getDefaultProductCopy(product).collectionDescription.trim();
+    const descriptions = descriptionsByVariant.get(variantKey) ?? new Set<string>();
+    descriptions.add(description);
+    descriptionsByVariant.set(variantKey, descriptions);
   }
-  return collectionDescriptions[collectionName] || "";
+
+  const uniqueDescriptions = new Set<string>();
+  for (const descriptions of descriptionsByVariant.values()) {
+    if (descriptions.size !== 1) return "";
+    const [description] = descriptions;
+    if (!description) return "";
+    uniqueDescriptions.add(description);
+  }
+
+  return uniqueDescriptions.size === 1 ? [...uniqueDescriptions][0] : "";
 }
 
 export function resolveProductCopy(
