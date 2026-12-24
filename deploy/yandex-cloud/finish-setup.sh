@@ -23,7 +23,7 @@ NGINX_DIR="${ALTAMO_NGINX_DIR:-/etc/nginx}"
 MAILBOX="info@altamo.store"
 MAILHOST="mail.hosting.reg.ru"
 STATE="${BACKUPS}/finish-state"
-SYNC_SCRIPT_SHA256="511afede1807224bc262a9466c3bc231515ecce6d91b9efa6d12299b55afdbab"
+SYNC_SCRIPT_SHA256="a89933e9b98e7e6a0f0718b5217d5310521f8d643c56ff5c317aeefee72f9af5"
 SUMMARY=()
 
 # Reads one value from a settings file without executing it.
@@ -158,6 +158,7 @@ restore_app_dir() {
 
 backup_step() {
   local backup_pass
+  [[ ! -L "$BACKUP_ENV_FILE" ]] || { echo "Файл ключей копирования оказался ссылкой; остановлено."; return 1; }
   backup_pass="$(env_get_file "$BACKUP_ENV_FILE" BACKUP_ENCRYPTION_PASSPHRASE)"
   if [[ -z "$backup_pass" ]]; then
     backup_pass="$(env_get BACKUP_ENCRYPTION_PASSPHRASE)"
@@ -400,6 +401,7 @@ updates_step() {
 lockbox_step() {
   local secret mail_secret src copy
   id -u altamo >/dev/null
+  [[ ! -L "$MAIL_ENV_FILE" ]] || { echo "Файл настроек почты оказался ссылкой; остановлено."; return 1; }
   secret="$(env_get ALTAMO_LOCKBOX_ROBOKASSA_TEST_SECRET_ID)"
   if [[ -z "$secret" ]]; then
     echo "Вставьте идентификатор секрета Lockbox с тестовыми паролями Робокассы (это не пароль)."
@@ -673,6 +675,8 @@ audit_step() {
     not grep -Eq '^(ALTAMO_SMTP_PASSWORD|ALTAMO_OFFSITE_BACKUP_PASSPHRASE|BACKUP_ENCRYPTION_PASSPHRASE|ALTAMO_BACKUP_BUCKET)=' "$ENV_FILE"
   check "SMTP-секрет доступен API-группе" \
     test "$(stat -c '%U:%G:%a' "$MAIL_ENV_FILE" 2>/dev/null || true)" = "root:altamo:640"
+  check "API может читать SMTP-секрет" runuser -u altamo -- test -r "$MAIL_ENV_FILE"
+  check "автообновление не читает SMTP-секрет" cannot_read altamo-deploy "$MAIL_ENV_FILE"
   check "API не читает ключи резервных копий" cannot_read altamo "$BACKUP_ENV_FILE"
   check "автообновление не читает ключи резервных копий" cannot_read altamo-deploy "$BACKUP_ENV_FILE"
   check "подписант не читает ключи резервных копий" cannot_read altamo-pay "$BACKUP_ENV_FILE"

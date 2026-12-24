@@ -87,6 +87,9 @@ function applyUpdatesToEnv(raw, updates) {
 
 function removeEnvKeys(targetFile, keys, mode, owner) {
   if (!fs.existsSync(targetFile)) return false;
+  if (fs.lstatSync(targetFile).isSymbolicLink()) {
+    throw new Error(`Refusing symbolic-link settings file: ${targetFile}`);
+  }
   const raw = fs.readFileSync(targetFile, "utf8");
   const keySet = new Set(keys);
   const next = raw
@@ -119,7 +122,7 @@ async function getVmMetadataToken() {
     { headers: { "Metadata-Flavor": "Google" } },
   );
   if (!resp.ok) {
-    throw new Error(`VM metadata token unavailable (HTTP ${resp.status}). Attach service account altamo-vm-lockbox to VM altamo-api.`);
+    throw new Error(`VM metadata token unavailable (HTTP ${resp.status}). Verify the existing service account on VM altamo-api.`);
   }
   const data = await resp.json();
   if (!data.access_token) throw new Error("VM metadata token response missing access_token.");
@@ -139,6 +142,9 @@ async function fetchLockboxPayload(secretId, iamToken) {
 
 function writeAtomicEnvFile(targetFile, content, mode, groupOwner) {
   fs.mkdirSync(path.dirname(targetFile), { recursive: true });
+  if (fs.existsSync(targetFile) && fs.lstatSync(targetFile).isSymbolicLink()) {
+    throw new Error(`Refusing symbolic-link settings file: ${targetFile}`);
+  }
   const tmpPath = path.join(path.dirname(targetFile), `.${path.basename(targetFile)}.lockbox.tmp.${process.pid}`);
   // "wx" refuses an existing file or a planted symlink at the temporary name.
   fs.rmSync(tmpPath, { force: true });
@@ -160,6 +166,9 @@ async function syncSecretGroup({ label, secretId, targetFile, allowedKeys, mockF
     return false;
   }
 
+  if (fs.existsSync(targetFile) && fs.lstatSync(targetFile).isSymbolicLink()) {
+    throw new Error(`Refusing symbolic-link settings file: ${targetFile}`);
+  }
   const rawExisting = fs.existsSync(targetFile) ? fs.readFileSync(targetFile, "utf8") : "";
   const currentEnv = parseEnvFile(rawExisting);
 

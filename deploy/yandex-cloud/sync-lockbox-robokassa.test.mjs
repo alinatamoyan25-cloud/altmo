@@ -112,7 +112,10 @@ test("mail and backup settings sync, and a planted temporary link is not followe
     const mailPayload = path.join(dir, "mail-payload.json");
     const victim = path.join(dir, "victim");
     fs.writeFileSync(victim, "untouched");
-    fs.writeFileSync(envFile, "ALTAMO_LOCKBOX_ROBOKASSA_TEST_SECRET_ID=sec_test\nALTAMO_LOCKBOX_MAIL_BACKUP_SECRET_ID=sec_mail\n");
+    fs.writeFileSync(
+      envFile,
+      "ALTAMO_LOCKBOX_ROBOKASSA_TEST_SECRET_ID=sec_test\nALTAMO_LOCKBOX_MAIL_BACKUP_SECRET_ID=sec_mail\nALTAMO_SMTP_PASSWORD=legacy-mail-secret\nALTAMO_SMTP_HOST=old.host\n",
+    );
     fs.writeFileSync(testPayload, JSON.stringify({ entries: [
       { key: "ROBOKASSA_TEST_PASSWORD_1", textValue: "test-only" },
       { key: "ALTAMO_SMTP_PASSWORD", textValue: "wrong-secret-boundary" },
@@ -139,7 +142,7 @@ test("mail and backup settings sync, and a planted temporary link is not followe
       },
       encoding: "utf8",
     });
-    assert.doesNotMatch(output, /p w"\$1|wrong-secret-boundary|random-long-backup-passphrase/);
+    assert.doesNotMatch(output, /p w"\$1|wrong-secret-boundary|random-long-backup-passphrase|legacy-mail-secret/);
     const written = fs.readFileSync(envFile, "utf8");
     const writtenMail = fs.readFileSync(mailEnv, "utf8");
     const writtenBackup = fs.readFileSync(backupEnv, "utf8");
@@ -149,7 +152,7 @@ test("mail and backup settings sync, and a planted temporary link is not followe
     assert.match(writtenBackup, /ALTAMO_OFFSITE_BACKUP_PASSPHRASE=random-long-backup-passphrase/);
     assert.doesNotMatch(writtenBackup, /ALTAMO_SMTP_PASSWORD/);
     assert.match(written, /ROBOKASSA_TEST_PASSWORD_1=test-only/);
-    assert.doesNotMatch(written, /ALTAMO_SMTP_PASSWORD|ALTAMO_BACKUP_BUCKET|ALTAMO_OFFSITE_BACKUP_PASSPHRASE|ENABLE_PII_COLLECTION/);
+    assert.doesNotMatch(written, /ALTAMO_SMTP_PASSWORD|ALTAMO_SMTP_HOST|ALTAMO_BACKUP_BUCKET|ALTAMO_OFFSITE_BACKUP_PASSPHRASE|ENABLE_PII_COLLECTION/);
     assert.equal(fs.statSync(mailEnv).mode & 0o777, 0o640);
     assert.equal(fs.statSync(backupEnv).mode & 0o777, 0o600);
     assert.equal(fs.readFileSync(victim, "utf8"), "untouched");
@@ -170,6 +173,65 @@ test("mail and backup settings sync, and a planted temporary link is not followe
     assert.equal(fs.readFileSync(envFile, "utf8"), written);
     assert.equal(fs.readFileSync(mailEnv, "utf8"), writtenMail);
     assert.equal(fs.readFileSync(backupEnv, "utf8"), writtenBackup);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("one Lockbox payload is fetched once and split between mail and root-only backup files", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "altamo-lockbox-single-fetch-"));
+  try {
+    const envFile = path.join(dir, ".env");
+    const mailEnv = path.join(dir, "mail.env");
+    const backupEnv = path.join(dir, "backup.env");
+    const callsFile = path.join(dir, "fetches.json");
+    const preload = path.join(dir, "mock-fetch.cjs");
+    fs.writeFileSync(
+      envFile,
+      "ALTAMO_LOCKBOX_ROBOKASSA_TEST_SECRET_ID=sec_test\nALTAMO_LOCKBOX_MAIL_BACKUP_SECRET_ID=sec_ops\n",
+    );
+    fs.writeFileSync(
+      preload,
+      `
+const fs = require("node:fs");
+const calls = [];
+global.fetch = async (url) => {
+  calls.push(String(url));
+  if (String(url).includes("computeMetadata")) {
+    return { ok: true, json: async () => ({ access_token: "fake-token" }) };
+  }
+  const isOps = String(url).includes("/secrets/sec_ops/");
+  const entries = isOps
+    ? [
+        { key: "ALTAMO_SMTP_PASSWORD", textValue: "mail-only-value" },
+        { key: "ALTAMO_BACKUP_BUCKET", textValue: "altamo-private-backups" },
+        { key: "ALTAMO_OFFSITE_BACKUP_PASSPHRASE", textValue: "offsite-only-value" },
+      ]
+    : [{ key: "ROBOKASSA_TEST_PASSWORD_1", textValue: "sandbox-only-value" }];
+  return { ok: true, json: async () => ({ entries }) };
+};
+process.on("exit", () => fs.writeFileSync(${JSON.stringify(callsFile)}, JSON.stringify(calls)));
+`,
+    );
+    const output = execFileSync(process.execPath, ["--require", preload, SCRIPT], {
+      env: {
+        ...process.env,
+        ENV_FILE: envFile,
+        MAIL_ENV_FILE: mailEnv,
+        BACKUP_ENV_FILE: backupEnv,
+        LIVE_CONFIG_FILE: path.join(dir, "none"),
+        LOCKBOX_SKIP_RESTART: "true",
+      },
+      encoding: "utf8",
+    });
+    const calls = JSON.parse(fs.readFileSync(callsFile, "utf8"));
+    assert.equal(calls.filter((url) => url.includes("/secrets/sec_ops/")).length, 1);
+    assert.equal(calls.filter((url) => url.includes("/secrets/sec_test/")).length, 1);
+    assert.doesNotMatch(output, /mail-only-value|offsite-only-value|sandbox-only-value/);
+    assert.match(fs.readFileSync(mailEnv, "utf8"), /ALTAMO_SMTP_PASSWORD=mail-only-value/);
+    assert.doesNotMatch(fs.readFileSync(mailEnv, "utf8"), /OFFSITE_BACKUP|BACKUP_BUCKET/);
+    assert.match(fs.readFileSync(backupEnv, "utf8"), /ALTAMO_OFFSITE_BACKUP_PASSPHRASE=offsite-only-value/);
+    assert.doesNotMatch(fs.readFileSync(backupEnv, "utf8"), /SMTP_PASSWORD/);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
