@@ -300,7 +300,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
   );
   const selectedCollectionName = selectedCollections.length === 1 ? selectedCollections[0] : null;
 
-  const mobileCatalogTitle = selectedCollections.length === 1
+  const catalogTitle = selectedCollections.length === 1
     ? selectedCollections[0]
     : selectedBrands.length === 1
       ? formatManufacturerName(selectedBrands[0])
@@ -755,14 +755,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
           <div className="catalog-page-header grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 mb-[18px] md:flex md:justify-between md:items-end md:mb-12 md:gap-6 md:pb-6 md:border-b md:border-border">
             <div className="col-span-2 row-start-1 flex min-w-0 items-center gap-3 md:col-span-1 md:block">
               <h1 className="min-w-0 font-serif text-[clamp(1.75rem,9vw,2.25rem)] md:text-5xl">
-                <span className="md:hidden">{mobileCatalogTitle}</span>
-                <span className="hidden md:inline">
-                  {selectedCategories.length === 1
-                    ? catalogCategories.find(category => category.slug === selectedCategories[0])?.label
-                    : selectedCategories.length > 1
-                      ? 'Выбранные категории'
-                      : selectedCatalogCategory?.label ?? (categoryFilter ? categoryFilter.charAt(0).toUpperCase() + categoryFilter.slice(1) : 'Все предметы')}
-                </span>
+                {catalogTitle}
               </h1>
               <div className="ml-auto shrink-0 md:hidden">
                 {renderCatalogViewToggle(true)}
