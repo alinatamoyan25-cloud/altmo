@@ -24,11 +24,11 @@ import { requireOwner } from "./inventory";
 
 const router: IRouter = Router();
 
-/** Written by the server backup job only after a successful test restore. */
-function backupVerifiedAt(): string | null {
+/** Status files written by the server jobs only after a successful check; dates only. */
+function serverCheckedAt(file: "backup" | "mail", field = "verifiedAt"): string | null {
   try {
-    const status = JSON.parse(readFileSync("/var/lib/altamo-status/backup.json", "utf8"));
-    return typeof status.verifiedAt === "string" ? status.verifiedAt : null;
+    const status = JSON.parse(readFileSync(`/var/lib/altamo-status/${file}.json`, "utf8"));
+    return typeof status[field] === "string" ? status[field] : null;
   } catch {
     return null;
   }
@@ -81,7 +81,9 @@ router.get("/storefront/readiness", async (_req, res) => {
     cdekConfigured: Boolean(process.env.CDEK_CLIENT_ID && process.env.CDEK_CLIENT_SECRET),
     smtpConfigured: Boolean(smtpConfigFromEnv()),
     orderEmailsEnabled: orderEmailsEnabled(),
-    backupVerifiedAt: backupVerifiedAt(),
+    backupVerifiedAt: serverCheckedAt("backup"),
+    offsiteBackupVerifiedAt: serverCheckedAt("backup", "offsiteVerifiedAt"),
+    mailVerifiedAt: serverCheckedAt("mail"),
   });
 });
 

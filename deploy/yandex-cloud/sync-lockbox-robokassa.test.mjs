@@ -99,3 +99,32 @@ test("live sync writes live keys only into isolated robokassa-live.env when live
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("mail and backup settings sync, and a planted temporary link is not followed", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "altamo-lockbox-mail-"));
+  try {
+    const envFile = path.join(dir, ".env");
+    const mockPayload = path.join(dir, "payload.json");
+    const victim = path.join(dir, "victim");
+    fs.writeFileSync(victim, "untouched");
+    fs.writeFileSync(envFile, "ALTAMO_LOCKBOX_ROBOKASSA_TEST_SECRET_ID=sec_test\n");
+    fs.writeFileSync(mockPayload, JSON.stringify({ entries: [
+      { key: "ALTAMO_SMTP_PASSWORD", textValue: 'p w"$1' },
+      { key: "ALTAMO_BACKUP_BUCKET", textValue: "altamo-db-backups" },
+      { key: "ENABLE_PII_COLLECTION", textValue: "true" },
+    ] }));
+    // The child knows its own pid, so plant the link from a preload inside it.
+    const preload = path.join(dir, "plant.cjs");
+    fs.writeFileSync(preload, `require("node:fs").symlinkSync(${JSON.stringify(victim)}, ${JSON.stringify(path.join(dir, "..env.lockbox.tmp."))} + process.pid);`);
+    execFileSync(process.execPath, ["--require", preload, SCRIPT], {
+      env: { ...process.env, ENV_FILE: envFile, LIVE_CONFIG_FILE: path.join(dir, "none"), LOCKBOX_MOCK_PAYLOAD_FILE: mockPayload, LOCKBOX_SKIP_RESTART: "true" },
+    });
+    const written = fs.readFileSync(envFile, "utf8");
+    assert.match(written, /ALTAMO_SMTP_PASSWORD="p w\\"\$1"/);
+    assert.match(written, /ALTAMO_BACKUP_BUCKET=altamo-db-backups/);
+    assert.doesNotMatch(written, /ENABLE_PII_COLLECTION/);
+    assert.equal(fs.readFileSync(victim, "utf8"), "untouched");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

@@ -41,6 +41,12 @@ if [[ $EUID -ne 0 ]]; then
   exit 1
 fi
 
+# This first-time installer would undo the later isolation (root auto-deploy).
+if [[ -f /etc/altamo/.hardening-v2-installed ]]; then
+  echo "This server is already hardened; install.sh must not be run again."
+  exit 1
+fi
+
 if [[ ! -d "$APP_DIR" ]]; then
   echo "ERROR: Repository directory $APP_DIR not found."
   exit 1

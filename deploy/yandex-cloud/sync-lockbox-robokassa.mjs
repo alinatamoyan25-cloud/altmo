@@ -21,6 +21,11 @@ const LIVE_ENV_FILE = process.env.LIVE_ENV_FILE || "/etc/altamo/robokassa-live.e
 const ALLOWED_TEST_KEYS = new Set([
   "ROBOKASSA_TEST_PASSWORD_1",
   "ROBOKASSA_TEST_PASSWORD_2",
+  // Mail and off-site backup settings live in the same secret, so the server
+  // needs no new cloud permissions to receive them.
+  "ALTAMO_SMTP_PASSWORD",
+  "ALTAMO_OFFSITE_BACKUP_PASSPHRASE",
+  "ALTAMO_BACKUP_BUCKET",
 ]);
 
 const ALLOWED_LIVE_KEYS = new Set([
@@ -102,7 +107,9 @@ async function fetchLockboxPayload(secretId, iamToken) {
 function writeAtomicEnvFile(targetFile, content, mode, groupOwner) {
   fs.mkdirSync(path.dirname(targetFile), { recursive: true });
   const tmpPath = path.join(path.dirname(targetFile), `.${path.basename(targetFile)}.lockbox.tmp.${process.pid}`);
-  fs.writeFileSync(tmpPath, content, { mode });
+  // "wx" refuses an existing file or a planted symlink at the temporary name.
+  fs.rmSync(tmpPath, { force: true });
+  fs.writeFileSync(tmpPath, content, { mode, flag: "wx" });
   fs.renameSync(tmpPath, targetFile);
   fs.chmodSync(targetFile, mode);
   if (groupOwner) {

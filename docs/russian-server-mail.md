@@ -10,12 +10,24 @@
 sudo install -m 700 /opt/altamo/deploy/yandex-cloud/finish-setup.sh /root/ && echo "<SHA-256>  /root/finish-setup.sh" | sudo sha256sum -c && sudo bash /root/finish-setup.sh
 ```
 
-1. Пароль ящика: `sudo bash /opt/altamo/deploy/yandex-cloud/set-smtp-password.sh`
-2. TLS и вход: `sudo node --env-file=/opt/altamo/.env /opt/altamo/artifacts/api-server/smtp-check.mjs`
-3. Синтетическое письмо на info@altamo.store: та же команда с `--send`. Проверить в заголовках `dkim=pass`, `spf=pass`, `dmarc=pass`.
-4. Подпись Robokassa: в `https://api.altamo.store/api/storefront/readiness` должно быть `"robokassaHashAlgorithm":"SHA256"`. SHA256 должен быть выбран и в кабинете Robokassa.
-5. Версии: `git -C /opt/altamo rev-parse HEAD` и `pnpm --dir /opt/altamo why body-parser`.
-6. Периметр: порт 8080 не должен открываться из интернета; перед API только один прокси (Nginx).
+Из `/opt/altamo` команды через `sudo` не запускать. Откат изменений скрипта: `sudo bash /root/finish-setup.sh --rollback`.
+
+## Настройки через Yandex Lockbox
+
+В секрет с тестовыми паролями Робокассы добавляются ключи (сервер забирает их каждые 5 минут и сам проверяет):
+
+- `ALTAMO_SMTP_PASSWORD` — пароль ящика info@altamo.store;
+- `ALTAMO_BACKUP_BUCKET` — имя закрытого бакета для копий базы;
+- `ALTAMO_OFFSITE_BACKUP_PASSPHRASE` — ключ внешних копий, не короче 20 символов.
+
+Бакет: закрытый, жизненный цикл — удалять объекты через 30 дней; сервисному аккаунту ВМ — `storage.uploader` только на этот бакет.
+Восстановление: `openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in <файл> | gunzip > dump.sql`, ключ — из Lockbox.
+
+## Проверки
+
+1. Подпись Robokassa: в `https://api.altamo.store/api/storefront/readiness` должно быть `"robokassaHashAlgorithm":"SHA256"`. SHA256 должен быть выбран и в кабинете Robokassa.
+2. Версии: `git -C /opt/altamo rev-parse HEAD` и `pnpm --dir /opt/altamo why body-parser`.
+3. Периметр: порт 8080 не должен открываться из интернета; перед API только один прокси (Nginx).
 
 ## Очередь писем
 
