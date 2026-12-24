@@ -257,9 +257,9 @@ export default function Cart() {
                     <div key={item.id} className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center pb-8 border-b border-border">
                       <div className="md:col-span-6 flex gap-6">
                         <Link href={`/product/${item.product.id}`}>
-                          <div className="w-24 h-24 shrink-0 cursor-pointer overflow-hidden bg-muted">
+                          <div className="h-24 flex items-center shrink-0 cursor-pointer">
                             {item.product.images[0] && (
-                              <img src={item.product.images[0]} alt={item.product.name} className="w-full h-full object-contain" />
+                              <img src={item.product.images[0]} alt={item.product.name} className="block w-auto h-auto max-w-24 max-h-24" />
                             )}
                           </div>
                         </Link>
@@ -604,12 +604,12 @@ export default function Cart() {
                   <div className="mb-6 space-y-4 max-h-64 overflow-auto pr-2">
                     {cartItems.map(item => (
                       <div key={item.id} className="flex gap-4 text-sm">
-                        <div className="w-12 h-12 bg-muted shrink-0 overflow-hidden">
+                        <div className="h-12 flex items-center shrink-0">
                           {item.product.images[0] && (
                             <img
                               src={item.product.images[0]}
                               alt={item.product.name}
-                              className="w-full h-full object-contain"
+                              className="block w-auto h-auto max-w-12 max-h-12"
                             />
                           )}
                         </div>
