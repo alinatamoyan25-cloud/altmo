@@ -29,6 +29,7 @@ import {
   robokassaRefundAmountMatches,
   robokassaRefundStatusFromProviderLabel,
   robokassaFiscalSettingsFromEnv,
+  resolveRobokassaHashAlgorithm,
   verifyRobokassaResultSignature,
   verifyRobokassaReturnSignature,
   type RobokassaConfig,
@@ -92,8 +93,8 @@ function getRobokassaConfig(): RobokassaRuntimeConfig {
   const merchantLogin = (testMode
     ? process.env.ROBOKASSA_TEST_MERCHANT_LOGIN
     : process.env.ROBOKASSA_MERCHANT_LOGIN)?.trim();
-  const hashAlgorithm = (process.env.ROBOKASSA_HASH_ALGORITHM ?? "MD5").toUpperCase();
-  if (!merchantLogin || !["MD5", "SHA1", "SHA256", "SHA384", "SHA512"].includes(hashAlgorithm)) {
+  const hashAlgorithm = resolveRobokassaHashAlgorithm(process.env.ROBOKASSA_HASH_ALGORITHM, testMode);
+  if (!merchantLogin || !hashAlgorithm) {
     throw new Error("Robokassa credentials and hash algorithm are not configured.");
   }
 
@@ -101,7 +102,7 @@ function getRobokassaConfig(): RobokassaRuntimeConfig {
   if (signerSocket) {
     return {
       merchantLogin,
-      hashAlgorithm: hashAlgorithm as RobokassaHashAlgorithm,
+      hashAlgorithm,
       testMode: false,
       signerSocket,
     };
@@ -118,7 +119,7 @@ function getRobokassaConfig(): RobokassaRuntimeConfig {
     password1,
     password2,
     password3,
-    hashAlgorithm: hashAlgorithm as RobokassaHashAlgorithm,
+    hashAlgorithm,
     testMode,
   };
 }

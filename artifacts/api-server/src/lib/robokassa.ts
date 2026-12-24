@@ -1,6 +1,17 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 export type RobokassaHashAlgorithm = "MD5" | "SHA1" | "SHA256" | "SHA384" | "SHA512";
+
+/** Unset means SHA256. Live payments accept nothing else; null means payments stay unavailable. */
+export function resolveRobokassaHashAlgorithm(
+  value: string | undefined,
+  testMode: boolean,
+): RobokassaHashAlgorithm | null {
+  const algorithm = (value?.trim() || "SHA256").toUpperCase();
+  if (!["MD5", "SHA1", "SHA256", "SHA384", "SHA512"].includes(algorithm)) return null;
+  if (!testMode && algorithm !== "SHA256") return null;
+  return algorithm as RobokassaHashAlgorithm;
+}
 export type RobokassaPaymentMethod = "card" | "sbp";
 
 const hashAlgorithms: Record<RobokassaHashAlgorithm, string> = {

@@ -1,0 +1,105 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { and, asc, eq, gte, inArray, isNotNull, ne, or } from "drizzle-orm";
+import nodemailer from "nodemailer";
+import {
+  db,
+  inventoryOrderItems,
+  inventoryOrders,
+  orderCustomerDetails,
+  orderEmailNotifications,
+} from "@workspace/db";
+import { logger } from "./logger";
+import { buildOrderEmail, type OrderEmailJob } from "./order-email-message";
+import {
+  orderEmailsEnabled,
+  orderEmailsSince,
+  processOrderEmailQueue,
+  smtpConfigFromEnv,
+  smtpTransportOptions,
+  type NotificationStore,
+} from "./order-mailer";
+
+const store: NotificationStore<OrderEmailJob> = {
+  async listReady() {
+    const rows = await db
+      .select({
+        id: orderEmailNotifications.id,
+        notificationType: orderEmailNotifications.notificationType,
+        orderId: orderEmailNotifications.orderId,
+        email: orderCustomerDetails.email,
+        fullName: orderCustomerDetails.fullName,
+        deliveryMethod: orderCustomerDetails.deliveryMethod,
+        deliveryCostRub: orderCustomerDetails.deliveryCostRub,
+        itemsSubtotalRub: orderCustomerDetails.itemsSubtotalRub,
+        totalAmountRub: orderCustomerDetails.totalAmountRub,
+        trackingNumber: inventoryOrders.trackingNumber,
+      })
+      .from(orderEmailNotifications)
+      .innerJoin(inventoryOrders, eq(inventoryOrders.id, orderEmailNotifications.orderId))
+      .innerJoin(orderCustomerDetails, eq(orderCustomerDetails.orderId, orderEmailNotifications.orderId))
+      .where(and(
+        eq(orderEmailNotifications.status, "prepared"),
+        // Older rows are never sent: enabling letters must not release a backlog.
+        gte(orderEmailNotifications.createdAt, orderEmailsSince()!),
+        ne(inventoryOrders.status, "cancelled"),
+        or(
+          and(eq(orderEmailNotifications.notificationType, "paid_confirmation"), eq(orderCustomerDetails.paymentStatus, "succeeded")),
+          and(eq(orderEmailNotifications.notificationType, "shipped"), isNotNull(inventoryOrders.trackingNumber), ne(inventoryOrders.trackingNumber, "")),
+          eq(orderEmailNotifications.notificationType, "pickup_ready"),
+        ),
+      ))
+      .orderBy(asc(orderEmailNotifications.createdAt))
+      .limit(10);
+    if (rows.length === 0) return [];
+    const items = await db
+      .select()
+      .from(inventoryOrderItems)
+      .where(inArray(inventoryOrderItems.orderId, rows.map((row) => row.orderId)));
+    return rows.map((row) => ({ ...row, items: items.filter((item) => item.orderId === row.orderId) }));
+  },
+  async claim(id) {
+    const claimed = await db
+      .update(orderEmailNotifications)
+      .set({ status: "failed" })
+      .where(and(eq(orderEmailNotifications.id, id), eq(orderEmailNotifications.status, "prepared")))
+      .returning({ id: orderEmailNotifications.id });
+    return claimed.length === 1;
+  },
+  async markSent(id) {
+    await db.update(orderEmailNotifications).set({ status: "sent" }).where(eq(orderEmailNotifications.id, id));
+  },
+};
+
+export function startOrderEmailWorker(intervalMs = 60_000) {
+  if (!orderEmailsEnabled()) return;
+  const config = smtpConfigFromEnv();
+  if (!config) {
+    logger.error("Order emails are enabled but SMTP settings are incomplete; nothing will be sent");
+    return;
+  }
+  const transport = nodemailer.createTransport(smtpTransportOptions(config));
+  const logoDirectory = path.resolve(
+    path.dirname(fileURLToPath(import.meta.url)),
+    "../email-assets",
+  );
+  let running = false;
+  const tick = async () => {
+    if (running || !orderEmailsEnabled()) return;
+    running = true;
+    try {
+      await processOrderEmailQueue({
+        store,
+        verify: () => transport.verify(),
+        send: (job) => transport.sendMail(buildOrderEmail(job, config.user, logoDirectory)),
+        log: logger,
+      });
+    } catch (error) {
+      const code = (error as { code?: unknown } | null)?.code;
+      logger.error({ code: typeof code === "string" ? code : "UNKNOWN" }, "Order email queue check failed");
+    } finally {
+      running = false;
+    }
+  };
+  setInterval(() => void tick(), intervalMs).unref();
+}

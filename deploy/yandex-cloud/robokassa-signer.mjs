@@ -31,7 +31,7 @@ function getPassword(name) {
 }
 
 function getAlgorithm(raw) {
-  const alg = String(raw || process.env.ROBOKASSA_HASH_ALGORITHM || "MD5").toUpperCase();
+  const alg = String(raw || process.env.ROBOKASSA_HASH_ALGORITHM || "SHA256").toUpperCase();
   if (!HASH_ALGORITHMS[alg]) {
     throw new Error("Unsupported hash algorithm.");
   }

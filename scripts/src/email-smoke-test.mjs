@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { ORDER_EMAIL_TEMPLATES, orderEmailSubject, renderOrderEmailHtml } from "../../artifacts/altamo/src/lib/order-email-templates.ts";
+import { ORDER_EMAIL_TEMPLATES, orderEmailSubject, renderOrderEmailHtml } from "../../artifacts/api-server/src/email/order-email-templates.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const output = path.join(root, ".local/email-smoke-tests");

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { createPreviewOrderData, orderEmailSubject, renderOrderEmailHtml } from "./order-email-templates.ts";
+import { createPreviewOrderData, orderEmailSubject, renderOrderEmailHtml } from "../../../api-server/src/email/order-email-templates.ts";
 
 const order = {
   orderNumber: "ALT-240318",
@@ -39,7 +39,7 @@ test("paid emails require real order amounts and never recalculate shipping", ()
   assert.match(html, /font-weight:600;">Итого оплачено/);
   assert.match(html, /font-size:28px;font-weight:500;white-space:nowrap;"><span class="email-figures"[^>]*>6 783,45 ₽/);
   assert.ok(renderOrderEmailHtml("paid", { ...order, deliveryCost: 0 }, logo).includes("Бесплатно"));
-  const source = readFileSync(new URL("./order-email-templates.ts", import.meta.url), "utf8");
+  const source = readFileSync(new URL("../../../api-server/src/email/order-email-templates.ts", import.meta.url), "utf8");
   assert.ok(!source.includes("1500"));
   assert.ok(!source.includes("50000"));
 });

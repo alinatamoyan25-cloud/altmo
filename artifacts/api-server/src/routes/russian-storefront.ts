@@ -16,7 +16,8 @@ import {
   expandOrderNeeds,
 } from "../lib/stock";
 import { piiCollectionEnabled } from "../lib/processing-gates";
-import { robokassaFiscalSettingsFromEnv } from "../lib/robokassa";
+import { resolveRobokassaHashAlgorithm, robokassaFiscalSettingsFromEnv } from "../lib/robokassa";
+import { orderEmailsEnabled, smtpConfigFromEnv } from "../lib/order-mailer";
 import { getRobokassaSignerHealth, robokassaSignerSocketPath } from "../lib/robokassa-signer-client";
 import { requireOwner } from "./inventory";
 
@@ -60,12 +61,15 @@ router.get("/storefront/readiness", async (_req, res) => {
       )
       : Boolean(process.env.ROBOKASSA_MERCHANT_LOGIN && livePasswordsReady),
     robokassaTestMode,
+    // Effective algorithm name only (never a password); null means payments are blocked.
+    robokassaHashAlgorithm: resolveRobokassaHashAlgorithm(process.env.ROBOKASSA_HASH_ALGORITHM, robokassaTestMode),
     robokassaLivePaymentsEnabled: process.env.NODE_ENV === "production"
       && piiCollectionEnabled()
       && process.env.ROBOKASSA_TEST_MODE !== "true"
       && process.env.ROBOKASSA_LIVE_MODE_APPROVED === "true",
     cdekConfigured: Boolean(process.env.CDEK_CLIENT_ID && process.env.CDEK_CLIENT_SECRET),
-    smtpConfigured: Boolean(process.env.ALTAMO_SMTP_HOST && process.env.ALTAMO_SMTP_USER && process.env.ALTAMO_SMTP_PASSWORD),
+    smtpConfigured: Boolean(smtpConfigFromEnv()),
+    orderEmailsEnabled: orderEmailsEnabled(),
   });
 });
 
