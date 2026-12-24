@@ -80,7 +80,7 @@ export function ProductCard({
       transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
     >
       <div
-        className={`relative overflow-hidden ${curatorGallery ? 'aspect-[2/3] rounded-md' : 'aspect-[3/4] rounded-2xl'}`}
+        className={`relative overflow-hidden ${curatorGallery ? 'aspect-[2/3] rounded-md' : 'catalog-card-media aspect-[3/4] rounded-2xl'}`}
         style={{
           backgroundColor: curatorGallery
             ? '#11100F'

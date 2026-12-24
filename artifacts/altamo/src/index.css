@@ -407,6 +407,39 @@
   display: block;
 }
 
+/* ─── NIGHT CATALOG PALETTE (scheduled night theme only) ─────────────────── */
+
+html.dark[data-altamo-theme="dark"] {
+  --background: 30 5.88% 6.67%; /* #121110 */
+  --foreground: 40 30% 92.16%; /* #F1EDE5 */
+  --card-foreground: 40 30% 92.16%;
+  --popover-foreground: 40 30% 92.16%;
+  --primary: 40 30% 92.16%;
+  --primary-foreground: 30 5.88% 6.67%;
+  --secondary-foreground: 40 30% 92.16%;
+  --accent-foreground: 40 30% 92.16%;
+  --muted-foreground: 36 12% 67%;
+}
+
+html[data-altamo-theme="dark"] .catalog-surface {
+  --foreground: 40 30% 92.16%;
+  --primary: 40 30% 92.16%;
+  --primary-foreground: 30 5.88% 6.67%;
+  --muted-foreground: 36 12% 67%;
+  --catalog-image-background: #121110;
+  --catalog-image-outline: transparent;
+}
+
+html[data-altamo-theme="dark"] .catalog-theme-header {
+  --catalog-header-background: #121110;
+  --catalog-header-border: transparent;
+  --catalog-header-shadow: none;
+}
+
+html[data-altamo-theme="dark"] .catalog-card-media {
+  border-radius: 8px;
+}
+
 /* ─── LIQUID GLASS EFFECTS ───────────────────────────────────────────────── */
 
 .glass {

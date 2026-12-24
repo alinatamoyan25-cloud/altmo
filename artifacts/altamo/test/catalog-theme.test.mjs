@@ -108,7 +108,7 @@ for (const [name, instant, expectedTheme] of cases) {
     assert.equal(browser.root.classList.contains("dark"), expectedTheme === "dark");
     assert.equal(
       browser.metaThemeColor.content,
-      expectedTheme === "dark" ? "#141210" : "#F3EEE5",
+      expectedTheme === "dark" ? "#121110" : "#F3EEE5",
     );
     assert.equal(browser.timers.size, 1);
   });
