@@ -17,7 +17,7 @@ export default function GiftCards() {
       <div className="container mx-auto px-4 py-12 max-w-5xl">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <div className="aspect-[4/3] bg-secondary p-8 flex items-center justify-center border border-border/50">
-             <div className="w-full max-w-sm aspect-[1.6/1] bg-primary relative p-6 flex flex-col justify-between text-primary-foreground shadow-2xl shadow-primary/20">
+             <div className="w-full max-w-sm night-gift-card aspect-[1.6/1] bg-primary relative p-6 flex flex-col justify-between text-primary-foreground shadow-2xl shadow-primary/20">
                 <div className="font-serif text-2xl tracking-widest">ALTAMO</div>
                 <div className="flex justify-between items-end">
                   <div className="text-sm uppercase tracking-widest opacity-80">Gift Card</div>

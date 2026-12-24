@@ -175,12 +175,14 @@ test("the temporary dark preview changes only this browser and leaves the schedu
   assert.equal(browser.metaThemeColor.content, "#141210");
 });
 
-test("the schedule stays inactive outside the catalog routes", () => {
-  const browser = createBrowserHarness({
-    instant: "2026-12-24T16:00:00.000Z",
-    pathname: "/",
-  });
-  assert.equal(browser.root.classList.contains("dark"), false);
-  assert.equal(browser.root.dataset.altamoTheme, undefined);
-  assert.equal(browser.timers.size, 0);
+test("outside the catalog the night theme applies and the day look stays untouched", () => {
+  const night = createBrowserHarness({ instant: "2026-12-24T17:00:00.000Z", pathname: "/" });
+  assert.equal(night.root.dataset.altamoTheme, "dark");
+  assert.equal(night.root.classList.contains("dark"), true);
+  assert.equal(night.metaThemeColor.content, "#121110");
+
+  const day = createBrowserHarness({ instant: "2026-12-24T09:00:00.000Z", pathname: "/cart" });
+  assert.equal(day.root.dataset.altamoTheme, undefined);
+  assert.equal(day.root.classList.contains("dark"), false);
+  assert.equal(day.metaThemeColor.content, "#141210");
 });

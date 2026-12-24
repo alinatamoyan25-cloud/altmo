@@ -407,7 +407,7 @@
   display: block;
 }
 
-/* ─── NIGHT CATALOG PALETTE (scheduled night theme only) ─────────────────── */
+/* ─── NIGHT PALETTE (scheduled night theme only, whole site) ─────────────── */
 
 html.dark[data-altamo-theme="dark"] {
   --background: 30 5.88% 6.67%; /* #121110 */
@@ -419,6 +419,98 @@ html.dark[data-altamo-theme="dark"] {
   --secondary-foreground: 40 30% 92.16%;
   --accent-foreground: 40 30% 92.16%;
   --muted-foreground: 36 12% 67%;
+  --card: 30 7.4% 10.6%; /* #1D1B19 */
+  --popover: 30 7.4% 10.6%;
+  --secondary: 30 7.4% 10.6%;
+  --muted: 30 7.4% 10.6%;
+  --accent: 30 7.4% 10.6%;
+  --border: 33 8.3% 26.1%; /* #48433D */
+  --input: 33 8.3% 26.1%;
+  --card-border: 33 8.3% 26.1%;
+  --popover-border: 33 8.3% 26.1%;
+  --ring: 40 30% 92.16%;
+  --destructive: 4 75% 68%;
+  --destructive-foreground: 30 5.88% 6.67%;
+}
+
+html[data-altamo-theme="dark"] .catalog-card-media {
+  background-color: #121110 !important;
+  outline-color: transparent !important;
+}
+
+html[data-altamo-theme="dark"] .altamo-header-ink {
+  color: #F1EDE5;
+}
+
+html[data-altamo-theme="dark"] .altamo-logo-day {
+  display: none;
+}
+
+html[data-altamo-theme="dark"] .altamo-logo-night {
+  display: block;
+}
+
+html[data-altamo-theme="dark"] .night-rarities-button {
+  background: #1D1B19;
+  border: 1px solid #8E867A;
+  color: #F1EDE5;
+}
+
+html[data-altamo-theme="dark"] .group:hover .night-rarities-button,
+html[data-altamo-theme="dark"] .group:active .night-rarities-button {
+  background: #2A2724;
+}
+
+html[data-altamo-theme="dark"] .night-primary {
+  background: #F1EDE5;
+  color: #121110;
+}
+
+html[data-altamo-theme="dark"] .night-primary:hover {
+  background: #DDD8CE;
+}
+
+html[data-altamo-theme="dark"] .night-option {
+  background: #1D1B19;
+}
+
+html[data-altamo-theme="dark"] .night-option-selected {
+  border-color: #F1EDE5;
+}
+
+html[data-altamo-theme="dark"] .night-option .text-black {
+  color: #F1EDE5;
+}
+
+html[data-altamo-theme="dark"] .night-option .text-neutral-600 {
+  color: hsl(var(--muted-foreground));
+}
+
+html[data-altamo-theme="dark"] .night-option .border-black {
+  border-color: #F1EDE5;
+}
+
+html[data-altamo-theme="dark"] .night-option .bg-black {
+  background: #F1EDE5;
+}
+
+html[data-altamo-theme="dark"] .night-gift-card {
+  background: #121110;
+  border: 1px solid #48433D;
+  color: #F1EDE5;
+  box-shadow: none;
+}
+
+html[data-altamo-theme="dark"] .night-not-found {
+  background: #121110;
+}
+
+html[data-altamo-theme="dark"] .night-not-found .text-gray-900 {
+  color: #F1EDE5;
+}
+
+html[data-altamo-theme="dark"] .night-not-found .text-gray-600 {
+  color: hsl(var(--muted-foreground));
 }
 
 html[data-altamo-theme="dark"] .catalog-surface {

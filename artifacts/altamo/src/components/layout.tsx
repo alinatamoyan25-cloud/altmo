@@ -20,21 +20,22 @@ export function Layout({ children }: { children: React.ReactNode }) {
     location === '/catalog' ||
     location.startsWith('/catalog/') ||
     location.startsWith('/collections/');
+  const isThemedHeader = !isHome;
   const headerActionClass = isHome
     ? 'text-white hover:bg-white/10'
     : isCatalogPage
       ? 'text-foreground hover:bg-foreground/10'
-      : 'text-[#504532] hover:bg-[#504532]/10';
+      : 'altamo-header-ink text-[#504532] hover:bg-[#504532]/10';
   return (
     <div className="min-h-screen flex flex-col font-sans text-foreground bg-background selection:bg-primary selection:text-primary-foreground">
-      <header className={`sticky top-0 z-50 w-full transition-colors duration-300 ${isCatalogPage ? 'catalog-theme-header' : ''}`} style={{
-        background: isHome ? 'rgba(0, 0, 0, 0.30)' : isCatalogPage ? 'var(--catalog-header-background)' : 'rgba(243, 238, 229, 0.55)',
+      <header className={`sticky top-0 z-50 w-full transition-colors duration-300 ${isThemedHeader ? 'catalog-theme-header' : ''}`} style={{
+        background: isHome ? 'rgba(0, 0, 0, 0.30)' : 'var(--catalog-header-background)',
         backdropFilter: 'blur(24px) saturate(160%)',
         WebkitBackdropFilter: 'blur(24px) saturate(160%)',
-        borderBottom: isHome ? '1px solid rgba(255, 255, 255, 0.09)' : isCatalogPage ? '1px solid var(--catalog-header-border)' : '1px solid rgba(80, 69, 50, 0.12)',
+        borderBottom: isHome ? '1px solid rgba(255, 255, 255, 0.09)' : '1px solid var(--catalog-header-border)',
         boxShadow: isHome
           ? '0 8px 32px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.10)'
-          : isCatalogPage ? 'var(--catalog-header-shadow)' : '0 4px 24px rgba(80, 69, 50, 0.06)',
+          : 'var(--catalog-header-shadow)',
       }}>
         <div className="container mx-auto px-4 h-24 flex items-center justify-between">
           <div className="flex items-center gap-4 lg:hidden">
@@ -68,7 +69,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </Sheet>
           </div>
 
-          <div className={`hidden lg:flex items-center gap-10 text-xs uppercase tracking-[0.15em] font-medium ${isHome ? 'text-white/90' : isCatalogPage ? 'text-foreground' : 'text-[#504532]'}`}>
+          <div className={`hidden lg:flex items-center gap-10 text-xs uppercase tracking-[0.15em] font-medium ${isHome ? 'text-white/90' : isCatalogPage ? 'text-foreground' : 'altamo-header-ink text-[#504532]'}`}>
             <Link href="/catalog" className={`transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-px after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left ${isHome ? 'hover:text-white/60 after:bg-white' : 'hover:text-muted-foreground after:bg-foreground'} ${location.startsWith('/catalog') ? 'after:scale-x-100' : ''}`}>
               Каталог
             </Link>
@@ -91,7 +92,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   className="block h-full max-h-16 object-contain"
                   style={{ mixBlendMode: 'screen' }}
                 />
-              ) : isCatalogPage ? (
+              ) : (
                 <>
                   <img
                     src={logoBlack}
@@ -108,14 +109,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     className="catalog-theme-logo-dark hidden h-full max-h-16 object-contain"
                   />
                 </>
-              ) : (
-                <img
-                  src={logoBlack}
-                  alt="ALTAMO"
-                  fetchPriority="high"
-                  decoding="async"
-                  className="block h-full max-h-16 object-contain"
-                />
               )}
             </Link>
           </div>

@@ -472,9 +472,9 @@ export default function Cart() {
                       <legend className="sr-only">Выберите способ оплаты</legend>
                       <label
                         data-testid="label-payment-card"
-                        className={`flex cursor-pointer items-start gap-3.5 border p-5 transition-colors bg-white ${
+                        className={`flex cursor-pointer items-start gap-3.5 border p-5 night-option transition-colors bg-white ${
                           paymentMethod === 'card'
-                            ? 'border-black bg-neutral-50/60'
+                            ? 'night-option-selected border-black bg-neutral-50/60'
                             : 'border-border hover:border-foreground/50'
                         }`}
                       >
@@ -508,9 +508,9 @@ export default function Cart() {
 
                       <label
                         data-testid="label-payment-sbp"
-                        className={`flex cursor-pointer items-start gap-3.5 border p-5 transition-colors bg-white ${
+                        className={`flex cursor-pointer items-start gap-3.5 border p-5 night-option transition-colors bg-white ${
                           paymentMethod === 'sbp'
-                            ? 'border-black bg-neutral-50/60'
+                            ? 'night-option-selected border-black bg-neutral-50/60'
                             : 'border-border hover:border-foreground/50'
                         }`}
                       >
@@ -697,7 +697,7 @@ export default function Cart() {
                         || (deliveryMethod === 'mkad' && !deliveryWithinMkadConfirmed)
                       ))
                     }
-                    className="w-full bg-black text-white hover:bg-black/90 rounded-none h-14 uppercase tracking-widest text-xs"
+                    className="night-primary w-full bg-black text-white hover:bg-black/90 rounded-none h-14 uppercase tracking-widest text-xs"
                   >
                     {submitting
                       ? (isRobokassaTestUi ? 'Готовим тестовую оплату…' : 'Проверяем наличие…')

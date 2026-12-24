@@ -255,7 +255,7 @@ export default function Home() {
               href="/catalog"
               className="group relative inline-flex h-[38px] min-h-[38px] items-center justify-center rounded-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring before:absolute before:inset-x-0 before:-inset-y-[3px] before:content-['']"
             >
-              <span className="relative z-10 inline-flex h-[30px] items-center justify-center gap-2 rounded-none bg-[#F3ECE0] px-[14px] text-xs tracking-[0.15em] text-[#504532] shadow-none transition-colors group-hover:bg-[#E9E0D2] group-active:bg-[#E9E0D2]">
+              <span className="night-rarities-button relative z-10 inline-flex h-[30px] items-center justify-center gap-2 rounded-none bg-[#F3ECE0] px-[14px] text-xs tracking-[0.15em] text-[#504532] shadow-none transition-colors group-hover:bg-[#E9E0D2] group-active:bg-[#E9E0D2]">
                 <span>К редкостям</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.2} aria-hidden="true" />
               </span>
@@ -652,7 +652,7 @@ export default function Home() {
                   </Button>
                 </Link>
                 <Link href="/catalog">
-                  <Button className="rounded-none bg-[#F3ECE0] text-[#504532] hover:bg-[#E9E0D2] uppercase tracking-[0.2em] text-[10px] h-12 px-8">
+                  <Button className="night-primary rounded-none bg-[#F3ECE0] text-[#504532] hover:bg-[#E9E0D2] uppercase tracking-[0.2em] text-[10px] h-12 px-8">
                     В каталог
                   </Button>
                 </Link>

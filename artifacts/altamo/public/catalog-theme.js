@@ -59,11 +59,12 @@
   }
 
   function applyTheme(theme, isCatalog) {
-    const isDark = isCatalog && theme === "dark";
+    const isDark = theme === "dark";
+    const themed = isCatalog || isDark;
     root.classList.toggle("dark", isDark);
-    root.style.colorScheme = isCatalog ? (isDark ? "dark" : "light") : "";
+    root.style.colorScheme = themed ? (isDark ? "dark" : "light") : "";
 
-    if (isCatalog) {
+    if (themed) {
       root.dataset.altamoTheme = theme;
       if (themeColor) {
         themeColor.content = isDark ? catalogDarkThemeColor : catalogLightThemeColor;
@@ -85,15 +86,10 @@
   function refresh() {
     clearScheduledRefresh();
 
-    if (!active) {
-      applyTheme("light", false);
-      return;
-    }
-
     const now = new Date();
     const previewTheme = getPreviewTheme();
     const theme = previewTheme ?? getScheduledTheme(now);
-    applyTheme(theme, true);
+    applyTheme(theme, active);
 
     if (!previewTheme) {
       timerId = window.setTimeout(refresh, getDelayToNextBoundary(now));
@@ -101,7 +97,7 @@
   }
 
   function refreshWhenVisible() {
-    if (active) refresh();
+    refresh();
   }
 
   function setActive(nextActive) {
