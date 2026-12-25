@@ -4479,13 +4479,15 @@ const products: Product[] = [
   },
   {
     id: '170',
-    name: 'Интерьерная ваза',
+    name: 'Интерьерные вазы',
     brand: 'Bareuther',
     article: 'VZ-015',
     height: '36 см',
+    catalogHighlight: '2 предмета',
+    customMeasurements: [{ label: 'Состав набора', value: 'две интерьерные вазы' }],
     category: 'Декор',
     subcategory: 'Вазы',
-    price: 26000,
+    price: 50000,
     material: 'Фарфор',
     color: [],
     collection: '',
@@ -4661,7 +4663,7 @@ const products: Product[] = [
     height: '30 см',
     category: 'Декор',
     subcategory: 'Вазы',
-    price: 70000,
+    price: 65000,
     material: 'Фарфор',
     color: ['Молочный', 'Золотой'],
     collection: '',
@@ -4681,7 +4683,7 @@ const products: Product[] = [
     height: '31 см',
     category: 'Декор',
     subcategory: 'Вазы',
-    price: 78000,
+    price: 70000,
     material: 'Фаянс',
     color: ['Белый', 'Синий'],
     collection: '',
@@ -4726,7 +4728,7 @@ const products: Product[] = [
     height: '26 см',
     category: 'Декор',
     subcategory: 'Вазы',
-    price: 30000,
+    price: 28000,
     material: 'Фарфор',
     color: ['Молочный', 'Зелёный', 'Золотой', 'Многоцветный'],
     collection: '',
@@ -4768,7 +4770,7 @@ const products: Product[] = [
     height: '44 см',
     category: 'Декор',
     subcategory: 'Вазы',
-    price: 110000,
+    price: 100000,
     material: 'Фарфор',
     color: ['Молочный', 'Синий', 'Золотой'],
     collection: '',
@@ -5604,7 +5606,7 @@ const products: Product[] = [
     catalogHighlight: '17 см',
     category: 'Декор',
     subcategory: 'Декор',
-    price: 8000,
+    price: 6000,
     material: ['Керамика', 'Дерево', 'Металл'],
     color: ['Белый', 'Синий', 'Коричневый', 'Чёрный', 'Золотой'],
     collection: '',
@@ -7435,7 +7437,7 @@ const products: Product[] = [
     width: '21 см',
     category: 'Посуда',
     subcategory: 'Блюда',
-    price: 8000,
+    price: 7500,
     material: 'Фарфор',
     color: ['Белый', 'Синий'],
     collection: '',
@@ -7597,7 +7599,7 @@ const products: Product[] = [
     height: '5 см',
     category: 'Посуда',
     subcategory: 'Шкатулки',
-    price: 5000,
+    price: 4800,
     material: ['Фарфор', 'Металл'],
     color: ['Синий', 'Белый', 'Золотой'],
     collection: '',
@@ -8270,7 +8272,7 @@ const products: Product[] = [
     height: '9 см',
     category: 'Посуда',
     subcategory: 'Подставки для чайников',
-    price: 12000,
+    price: 11000,
     material: 'Витрофарфор',
     color: ['Молочный', 'Красный'],
     collection: '',
@@ -11054,6 +11056,8 @@ assertCatalogProductImmediatelyAfter('149', '370');
 // Apply the latest requested mutual catalog swaps without moving other cards.
 swapCatalogProductPositions('90', '81');
 swapCatalogProductPositions('177', '440');
+
+swapCatalogProductPositions('383', '372');
 
 export const publicProducts = publicProductCatalog;
 
