@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import products from "@/data/products";
+import { getCatalogImageSources } from "@/lib/catalog-image";
 import { useInventory } from "@/hooks/use-inventory";
 import { apiCredentials, apiUrl } from "@/lib/api-url";
 import { LogOut, Save } from "lucide-react";
@@ -233,7 +234,11 @@ export default function OwnerInventory() {
                   return (
                     <div key={product.id} data-testid={`row-inventory-product-${product.id}`} className="grid gap-4 py-5 md:grid-cols-[1fr_11rem_9rem] md:items-center">
                       <div className="flex items-center gap-4 min-w-0">
-                        <img src={product.images[0]} alt="" className="h-20 w-16 object-contain bg-muted shrink-0" />
+                        {product.images[0] ? (
+                          <img src={getCatalogImageSources(product.images[0]).src} alt="" loading="lazy" decoding="async" className="h-20 w-16 object-contain bg-muted shrink-0" />
+                        ) : (
+                          <span className="flex h-20 w-16 shrink-0 items-center justify-center bg-muted text-center text-[10px] text-muted-foreground">Нет фото</span>
+                        )}
                         <div className="min-w-0">
                           <p className="text-[10px] uppercase tracking-widest text-muted-foreground">{product.brand}</p>
                           <p className="font-serif text-lg">{product.name}</p>

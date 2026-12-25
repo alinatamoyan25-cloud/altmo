@@ -9,7 +9,6 @@ export function PublicOffer() {
       description="Условия дистанционной розничной купли-продажи товаров ALTAMO."
       blocks={publicLegalDocuments.offer}
       revisionDate={LEGAL_REVISION_LABEL}
-      draftNotice="Содержание редакции согласовано. Оферта вступит в силу с даты публикации."
     />
   );
 }
@@ -20,7 +19,6 @@ export function ReturnsAndExchanges() {
       title="Возврат и обмен"
       description="Информация ALTAMO о возврате товаров и порядке обращения."
       blocks={publicLegalDocuments.returns}
-      draftNotice="Содержание редакции согласовано. Условия вступят в силу с даты публикации; права покупателя определяются законодательством РФ."
     />
   );
 }

@@ -606,8 +606,6 @@ export default function Cart() {
                       <>
                         До запуска оформления ознакомьтесь с{" "}
                         <Link href="/payment-delivery" className="underline underline-offset-2 hover:text-foreground">условиями оплаты и доставки</Link>.
-                        {import.meta.env.VITE_LEGAL_DOCUMENTS_APPROVED !== "true"
-                          && " Политика персональных данных пока является проектом и не вступила в силу."}
                       </>
                     )}
                   </div>

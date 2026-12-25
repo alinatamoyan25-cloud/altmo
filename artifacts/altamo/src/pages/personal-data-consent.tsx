@@ -12,7 +12,6 @@ export default function PersonalDataConsent() {
       description="Отдельное согласие ALTAMO на обработку персональных данных покупателя при оформлении заказа."
       blocks={consentDraft}
       revisionDate={LEGAL_REVISION_LABEL}
-      draftNotice="Содержание редакции подготовлено под российскую серверную инфраструктуру (api.altamo.store). Согласие вступит в силу после утверждения и публикации."
     />
   );
 }

@@ -12,7 +12,6 @@ export default function PrivacyPolicyDraft() {
       description="Политика обработки персональных данных интернет-магазина ALTAMO."
       blocks={privacyPolicyDraft}
       revisionDate={LEGAL_REVISION_LABEL}
-      draftNotice="Финальная редакция подготовлена под полное размещение сайта и данных на российском сервере Yandex Cloud (РФ). Вступит в силу после утверждения и публикации."
     />
   );
 }

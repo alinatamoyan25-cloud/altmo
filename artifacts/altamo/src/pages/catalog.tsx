@@ -457,10 +457,12 @@ export default function Catalog({ params }: { params?: { category?: string; coll
     sort,
   ]);
 
-  // One heading for every screen size. A selection that spans several product categories reads «Редкости».
+  // One heading for every screen size. Choosing several categories reads «Редкости», even within one group.
   const chosenCategoryTitle = activeQuickCategory === 'rarities'
     ? 'Раритеты'
-    : selectedCategories.length === 1
+    : selectedCategories.length > 1
+      ? 'Редкости'
+      : selectedCategories.length === 1
       ? catalogCategories.find(category => category.slug === selectedCategories[0])?.label
       : selectedCategories.length === 0 && categoryFilter
         ? selectedCatalogCategory?.label ?? categoryFilter.charAt(0).toUpperCase() + categoryFilter.slice(1)
