@@ -138,9 +138,11 @@ test("email HTML includes responsive sizing, branded font weights, fallbacks and
   assert.ok(html.includes("family=Forum"));
   assert.ok(html.includes("subset=cyrillic,latin"));
   assert.ok(html.includes("Palatino Linotype"));
+  // Phone layout is inline; wider screens opt in, so stripped styles still fit a phone.
   assert.ok(html.includes("max-width:640px"));
-  assert.ok(html.includes("padding:16px 12px !important"));
-  assert.ok(html.includes("padding-left:22px !important"));
+  assert.ok(html.includes("padding:16px 12px;"));
+  assert.ok(html.includes("min-width:641px"));
+  assert.ok(html.includes("padding-left:48px !important"));
   assert.match(html, /class="email-title"[^>]*font-weight:300/);
   assert.match(html, /src="\/photo.jpg" width="76"[^>]*height:auto/);
   assert.ok(html.includes("Красота, пережившая время"));

@@ -88,7 +88,7 @@ export function startOrderEmailWorker(intervalMs = 60_000) {
     return;
   }
   const transport = nodemailer.createTransport(smtpTransportOptions(config));
-  const logoDirectory = path.resolve(
+  const assetDirectory = path.resolve(
     path.dirname(fileURLToPath(import.meta.url)),
     "../email-assets",
   );
@@ -107,7 +107,7 @@ export function startOrderEmailWorker(intervalMs = 60_000) {
               logger.error({ notificationId: job.id, code: errorCode(error) }, "Owner order notice was not sent");
             });
           }
-          await transport.sendMail(buildOrderEmail(job, config.user, logoDirectory));
+          await transport.sendMail(buildOrderEmail(job, config.user, assetDirectory));
         },
         log: logger,
       });

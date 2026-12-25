@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { CATALOG_UNIT_PRICES_RUB } from "../src/lib/catalog-prices.ts";
 import { buildOrderEmail } from "../src/lib/order-email-message.ts";
@@ -33,4 +34,32 @@ test("the owner notice names the order without customer data", async () => {
   assert.match(notice.subject, /ABCDEF12/);
   assert.match(notice.text, /Молочник/);
   assert.doesNotMatch(JSON.stringify(notice), /buyer@|Synthetic/);
+});
+
+const assets = new URL("../email-assets", import.meta.url).pathname;
+
+test("the paid letter carries product photos and brand lettering inline", () => {
+  const message = buildOrderEmail(job, "info@altamo.store", assets);
+  const referenced = new Set([...message.html.matchAll(/src="cid:([^"]+)"/g)].map((match) => match[1]));
+  assert.deepEqual(referenced, new Set(message.attachments.map((file) => file.cid)));
+  assert.ok(referenced.has(`product-${productId}@altamo.store`));
+  assert.ok(referenced.has("heading-paid-light@altamo.store") && referenced.has("slogan-light@altamo.store"));
+  for (const file of message.attachments) assert.ok(existsSync(file.path), file.path);
+});
+
+test("every sellable product has a letter photo", () => {
+  const missing = Object.keys(CATALOG_UNIT_PRICES_RUB).filter((id) => !existsSync(`${assets}/products/${id}.jpg`));
+  // 295 has no storefront photo yet; new products need scripts/generate-email-assets.mjs.
+  assert.deepEqual(missing, ["295"]);
+});
+
+test("pickup letters never promise a shipment", () => {
+  const pickup = buildOrderEmail(job, "info@altamo.store", assets);
+  const courier = buildOrderEmail({ ...job, deliveryMethod: "moscow_mkad" }, "info@altamo.store", assets);
+  const ready = buildOrderEmail({ ...job, notificationType: "pickup_ready" }, "info@altamo.store", assets);
+  for (const message of [pickup, ready]) assert.doesNotMatch(message.text + message.html, /отправятся|отправились|в пути/);
+  assert.match(pickup.text, /готовы к самовывозу/);
+  assert.match(courier.text, /отправятся к вам/);
+  assert.throws(() => buildOrderEmail({ ...job, notificationType: "shipped", trackingNumber: "1" }, "info@altamo.store", assets), /MISMATCH/);
+  assert.throws(() => buildOrderEmail({ ...job, deliveryMethod: "moscow_mkad", notificationType: "pickup_ready" }, "info@altamo.store", assets), /MISMATCH/);
 });
