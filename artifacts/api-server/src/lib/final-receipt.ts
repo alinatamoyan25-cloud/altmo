@@ -143,7 +143,16 @@ export function buildClosingReceipt(input: {
   };
 }
 
-export type ProviderReply = { ok: boolean; body: unknown };
+export type ProviderReply = { ok: boolean; body: unknown; status?: number };
+
+/** Why a status query failed, as a fixed code: never provider text, secrets or personal data. */
+export class StatusFailure extends Error {
+  detail: string;
+  constructor(detail: string) {
+    super(detail);
+    this.detail = detail;
+  }
+}
 
 export function parseAttachReply(reply: ProviderReply): "accepted" | "rejected" | "unknown" {
   const raw = (reply.body as { ResultCode?: unknown } | null)?.ResultCode;
@@ -155,11 +164,16 @@ export function parseAttachReply(reply: ProviderReply): "accepted" | "rejected" 
 
 export type StatusReply =
   | { kind: "registered"; requisites: ReceiptRequisites }
-  | { kind: "pending" | "failed" | "empty" | "error" };
+  | { kind: "pending" | "failed" | "empty" }
+  | { kind: "error"; detail: string };
 
 export function parseStatusReply(reply: ProviderReply): StatusReply {
   const body = reply.body as { Code?: unknown; Statuses?: unknown } | null;
-  if (!reply.ok || !body || String(body.Code) !== "0") return { kind: "error" };
+  const error = (detail: string): StatusReply => ({ kind: "error", detail });
+  if (!reply.ok) return error(`HTTP_${Number.isInteger(reply.status) ? reply.status : "ERROR"}`);
+  if (!body || typeof body !== "object") return error("FORMAT_NOT_JSON");
+  const requestCode = String(body.Code);
+  if (requestCode !== "0") return error(/^\d{1,5}$/.test(requestCode) ? `ROBOKASSA_${requestCode}` : "FORMAT_NO_CODE");
   const statuses = Array.isArray(body.Statuses) ? body.Statuses as Array<Record<string, unknown>> : [];
   if (statuses.length === 0) return { kind: "empty" };
   const codes = statuses.map((status) => String(status?.Code).toLowerCase());
@@ -179,7 +193,7 @@ export function parseStatusReply(reply: ProviderReply): StatusReply {
   }
   if (codes.some((code) => ["wait", "1", "none", "0"].includes(code))) return { kind: "pending" };
   if (codes.some((code) => ["fail", "3", "notprovided", "4"].includes(code))) return { kind: "failed" };
-  return { kind: "error" };
+  return error("FORMAT_UNKNOWN_STATUS");
 }
 
 export type FinalReceiptPatch = {
@@ -275,8 +289,8 @@ async function submit(deps: FinalReceiptDeps, row: FinalReceiptRow) {
 async function readStatus(deps: FinalReceiptDeps, receiptId: string): Promise<StatusReply> {
   try {
     return parseStatusReply(await deps.gateway.status(receiptId));
-  } catch {
-    return { kind: "error" };
+  } catch (error) {
+    return { kind: "error", detail: error instanceof StatusFailure ? error.detail : "INTERNAL_ERROR" };
   }
 }
 
@@ -326,7 +340,7 @@ export async function processFinalReceipt(deps: FinalReceiptDeps, paymentId: str
   }
 }
 
-export type ManualResult = { ok: true } | { ok: false; reason: string };
+export type ManualResult = { ok: true } | { ok: false; reason: string; detail?: string };
 
 /** Owner-initiated check or retry. A retry always asks Robokassa for the status first. */
 export async function recoverFinalReceipt(
@@ -365,7 +379,7 @@ export async function recoverFinalReceipt(
   if (action === "retry" && row.status !== "submitted") {
     if (!confirmedAbsent) return { ok: false, reason: "CONFIRMATION_REQUIRED" };
     const reply = await readStatus(deps, row.receiptId);
-    if (reply.kind === "error") return { ok: false, reason: "STATUS_UNAVAILABLE" };
+    if (reply.kind === "error") return { ok: false, reason: "STATUS_UNAVAILABLE", detail: reply.detail };
     if (reply.kind === "registered" || reply.kind === "pending") {
       await reconcile(deps, row, reply);
     } else {
@@ -375,5 +389,7 @@ export async function recoverFinalReceipt(
   }
   const reply = await readStatus(deps, row.receiptId);
   await reconcile(deps, row, reply);
-  return reply.kind === "error" ? { ok: false, reason: "STATUS_UNAVAILABLE" } : { ok: true };
+  return reply.kind === "error"
+    ? { ok: false, reason: "STATUS_UNAVAILABLE", detail: reply.detail }
+    : { ok: true };
 }

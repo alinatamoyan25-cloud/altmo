@@ -7,6 +7,7 @@ import {
   parseStatusReply,
   processFinalReceipt,
   recoverFinalReceipt,
+  StatusFailure,
 } from "../src/lib/final-receipt.ts";
 
 const line = (name, quantity, sum, payment_object = "commodity") =>
@@ -155,7 +156,7 @@ test("manual retry needs confirmation and a readable status, and keeps the same 
   assert.deepEqual(await recoverFinalReceipt(deps, "p", "retry"), { ok: false, reason: "CONFIRMATION_REQUIRED" });
   const working = deps.gateway.status;
   deps.gateway.status = async () => { throw new Error("x"); };
-  assert.deepEqual(await recoverFinalReceipt(deps, "p", "retry", true), { ok: false, reason: "STATUS_UNAVAILABLE" });
+  assert.deepEqual(await recoverFinalReceipt(deps, "p", "retry", true), { ok: false, reason: "STATUS_UNAVAILABLE", detail: "INTERNAL_ERROR" });
   assert.equal(state.sent.length, 0);
   deps.gateway.status = working;
   assert.deepEqual(await recoverFinalReceipt(deps, "p", "retry", true), { ok: true });
@@ -179,4 +180,21 @@ test("provider replies are classified conservatively", () => {
   assert.equal(status({ Code: "0", Statuses: [] }), "empty");
   assert.equal(status({ Code: "1001", Statuses: null }), "error");
   assert.equal(status({}, false), "error");
+});
+
+test("a failed status query yields a safe code, never provider text, and sends nothing", async () => {
+  const cases = [
+    [async () => ({ ok: false, status: 502, body: null }), "HTTP_502"],
+    [async () => ({ ok: true, status: 200, body: null }), "FORMAT_NOT_JSON"],
+    [async () => ({ ok: true, status: 200, body: { Code: "1001", Description: "private text", Statuses: null } }), "ROBOKASSA_1001"],
+    [async () => ({ ok: true, status: 200, body: { Code: "private text" } }), "FORMAT_NO_CODE"],
+    [async () => ({ ok: true, status: 200, body: { Code: "0", Statuses: [{ Code: "private text" }] } }), "FORMAT_UNKNOWN_STATUS"],
+    [async () => { throw new StatusFailure("SIGNER_TIMEOUT"); }, "SIGNER_TIMEOUT"],
+    [async () => { throw new Error("private text"); }, "INTERNAL_ERROR"],
+  ];
+  for (const [status, detail] of cases) {
+    const { state, deps } = harness({ row: { status: "submitted" }, status });
+    assert.deepEqual(await recoverFinalReceipt(deps, "p", "check"), { ok: false, reason: "STATUS_UNAVAILABLE", detail });
+    assert.deepEqual([state.row.status, state.sent.length], ["submitted", 0]);
+  }
 });

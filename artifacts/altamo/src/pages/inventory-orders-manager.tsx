@@ -115,6 +115,7 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
   const [drafts, setDrafts] = useState<Record<string, OrderDraft>>({});
   const [message, setMessage] = useState("");
   const [paymentResults, setPaymentResults] = useState<Record<string, string>>({});
+  const [receiptResults, setReceiptResults] = useState<Record<string, string>>({});
   const [paymentBusyOrderId, setPaymentBusyOrderId] = useState("");
   const canManageRobokassaPayments = import.meta.env.PROD
     && import.meta.env.VITE_PII_COLLECTION_ENABLED === "true"
@@ -219,9 +220,9 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
       );
       const result = await response.json().catch(() => ({})) as RobokassaOwnerResult;
       if (!response.ok) throw new Error(result.error ?? "Не удалось выполнить действие с чеком.");
-      setPaymentResults((current) => ({ ...current, [order.id]: "" }));
+      setReceiptResults((current) => ({ ...current, [order.id]: "" }));
     } catch (error) {
-      setPaymentResults((current) => ({
+      setReceiptResults((current) => ({
         ...current,
         [order.id]: error instanceof Error ? error.message : "Не удалось выполнить действие с чеком.",
       }));
@@ -352,6 +353,11 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
                           )}
                         </>
                       )}
+                      {receiptResults[order.id] && (
+                        <p role="status" data-testid={`text-receipt-check-${order.id}`} className="text-xs text-muted-foreground">
+                          Проверка чека: {receiptResults[order.id]}
+                        </p>
+                      )}
                       <div className="flex flex-wrap gap-3">
                         {canCreate && (
                           <Button type="button" variant="outline" disabled={busy} className="h-9 rounded-none text-xs"
@@ -391,7 +397,7 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
                 )}
 
                 {paymentResults[order.id] && (
-                  <p role="status" className="mt-2 text-xs text-muted-foreground">{paymentResults[order.id]}</p>
+                  <p role="status" className="mt-2 text-xs text-muted-foreground">Проверка платежа: {paymentResults[order.id]}</p>
                 )}
 
                 <div className="mt-5 grid gap-4 border-t border-border pt-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end">

@@ -1445,11 +1445,11 @@ router.post("/storefront/owner/payments/robokassa/:orderId/final-receipt", requi
         return;
       }
       const result = await recoverFinalReceipt(finalReceiptDeps, row.paymentId, action, req.body?.confirmed === true);
-      if (!result.ok) failure = result.reason;
+      if (!result.ok) failure = result.detail ? `${result.reason}: ${result.detail}` : result.reason;
     }
     row = await current();
     res.status(failure ? 409 : 200).set("Cache-Control", "no-store").json({
-      error: failure ? `Действие не выполнено (${failure}).` : undefined,
+      error: failure ? `Действие с чеком не выполнено (${failure}).` : undefined,
       finalReceipt: row ? finalReceiptView(row) : null,
     });
   } catch (error) {

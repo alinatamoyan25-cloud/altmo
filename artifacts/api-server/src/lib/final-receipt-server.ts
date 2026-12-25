@@ -18,6 +18,7 @@ import {
   type FinalReceiptRow,
   type FinalReceiptSnapshot,
   type FinalReceiptStore,
+  StatusFailure,
 } from "./final-receipt";
 import { logger } from "./logger";
 import { piiCollectionEnabled } from "./processing-gates";
@@ -203,7 +204,7 @@ async function post(url: string, body: string) {
     body,
     signal: AbortSignal.timeout(20_000),
   });
-  return { ok: response.ok, body: await response.json().catch(() => null) as unknown };
+  return { ok: response.ok, status: response.status, body: await response.json().catch(() => null) as unknown };
 }
 
 function signerSocket() {
@@ -213,6 +214,16 @@ function signerSocket() {
 }
 
 const merchantLogin = () => process.env.ROBOKASSA_MERCHANT_LOGIN?.trim() ?? "";
+
+/** Maps the local signer's fixed error texts to codes; the text itself is never passed on. */
+function signerFailureCode(error: unknown) {
+  const message = error instanceof Error ? error.message : "";
+  if (message === "Invalid receipt payload.") return "SIGNER_REJECTED_PAYLOAD";
+  if (message === "Not found.") return "SIGNER_NO_ROUTE";
+  if (message.endsWith("is not configured.")) return "SIGNER_NOT_CONFIGURED";
+  if (message.includes("timed out")) return "SIGNER_TIMEOUT";
+  return "SIGNER_ERROR";
+}
 
 /** Signing happens only in the isolated signer; this process never sees a live password. */
 export const finalReceiptGateway: FinalReceiptGateway = {
@@ -243,8 +254,19 @@ export const finalReceiptGateway: FinalReceiptGateway = {
   signAttach: (payload) => signerSignClosingReceipt(signerSocket(), payload),
   sendAttach: (body) => post("https://ws.roboxchange.com/RoboFiscal/Receipt/Attach", body),
   async status(receiptId) {
-    const body = await signerSignReceiptStatus(signerSocket(), { merchantId: merchantLogin(), id: receiptId });
-    return post("https://ws.roboxchange.com/RoboFiscal/Receipt/Status", body);
+    let body: string;
+    try {
+      body = await signerSignReceiptStatus(signerSocket(), { merchantId: merchantLogin(), id: receiptId });
+    } catch (error) {
+      throw new StatusFailure(signerFailureCode(error));
+    }
+    if (typeof body !== "string" || !body) throw new StatusFailure("SIGNER_BAD_REPLY");
+    try {
+      return await post("https://ws.roboxchange.com/RoboFiscal/Receipt/Status", body);
+    } catch (error) {
+      const name = (error as { name?: unknown } | null)?.name;
+      throw new StatusFailure(name === "TimeoutError" || name === "AbortError" ? "NETWORK_TIMEOUT" : "NETWORK_ERROR");
+    }
   },
 };
 
