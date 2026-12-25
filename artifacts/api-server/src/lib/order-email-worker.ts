@@ -20,6 +20,7 @@ import {
   smtpTransportOptions,
   type NotificationStore,
 } from "./order-mailer";
+import { photoRequestsByOrder } from "./order-photo-requests";
 
 const store: NotificationStore<OrderEmailJob> = {
   async listReady() {
@@ -35,6 +36,7 @@ const store: NotificationStore<OrderEmailJob> = {
         itemsSubtotalRub: orderCustomerDetails.itemsSubtotalRub,
         totalAmountRub: orderCustomerDetails.totalAmountRub,
         trackingNumber: inventoryOrders.trackingNumber,
+        additionalPhotosRequested: inventoryOrders.additionalPhotosRequested,
       })
       .from(orderEmailNotifications)
       .innerJoin(inventoryOrders, eq(inventoryOrders.id, orderEmailNotifications.orderId))
@@ -65,7 +67,16 @@ const store: NotificationStore<OrderEmailJob> = {
       .select()
       .from(inventoryOrderItems)
       .where(inArray(inventoryOrderItems.orderId, rows.map((row) => row.orderId)));
-    return rows.map((row) => ({ ...row, items: items.filter((item) => item.orderId === row.orderId) }));
+    // A failure here must not hold back the letters; the order list still shows the request.
+    const photoRequests = await photoRequestsByOrder(rows.map((row) => row.orderId)).catch(() => {
+      logger.error("Photo request details are not available for order letters");
+      return new Map<string, never>();
+    });
+    return rows.map((row) => ({
+      ...row,
+      items: items.filter((item) => item.orderId === row.orderId),
+      photoRequest: photoRequests.get(row.orderId) ?? null,
+    }));
   },
   async claim(id) {
     const claimed = await db

@@ -63,3 +63,23 @@ test("pickup letters never promise a shipment", () => {
   assert.throws(() => buildOrderEmail({ ...job, notificationType: "shipped", trackingNumber: "1" }, "info@altamo.store", assets), /MISMATCH/);
   assert.throws(() => buildOrderEmail({ ...job, deliveryMethod: "moscow_mkad", notificationType: "pickup_ready" }, "info@altamo.store", assets), /MISMATCH/);
 });
+
+test("checkout photo contacts are validated and reach only the owner", async () => {
+  const { buildOwnerOrderNotice } = await import("../src/lib/order-email-message.ts");
+  const { parsePhotoContact } = await import("../src/lib/photo-contact.ts");
+  const request = parsePhotoContact({ contactMethod: "phone", contactValue: " +7 900 000-00-00 ", messenger: "telegram", message: "клеймо" });
+  assert.equal(request.contactValue, "+7 900 000-00-00");
+  assert.equal(parsePhotoContact({ contactMethod: "phone", contactValue: "+7 900 000-00-00" }), null);
+  assert.equal(parsePhotoContact({ contactMethod: "email", contactValue: "no-at" }), null);
+  assert.equal(parsePhotoContact({ contactMethod: "email", contactValue: "a@test.invalid", messenger: "max" }).messenger, null);
+  assert.equal(parsePhotoContact({ contactMethod: "phone", contactValue: "+7 900 000-00-00", messenger: "unknown" }), null);
+  assert.equal(parsePhotoContact({ contactMethod: "email", contactValue: "a@test.invalid", message: "x".repeat(1001) }), null);
+  assert.equal(parsePhotoContact({ contactMethod: "phone", contactValue: "+7 900 000-00-00", messenger: "telegram", message: "x\r\nПоддельная строка" }).message, "x\r\nПоддельная строка");
+  const withRequest = { ...job, additionalPhotosRequested: true, photoRequest: request };
+  const notice = buildOwnerOrderNotice(withRequest, "info@altamo.store").text;
+  assert.match(notice, /перед самовывозом\.\nКуда прислать: Telegram, \+7 900 000-00-00\nПожелание: клеймо/);
+  assert.doesNotMatch(buildOwnerOrderNotice({ ...withRequest, photoRequest: { ...request, message: "x\r\nПоддельная строка" } }, "info@altamo.store").text, /Пожелание: x\nПоддельная строка/);
+  assert.doesNotMatch(buildOwnerOrderNotice({ ...withRequest, additionalPhotosRequested: false }, "info@altamo.store").text, /900|клеймо/);
+  const buyer = buildOrderEmail(withRequest, "info@altamo.store", assets);
+  assert.doesNotMatch(buyer.html + buyer.text, /клеймо|900 000/);
+});

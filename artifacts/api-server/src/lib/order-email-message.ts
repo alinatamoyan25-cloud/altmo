@@ -7,6 +7,7 @@ import {
   renderOrderEmailHtml,
   type OrderEmailKind,
 } from "../email/order-email-templates.ts";
+import { PHOTO_CONTACT_METHODS, PHOTO_MESSENGERS } from "./photo-contact.ts";
 import { CATALOG_PRODUCT_NAMES, CATALOG_UNIT_PRICES_RUB } from "./catalog-prices.ts";
 
 export type OrderEmailJob = {
@@ -21,6 +22,13 @@ export type OrderEmailJob = {
   totalAmountRub: number;
   trackingNumber: string | null;
   items: Array<{ productId: string; quantity: number }>;
+  additionalPhotosRequested?: boolean;
+  photoRequest?: {
+    contactMethod: string;
+    contactValue: string;
+    messenger: string | null;
+    message: string | null;
+  } | null;
 };
 
 const KINDS: Record<string, OrderEmailKind> = {
@@ -100,7 +108,23 @@ export function buildOrderEmail(job: OrderEmailJob, mailbox: string, assetDirect
   };
 }
 
-/** Tells the owner that a paid order arrived. No customer data: contacts stay in the order list. */
+/** The extra-photo wish as the owner needs it: when, where to send, what to show. */
+function photoWish(job: OrderEmailJob): string[] {
+  if (!job.additionalPhotosRequested) return [];
+  const request = job.photoRequest;
+  const lines = [`Нужны дополнительные фотографии перед ${job.deliveryMethod === "pickup" ? "самовывозом" : "отправкой"}.`];
+  if (!request) return lines;
+  const messenger = PHOTO_MESSENGERS.find(([id]) => id === request.messenger)?.[1];
+  const method = PHOTO_CONTACT_METHODS.find(([id]) => id === request.contactMethod)?.[1] ?? request.contactMethod;
+  lines.push(`Куда прислать: ${messenger ?? method}, ${request.contactValue}`);
+  if (request.message) lines.push(`Пожелание: ${request.message.replace(/[\r\n]+/g, " ")}`);
+  return [lines.join("\n")];
+}
+
+/**
+ * Tells the owner that a paid order arrived. The only customer data is the
+ * contact given for extra photos; everything else stays in the order list.
+ */
 export function buildOwnerOrderNotice(job: OrderEmailJob, mailbox: string) {
   const orderNumber = job.orderId.slice(0, 8).toUpperCase();
   return {
@@ -112,6 +136,7 @@ export function buildOwnerOrderNotice(job: OrderEmailJob, mailbox: string) {
       `Оплачен заказ № ${orderNumber} на ${job.totalAmountRub} ₽.`,
       job.items.map((item) => `${CATALOG_PRODUCT_NAMES[item.productId] ?? item.productId} × ${item.quantity}`).join("\n"),
       job.deliveryMethod === "pickup" ? "Получение: самовывоз." : "Получение: курьер в пределах МКАД.",
+      ...photoWish(job),
       "Контакты и адрес: https://altamo.store/owner/inventory",
     ].join("\n\n"),
   };

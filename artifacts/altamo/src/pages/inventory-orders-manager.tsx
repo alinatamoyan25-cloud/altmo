@@ -17,6 +17,7 @@ type Props = {
   onInventoryChanged: () => Promise<void>;
 };
 
+import { PHOTO_CONTACT_METHODS, PHOTO_MESSENGERS, type PhotoContact } from "@/lib/photo-contact";
 const statusOptions: { value: OwnerOrderStatus; label: string }[] = [
   { value: "awaiting_payment", label: "Ожидает оплаты" },
   { value: "paid", label: "Оплачен" },
@@ -308,8 +309,22 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
                   data-testid={`text-additional-photos-request-${order.id}`}
                   className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-border pt-3 text-sm"
                 >
-                  <span className="text-muted-foreground">Дополнительные фотографии перед отправкой</span>
+                  <span className="text-muted-foreground">
+                    Дополнительные фотографии перед {(order as OwnerOrder & { customerDetails?: OrderCustomer | null }).customerDetails?.deliveryMethod === "pickup" ? "самовывозом" : "отправкой"}
+                  </span>
                   <span className="font-medium">{order.additionalPhotosRequested ? "Да" : "Нет"}</span>
+                  {(() => {
+                    const request = (order as OwnerOrder & { photoRequest?: PhotoContact | null }).photoRequest;
+                    if (!order.additionalPhotosRequested || !request) return null;
+                    const channel = [...PHOTO_MESSENGERS, ...PHOTO_CONTACT_METHODS]
+                      .find(([id]) => id === (request.messenger ?? request.contactMethod))?.[1];
+                    return (
+                      <p data-testid={`text-photo-contact-${order.id}`} className="w-full break-words">
+                        {channel}: {request.contactValue}
+                        {request.message && <span className="block whitespace-pre-line text-muted-foreground">{request.message}</span>}
+                      </p>
+                    );
+                  })()}
                 </div>
 
                 {(() => {

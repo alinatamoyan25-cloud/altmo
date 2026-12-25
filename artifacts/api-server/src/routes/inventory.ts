@@ -8,6 +8,7 @@ import {
   inventoryOrders,
   orderEmailNotifications,
   orderCustomerDetails,
+  orderPhotoRequests,
   productBundleComponents,
   productBundleLimits,
   productInventory,
@@ -28,6 +29,8 @@ import {
 import { orderProcessingEnabled, piiCollectionEnabled } from "../lib/processing-gates";
 import { finalReceiptsByOrder, recordHandover, runFinalReceiptQueue } from "../lib/final-receipt-server";
 import { quoteCatalogOrder, type CheckoutDeliveryMethod } from "../lib/order-quote";
+import { parsePhotoContact, type PhotoContact } from "../lib/photo-contact";
+import { ensureOrderPhotoRequestSchema, photoRequestsByOrder } from "../lib/order-photo-requests";
 
 const router: IRouter = Router();
 const ownerCookieName = "altamo_owner_session";
@@ -432,6 +435,9 @@ router.get("/inventory/owner/orders", requireOwner, async (_req, res, next) => {
         .where(inArray(orderCustomerDetails.orderId, orderIds))
       : [];
     const finalReceipts = await finalReceiptsByOrder(orderIds);
+    const photoRequests = piiCollectionEnabled()
+      ? await photoRequestsByOrder(orderIds)
+      : new Map();
     res.set("Cache-Control", "no-store").json({
       orders: orders.map((order) => ({
         id: order.id,
@@ -445,6 +451,7 @@ router.get("/inventory/owner/orders", requireOwner, async (_req, res, next) => {
         createdAt: order.createdAt,
         items: items.filter((item) => item.orderId === order.id),
         customerDetails: customerDetails.find((details) => details.orderId === order.id) ?? null,
+        photoRequest: photoRequests.get(order.id) ?? null,
         finalReceipt: finalReceipts.get(order.id) ?? null,
       })),
     });
@@ -646,6 +653,7 @@ router.post("/inventory/checkout", async (req, res, next) => {
     consentPolicyVersion,
     offerAccepted,
     offerVersion,
+    photoContact,
   } = req.body ?? {};
   const isProduction = process.env.NODE_ENV === "production";
   if (!orderProcessingEnabled()) {
@@ -768,6 +776,16 @@ router.post("/inventory/checkout", async (req, res, next) => {
     };
   }
   const includeAdditionalPhotos = additionalPhotosRequested === true;
+  // Contacts are stored only on the Russian server, and only while the box is ticked.
+  // A storefront page opened before this field existed sends none.
+  let photoRequest: PhotoContact | null = null;
+  if (productionOrderDetails && includeAdditionalPhotos) {
+    photoRequest = parsePhotoContact(photoContact);
+    if (!photoRequest) {
+      res.status(400).json({ error: "Проверьте, как прислать дополнительные фотографии." });
+      return;
+    }
+  }
 
   const requestKey = idempotencyKey ?? randomUUID();
   if (
@@ -786,6 +804,7 @@ router.post("/inventory/checkout", async (req, res, next) => {
   }
 
   try {
+    if (photoRequest) await ensureOrderPhotoRequestSchema();
     const orderId = await db.transaction(async (tx) => {
       await tx.execute(sql`SELECT pg_advisory_xact_lock(74192063)`);
       const [existingOrder] = await tx
@@ -825,6 +844,22 @@ router.post("/inventory/checkout", async (req, res, next) => {
             || existingDetails.totalAmountRub !== productionOrderDetails.totalAmountRub
             || existingDetails.consentPolicyVersion !== productionOrderDetails.consentPolicyVersion
             || existingDetails.offerVersion !== productionOrderDetails.offerVersion
+          ) {
+            throw new Error("IDEMPOTENCY_KEY_REUSED");
+          }
+        }
+        if (photoRequest) {
+          const [existingPhotoRequest] = await tx
+            .select()
+            .from(orderPhotoRequests)
+            .where(eq(orderPhotoRequests.orderId, existingOrder.id))
+            .limit(1);
+          if (
+            !existingPhotoRequest
+            || existingPhotoRequest.contactMethod !== photoRequest.contactMethod
+            || existingPhotoRequest.contactValue !== photoRequest.contactValue
+            || existingPhotoRequest.messenger !== photoRequest.messenger
+            || existingPhotoRequest.message !== photoRequest.message
           ) {
             throw new Error("IDEMPOTENCY_KEY_REUSED");
           }
@@ -897,6 +932,9 @@ router.post("/inventory/checkout", async (req, res, next) => {
           offerAcceptedAt: acceptedAt,
           offerVersion: productionOrderDetails.offerVersion,
         });
+      }
+      if (photoRequest) {
+        await tx.insert(orderPhotoRequests).values({ orderId: order.id, ...photoRequest });
       }
       if (allocations.length > 0) {
         await tx.insert(inventoryOrderAllocations).values(

@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import { photoContactErrors } from "@/lib/photo-contact";
 import type { Product } from "@/data/products";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -37,30 +38,10 @@ const photoRequestSchema = z.object({
   message: z.string().trim().max(1000, "Сообщение должно быть короче 1000 символов").optional(),
   consent: z.boolean().refine((value) => value, "Необходимо дать согласие на обработку персональных данных"),
 }).superRefine((values, context) => {
-  if (values.contactMethod === "email" && !z.string().email().safeParse(values.contactValue).success) {
-    context.addIssue({
-      code: z.ZodIssueCode.custom,
-      path: ["contactValue"],
-      message: "Укажите корректный адрес электронной почты",
-    });
-  }
-
-  if (values.contactMethod === "phone") {
-    const digits = values.contactValue.replace(/\D/g, "");
-    if (!/^[+\d\s().-]+$/.test(values.contactValue) || digits.length < 7 || digits.length > 15) {
-      context.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ["contactValue"],
-        message: "Укажите корректный номер телефона",
-      });
-    }
-    if (!values.messenger) {
-      context.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ["messenger"],
-        message: "Выберите мессенджер",
-      });
-    }
+  // Same contact rules as the checkout and the server.
+  const { contactValue, messenger } = photoContactErrors(values);
+  for (const [path, message] of Object.entries({ contactValue, messenger })) {
+    if (message) context.addIssue({ code: z.ZodIssueCode.custom, path: [path], message });
   }
 });
 

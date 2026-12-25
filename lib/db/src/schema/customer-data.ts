@@ -44,6 +44,18 @@ export const orderCustomerDetails = pgTable(
   ],
 );
 
+/** How to send the extra photos asked for in checkout; one per order. */
+export const orderPhotoRequests = pgTable("order_photo_requests", {
+  orderId: uuid("order_id")
+    .primaryKey()
+    .references(() => inventoryOrders.id, { onDelete: "cascade" }),
+  contactMethod: text("contact_method").notNull(),
+  contactValue: text("contact_value").notNull(),
+  messenger: text("messenger"),
+  message: text("message"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 /**
  * Customer requests for additional product photos.
  * Populated ONLY on the Russian production server when ENABLE_PII_COLLECTION=true.
