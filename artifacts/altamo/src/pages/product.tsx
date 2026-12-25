@@ -186,7 +186,7 @@ function ProductView({ params }: { params: { id: string } }) {
             <div className="mb-8 md:mb-12">
               <div className="flex gap-4">
                 <Button 
-                  className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 rounded-none uppercase tracking-widest text-xs h-12"
+                  className="night-buy flex-1 bg-primary text-primary-foreground hover:bg-primary/90 rounded-none uppercase tracking-widest text-xs h-12"
                   disabled={product.price === null || isSoldOut || isAtLimit(product.id)}
                   onClick={() => addToCart(product.id)}
                 >
@@ -196,7 +196,7 @@ function ProductView({ params }: { params: { id: string } }) {
                   isWishlisted={isWishlisted}
                   onToggle={() => toggleWishlist(product.id)}
                   variant="outline"
-                  className="h-12 w-12 rounded-none border-border hover:bg-muted"
+                  className="night-wish h-12 w-12 rounded-none border-border hover:bg-muted"
                   iconSizeClassName="h-5 w-5"
                   activeIconClassName="fill-primary text-primary"
                   inactiveIconClassName="text-foreground"

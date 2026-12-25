@@ -680,6 +680,34 @@ html[data-altamo-theme="dark"] :is(.night-primary, button.bg-primary, a.bg-prima
   background: #2F2C29;
 }
 
+/* Product page purchase row, night theme only. */
+html[data-altamo-theme="dark"] .product-detail-surface :is(.night-buy, .night-wish) {
+  height: 2.875rem;
+  background: #2A2826;
+  border: 1px solid rgba(221, 213, 200, 0.08);
+  border-radius: 4px;
+  color: #DDD5C8;
+  transition: background-color 180ms ease;
+}
+
+html[data-altamo-theme="dark"] .product-detail-surface .night-buy {
+  letter-spacing: 0.07em;
+}
+
+html[data-altamo-theme="dark"] .product-detail-surface .night-wish {
+  width: 2.875rem;
+}
+
+@media (hover: hover) {
+  html[data-altamo-theme="dark"] .product-detail-surface :is(.night-buy, .night-wish):hover {
+    background: #34312E;
+  }
+}
+
+html[data-altamo-theme="dark"] .product-detail-surface :is(.night-buy, .night-wish):active {
+  background: #3B3835;
+}
+
 /* No pronounced shadows (focus rings are separate and stay). */
 html[data-altamo-theme="dark"] * {
   --tw-shadow: 0 0 #0000 !important;
