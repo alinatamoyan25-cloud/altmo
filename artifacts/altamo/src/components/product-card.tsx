@@ -30,7 +30,7 @@ export function ProductCard({
   curatorGallery = false,
   imagePriority = 'auto',
 }: ProductCardProps) {
-  const { wishlist, toggleWishlist, addToCart } = useShop();
+  const { wishlist, toggleWishlist, addToCart, isAtLimit } = useShop();
   const { soldOutIds } = useInventory();
   const [imageIndex, setImageIndex] = React.useState(0);
   const imageSwipeStart = React.useRef<{ x: number; y: number } | null>(null);
@@ -223,10 +223,10 @@ export function ProductCard({
           <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-400 ease-out z-10">
             <Button
               className="w-full glass-dark text-white hover:bg-white/20 border-white/20 rounded-xl uppercase tracking-widest text-[10px] h-11 font-medium"
-              disabled={product.price === null || isSoldOut}
+              disabled={product.price === null || isSoldOut || isAtLimit(product.id)}
               onClick={() => addToCart(product.id)}
             >
-              {isSoldOut ? 'Продан' : product.price === null ? 'Цена уточняется' : 'В корзину'}
+              {isSoldOut ? 'Продан' : product.price === null ? 'Цена уточняется' : isAtLimit(product.id) ? 'Уже в корзине' : 'В корзину'}
             </Button>
           </div>
         )}

@@ -5,6 +5,7 @@ import {
   bundleLimitMapFromRows,
   bundleMapFromRows,
   expandOrderNeeds,
+  orderableQuantity,
 } from "../src/lib/stock.ts";
 
 const bundleRows = [
@@ -83,4 +84,19 @@ test("cyclic compositions fail instead of recursing forever", () => {
   assert.throws(() => expandOrderNeeds([{ productId: "one", quantity: 1 }], bundles), {
     message: "BUNDLE_COMPOSITION_CYCLE",
   });
+});
+
+test("cart limit counts other lines that use the same physical units", () => {
+  const bundles = bundleMapFromRows(bundleRows);
+  const stock = new Map([["pair", 1], ["saucer", 3], ["jug", 1], ["gone", 0]]);
+  const limits = new Map();
+  assert.equal(orderableQuantity("jug", bundles, stock, limits), 1);
+  assert.equal(orderableQuantity("gone", bundles, stock, limits), 0);
+  assert.equal(orderableQuantity("trio", bundles, stock, limits), 1);
+  assert.equal(orderableQuantity("trio", bundles, stock, limits, [{ productId: "pair", quantity: 1 }]), 0);
+  assert.equal(orderableQuantity("pair", bundles, stock, limits, [{ productId: "trio", quantity: 1 }]), 0);
+});
+
+test("unverified stock never allows a second unit", () => {
+  assert.equal(orderableQuantity("unknown", new Map(), new Map(), new Map()), 1);
 });

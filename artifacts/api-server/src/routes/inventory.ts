@@ -17,6 +17,7 @@ import {
   bundleLimitMapFromRows,
   bundleMapFromRows,
   expandOrderNeeds,
+  orderableQuantity,
 } from "../lib/stock";
 import {
   notificationTypeForOrderStatus,
@@ -136,8 +137,13 @@ router.get("/inventory/status", async (_req, res, next) => {
 });
 
 router.post("/inventory/check", async (req, res, next) => {
-  const { productId, quantity } = req.body ?? {};
+  const { productId, quantity, others = [] } = req.body ?? {};
   if (
+    !Array.isArray(others)
+    || others.length > 100
+    || others.some((item) =>
+      !item || typeof item.productId !== "string" || !validQuantity(item.quantity))
+    || 
     typeof productId !== "string"
     || !productId
     || !Number.isSafeInteger(quantity)
@@ -157,10 +163,10 @@ router.post("/inventory/check", async (req, res, next) => {
     const stock = new Map(stockRows.map((row) => [row.productId, row.quantity]));
     const bundles = bundleMapFromRows(componentRows);
     const maxQuantities = bundleLimitMapFromRows(limitRows);
-    const available = availableQuantity(productId, bundles, stock, maxQuantities);
-    res.set("Cache-Control", "no-store").json({
-      allowed: available === null || quantity <= available,
-    });
+    const available = orderableQuantity(productId, bundles, stock, maxQuantities, others);
+    const allowed = quantity <= available;
+    // The number is disclosed only at the limit, to correct an outdated cart.
+    res.set("Cache-Control", "no-store").json(allowed ? { allowed } : { allowed, maxQuantity: available });
   } catch (error) {
     next(error);
   }
@@ -845,7 +851,8 @@ router.post("/inventory/checkout", async (req, res, next) => {
       const needs = expandOrderNeeds(requestedItems, bundles);
       const allocations: { productId: string; quantity: number }[] = [];
       for (const [productId, quantity] of [...needs].sort(([a], [b]) => a.localeCompare(b))) {
-        if (!stock.has(productId)) continue;
+        // Fail closed: never create an order for stock that was never entered.
+        if (!stock.has(productId)) throw new Error("INVENTORY_UNTRACKED");
         if ((stock.get(productId) ?? 0) < quantity) throw new Error("INVENTORY_STOCK_CHANGED");
         const updated = await tx
           .update(productInventory)
@@ -908,6 +915,10 @@ router.post("/inventory/checkout", async (req, res, next) => {
       totalAmountRub: productionOrderDetails?.totalAmountRub,
     });
   } catch (error) {
+    if (error instanceof Error && error.message === "INVENTORY_UNTRACKED") {
+      res.status(409).json({ error: "Наличие одного из товаров ещё не подтверждено. Напишите нам, чтобы оформить его." });
+      return;
+    }
     if (error instanceof Error && error.message === "INVENTORY_STOCK_CHANGED") {
       res.status(409).json({ error: "Остаток изменился. Обновите количество в корзине." });
       return;

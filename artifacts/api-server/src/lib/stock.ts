@@ -99,3 +99,24 @@ export function bundleLimitMapFromRows(
 ): Map<string, number> {
   return new Map(rows.map((row) => [row.bundleProductId, row.maxQuantity]));
 }
+
+/** Stock that was never entered is unverified: the cart holds one unit at most, orders none. */
+export const UNTRACKED_CART_LIMIT = 1;
+
+/** How many units of a product still fit beside the other cart lines (shared components included). */
+export function orderableQuantity(
+  productId: string,
+  bundles: BundleMap,
+  stock: StockMap,
+  maxQuantities: BundleLimitMap,
+  others: readonly OrderRequestItem[] = [],
+): number {
+  const taken = expandOrderNeeds(others, bundles);
+  const remaining = new Map(stock);
+  for (const [leafId, quantity] of taken) {
+    const current = remaining.get(leafId);
+    if (current !== undefined) remaining.set(leafId, Math.max(0, current - quantity));
+  }
+  return availableQuantity(productId, bundles, remaining, maxQuantities)
+    ?? Math.max(0, UNTRACKED_CART_LIMIT - (taken.get(productId) ?? 0));
+}

@@ -6,11 +6,14 @@ type InventoryStatus = {
   singleCopyIds: string[];
 };
 
+export type CartLine = { productId: string; quantity: number };
+export type QuantityCheck = { allowed: boolean; maxQuantity?: number };
+
 type InventoryContextValue = InventoryStatus & {
   ready: boolean;
   error: string | null;
   refresh: () => Promise<void>;
-  checkQuantity: (productId: string, quantity: number) => Promise<boolean>;
+  checkQuantity: (productId: string, quantity: number, others?: CartLine[]) => Promise<QuantityCheck>;
 };
 
 const InventoryContext = createContext<InventoryContextValue | undefined>(undefined);
@@ -58,14 +61,14 @@ export function InventoryProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const checkQuantity = useCallback(async (productId: string, quantity: number) => {
+  const checkQuantity = useCallback(async (productId: string, quantity: number, others: CartLine[] = []) => {
     const response = await fetch(apiUrl("/api/inventory/check"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ productId, quantity }),
+      body: JSON.stringify({ productId, quantity, others }),
+      cache: "no-store",
     });
-    const data = await readJson<{ allowed: boolean }>(response);
-    return data.allowed;
+    return readJson<QuantityCheck>(response);
   }, []);
 
   useEffect(() => {

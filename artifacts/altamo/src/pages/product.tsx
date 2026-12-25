@@ -37,7 +37,7 @@ function ProductView({ params }: { params: { id: string } }) {
     },
   });
   const product = publicProducts.find(p => p.id === params.id);
-  const { addToCart, toggleWishlist, wishlist } = useShop();
+  const { addToCart, toggleWishlist, wishlist, isAtLimit } = useShop();
   const { singleCopyIds, soldOutIds } = useInventory();
 
   if (!product) {
@@ -187,10 +187,10 @@ function ProductView({ params }: { params: { id: string } }) {
               <div className="flex gap-4">
                 <Button 
                   className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 rounded-none uppercase tracking-widest text-xs h-12"
-                  disabled={product.price === null || isSoldOut}
+                  disabled={product.price === null || isSoldOut || isAtLimit(product.id)}
                   onClick={() => addToCart(product.id)}
                 >
-                  {isSoldOut ? 'Товар продан' : product.price === null ? 'Цена уточняется' : 'Добавить в корзину'}
+                  {isSoldOut ? 'Товар продан' : product.price === null ? 'Цена уточняется' : isAtLimit(product.id) ? 'Уже в корзине' : 'Добавить в корзину'}
                 </Button>
                 <WishlistButton
                   isWishlisted={isWishlisted}

@@ -52,7 +52,7 @@ function submitRobokassaForm(value: unknown) {
 }
 
 export default function Cart() {
-  const { cart, updateQuantity, removeFromCart, clearCart, canIncreaseQuantity, quantityIsAllowed, isCheckingQuantity } = useShop();
+  const { cart, updateQuantity, removeFromCart, clearCart, canIncreaseQuantity, quantityIsAllowed, isCheckingQuantity, isAtLimit, isUnavailable, reducedItems, revalidateCart } = useShop();
   const { soldOutIds, refresh: refreshInventory } = useInventory();
   const isDevCheckoutPreview = import.meta.env.DEV
     && typeof window !== 'undefined'
@@ -114,7 +114,13 @@ export default function Cart() {
     }
     setSubmitting(true);
     setCheckoutError('');
+    // The form stays mounted until the data is read below.
+    const form = e.currentTarget;
     try {
+      if (!await revalidateCart()) {
+        setStep('cart');
+        return;
+      }
       idempotencyKey.current ??= crypto.randomUUID();
       if (isRobokassaTestUi) {
         const response = await fetch(apiUrl('/api/storefront/payments/robokassa/test'), {
@@ -139,7 +145,7 @@ export default function Cart() {
         throw new Error('Для оформления нужны отдельное согласие и принятие оферты.');
       }
 
-      const formData = new FormData(e.currentTarget);
+      const formData = new FormData(form);
       const field = (name: string) => String(formData.get(name) ?? '').trim();
       const response = await fetch(apiUrl('/api/inventory/checkout'), {
         method: 'POST',
@@ -248,6 +254,14 @@ export default function Cart() {
             <div className="lg:col-span-8">
               {step === 'cart' ? (
                 <div className="space-y-8">
+                  {cartItems.some(item => reducedItems.some(line => line.id === item.id)) && (
+                    <div role="status" data-testid="notice-cart-reduced" className="border border-border bg-muted/40 px-4 py-3 text-sm leading-relaxed">
+                      Наличие изменилось, мы уменьшили количество:
+                      {cartItems.filter(item => reducedItems.some(line => line.id === item.id)).map(item => (
+                        <span key={item.id} className="block">{item.product.name} — {item.quantity} шт.</span>
+                      ))}
+                    </div>
+                  )}
                   <div className="hidden md:grid grid-cols-12 gap-4 pb-4 border-b border-border text-xs uppercase tracking-widest text-muted-foreground">
                     <div className="col-span-6">Предмет</div>
                     <div className="col-span-3 text-center">Количество</div>
@@ -270,6 +284,10 @@ export default function Cart() {
                           </Link>
                           {soldOutIds.includes(item.id) ? (
                             <span className="text-xs text-destructive mt-1">Товар уже продан. Удалите его из корзины.</span>
+                          ) : isUnavailable(item.id) ? (
+                            <span className="text-xs text-destructive mt-1">Нет в доступном наличии. Удалите из корзины.</span>
+                          ) : isAtLimit(item.id) ? (
+                            <span className="text-xs text-muted-foreground mt-1">Это всё доступное количество.</span>
                           ) : null}
                           <span className="text-sm font-medium mt-2 md:hidden">
                             {item.product.price === null ? 'Цена уточняется' : formatPrice(item.product.price)}
@@ -675,7 +693,7 @@ export default function Cart() {
                   <Button 
                     className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-none h-14 uppercase tracking-widest text-xs group"
                     disabled={hasUnpricedItems || hasUnavailableItems}
-                    onClick={() => setStep('checkout')}
+                    onClick={() => void revalidateCart().then(ok => { if (ok) setStep('checkout'); })}
                   >
                     Оформить заказ
                     <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
