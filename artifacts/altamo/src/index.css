@@ -451,14 +451,26 @@ html[data-altamo-theme="dark"] .altamo-logo-night {
 }
 
 html[data-altamo-theme="dark"] .night-rarities-button {
-  background: #1D1B19;
-  border: 1px solid #8E867A;
-  color: #F1EDE5;
+  background: rgba(28, 25, 22, 0.68);
+  border: 1px solid transparent; /* keeps the button's size */
+  color: #D8CFC0;
+  gap: 0.75rem;
+  word-spacing: 0.3em;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
 }
 
 html[data-altamo-theme="dark"] .group:hover .night-rarities-button,
 html[data-altamo-theme="dark"] .group:active .night-rarities-button {
-  background: #2A2724;
+  background: rgba(28, 25, 22, 0.82);
+}
+
+html[data-altamo-theme="dark"] .night-rarities-arrow-day {
+  display: none;
+}
+
+html[data-altamo-theme="dark"] .night-rarities-arrow {
+  display: block;
 }
 
 html[data-altamo-theme="dark"] .night-primary {
@@ -547,6 +559,64 @@ html[data-altamo-theme="dark"] .product-gallery-thumbnail[data-active="true"]::a
 html[data-altamo-theme="dark"] .product-gallery-thumbnail:focus-visible {
   outline: 2px solid rgba(243, 238, 229, 0.9);
   outline-offset: 2px;
+}
+
+/* ─── NIGHT CATALOG (catalog pages only) ─────────────────────────────────── */
+
+html[data-altamo-theme="dark"] .catalog-surface {
+  --foreground: 37.5 23.53% 80%; /* #D8CFC0 */
+  --muted-foreground: 33.33 15.43% 65.69%; /* #B5A99A */
+  background-color: #1C1916;
+}
+
+/* The filter panel keeps its own colours. */
+html[data-altamo-theme="dark"] .catalog-surface .catalog-desktop-sidebar {
+  --foreground: 40 30% 92.16%;
+  --muted-foreground: 36 12% 67%;
+  color: hsl(var(--foreground));
+}
+
+html[data-altamo-theme="dark"] body:has(.catalog-surface) .catalog-theme-header {
+  --catalog-header-background: #1C1916;
+}
+
+html[data-altamo-theme="dark"] .catalog-surface .catalog-card-media {
+  border-radius: 0;
+}
+
+/* Card captions: secondary colour instead of faded main text. */
+html[data-altamo-theme="dark"] .catalog-surface .catalog-card-media + div span {
+  color: #B5A99A;
+  opacity: 1;
+}
+
+html[data-altamo-theme="dark"] .catalog-surface .catalog-card-media + div span.font-medium {
+  color: #D8CFC0;
+}
+
+/* Thin outline hearts without the round backing; a saved item stays filled. */
+html[data-altamo-theme="dark"] .catalog-surface .catalog-card-media button[aria-pressed] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: #D8CFC0;
+}
+
+html[data-altamo-theme="dark"] .catalog-surface .catalog-card-media button[aria-pressed]::before,
+html[data-altamo-theme="dark"] .catalog-surface .catalog-card-media button[aria-pressed]::after {
+  display: none;
+}
+
+html[data-altamo-theme="dark"] .catalog-surface .catalog-card-media button[aria-pressed] svg {
+  stroke-width: 1;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.6));
+}
+
+html[data-altamo-theme="dark"] .catalog-surface .catalog-card-media button[aria-pressed="true"] svg {
+  color: #D8CFC0;
+  fill: #D8CFC0;
 }
 
 /* ─── LIQUID GLASS EFFECTS ───────────────────────────────────────────────── */

@@ -257,7 +257,10 @@ export default function Home() {
             >
               <span className="night-rarities-button relative z-10 inline-flex h-[30px] items-center justify-center gap-2 rounded-none bg-[#F3ECE0] px-[14px] text-xs tracking-[0.15em] text-[#504532] shadow-none transition-colors group-hover:bg-[#E9E0D2] group-active:bg-[#E9E0D2]">
                 <span>К редкостям</span>
-                <ArrowRight className="h-4 w-4" strokeWidth={1.2} aria-hidden="true" />
+                <ArrowRight className="night-rarities-arrow-day h-4 w-4" strokeWidth={1.2} aria-hidden="true" />
+                <svg className="night-rarities-arrow hidden h-2 w-9" viewBox="0 0 36 8" fill="none" stroke="currentColor" strokeWidth="0.8" aria-hidden="true">
+                  <path d="M0 4h35M31 1l4 3-4 3" />
+                </svg>
               </span>
             </Link>
           </motion.div>
