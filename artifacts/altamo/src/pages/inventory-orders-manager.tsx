@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   getGetOwnerOrdersQueryKey,
   useGetOwnerOrders,
@@ -117,6 +117,20 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
   const [paymentResults, setPaymentResults] = useState<Record<string, string>>({});
   const [receiptResults, setReceiptResults] = useState<Record<string, string>>({});
   const [paymentBusyOrderId, setPaymentBusyOrderId] = useState("");
+  // Actual server flags; null while unknown, so nothing is claimed about mail.
+  const { data: emailsOn = null } = useQuery({
+    queryKey: ["storefront-readiness-mail"],
+    queryFn: async () => {
+      const response = await fetch(apiUrl("/api/storefront/readiness"), { cache: "no-store" });
+      if (!response.ok) return null;
+      const flags = await response.json() as { smtpConfigured?: unknown; orderEmailsEnabled?: unknown };
+      if (typeof flags.smtpConfigured !== "boolean" || typeof flags.orderEmailsEnabled !== "boolean") return null;
+      return flags.smtpConfigured && flags.orderEmailsEnabled;
+    },
+  });
+  const emailState = emailsOn === null ? "" : emailsOn
+    ? "Почтовая отправка по заказам включена."
+    : "Почтовая отправка по заказам выключена.";
   const canManageRobokassaPayments = import.meta.env.PROD
     && import.meta.env.VITE_PII_COLLECTION_ENABLED === "true"
     && import.meta.env.VITE_RUSSIAN_API_READY === "true"
@@ -167,7 +181,7 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
       if (draft.orderStatus === "cancelled" && order.inventoryStatus === "reserved") {
         setMessage("Заказ отменён. Зарезервированные остатки возвращены.");
       } else if (notificationStatuses.has(draft.orderStatus) && order.orderStatus !== draft.orderStatus) {
-        setMessage("Статус сохранён. Уведомление подготовлено, фактическая отправка пока не подключена.");
+        setMessage(`Статус сохранён. ${emailState}`.trim());
       } else {
         setMessage("Изменения заказа сохранены.");
       }
@@ -254,8 +268,7 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
     <section className="space-y-5">
       <p className="max-w-3xl text-sm leading-6 text-muted-foreground">
         Меняйте статус заказа вручную. При отмене зарезервированные товары возвращаются в остатки,
-        а для полученного заказа резерв фиксируется как списанный. Уведомления только подготавливаются —
-        почтовая отправка ещё не подключена.
+        а для полученного заказа резерв фиксируется как списанный. {emailState}
       </p>
 
       {orders.length === 0 ? (
