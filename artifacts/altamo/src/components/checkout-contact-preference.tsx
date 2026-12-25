@@ -20,7 +20,7 @@ export function CheckoutContactPreference({ value, deliveryMethod, errors, onCha
   const method = value.contactMethod;
   return (
     <div id="contact-preference" className="space-y-6" data-testid="checkout-contact-preference">
-      <h3 id="contact-preference-title" className="font-serif text-2xl border-b border-border pb-4">Как с Вами удобнее связаться?</h3>
+      <h3 id="contact-preference-title" className="font-serif text-2xl border-b border-border pb-4">Где Вам удобнее общаться?</h3>
       <fieldset className="space-y-3" aria-labelledby="contact-preference-title">
         {CONTACT_METHODS.map(([id, label]) => (
           <label key={id} className={optionClass}>
