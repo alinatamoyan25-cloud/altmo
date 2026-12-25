@@ -7,6 +7,7 @@ import {
   inventoryOrders,
   orderEmailNotifications,
   orderCustomerDetails,
+  robokassaFinalReceipts,
   robokassaPayments,
   robokassaRefunds,
 } from "@workspace/db";
@@ -16,12 +17,10 @@ import { orderProcessingEnabled, piiCollectionEnabled } from "../lib/processing-
 import { quoteCatalogOrder, type CheckoutDeliveryMethod } from "../lib/order-quote";
 import { logger } from "../lib/logger";
 import {
-  buildRobokassaFinalReceiptPayload,
   buildRobokassaReceipt,
   createRobokassaFiscalJwt,
   createRobokassaPaymentForm,
   createRobokassaRefundJwt,
-  createRobokassaSecondReceiptRequest,
   formatRobokassaAmount,
   getRobokassaOperationState,
   isRobokassaResultAlreadyApplied,
@@ -46,10 +45,17 @@ import {
   signerSignOpState,
   signerSignPayment,
   signerSignRefundJwt,
-  signerSignSecondReceipt,
   signerVerifyResult,
   signerVerifyReturn,
 } from "../lib/robokassa-signer-client";
+import { recoverFinalReceipt } from "../lib/final-receipt";
+import {
+  enqueueFinalReceipt,
+  ensureFinalReceiptSchema,
+  finalReceiptDeps,
+  finalReceiptView,
+  runFinalReceiptQueue,
+} from "../lib/final-receipt-server";
 import { requireOwner } from "./inventory";
 
 const router: IRouter = Router();
@@ -274,13 +280,6 @@ async function buildFiscalJwt(config: RobokassaRuntimeConfig, payload: Record<st
   return createRobokassaFiscalJwt(payload, config.merchantLogin, config.password1!);
 }
 
-async function buildSecondReceiptRequest(config: RobokassaRuntimeConfig, payload: Record<string, unknown>): Promise<string> {
-  if (config.signerSocket) {
-    return signerSignSecondReceipt(config.signerSocket, payload, config.hashAlgorithm);
-  }
-  return createRobokassaSecondReceiptRequest(payload, config.password1!, config.hashAlgorithm);
-}
-
 function getFiscalSettings() {
   return robokassaFiscalSettingsFromEnv();
 }
@@ -406,39 +405,6 @@ async function reconcilePaymentFromProvider(paymentId: string, stateCode: number
         .where(eq(robokassaPayments.id, payment.id));
     }
     return payment.paymentStatus;
-  });
-}
-
-async function reserveFinalReceiptId(paymentId: string) {
-  return db.transaction(async (tx) => {
-    await tx.execute(sql`SELECT pg_advisory_xact_lock(74192065)`);
-    const [payment] = await tx
-      .select({ fiscalReceiptId: robokassaPayments.fiscalReceiptId })
-      .from(robokassaPayments)
-      .where(eq(robokassaPayments.id, paymentId))
-      .for("update")
-      .limit(1);
-    if (!payment) throw new Error("PAYMENT_NOT_FOUND");
-    if (payment.fiscalReceiptId) {
-      return { receiptId: payment.fiscalReceiptId, shouldSubmit: false };
-    }
-
-    // Reuse the payment invoice sequence for a globally unique receipt number,
-    // so a second-receipt ID cannot collide with a future payment invoice ID.
-    const [sequence] = await tx
-      .select({
-        receiptId: sql<string>`nextval(pg_get_serial_sequence('robokassa_payments', 'invoice_id'))::text`,
-      })
-      .from(robokassaPayments)
-      .where(eq(robokassaPayments.id, paymentId))
-      .limit(1);
-    if (!sequence?.receiptId || !/^\d+$/.test(sequence.receiptId)) {
-      throw new Error("Robokassa final receipt ID could not be reserved.");
-    }
-    await tx.update(robokassaPayments)
-      .set({ fiscalReceiptId: sequence.receiptId, updatedAt: new Date() })
-      .where(eq(robokassaPayments.id, paymentId));
-    return { receiptId: sequence.receiptId, shouldSubmit: true };
   });
 }
 
@@ -1131,6 +1097,7 @@ router.post("/storefront/owner/payments/robokassa/:paymentId/refunds", requireOw
     let refund: typeof robokassaRefunds.$inferSelect;
     let shouldSubmitRefund = false;
     try {
+      await ensureFinalReceiptSchema();
       const reservation = await db.transaction(async (tx) => {
         await tx.execute(sql`SELECT pg_advisory_xact_lock(74192064)`);
         const [sameKey] = await tx
@@ -1150,6 +1117,14 @@ router.post("/storefront/owner/payments/robokassa/:paymentId/refunds", requireOw
           .where(eq(robokassaRefunds.requestFingerprint, fingerprint))
           .limit(1);
         if (sameRequest) return { refund: sameRequest, shouldSubmit: false };
+        const [closingReceipt] = await tx
+          .select({ status: robokassaFinalReceipts.status })
+          .from(robokassaFinalReceipts)
+          .where(eq(robokassaFinalReceipts.paymentId, payment.id))
+          .limit(1);
+        if (closingReceipt && ["sending", "submitted", "unknown"].includes(closingReceipt.status)) {
+          throw new Error("REFUND_RECEIPT_IN_PROGRESS");
+        }
         const [latestPayment] = await tx
           .select()
           .from(robokassaPayments)
@@ -1244,6 +1219,10 @@ router.post("/storefront/owner/payments/robokassa/:paymentId/refunds", requireOw
     } catch (error) {
       if (error instanceof Error && error.message === "REFUND_IDEMPOTENCY_KEY_REUSED") {
         res.status(409).json({ error: "Этот ключ возврата уже использован для другого запроса." });
+        return;
+      }
+      if (error instanceof Error && error.message === "REFUND_RECEIPT_IN_PROGRESS") {
+        res.status(409).json({ error: "Дождитесь регистрации итогового чека или сверьте его статус, затем повторите возврат." });
         return;
       }
       if (error instanceof Error && error.message === "REFUND_AMOUNT_EXCEEDED") {
@@ -1423,156 +1402,57 @@ router.get("/storefront/owner/payments/robokassa/:orderId/receipt", requireOwner
   }
 });
 
+// Goods handover is normally recorded by the order status change. This route covers
+// orders confirmed before payment, status checks and safe manual recovery.
 router.post("/storefront/owner/payments/robokassa/:orderId/final-receipt", requireOwner, async (req, res, next) => {
-  if (
-    !piiCollectionEnabled()
-    || !livePaymentsEnabled()
-    || process.env.ROBOKASSA_SECOND_RECEIPT_ENABLED !== "true"
-  ) {
-    res.status(503).json({ error: "Формирование итогового чека отключено до настройки и отдельного согласования." });
+  if (!piiCollectionEnabled()) {
+    res.status(503).json({ error: "Итоговые чеки доступны только на российском рабочем сервере." });
     return;
   }
-  const merchantId = process.env.ROBOKASSA_SECOND_RECEIPT_MERCHANT_ID?.trim();
-  if (!merchantId) {
-    res.status(503).json({ error: "Не задан идентификатор магазина для итогового чека Robokassa." });
+  // JSON only: a cross-site HTML form cannot send it without a CORS preflight.
+  const action = req.is("application/json") ? req.body?.action : undefined;
+  if (action !== "create" && action !== "check" && action !== "retry") {
+    res.status(400).json({ error: "Укажите действие с итоговым чеком." });
     return;
   }
-
   try {
-    const config = getRobokassaConfig();
     const orderId = Array.isArray(req.params.orderId) ? req.params.orderId[0] : req.params.orderId;
-    const [order, details, payment] = await Promise.all([
-      db.select().from(inventoryOrders).where(eq(inventoryOrders.id, orderId)).limit(1).then(([row]) => row),
-      db.select().from(orderCustomerDetails).where(eq(orderCustomerDetails.orderId, orderId)).limit(1).then(([row]) => row),
-      db.select().from(robokassaPayments)
-        .where(eq(robokassaPayments.orderId, orderId))
-        .orderBy(desc(robokassaPayments.createdAt))
-        .limit(1)
-        .then(([row]) => row),
-    ]);
-    if (
-      !order
-      || order.status !== "completed"
-      || !details
-      || details.paymentStatus !== "succeeded"
-      || !payment
-      || payment.paymentStatus !== "succeeded"
-      || !details.email
-    ) {
-      res.status(409).json({ error: "Итоговый чек доступен только после подтверждённой оплаты и передачи заказа." });
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(orderId)) {
+      res.status(404).json({ error: "Заказ не найден." });
       return;
     }
-
-    let firstReceipt: { sno?: unknown; items?: unknown };
-    try {
-      firstReceipt = JSON.parse(payment.receiptJson);
-    } catch {
-      res.status(409).json({ error: "Состав первого чека нельзя проверить." });
-      return;
-    }
-    if (!Array.isArray(firstReceipt.items)) {
-      res.status(409).json({ error: "В первом чеке отсутствуют товарные позиции." });
-      return;
-    }
-    const receiptItems = firstReceipt.items.map((item: unknown) => {
-      if (
-        !item
-        || typeof item !== "object"
-        || typeof (item as { name?: unknown }).name !== "string"
-        || !Number.isSafeInteger((item as { quantity?: unknown }).quantity)
-        || !Number.isSafeInteger((item as { sum?: unknown }).sum)
-        || typeof (item as { tax?: unknown }).tax !== "string"
-      ) {
-        throw new Error("FIRST_RECEIPT_ITEM_INVALID");
-      }
-      const row = item as {
-        name: string;
-        quantity: number;
-        sum: number;
-        tax: string;
-        payment_object?: unknown;
-      };
-      if (row.payment_object !== "commodity" && row.payment_object !== "service") {
-        throw new Error("FIRST_RECEIPT_ITEM_INVALID");
-      }
-      return {
-        name: row.name,
-        quantity: row.quantity,
-        sumRub: row.sum,
-        paymentObject: row.payment_object,
-        tax: row.tax,
-      } satisfies RobokassaReceiptItem;
-    });
-    if (amountFromReceiptItems(receiptItems) !== payment.amountRub) {
-      res.status(409).json({ error: "Сумма первого чека не совпадает с платежом." });
-      return;
-    }
-
-    const receiptReservation = await reserveFinalReceiptId(payment.id);
-    const finalReceiptId = receiptReservation.receiptId;
-    const receiptPayload = buildRobokassaFinalReceiptPayload({
-      merchantId,
-      id: finalReceiptId,
-      originId: String(payment.invoiceId),
-      shopUrl: "https://altamo.store",
-      sno: typeof firstReceipt.sno === "string" ? firstReceipt.sno : "usn_income",
-      items: receiptItems,
-      email: details.email,
-      phone: details.phone,
-    });
-
-    const [latestPayment] = await db.select({ fiscalReceiptId: robokassaPayments.fiscalReceiptId })
-      .from(robokassaPayments)
-      .where(eq(robokassaPayments.id, payment.id))
-      .limit(1);
-    if (latestPayment?.fiscalReceiptId !== finalReceiptId) {
-      res.status(409).json({ error: "Для этого платежа уже зарегистрирован другой запрос итогового чека." });
-      return;
-    }
-
-    let attachResult: unknown = null;
-    if (receiptReservation.shouldSubmit) {
-      const attachResponse = await fetch("https://ws.roboxchange.com/RoboFiscal/Receipt/Attach", {
-        method: "POST",
-        headers: { "Content-Type": "text/plain; charset=utf-8" },
-        body: await buildSecondReceiptRequest(config, receiptPayload),
-      });
-      attachResult = await attachResponse.json().catch(() => null);
-      const resultCode = attachResult && typeof attachResult === "object"
-        ? (attachResult as { ResultCode?: unknown }).ResultCode
-        : undefined;
-      if (!attachResponse.ok || !(resultCode === "0" || resultCode === 0)) {
-        res.status(502).set("Cache-Control", "no-store").json({
-          error: "Robokassa не подтвердила получение запроса итогового чека. Не повторяйте отправку автоматически.",
-          result: attachResult,
-        });
+    await ensureFinalReceiptSchema();
+    const current = async () => (await db.select().from(robokassaFinalReceipts)
+      .where(eq(robokassaFinalReceipts.orderId, orderId))
+      .orderBy(desc(robokassaFinalReceipts.createdAt))
+      .limit(1))[0];
+    let row = await current();
+    let failure: string | null = null;
+    if (action === "create") {
+      const [order] = await db.select().from(inventoryOrders).where(eq(inventoryOrders.id, orderId)).limit(1);
+      if (req.body?.confirmed !== true || !order || order.orderStatus !== "received") {
+        res.status(409).json({ error: "Сначала подтвердите, что весь заказ передан покупателю." });
         return;
       }
+      if (!row && !(await db.transaction((tx) => enqueueFinalReceipt(tx, orderId)))) {
+        res.status(409).json({ error: "Подтверждённой оплаты по этому заказу нет." });
+        return;
+      }
+      await runFinalReceiptQueue();
+    } else {
+      if (!row) {
+        res.status(404).json({ error: "Итоговый чек по этому заказу ещё не создавался." });
+        return;
+      }
+      const result = await recoverFinalReceipt(finalReceiptDeps, row.paymentId, action, req.body?.confirmed === true);
+      if (!result.ok) failure = result.reason;
     }
-
-    const statusPayload = { merchantId, id: finalReceiptId };
-    const statusResponse = await fetch("https://ws.roboxchange.com/RoboFiscal/Receipt/Status", {
-      method: "POST",
-      headers: { "Content-Type": "text/plain; charset=utf-8" },
-      body: await buildSecondReceiptRequest(config, statusPayload),
-    });
-    const status = await statusResponse.json().catch(() => null);
-    if (!statusResponse.ok) {
-      res.status(502).set("Cache-Control", "no-store").json({ error: "Не удалось проверить статус итогового чека.", status });
-      return;
-    }
-    res.set("Cache-Control", "no-store").json({
-      receiptId: finalReceiptId,
-      submittedNow: receiptReservation.shouldSubmit,
-      attachResult,
-      status,
+    row = await current();
+    res.status(failure ? 409 : 200).set("Cache-Control", "no-store").json({
+      error: failure ? `Действие не выполнено (${failure}).` : undefined,
+      finalReceipt: row ? finalReceiptView(row) : null,
     });
   } catch (error) {
-    if (error instanceof Error && error.message === "FIRST_RECEIPT_ITEM_INVALID") {
-      res.status(409).json({ error: "Состав первого чека не поддерживает безопасное формирование итогового чека." });
-      return;
-    }
-    if (paymentSetupError(error, res)) return;
     next(error);
   }
 });

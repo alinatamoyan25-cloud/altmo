@@ -25,6 +25,7 @@ function isolatedOrders() {
   const state = {
     order: { id: "test-order", orderStatus: "awaiting_payment", status: "reserved", trackingNumber: null, cancelledAt: null, completedAt: null },
     notifications: new Map(),
+    handovers: [],
     locks: [],
   };
   const tx = {
@@ -61,6 +62,7 @@ function isolatedOrders() {
     catch (error) { state.order = oldOrder; state.notifications = oldNotifications; throw error; }
   } };
   const update = vm.runInNewContext(`${transactionSource}\nupdateOwnerOrder;`, {
+    recordHandover: async (_tx, orderId) => { state.handovers.push(orderId); },
     ...tables, db, randomUUID, resolveOwnerOrderStatus, notificationTypeForOrderStatus,
     sql: (strings, ...values) => strings.reduce((text, item, i) => text + item + (values[i] ?? ""), ""),
     eq: (column, value) => ({ column, value }),
@@ -111,4 +113,13 @@ test("schema declares one notification per order/type; route is not a mail trans
   const schema = readFileSync(new URL("../../../lib/db/src/schema/inventory-bundles.ts", import.meta.url), "utf8");
   assert.match(schema, /uniqueIndex\("order_email_notifications_order_type_uq"\)\.on\(table\.orderId, table\.notificationType\)/);
   assert.ok(!/sendMail|SMTP_SSL|smtp\.login|email-smoke-test/.test(routeSource));
+});
+
+test("only a confirmed handover queues the closing receipt, once", async () => {
+  const { state, update } = isolatedOrders();
+  for (const status of ["paid", "preparing", "shipped", "ready_for_pickup"]) await update("test-order", status, undefined);
+  assert.deepEqual(state.handovers, []);
+  await update("test-order", "received", undefined);
+  await update("test-order", "received", "TRACK-1");
+  assert.deepEqual(state.handovers, ["test-order"]);
 });

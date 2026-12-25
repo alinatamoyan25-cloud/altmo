@@ -77,3 +77,40 @@ export const robokassaRefunds = pgTable(
     ),
   ],
 );
+
+/** One closing fiscal receipt per payment; no personal data. Created at runtime by the API. */
+export const robokassaFinalReceipts = pgTable(
+  "robokassa_final_receipts",
+  {
+    paymentId: uuid("payment_id")
+      .primaryKey()
+      .references(() => robokassaPayments.id, { onDelete: "restrict" }),
+    orderId: uuid("order_id").notNull(),
+    receiptId: text("receipt_id").notNull().unique("robokassa_final_receipts_receipt_id_key"),
+    status: text("status").notNull(),
+    reasonCode: text("reason_code"),
+    attempts: integer("attempts").notNull().default(0),
+    checks: integer("checks").notNull().default(0),
+    nextAttemptAt: timestamp("next_attempt_at", { withTimezone: true }),
+    fnNumber: text("fn_number"),
+    fiscalDocumentNumber: text("fiscal_document_number"),
+    fiscalDocumentAttribute: text("fiscal_document_attribute"),
+    fiscalDate: text("fiscal_date"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    check(
+      "robokassa_final_receipts_status_valid",
+      sql`${table.status} IN ('queued','sending','submitted','registered','failed','unknown','blocked')`,
+    ),
+  ],
+);
+
+export const robokassaFinalReceiptEvents = pgTable("robokassa_final_receipt_events", {
+  id: serial("id").primaryKey(),
+  paymentId: uuid("payment_id").notNull(),
+  status: text("status").notNull(),
+  reasonCode: text("reason_code"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});

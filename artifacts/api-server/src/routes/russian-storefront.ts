@@ -67,6 +67,8 @@ router.get("/storefront/readiness", async (_req, res) => {
       && process.env.ALTAMO_ORDER_PROCESSING_APPROVED === "true",
     robokassaFiscalSettingsReady,
     robokassaSignerIsolated: Boolean(signerHealth?.ok),
+    closingReceiptEnabled: process.env.ROBOKASSA_SECOND_RECEIPT_ENABLED === "true",
+    closingReceiptSignerReady: signerHealth?.receiptVersion === 2,
     robokassaConfigured: robokassaTestMode
       ? Boolean(
         process.env.ROBOKASSA_TEST_MERCHANT_LOGIN

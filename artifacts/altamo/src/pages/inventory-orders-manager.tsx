@@ -23,7 +23,7 @@ const statusOptions: { value: OwnerOrderStatus; label: string }[] = [
   { value: "preparing", label: "В подготовке" },
   { value: "shipped", label: "Отправлен" },
   { value: "ready_for_pickup", label: "Готов к самовывозу" },
-  { value: "received", label: "Получен" },
+  { value: "received", label: "Передан покупателю" },
   { value: "cancelled", label: "Отменён" },
 ];
 
@@ -37,9 +37,50 @@ type OrderDraft = {
 type RobokassaOwnerResult = {
   paymentStatus?: string;
   providerStatus?: string;
-  receiptId?: string;
-  status?: unknown;
   error?: string;
+};
+
+type FinalReceipt = {
+  receiptId: string;
+  status: "queued" | "sending" | "submitted" | "registered" | "failed" | "unknown" | "blocked";
+  reasonCode: string | null;
+  fnNumber: string | null;
+  fiscalDocumentNumber: string | null;
+  fiscalDocumentAttribute: string | null;
+  fiscalDate: string | null;
+};
+
+const receiptStatusLabels: Record<FinalReceipt["status"], string> = {
+  queued: "ожидает отправки",
+  sending: "отправляется",
+  submitted: "принят, ожидает регистрации",
+  registered: "зарегистрирован",
+  failed: "ошибка регистрации",
+  unknown: "ответ не получен, идёт сверка",
+  blocked: "не формируется автоматически",
+};
+
+const receiptReasonLabels: Record<string, string> = {
+  ORDER_NOT_HANDED_OVER: "Заказ не отмечен как переданный покупателю.",
+  PAYMENT_NOT_CONFIRMED: "Оплата не подтверждена.",
+  PAYMENT_RETURNED: "Robokassa сообщает об отмене или возврате платежа.",
+  PAYMENT_STATE_UNCONFIRMED: "Robokassa пока не подтвердила состояние платежа.",
+  REFUNDED: "По заказу оформлен возврат.",
+  REFUND_PRESENT: "Есть возврат или заявка на возврат: оформите чек вручную в кабинете Robokassa.",
+  FIRST_RECEIPT_INVALID: "Состав первого чека не прошёл проверку: сверьте в кабинете Robokassa.",
+  AMOUNT_MISMATCH: "Суммы заказа и первого чека не совпадают: сверьте в кабинете Robokassa.",
+  NO_BUYER_CONTACT: "Нет email или телефона покупателя.",
+  PAYMENTS_NOT_LIVE: "Рабочие платежи не подключены.",
+  DISABLED: "Итоговые чеки ещё не включены на сервере.",
+  NOT_CONFIGURED: "Сервер не настроен для чеков.",
+  SIGNER_UNAVAILABLE: "Подписант недоступен. Повторим автоматически.",
+  SIGNER_UPDATE_REQUIRED: "Нужно обновить подписант на сервере.",
+  PREPARATION_FAILED: "Не удалось подготовить запрос. Повторим автоматически.",
+  PROVIDER_REJECTED: "Robokassa отклонила запрос.",
+  PROVIDER_FAILED: "Robokassa сообщила об ошибке регистрации.",
+  OUTCOME_UNKNOWN: "Запрос мог дойти. Повторно он сам не отправляется.",
+  STATUS_UNAVAILABLE: "Статус получить не удалось.",
+  NEEDS_MANUAL_CHECK: "Проверьте чек в кабинете Robokassa.",
 };
 
 // Sent by the API only on the Russian server once personal-data handling is approved.
@@ -78,8 +119,6 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
     && import.meta.env.VITE_PII_COLLECTION_ENABLED === "true"
     && import.meta.env.VITE_RUSSIAN_API_READY === "true"
     && import.meta.env.VITE_ORDER_PROCESSING_ENABLED === "true";
-  const canCreateFinalReceipt = canManageRobokassaPayments
-    && import.meta.env.VITE_ROBOKASSA_SECOND_RECEIPT_ENABLED === "true";
 
   const orders = ordersQuery.data?.orders ?? [];
   const draftFor = (order: OwnerOrder): OrderDraft => drafts[order.id] ?? {
@@ -90,6 +129,13 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
   const saveOrder = async (order: OwnerOrder) => {
     const draft = draftFor(order);
     setMessage("");
+    if (
+      draft.orderStatus === "received"
+      && order.orderStatus !== "received"
+      && !window.confirm(
+        "Покупатель фактически получил ВЕСЬ заказ?\n\nДля оплаченного заказа будет сформирован итоговый чек, отменить его нельзя. Если передана только часть или оформлялся возврат (в том числе в кабинете Robokassa), нажмите «Отмена».",
+      )
+    ) return;
     try {
       await updateOrder.mutateAsync({
         orderId: order.id,
@@ -151,25 +197,35 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
     }
   };
 
-  const createFinalReceipt = async (order: OwnerOrder) => {
+  const finalReceiptAction = async (order: OwnerOrder, action: "create" | "check" | "retry") => {
+    const question = action === "create"
+      ? "Покупатель получил весь заказ и возвратов не было? Будет сформирован итоговый чек."
+      : action === "retry"
+        ? "Вы проверили в кабинете Robokassa: итогового чека по этому заказу нет и возвратов не было? Запрос будет отправлен повторно."
+        : "";
+    if (question && !window.confirm(question)) return;
     setPaymentBusyOrderId(order.id);
     try {
       const response = await fetch(
         apiUrl(`/api/storefront/owner/payments/robokassa/${encodeURIComponent(order.id)}/final-receipt`),
-        { method: "POST", credentials: apiCredentials(), cache: "no-store" },
+        {
+          method: "POST",
+          credentials: apiCredentials(),
+          cache: "no-store",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action, confirmed: Boolean(question) }),
+        },
       );
       const result = await response.json().catch(() => ({})) as RobokassaOwnerResult;
-      if (!response.ok) throw new Error(result.error ?? "Не удалось сформировать итоговый чек.");
-      setPaymentResults((current) => ({
-        ...current,
-        [order.id]: `Итоговый чек ${result.receiptId ?? ""}: ${result.status ? "статус получен" : "запрос отправлен"}`,
-      }));
+      if (!response.ok) throw new Error(result.error ?? "Не удалось выполнить действие с чеком.");
+      setPaymentResults((current) => ({ ...current, [order.id]: "" }));
     } catch (error) {
       setPaymentResults((current) => ({
         ...current,
-        [order.id]: error instanceof Error ? error.message : "Не удалось сформировать итоговый чек.",
+        [order.id]: error instanceof Error ? error.message : "Не удалось выполнить действие с чеком.",
       }));
     } finally {
+      await queryClient.invalidateQueries({ queryKey: getGetOwnerOrdersQueryKey() });
       setPaymentBusyOrderId("");
     }
   };
@@ -256,6 +312,55 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
                   <span className="font-medium">{order.additionalPhotosRequested ? "Да" : "Нет"}</span>
                 </div>
 
+                {(() => {
+                  const { finalReceipt: receipt, customerDetails } = order as OwnerOrder & {
+                    finalReceipt?: FinalReceipt | null;
+                    customerDetails?: OrderCustomer | null;
+                  };
+                  const canCreate = !receipt
+                    && order.orderStatus === "received"
+                    && customerDetails?.paymentStatus === "succeeded";
+                  if (!receipt && !canCreate) return null;
+                  const busy = paymentBusyOrderId === order.id;
+                  return (
+                    <div data-testid={`text-final-receipt-${order.id}`} className="mt-4 space-y-2 border-t border-border pt-3 text-sm">
+                      {receipt && (
+                        <>
+                          <p className="font-medium">Итоговый чек № {receipt.receiptId}: {receiptStatusLabels[receipt.status]}</p>
+                          {receipt.reasonCode && (
+                            <p className="text-muted-foreground">{receiptReasonLabels[receipt.reasonCode] ?? receipt.reasonCode}</p>
+                          )}
+                          {receipt.status === "registered" && (
+                            <p className="text-muted-foreground">
+                              ФН {receipt.fnNumber ?? "—"} · ФД {receipt.fiscalDocumentNumber ?? "—"} · ФП {receipt.fiscalDocumentAttribute ?? "—"} · {receipt.fiscalDate ?? ""}
+                            </p>
+                          )}
+                        </>
+                      )}
+                      <div className="flex flex-wrap gap-3">
+                        {canCreate && (
+                          <Button type="button" variant="outline" disabled={busy} className="h-9 rounded-none text-xs"
+                            onClick={() => void finalReceiptAction(order, "create")}>
+                            Сформировать итоговый чек
+                          </Button>
+                        )}
+                        {receipt && receipt.status !== "registered" && (
+                          <Button type="button" variant="outline" disabled={busy} className="h-9 rounded-none text-xs"
+                            onClick={() => void finalReceiptAction(order, "check")}>
+                            Проверить чек
+                          </Button>
+                        )}
+                        {(receipt?.status === "failed" || receipt?.status === "unknown") && (
+                          <Button type="button" variant="outline" disabled={busy} className="h-9 rounded-none text-xs"
+                            onClick={() => void finalReceiptAction(order, "retry")}>
+                            Повторить отправку
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })()}
+
                 {canManageRobokassaPayments && (
                   <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-border pt-3">
                     <Button
@@ -267,21 +372,11 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
                     >
                       {paymentBusyOrderId === order.id ? "Проверяем…" : "Проверить платёж"}
                     </Button>
-                    {canCreateFinalReceipt && order.orderStatus === "received" && (
-                      <Button
-                        type="button"
-                        variant="outline"
-                        disabled={paymentBusyOrderId === order.id}
-                        onClick={() => void createFinalReceipt(order)}
-                        className="h-9 rounded-none text-xs"
-                      >
-                        Сформировать итоговый чек
-                      </Button>
-                    )}
-                    {paymentResults[order.id] && (
-                      <p role="status" className="text-xs text-muted-foreground">{paymentResults[order.id]}</p>
-                    )}
                   </div>
+                )}
+
+                {paymentResults[order.id] && (
+                  <p role="status" className="mt-2 text-xs text-muted-foreground">{paymentResults[order.id]}</p>
                 )}
 
                 <div className="mt-5 grid gap-4 border-t border-border pt-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end">

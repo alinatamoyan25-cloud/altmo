@@ -25,6 +25,7 @@ import {
   type OwnerOrderStatus,
 } from "../lib/order-workflow";
 import { orderProcessingEnabled, piiCollectionEnabled } from "../lib/processing-gates";
+import { finalReceiptsByOrder, recordHandover, runFinalReceiptQueue } from "../lib/final-receipt-server";
 import { quoteCatalogOrder, type CheckoutDeliveryMethod } from "../lib/order-quote";
 
 const router: IRouter = Router();
@@ -424,6 +425,7 @@ router.get("/inventory/owner/orders", requireOwner, async (_req, res, next) => {
         .from(orderCustomerDetails)
         .where(inArray(orderCustomerDetails.orderId, orderIds))
       : [];
+    const finalReceipts = await finalReceiptsByOrder(orderIds);
     res.set("Cache-Control", "no-store").json({
       orders: orders.map((order) => ({
         id: order.id,
@@ -437,6 +439,7 @@ router.get("/inventory/owner/orders", requireOwner, async (_req, res, next) => {
         createdAt: order.createdAt,
         items: items.filter((item) => item.orderId === order.id),
         customerDetails: customerDetails.find((details) => details.orderId === order.id) ?? null,
+        finalReceipt: finalReceipts.get(order.id) ?? null,
       })),
     });
   } catch (error) {
@@ -525,6 +528,11 @@ async function updateOwnerOrder(
     }
 
     if (!updated) throw new Error("ORDER_NOT_FOUND");
+    // Confirmed handover queues the closing receipt in this same transaction.
+    // Payment and shipment never do.
+    if (nextStatus === "received" && currentStatus !== "received") {
+      await recordHandover(tx, orderId);
+    }
     return updated;
   });
 }
@@ -571,6 +579,7 @@ router.patch("/inventory/owner/orders/:orderId", requireOwner, async (req, res, 
       : null;
   try {
     const updated = await updateOwnerOrder(orderId, orderStatus, normalizedTrackingNumber);
+    if (orderStatus === "received") void runFinalReceiptQueue();
     const items = await db
       .select()
       .from(inventoryOrderItems)
@@ -608,6 +617,7 @@ router.post("/inventory/owner/orders/:orderId/complete", requireOwner, async (re
   const orderId = Array.isArray(req.params.orderId) ? req.params.orderId[0] : req.params.orderId;
   try {
     const order = await updateOwnerOrder(orderId, "received", undefined);
+    void runFinalReceiptQueue();
     res.set("Cache-Control", "no-store").json({ order });
   } catch (error) {
     writeOrderUpdateError(error, res, next);

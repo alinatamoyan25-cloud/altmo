@@ -1,0 +1,182 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import {
+  buildClosingReceipt,
+  evaluateFinalReceipt,
+  parseAttachReply,
+  parseStatusReply,
+  processFinalReceipt,
+  recoverFinalReceipt,
+} from "../src/lib/final-receipt.ts";
+
+const line = (name, quantity, sum, payment_object = "commodity") =>
+  ({ name, quantity, sum, payment_method: "full_prepayment", payment_object, tax: "none" });
+
+const paid = (overrides = {}) => ({
+  orderStatus: "received",
+  reservationStatus: "completed",
+  paymentStatus: "succeeded",
+  detailsPaymentStatus: "succeeded",
+  amountRub: 5490,
+  totalAmountRub: 5490,
+  refundedAmountRub: 0,
+  hasOpenOrDoneRefund: false,
+  invoiceId: 920,
+  receiptJson: JSON.stringify({ sno: "usn_income", items: [line("Чайник", 2, 5000), line("Доставка", 1, 490, "service")] }),
+  email: "buyer@example.test",
+  phone: "+7 (999) 000-00-00",
+  ...overrides,
+});
+
+function harness({ snapshot = paid(), row = {}, ...gateway } = {}) {
+  const state = {
+    snapshot,
+    row: { paymentId: "p", orderId: "o", receiptId: "921", status: "queued", reasonCode: null, attempts: 0, checks: 0, updatedAt: new Date(0), ...row },
+    sent: [],
+    statusCalls: 0,
+  };
+  const store = {
+    get: async () => ({ ...state.row }),
+    snapshot: async () => state.snapshot,
+    claim: async () => {
+      if (state.row.status !== "queued" || !evaluateFinalReceipt(state.snapshot).ok) return false;
+      state.row = { ...state.row, status: "sending", attempts: state.row.attempts + 1 };
+      return true;
+    },
+    transition: async (_id, from, patch) => {
+      if (state.row.status !== from) return false;
+      state.row = { ...state.row, ...patch };
+      return true;
+    },
+  };
+  const deps = {
+    store,
+    gateway: {
+      merchantId: () => "altamo",
+      notReady: async () => null,
+      operationState: async () => 100,
+      signAttach: async (payload) => JSON.stringify(payload),
+      sendAttach: async (body) => { state.sent.push(JSON.parse(body)); return { ok: true, body: { ResultCode: "0" } }; },
+      status: async () => { state.statusCalls += 1; return { ok: true, body: { Code: "0", Statuses: [] } }; },
+      ...gateway,
+    },
+    now: () => new Date(10_000_000),
+  };
+  return { state, deps };
+}
+
+test("closing receipt offsets the stored prepayment: same lines, full_payment, payments type 2", async () => {
+  const { state, deps } = harness();
+  await processFinalReceipt(deps, "p");
+  assert.equal(state.row.status, "submitted");
+  assert.deepEqual(state.sent, [{
+    merchantId: "altamo",
+    id: "921",
+    originId: "920",
+    operation: "sell",
+    sno: "usn_income",
+    url: "https://altamo.store",
+    total: 5490,
+    items: [
+      { name: "Чайник", quantity: 2, sum: 5000, tax: "none", payment_method: "full_payment", payment_object: "commodity" },
+      { name: "Доставка", quantity: 1, sum: 490, tax: "none", payment_method: "full_payment", payment_object: "service" },
+    ],
+    client: { email: "buyer@example.test" },
+    payments: [{ type: 2, sum: 5490 }],
+  }]);
+  assert.throws(() => buildClosingReceipt({ merchantId: "altamo", id: "1", originId: "1", items: [], client: { email: "a@b.test" } }));
+});
+
+test("no receipt for payment, shipment, cancellation, refunds or inconsistent data", async () => {
+  const cases = {
+    ORDER_NOT_HANDED_OVER: [{ orderStatus: "paid", reservationStatus: "reserved" }, { orderStatus: "shipped" }, { orderStatus: "cancelled" }],
+    REFUNDED: [{ paymentStatus: "refunded" }],
+    REFUND_PRESENT: [{ paymentStatus: "partially_refunded" }, { refundedAmountRub: 1 }, { hasOpenOrDoneRefund: true }],
+    PAYMENT_NOT_CONFIRMED: [{ paymentStatus: "pending" }, { paymentStatus: "cancelled" }],
+    AMOUNT_MISMATCH: [{ amountRub: 5491 }, { totalAmountRub: 1 }],
+    FIRST_RECEIPT_INVALID: [{ receiptJson: "x" }, { receiptJson: JSON.stringify({ sno: "osn", items: [line("A", 1, 5490)] }) }],
+  };
+  for (const [reason, variants] of Object.entries(cases)) {
+    for (const variant of variants) {
+      const { state, deps } = harness({ snapshot: paid(variant) });
+      await processFinalReceipt(deps, "p");
+      assert.equal(state.row.status, "blocked", reason);
+      assert.equal(state.row.reasonCode, reason);
+      assert.equal(state.sent.length, 0);
+    }
+  }
+});
+
+test("a return seen at Robokassa blocks; an unconfirmed or unready state waits without sending", async () => {
+  for (const [override, status, reason] of [
+    [{ operationState: async () => 60 }, "blocked", "PAYMENT_RETURNED"],
+    [{ operationState: async () => 50 }, "queued", "PAYMENT_STATE_UNCONFIRMED"],
+    [{ operationState: async () => { throw new Error("x"); } }, "queued", "PREPARATION_FAILED"],
+    [{ notReady: async () => "SIGNER_UPDATE_REQUIRED" }, "queued", "SIGNER_UPDATE_REQUIRED"],
+  ]) {
+    const { state, deps } = harness(override);
+    await processFinalReceipt(deps, "p");
+    assert.deepEqual([state.row.status, state.row.reasonCode, state.sent.length], [status, reason, 0]);
+  }
+});
+
+test("parallel processing sends exactly once", async () => {
+  const { state, deps } = harness();
+  await Promise.all([processFinalReceipt(deps, "p"), processFinalReceipt(deps, "p"), recoverFinalReceipt(deps, "p", "check")]);
+  await processFinalReceipt(deps, "p");
+  assert.equal(state.sent.length, 1);
+});
+
+test("a lost answer is reconciled by status and never resent automatically", async () => {
+  let sends = 0;
+  const { state, deps } = harness({ sendAttach: async () => { sends += 1; throw new Error("timeout"); } });
+  await processFinalReceipt(deps, "p");
+  assert.equal(state.row.status, "unknown");
+  for (let i = 0; i < 5; i += 1) await processFinalReceipt(deps, "p");
+  assert.equal(sends, 1);
+  assert.equal(state.statusCalls, 5);
+  assert.equal(state.row.status, "unknown");
+
+  deps.gateway.status = async () => ({ ok: true, body: { Code: "0", Statuses: [{ Code: "Done", FnNumber: "1", FiscalDocumentNumber: "2", FiscalDocumentAttribute: "3", FiscalDate: "d" }] } });
+  assert.deepEqual(await recoverFinalReceipt(deps, "p", "retry", true), { ok: true });
+  assert.equal(sends, 1);
+  assert.equal(state.row.status, "registered");
+  assert.equal(state.row.fiscalDocumentNumber, "2");
+});
+
+test("an interrupted send becomes unknown, not queued", async () => {
+  const { state, deps } = harness({ row: { status: "sending" } });
+  await processFinalReceipt(deps, "p");
+  assert.deepEqual([state.row.status, state.sent.length], ["unknown", 0]);
+});
+
+test("manual retry needs confirmation and a readable status, and keeps the same receipt number", async () => {
+  const { state, deps } = harness({ row: { status: "failed" } });
+  assert.deepEqual(await recoverFinalReceipt(deps, "p", "retry"), { ok: false, reason: "CONFIRMATION_REQUIRED" });
+  const working = deps.gateway.status;
+  deps.gateway.status = async () => { throw new Error("x"); };
+  assert.deepEqual(await recoverFinalReceipt(deps, "p", "retry", true), { ok: false, reason: "STATUS_UNAVAILABLE" });
+  assert.equal(state.sent.length, 0);
+  deps.gateway.status = working;
+  assert.deepEqual(await recoverFinalReceipt(deps, "p", "retry", true), { ok: true });
+  assert.deepEqual([state.sent.length, state.sent[0].id, state.row.status], [1, "921", "submitted"]);
+});
+
+test("a refund that appears before retry keeps the receipt from being sent", async () => {
+  const { state, deps } = harness({ row: { status: "failed" }, snapshot: paid({ hasOpenOrDoneRefund: true }) });
+  await recoverFinalReceipt(deps, "p", "retry", true);
+  assert.deepEqual([state.row.status, state.row.reasonCode, state.sent.length], ["blocked", "REFUND_PRESENT", 0]);
+});
+
+test("provider replies are classified conservatively", () => {
+  assert.equal(parseAttachReply({ ok: true, body: { ResultCode: "0" } }), "accepted");
+  assert.equal(parseAttachReply({ ok: true, body: { ResultCode: "3" } }), "rejected");
+  assert.equal(parseAttachReply({ ok: false, body: null }), "unknown");
+  assert.equal(parseAttachReply({ ok: true, body: {} }), "unknown");
+  const status = (body, ok = true) => parseStatusReply({ ok, body }).kind;
+  assert.equal(status({ Code: "0", Statuses: [{ Code: "Wait" }] }), "pending");
+  assert.equal(status({ Code: "0", Statuses: [{ Code: "Fail" }] }), "failed");
+  assert.equal(status({ Code: "0", Statuses: [] }), "empty");
+  assert.equal(status({ Code: "1001", Statuses: null }), "error");
+  assert.equal(status({}, false), "error");
+});

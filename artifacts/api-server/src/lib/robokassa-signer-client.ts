@@ -7,6 +7,8 @@ export type RobokassaSignerHealth = {
   hasPassword1: boolean;
   hasPassword2: boolean;
   hasPassword3: boolean;
+  /** Present once the signer signs closing receipts in the documented format. */
+  receiptVersion?: number;
 };
 
 export function robokassaSignerSocketPath(): string | null {
@@ -130,15 +132,19 @@ export async function signerSignOpState(
   return result.signature;
 }
 
-export async function signerSignSecondReceipt(
+export async function signerSignClosingReceipt(
   socketPath: string,
   payload: Record<string, unknown>,
-  hashAlgorithm: RobokassaHashAlgorithm,
 ): Promise<string> {
-  const result = await requestSigner<{ body: string }>(socketPath, "POST", "/sign-second-receipt", {
-    payload,
-    hashAlgorithm,
-  });
+  const result = await requestSigner<{ body: string }>(socketPath, "POST", "/sign-closing-receipt", { payload });
+  return result.body;
+}
+
+export async function signerSignReceiptStatus(
+  socketPath: string,
+  payload: { merchantId: string; id: string },
+): Promise<string> {
+  const result = await requestSigner<{ body: string }>(socketPath, "POST", "/sign-receipt-status", { payload });
   return result.body;
 }
 

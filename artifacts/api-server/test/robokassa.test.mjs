@@ -3,11 +3,9 @@ import { createHash, createHmac } from "node:crypto";
 import test from "node:test";
 import {
   buildRobokassaReceipt,
-  buildRobokassaFinalReceiptPayload,
   createRobokassaFiscalJwt,
   createRobokassaPaymentForm,
   createRobokassaRefundJwt,
-  createRobokassaSecondReceiptRequest,
   isRobokassaResultAlreadyApplied,
   parseRobokassaOperationState,
   robokassaOperationStatusFromCode,
@@ -241,45 +239,6 @@ test("customer return signatures are verified with Password #1 without trusting 
     InvID: "92",
     SignatureValue: createHash("sha512").update("250.00:92:password_1", "utf8").digest("hex"),
   }, "password_1", "SHA512"), true);
-});
-
-test("second receipt request signs a compact base64 payload using Password #1", () => {
-  const payload = { merchantId: "altamo", id: "9201", originId: "920", operation: "sell" };
-  const body = Buffer.from(JSON.stringify(payload), "utf8").toString("base64").replace(/=+$/, "");
-  const signature = createHash("sha256")
-    .update(`${body}password_1`, "utf8")
-    .digest("base64")
-    .replace(/=+$/, "");
-  assert.equal(createRobokassaSecondReceiptRequest(payload, "password_1", "SHA256"), `${body}.${signature}`);
-});
-
-test("final receipt describes full settlement while offsetting the advance", () => {
-  const payload = buildRobokassaFinalReceiptPayload({
-    merchantId: "altamo-fiscal",
-    id: "9202",
-    originId: "920",
-    shopUrl: "https://altamo.store/payment/success",
-    sno: "usn_income",
-    items: [
-      { name: "Чайник", quantity: 1, sumRub: 5000, paymentObject: "commodity", tax: "vat0" },
-      { name: "Доставка", quantity: 1, sumRub: 490, paymentObject: "service", tax: "vat0" },
-    ],
-    email: "buyer@example.com",
-    phone: "+79990000000",
-  });
-  assert.equal(payload.operation, "sell");
-  assert.equal(payload.total, 5490);
-  assert.equal(payload.items[0].payment_method, "full_payment");
-  assert.equal(payload.items[1].payment_object, "service");
-  assert.deepEqual(payload.payments, [{ type: 2, sum: 5490 }]);
-  assert.throws(() => buildRobokassaFinalReceiptPayload({
-    merchantId: "",
-    id: "1",
-    originId: "1",
-    shopUrl: "http://altamo.store",
-    sno: "usn_income",
-    items: [],
-  }));
 });
 
 test("refund and fiscal JWTs use their distinct documented secrets", () => {

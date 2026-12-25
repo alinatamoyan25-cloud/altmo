@@ -1,6 +1,7 @@
 import app from "./app";
 import { logger } from "./lib/logger";
 import { startOrderEmailWorker } from "./lib/order-email-worker";
+import { startFinalReceiptWorker } from "./lib/final-receipt-server";
 
 const rawPort = process.env["PORT"];
 
@@ -24,4 +25,5 @@ app.listen(port, "0.0.0.0", (err) => {
 
   logger.info({ port }, "Server listening");
   startOrderEmailWorker();
+  startFinalReceiptWorker();
 });
