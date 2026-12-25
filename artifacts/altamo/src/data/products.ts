@@ -2926,6 +2926,7 @@ const products: Product[] = [
     name: 'Тарелка · Burgenland',
     brand: 'Villeroy & Boch',
     article: 'PL-060',
+    catalogHighlight: '1947–1956 годы',
     diameter: '25 см',
     category: 'Посуда',
     subcategory: 'Тарелки',
@@ -2936,6 +2937,9 @@ const products: Product[] = [
     country: 'Германия',
     description: '',
     itemDescription: 'Коллекционный экземпляр 1947–1956 годов. Особую ценность представляет исключительно редкое коричневое исполнение Burgenland, которое сегодня практически невозможно встретить на антикварном рынке.',
+    customMeasurements: [
+      { label: 'Время создания', value: '1947–1956 годы' },
+    ],
     images: [burgenlandPlate25PrimaryPhoto, burgenlandPlate25DetailPhoto],
   },
   {
@@ -3927,6 +3931,7 @@ const products: Product[] = [
     name: 'Настольная лампа · Alt-Mettlach',
     brand: 'Villeroy & Boch',
     article: 'DEC-010',
+    catalogHighlight: '1950–1960-е годы',
     category: 'Декор',
     subcategory: 'Декор',
     price: 60000,
@@ -3936,7 +3941,7 @@ const products: Product[] = [
     country: 'Германия',
     description: 'Исключительно редкий экземпляр коллекции Alt-Mettlach, который сегодня практически невозможно встретить в продаже. Керамическое основание украшено пейзажем в стилистике старинной гравюры, а текстильный абажур — изящной кружевной отделкой. Предмет для дома, в котором любят приглушённый свет и ценят красоту вещей с историей.',
     customMeasurements: [
-      { label: 'Датировка основания', value: 'Предположительно 1950–1960-е годы' },
+      { label: 'Время создания', value: 'Предположительно 1950–1960-е годы (керамическое основание)' },
     ],
     images: [
       villeroyBochAltMettlachLampPrimaryPhoto,
