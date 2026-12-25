@@ -6,6 +6,8 @@ import {
   orderEmailSubject,
   renderOrderEmailHtml,
   type OrderEmailKind,
+  paidOrderEmailTheme,
+  type OrderEmailAppearance,
 } from "../email/order-email-templates.ts";
 import { PHOTO_CONTACT_METHODS, PHOTO_MESSENGERS } from "./photo-contact.ts";
 import { CATALOG_PRODUCT_NAMES, CATALOG_UNIT_PRICES_RUB } from "./catalog-prices.ts";
@@ -21,6 +23,7 @@ export type OrderEmailJob = {
   itemsSubtotalRub: number;
   totalAmountRub: number;
   trackingNumber: string | null;
+  paymentSucceededAt?: Date;
   items: Array<{ productId: string; quantity: number }>;
   additionalPhotosRequested?: boolean;
   photoRequest?: {
@@ -47,13 +50,22 @@ export function buildOrderEmail(job: OrderEmailJob, mailbox: string, assetDirect
   if (kind !== "paid" && (kind === "pickup") !== (job.deliveryMethod === "pickup")) {
     throw new Error("ORDER_EMAIL_DELIVERY_MISMATCH");
   }
+  if (kind === "paid" && !job.paymentSucceededAt) {
+    throw new Error("ORDER_EMAIL_PAYMENT_TIME_REQUIRED");
+  }
+  const appearance: OrderEmailAppearance = kind === "paid"
+    ? paidOrderEmailTheme(job.paymentSucceededAt!)
+    : "auto";
   const images = new Map<string, { filename: string; path: string; cid: string }>();
   const embed = (file: string, cid: string) => {
     images.set(cid, { filename: file.split("/").pop()!, path: `${assetDirectory}/${file}`, cid });
     return `cid:${cid}`;
   };
-  const logo = embed("logo-light.png", "logo@altamo.store");
-  const darkLogo = embed("logo-dark.png", "logo-dark@altamo.store");
+  const logo = appearance === "dark" ? "" : embed("logo-light.png", "logo@altamo.store");
+  const darkLogo = appearance === "light"
+    ? ""
+    : embed(appearance === "dark" ? "logo-paid-dark.png" : "logo-dark.png", "logo-dark@altamo.store");
+  const displayLogo = appearance === "dark" ? darkLogo : logo;
   const lines = kind !== "paid" ? [] : job.items.map((item) => {
     const name = CATALOG_PRODUCT_NAMES[item.productId];
     const unitPrice = CATALOG_UNIT_PRICES_RUB[item.productId];
@@ -78,11 +90,17 @@ export function buildOrderEmail(job: OrderEmailJob, mailbox: string, assetDirect
     deliveryPayment: "with_order",
     trackingNumber: job.trackingNumber ?? undefined,
     lines,
-  }, logo, {
-    darkLogoUrl: darkLogo,
-    textImages: (name) => ({
-      light: embed(`text/${name}-light.png`, `${name}-light@altamo.store`),
-      dark: embed(`text/${name}-dark.png`, `${name}-dark@altamo.store`),
+  }, displayLogo, {
+    appearance,
+    darkLogoUrl: appearance === "auto" ? darkLogo : undefined,
+    textImages: (name, selectedAppearance) => ({
+      light: selectedAppearance === "dark" ? "" : embed(`text/${name}-light.png`, `${name}-light@altamo.store`),
+      dark: selectedAppearance === "light"
+        ? ""
+        : embed(
+          `text/${selectedAppearance === "dark" && kind === "paid" ? `${name}-fixed-dark` : `${name}-dark`}.png`,
+          `${name}-dark@altamo.store`,
+        ),
       width: TEXT_IMAGE_WIDTHS[name],
     }),
   });

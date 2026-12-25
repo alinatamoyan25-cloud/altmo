@@ -94,10 +94,10 @@ function createBrowserHarness({ instant, pathname = "/catalog", search = "" }) {
 }
 
 const cases = [
-  ["07:59 Moscow is dark", "2026-12-24T04:59:00.000Z", "dark"],
-  ["08:00 Moscow is light", "2026-12-24T05:00:00.000Z", "light"],
-  ["16:59 Moscow is light", "2026-12-24T13:59:00.000Z", "light"],
-  ["17:00 Moscow is dark", "2026-12-24T14:00:00.000Z", "dark"],
+  ["06:59 Moscow is dark", "2026-12-24T03:59:00.000Z", "dark"],
+  ["07:00 Moscow is light", "2026-12-24T04:00:00.000Z", "light"],
+  ["18:59 Moscow is light", "2026-12-24T15:59:00.000Z", "light"],
+  ["19:00 Moscow is dark", "2026-12-24T16:00:00.000Z", "dark"],
   ["midnight Moscow is dark", "2026-12-24T21:00:00.000Z", "dark"],
 ];
 
@@ -114,12 +114,12 @@ for (const [name, instant, expectedTheme] of cases) {
   });
 }
 
-test("the scheduled timer switches at 08:00 without a page reload", () => {
-  const browser = createBrowserHarness({ instant: "2026-12-24T04:59:30.000Z" });
+test("the scheduled timer switches at 07:00 without a page reload", () => {
+  const browser = createBrowserHarness({ instant: "2026-12-24T03:59:30.000Z" });
   const [{ callback, delay }] = browser.timers.values();
 
   assert.ok(delay >= 30_000 && delay <= 30_100);
-  browser.setNow(new Date("2026-12-24T04:59:30.000Z").getTime() + delay);
+  browser.setNow(new Date("2026-12-24T03:59:30.000Z").getTime() + delay);
   browser.timers.clear();
   callback();
 
@@ -127,12 +127,12 @@ test("the scheduled timer switches at 08:00 without a page reload", () => {
   assert.equal(browser.root.classList.contains("dark"), false);
 });
 
-test("the scheduled timer switches at 17:00 without a page reload", () => {
-  const browser = createBrowserHarness({ instant: "2026-12-24T13:59:30.000Z" });
+test("the scheduled timer switches at 19:00 without a page reload", () => {
+  const browser = createBrowserHarness({ instant: "2026-12-24T15:59:30.000Z" });
   const [{ callback, delay }] = browser.timers.values();
 
   assert.ok(delay >= 30_000 && delay <= 30_100);
-  browser.setNow(new Date("2026-12-24T13:59:30.000Z").getTime() + delay);
+  browser.setNow(new Date("2026-12-24T15:59:30.000Z").getTime() + delay);
   browser.timers.clear();
   callback();
 
@@ -141,14 +141,14 @@ test("the scheduled timer switches at 17:00 without a page reload", () => {
 });
 
 test("visibility and pageshow recalculate Moscow time after a background pause", () => {
-  const browser = createBrowserHarness({ instant: "2026-12-24T04:00:00.000Z" });
+  const browser = createBrowserHarness({ instant: "2026-12-24T03:00:00.000Z" });
   assert.equal(browser.root.dataset.altamoTheme, "dark");
 
-  browser.setNow("2026-12-24T05:00:00.000Z");
+  browser.setNow("2026-12-24T04:00:00.000Z");
   browser.dispatchDocument("visibilitychange");
   assert.equal(browser.root.dataset.altamoTheme, "light");
 
-  browser.setNow("2026-12-24T14:00:00.000Z");
+  browser.setNow("2026-12-24T16:00:00.000Z");
   browser.dispatchWindow("pageshow");
   assert.equal(browser.root.dataset.altamoTheme, "dark");
 });
@@ -176,7 +176,7 @@ test("the temporary dark preview changes only this browser and leaves the schedu
 });
 
 test("outside the catalog the night theme applies and the day look stays untouched", () => {
-  const night = createBrowserHarness({ instant: "2026-12-24T14:00:00.000Z", pathname: "/" });
+  const night = createBrowserHarness({ instant: "2026-12-24T16:00:00.000Z", pathname: "/" });
   assert.equal(night.root.dataset.altamoTheme, "dark");
   assert.equal(night.root.classList.contains("dark"), true);
   assert.equal(night.metaThemeColor.content, "#151413");

@@ -29,6 +29,8 @@ const store: NotificationStore<OrderEmailJob> = {
         id: orderEmailNotifications.id,
         notificationType: orderEmailNotifications.notificationType,
         orderId: orderEmailNotifications.orderId,
+        // This row is inserted in the same payment-success transaction; use it for fixed email theme selection.
+        paymentSucceededAt: orderEmailNotifications.createdAt,
         email: orderCustomerDetails.email,
         fullName: orderCustomerDetails.fullName,
         deliveryMethod: orderCustomerDetails.deliveryMethod,

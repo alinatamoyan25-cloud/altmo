@@ -367,8 +367,9 @@ async function reconcilePaymentFromProvider(paymentId: string, stateCode: number
     if (!payment) throw new Error("PAYMENT_NOT_FOUND");
 
     if (nextStatus && payment.paymentStatus === "pending") {
+      const paymentStatusChangedAt = new Date();
       await tx.update(robokassaPayments)
-        .set({ paymentStatus: nextStatus, operationId: operationId ?? payment.operationId, updatedAt: new Date() })
+        .set({ paymentStatus: nextStatus, operationId: operationId ?? payment.operationId, updatedAt: paymentStatusChangedAt })
         .where(eq(robokassaPayments.id, payment.id));
       await tx.update(orderCustomerDetails)
         .set({
@@ -390,6 +391,7 @@ async function reconcilePaymentFromProvider(paymentId: string, stateCode: number
               orderId: payment.orderId,
               notificationType: "paid_confirmation",
               status: "prepared",
+              createdAt: paymentStatusChangedAt,
             })
             .onConflictDoNothing({
               target: [orderEmailNotifications.orderId, orderEmailNotifications.notificationType],
@@ -739,9 +741,10 @@ async function processResultNotification(payload: Record<string, unknown>, res: 
       }
       if (payment.paymentStatus !== "pending") return false;
 
+      const paymentSucceededAt = new Date();
       await tx
         .update(robokassaPayments)
-        .set({ paymentStatus: "succeeded", updatedAt: new Date() })
+        .set({ paymentStatus: "succeeded", updatedAt: paymentSucceededAt })
         .where(eq(robokassaPayments.id, payment.id));
       await tx
         .update(orderCustomerDetails)
@@ -761,6 +764,7 @@ async function processResultNotification(payload: Record<string, unknown>, res: 
           orderId: payment.orderId,
           notificationType: "paid_confirmation",
           status: "prepared",
+          createdAt: paymentSucceededAt,
         })
         .onConflictDoNothing({
           target: [orderEmailNotifications.orderId, orderEmailNotifications.notificationType],

@@ -7,6 +7,7 @@ import {
   orderEmailSubject,
   renderOrderEmailHtml,
   type OrderEmailKind,
+  type OrderEmailTheme,
 } from "@/lib/order-email-templates";
 
 type PreviewWidth = "desktop" | "mobile";
@@ -15,6 +16,7 @@ const templateOrder: OrderEmailKind[] = ["paid", "shipped", "pickup"];
 
 export function OrderEmailPreview() {
   const [selected, setSelected] = useState<OrderEmailKind>("paid");
+  const [theme, setTheme] = useState<OrderEmailTheme>("light");
   const [viewport, setViewport] = useState<PreviewWidth>(() =>
     window.matchMedia("(max-width: 639px)").matches ? "mobile" : "desktop",
   );
@@ -35,10 +37,14 @@ export function OrderEmailPreview() {
       new URL(`${import.meta.env.BASE_URL}email-assets/logo-light.png`, window.location.href).href,
       {
         mode: "preview",
-        darkLogoUrl: new URL(`${import.meta.env.BASE_URL}email-assets/logo-dark.png`, window.location.href).href,
+        appearance: selected === "paid" ? theme : "auto",
+        darkLogoUrl: new URL(
+          `${import.meta.env.BASE_URL}email-assets/${selected === "paid" && theme === "dark" ? "logo-paid-dark.png" : "logo-dark.png"}`,
+          window.location.href,
+        ).href,
       },
     ),
-    [selected, sampleOrder],
+    [selected, sampleOrder, theme],
   );
   const template = ORDER_EMAIL_TEMPLATES[selected];
   const subject = orderEmailSubject(selected, sampleOrder.orderNumber);
@@ -116,25 +122,49 @@ export function OrderEmailPreview() {
               <p className="text-[10px] uppercase tracking-[0.17em] text-[#817969]">Тема письма</p>
               <p data-testid="text-email-subject" className="mt-1 truncate text-sm text-[#403b33]">{subject}</p>
             </div>
-            <div className="flex shrink-0 border border-[#d5cdbf] bg-[#eee9df] p-1" role="group" aria-label="Ширина предпросмотра">
-              <button
-                type="button"
-                data-testid="button-email-viewport-desktop"
-                aria-pressed={viewport === "desktop"}
-                onClick={() => setViewport("desktop")}
-                className={`px-3 py-2 text-[10px] uppercase tracking-[0.13em] transition-colors ${viewport === "desktop" ? "bg-[#504532] text-[#f3eee5]" : "text-[#625b4e] hover:bg-[#e1dacd]"}`}
-              >
-                Desktop
-              </button>
-              <button
-                type="button"
-                data-testid="button-email-viewport-mobile"
-                aria-pressed={viewport === "mobile"}
-                onClick={() => setViewport("mobile")}
-                className={`px-3 py-2 text-[10px] uppercase tracking-[0.13em] transition-colors ${viewport === "mobile" ? "bg-[#504532] text-[#f3eee5]" : "text-[#625b4e] hover:bg-[#e1dacd]"}`}
-              >
-                Mobile
-              </button>
+            <div className="flex flex-wrap items-center gap-3">
+              {selected === "paid" && (
+                <div className="flex shrink-0 border border-[#d5cdbf] bg-[#eee9df] p-1" role="group" aria-label="Цветовая тема письма">
+                  <button
+                    type="button"
+                    data-testid="button-email-theme-light"
+                    aria-pressed={theme === "light"}
+                    onClick={() => setTheme("light")}
+                    className={`px-3 py-2 text-[10px] uppercase tracking-[0.13em] transition-colors ${theme === "light" ? "bg-[#504532] text-[#f3eee5]" : "text-[#625b4e] hover:bg-[#e1dacd]"}`}
+                  >
+                    Светлая
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="button-email-theme-dark"
+                    aria-pressed={theme === "dark"}
+                    onClick={() => setTheme("dark")}
+                    className={`px-3 py-2 text-[10px] uppercase tracking-[0.13em] transition-colors ${theme === "dark" ? "bg-[#504532] text-[#f3eee5]" : "text-[#625b4e] hover:bg-[#e1dacd]"}`}
+                  >
+                    Тёмная
+                  </button>
+                </div>
+              )}
+              <div className="flex shrink-0 border border-[#d5cdbf] bg-[#eee9df] p-1" role="group" aria-label="Ширина предпросмотра">
+                <button
+                  type="button"
+                  data-testid="button-email-viewport-desktop"
+                  aria-pressed={viewport === "desktop"}
+                  onClick={() => setViewport("desktop")}
+                  className={`px-3 py-2 text-[10px] uppercase tracking-[0.13em] transition-colors ${viewport === "desktop" ? "bg-[#504532] text-[#f3eee5]" : "text-[#625b4e] hover:bg-[#e1dacd]"}`}
+                >
+                  Desktop
+                </button>
+                <button
+                  type="button"
+                  data-testid="button-email-viewport-mobile"
+                  aria-pressed={viewport === "mobile"}
+                  onClick={() => setViewport("mobile")}
+                  className={`px-3 py-2 text-[10px] uppercase tracking-[0.13em] transition-colors ${viewport === "mobile" ? "bg-[#504532] text-[#f3eee5]" : "text-[#625b4e] hover:bg-[#e1dacd]"}`}
+                >
+                  Mobile
+                </button>
+              </div>
             </div>
           </div>
 
