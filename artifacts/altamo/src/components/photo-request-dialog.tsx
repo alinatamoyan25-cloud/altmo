@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { photoContactErrors } from "@/lib/photo-contact";
+import { photoContactErrors, VISIBLE_PHOTO_MESSENGERS } from "@/lib/photo-contact";
 import type { Product } from "@/data/products";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -217,11 +217,7 @@ export function PhotoRequestDialog({ product, productTitle }: PhotoRequestDialog
                         <FormItem>
                           <FormControl>
                             <div className="flex flex-wrap gap-x-5 gap-y-2">
-                              {([
-                                ["telegram", "Telegram"],
-                                ["whatsapp", "WhatsApp"],
-                                ["max", "MAX"],
-                              ] as const).map(([value, label]) => (
+                              {VISIBLE_PHOTO_MESSENGERS.map(([value, label]) => (
                                 <label key={value} className="inline-flex cursor-pointer items-center gap-2 text-sm">
                                   <input
                                     type="radio"

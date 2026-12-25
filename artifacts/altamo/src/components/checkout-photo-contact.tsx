@@ -3,7 +3,7 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   PHOTO_CONTACT_METHODS,
   PHOTO_MESSAGE_LIMIT,
-  PHOTO_MESSENGERS,
+  VISIBLE_PHOTO_MESSENGERS,
   type PhotoContactErrors,
 } from "@/lib/photo-contact";
 
@@ -72,7 +72,7 @@ export function CheckoutPhotoContact({ value, contactValue, errors, onChange }: 
         <fieldset className="space-y-3">
           <legend className="text-sm">Куда вам удобнее получить фотографии?</legend>
           <div className="flex flex-wrap gap-x-5 gap-y-2 pt-3">
-            {PHOTO_MESSENGERS.map(([id, label]) => (
+            {VISIBLE_PHOTO_MESSENGERS.map(([id, label]) => (
               <label key={id} className="inline-flex cursor-pointer items-center gap-2 text-sm">
                 <input
                   type="radio"
