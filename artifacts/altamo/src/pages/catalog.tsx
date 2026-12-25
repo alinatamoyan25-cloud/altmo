@@ -445,29 +445,27 @@ export default function Catalog({ params }: { params?: { category?: string; coll
     maxPrice,
   ]);
 
-  // One heading for every screen size. Choosing several categories reads «Редкости», even within one group.
-  const chosenCategoryTitle = activeQuickCategory === 'rarities'
-    ? 'Раритеты'
-    : selectedCategories.length > 1
-      ? 'Редкости'
-      : selectedCategories.length === 1
-      ? catalogCategories.find(category => category.slug === selectedCategories[0])?.label
-      : selectedCategories.length === 0 && categoryFilter
-        ? selectedCatalogCategory?.label ?? categoryFilter.charAt(0).toUpperCase() + categoryFilter.slice(1)
-        : undefined;
-  const resultCategories = [...new Set(filteredProducts.map(product => product.category))];
-  const groupTitle = chosenCategoryTitle
-    ?? (resultCategories.length > 1 ? 'Редкости' : resultCategories[0] ?? 'Все предметы');
-  const hasSeveralSeriesOrBrands = selectedCollections.length > 1 || selectedBrands.length > 1;
-  const catalogTitle = !hasMobileAppliedFilters && !categoryFilter && activeQuickCategory !== 'rarities'
-    ? 'Все предметы'
+  // A heading appears only for applied filters; the quick tabs never add one.
+  const routeFilterCategory = categoryFilter && categoryFilter !== 'decor' && categoryFilter !== 'Посуда'
+    ? categoryFilter
+    : null;
+  const filterCategoryLabel = selectedCategories.length === 1
+    ? catalogCategories.find(category => category.slug === selectedCategories[0])?.label
+    : selectedCategories.length === 0 && routeFilterCategory
+      ? selectedCatalogCategory?.label ?? routeFilterCategory.charAt(0).toUpperCase() + routeFilterCategory.slice(1)
+      : undefined;
+  const hasSeriesOrBrand = selectedCollections.length > 0 || selectedBrands.length > 0;
+  const catalogTitle = !hasMobileAppliedFilters && !routeFilterCategory
+    ? null
     : selectedCollections.length === 1
       ? selectedCollections[0]
-      : selectedBrands.length === 1
+      : selectedCollections.length === 0 && selectedBrands.length === 1
         ? formatManufacturerName(selectedBrands[0])
-        : !hasSeveralSeriesOrBrands && selectedMaterials.length === 1
-          ? selectedMaterials[0]
-          : groupTitle;
+        : !hasSeriesOrBrand && filterCategoryLabel
+          ? filterCategoryLabel
+          : !hasSeriesOrBrand && selectedCategories.length === 0 && selectedMaterials.length === 1
+            ? selectedMaterials[0]
+            : 'Редкости';
   const selectedCollectionDescription = selectedCollectionName
     ? getCatalogCollectionDescription(selectedCollectionName, filteredProducts)
     : "";
@@ -741,20 +739,24 @@ export default function Catalog({ params }: { params?: { category?: string; coll
       <div
         className="catalog-surface flex-1 bg-background"
       >
-        <div className="container mx-auto px-4 py-5 md:py-12">
+        <div className={`container mx-auto px-4 ${catalogTitle ? 'py-5 md:py-12' : 'pt-2 pb-5 md:pt-6 md:pb-12'}`}>
+          {!catalogTitle && <h1 className="sr-only">Каталог</h1>}
 
-          {/* Header */}
-          <div className="catalog-page-header grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 mb-[18px] md:flex md:justify-between md:items-end md:mb-12 md:gap-6 md:pb-6 md:border-b md:border-border">
-            <div className="col-span-2 row-start-1 flex min-w-0 items-center gap-3 md:col-span-1 md:block">
-              <h1 className="min-w-0 font-serif text-[clamp(1.75rem,9vw,2.25rem)] md:text-5xl">
-                {catalogTitle}
-              </h1>
-              <div className="ml-auto shrink-0 md:hidden">
-                {renderCatalogViewToggle(true)}
+          {/* Header. Without a title the desktop controls share the line of the «Фильтры» heading. */}
+          <div className={`catalog-page-header grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 md:flex md:items-end md:gap-6 ${
+            catalogTitle
+              ? 'mb-[18px] md:justify-between md:mb-12 md:pb-6 md:border-b md:border-border'
+              : 'mb-[18px] md:justify-end md:mb-6 lg:relative lg:z-10 lg:mb-0 lg:h-10 lg:pointer-events-none'
+          }`}>
+            {catalogTitle && (
+              <div className="col-span-2 row-start-1 min-w-0 md:col-span-1">
+                <h1 className="min-w-0 font-serif text-[clamp(1.75rem,9vw,2.25rem)] md:text-5xl">
+                  {catalogTitle}
+                </h1>
               </div>
-            </div>
+            )}
 
-            <div className="col-span-2 row-start-2 w-full md:hidden">
+            <div className={`col-span-2 ${catalogTitle ? 'row-start-2' : 'row-start-1'} w-full md:hidden`}>
               <nav className="grid grid-cols-4 items-center border-b-[0.5px] border-foreground/20" aria-label="Быстрая навигация по каталогу">
                 {([
                   ['all', 'Все'],
@@ -831,6 +833,10 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                   </SheetContent>
                 </Sheet>
 
+                <div className="ml-auto shrink-0">
+                  {renderCatalogViewToggle(true)}
+                </div>
+
                 <button
                   type="button"
                   aria-label={isSearchOpen ? 'Закрыть поиск' : 'Открыть поиск'}
@@ -839,7 +845,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                     if (isSearchOpen) setSearch('');
                     setIsSearchOpen(open => !open);
                   }}
-                  className="ml-auto inline-flex h-10 w-10 shrink-0 items-center justify-center text-foreground/65 transition-colors hover:text-foreground/80"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center text-foreground/65 transition-colors hover:text-foreground/80"
                 >
                   {isSearchOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
                 </button>
@@ -868,15 +874,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
               )}
             </div>
 
-            <div className="catalog-desktop-toolbar hidden md:flex flex-col sm:flex-row gap-4 w-full md:w-auto items-stretch sm:items-end">
-              <div className="flex items-center justify-between sm:justify-start gap-4">
-                {hasActiveFilters && (
-                  <p className="text-xs uppercase tracking-widest text-muted-foreground md:mr-2">
-                    {formatProductCount(filteredProducts.length)}
-                  </p>
-                )}
-                {renderCatalogViewToggle()}
-              </div>
+            <div className="catalog-desktop-toolbar pointer-events-auto hidden md:flex flex-col sm:flex-row gap-4 w-full md:w-auto items-stretch sm:items-end">
               <Sheet open={isTabletFiltersOpen} onOpenChange={setIsTabletFiltersOpen}>
                 <SheetTrigger asChild>
                   <button
@@ -929,17 +927,25 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                   </div>
                 </SheetContent>
               </Sheet>
+              <div className="flex items-center justify-between sm:justify-start gap-4 md:ml-auto">
+                {hasActiveFilters && (
+                  <p className="text-xs uppercase tracking-widest text-muted-foreground md:mr-2">
+                    {formatProductCount(filteredProducts.length)}
+                  </p>
+                )}
+                {renderCatalogViewToggle()}
+              </div>
               <Input
                 placeholder="Поиск…"
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                className="hidden md:block md:ml-auto rounded-xl border-border bg-transparent w-full sm:w-64 h-10"
+                className="hidden md:block rounded-xl border-border bg-transparent w-full sm:w-64 h-10"
               />
             </div>
           </div>
 
           {/* Sidebar + grid */}
-          <div className="flex flex-col lg:flex-row gap-12">
+          <div className={`flex flex-col lg:flex-row gap-12 ${catalogTitle ? '' : 'lg:-mt-10'}`}>
             <aside className="catalog-desktop-sidebar hidden w-full shrink-0 md:block lg:w-64">
               <div className="mb-4 flex items-center justify-between gap-3 border-b border-border pb-3">
                 <h2 className="font-serif text-xl font-normal">
@@ -958,7 +964,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
               {renderFilterControls('desktop')}
             </aside>
 
-            <div className="flex-1">
+            <div className={`flex-1 ${catalogTitle ? '' : 'lg:pt-14'}`}>
               {selectedCollectionDescription && (
                 <section className="mb-7 max-w-3xl" aria-labelledby="collection-description-title">
                   <h2 id="collection-description-title" className="hidden font-serif text-3xl mb-3 md:block">
