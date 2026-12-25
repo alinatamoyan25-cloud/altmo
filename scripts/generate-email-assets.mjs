@@ -51,17 +51,20 @@ const LINES = [
 ];
 const work = mkdtempSync(path.join(os.tmpdir(), "altamo-email-text-"));
 for (const [name, text, style, size, light, dark] of LINES) {
+  // The same line box as the live text it replaces, so nothing below moves.
+  // Headings keep 3 px more for descenders; the letter pulls it back with a margin.
+  const line = size * (name === "slogan" ? 1.5 : 1.08);
+  const boxHeight = Math.round((name === "slogan" ? line : line + 3) * 3);
   for (const [theme, color, halo] of [["light", light, "#fbf9f4"], ["dark", dark, ""]]) {
     const page = path.join(work, "line.html");
     const shadow = halo ? `text-shadow:0 0 1px ${halo},0 0 1px ${halo},0 0 2px ${halo};` : "";
     writeFileSync(page, `<meta charset="utf-8"><style>${fonts}html,body{margin:0;background:transparent}
-      div{display:inline-block;padding:2px 4px 2px 0;font:${style} 300 ${size}px/1.2 C;color:${color};white-space:nowrap;${shadow}}</style><div>${text}</div>`);
+      div{width:max-content;font:${style} 300 ${size}px/${line}px C;color:${color};white-space:nowrap;${shadow}}</style><div>${text}</div>`);
     const shot = path.join(work, "line.png");
     execFileSync("chromium", ["--headless", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=3",
       "--default-background-color=00000000", "--window-size=700,90", "--virtual-time-budget=2000", `--screenshot=${shot}`, pathToFileURL(page).href], { stdio: "pipe" });
-    // Trim only the empty right and bottom; keep the left edge aligned with the text column.
-    const [width, height, x, y] = execFileSync("magick", [shot, "-format", "%@", "info:"]).toString().match(/\d+/g).map(Number);
-    execFileSync("magick", [shot, "-crop", `${x + width + 6}x${height + y + 6}+0+0`, "+repage", "-strip", path.join(out, "text", `${name}-${theme}.png`)]);
+    const [width, , x] = execFileSync("magick", [shot, "-format", "%@", "info:"]).toString().match(/\d+/g).map(Number);
+    execFileSync("magick", [shot, "-crop", `${x + width + 6}x${boxHeight}+0+0`, "+repage", "-strip", path.join(out, "text", `${name}-${theme}.png`)]);
   }
 }
 rmSync(work, { recursive: true, force: true });

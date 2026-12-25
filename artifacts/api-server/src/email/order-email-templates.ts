@@ -228,7 +228,7 @@ export function renderOrderEmailHtml(
     return `${tag(art.light, "email-logo-light ")}<!--[if !mso]><!--><div class="email-logo-dark" style="display:none;max-height:0;overflow:hidden;mso-hide:all;">${tag(art.dark, "")}</div><!--<![endif]-->`;
   };
   const heading = options.textImages
-    ? textImage(`heading-${kind}`, template.heading, "email-art-heading", width => width * NARROW, "")
+    ? textImage(`heading-${kind}`, template.heading, "email-art-heading", width => width * NARROW, "margin-bottom:-3px;")
     : escapeEmailText(template.heading);
   const slogan = options.textImages
     ? textImage("slogan", SLOGAN, "email-art-slogan", width => width, "margin:0 auto;")
