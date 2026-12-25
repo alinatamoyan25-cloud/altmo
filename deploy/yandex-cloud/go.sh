@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Owner-run final launch, one short command. Run only a root copy from /root.
 #   (no argument)  closing receipts, order letters, then orders and live payments
+#   mail           only check the mailbox sign-in; enables nothing
 #   close          stop new orders and payments
 set -euo pipefail
 
@@ -14,25 +15,65 @@ PINS="8982b0b9b38578565fd645ef25d0b0f30bd4670d4715e8fd65f053ec2c30966a launch.sh
 
 stop() { echo "СТОП: $*" >&2; exit 1; }
 
-mail_login() { # signs in to the mailbox; sends nothing, prints no password
-  python3 -I - "$MAIL_ENV" "${LIBEXEC}/mail-check.py" <<'PY'
-import json, os, runpy, sys
-value = ""
+mail_login() { # signs in to the mailbox once; sends nothing, prints no password
+  python3 -I - "$MAIL_ENV" "${STATUS_DIR:-/var/lib/altamo-status}/smtp.json" <<'PY'
+import base64, datetime, json, os, smtplib, ssl, sys
+HOST, PORT, USER = "mail.hosting.reg.ru", 465, "info@altamo.store"
+env = {}
 for line in open(sys.argv[1], encoding="utf-8"):
-    if line.startswith("ALTAMO_SMTP_PASSWORD="):
-        value = line.split("=", 1)[1].strip()
-if value[:1] == '"':
-    value = json.loads(value)
-if not value:
+    key, found, value = line.rstrip("\r\n").partition("=")
+    if found:
+        value = value.strip()
+        if len(value) > 1 and value[0] == value[-1] == '"':
+            value = json.loads(value)
+        elif len(value) > 1 and value[0] == value[-1] == "'":
+            value = value[1:-1]
+        env[key] = value
+def fail(text):
+    print("ПОЧТА: " + text)
     sys.exit(1)
-os.environ["SMTP_PW"] = value
-runpy.run_path(sys.argv[2], run_name="__main__")
+for key, expected in (("ALTAMO_SMTP_HOST", HOST), ("ALTAMO_SMTP_PORT", str(PORT)), ("ALTAMO_SMTP_USER", USER)):
+    if env.get(key) != expected:
+        fail("неверная настройка " + key + ", нужно " + expected)
+password = env.get("ALTAMO_SMTP_PASSWORD", "")
+if not password:
+    fail("на сервере нет пароля; проверьте ALTAMO_SMTP_PASSWORD в Lockbox.")
+context = ssl.create_default_context()
+context.minimum_version = ssl.TLSVersion.TLSv1_2
+stage, code = "connect", None
+try:
+    with smtplib.SMTP_SSL(HOST, PORT, context=context, timeout=30) as smtp:
+        stage = "ehlo"
+        smtp.ehlo()
+        stage = "login"
+        # One attempt only: REG.RU drops the line after a rejected password,
+        # which smtplib.login() would report as SMTPServerDisconnected.
+        code = smtp.docmd("AUTH", "PLAIN " + base64.b64encode(("\0" + USER + "\0" + password).encode()).decode())[0]
+except Exception as error:
+    # A failure while closing an answered session must not hide the answer.
+    if code is None:
+        fail("нет связи с REG.RU на этапе " + stage + ": " + type(error).__name__)
+if code == 535:
+    if password != password.strip():
+        print("В пароле есть пробел или перенос строки в начале или конце.")
+    fail("REG.RU отклонил пароль (535). Исправьте ALTAMO_SMTP_PASSWORD в Lockbox.")
+if code != 235:
+    fail("вход не выполнен, код " + str(int(code)))
+os.makedirs(os.path.dirname(sys.argv[2]), mode=0o755, exist_ok=True)
+with open(sys.argv[2], "w") as status:
+    json.dump({"authenticatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}, status)
+os.chmod(sys.argv[2], 0o644)
+print("ПОЧТА: вход выполнен, письма не отправлялись.")
 PY
 }
 
 go() {
   [[ $EUID -eq 0 || -n "${ALTAMO_TEST:-}" ]] || stop "сначала sudo -i"
   local sum name word
+  if [[ "${1:-}" == "mail" ]]; then
+    mail_login || stop "почта не прошла проверку; ничего не включалось."
+    return
+  fi
   install -d -m 0700 "$DIR"
   while read -r sum name; do
     cp "${APP_DIR}/deploy/yandex-cloud/${name}" "${DIR}/${name}"
@@ -44,7 +85,7 @@ go() {
     bash "${DIR}/launch.sh" close
     return
   fi
-  [[ -z "${1:-}" ]] || stop "без параметра или close."
+  [[ -z "${1:-}" ]] || stop "без параметра, mail или close."
   [[ -x "${LIBEXEC}/sync-catalog-unprivileged.sh" ]] || stop "нет защищённой сборки витрины; пришлите это сообщение в чат."
 
   echo "Открываются настоящие заказы и платежи. Подтвердите, что:"
