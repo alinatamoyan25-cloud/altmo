@@ -80,7 +80,7 @@ export function ProductCard({
       transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
     >
       <div
-        className={`relative overflow-hidden ${curatorGallery ? 'aspect-[2/3] rounded-md' : 'catalog-card-media aspect-[3/4] rounded-2xl'}`}
+        className={`relative overflow-hidden ${curatorGallery ? 'night-photo aspect-[2/3] rounded-md' : 'night-photo catalog-card-media aspect-[3/4] rounded-2xl'}`}
         style={{
           backgroundColor: curatorGallery
             ? '#11100F'
@@ -213,7 +213,7 @@ export function ProductCard({
           <WishlistButton
             isWishlisted={isWishlisted}
             onToggle={() => toggleWishlist(product.id)}
-            className="absolute top-3 right-3 glass rounded-full w-9 h-9 text-white/80 hover:text-white transition-all duration-300 z-10"
+            className="night-card-heart absolute top-3 right-3 glass rounded-full w-9 h-9 text-white/80 hover:text-white transition-all duration-300 z-10"
             iconSizeClassName="h-4 w-4"
             activeIconClassName="fill-white text-white"
           />
@@ -233,7 +233,7 @@ export function ProductCard({
       </div>
 
       <div
-        className={`flex flex-col ${
+        className={`night-card-caption flex flex-col ${
           curatorGallery
             ? 'items-center gap-1 text-center'
             : mobileEditorial
@@ -242,7 +242,7 @@ export function ProductCard({
         } px-1`}
       >
         {!curatorGallery && cardMetadata && (
-          <span className="uppercase tracking-[0.08em] opacity-70 text-[10px]">
+          <span className="night-card-meta uppercase tracking-[0.08em] opacity-70 text-[10px]">
             {cardMetadata}
           </span>
         )}
@@ -261,17 +261,17 @@ export function ProductCard({
             {cardName}
           </h3>
           {!curatorGallery && primaryMeasurement && (
-            <span className={`mt-1 ${mobileEditorial ? 'hidden md:block' : 'block'} text-[10px] normal-case tracking-[0.08em] opacity-70`}>
+            <span className={`night-card-meta mt-1 ${mobileEditorial ? 'hidden md:block' : 'block'} text-[10px] normal-case tracking-[0.08em] opacity-70`}>
               {primaryMeasurement}
             </span>
           )}
         </Link>
         {curatorGallery && cardMetadata && (
-          <span className="font-serif text-[12px] tracking-normal text-[#C8C0B3]/80">
+          <span className="night-card-meta font-serif text-[12px] tracking-normal text-[#C8C0B3]/80">
             {cardMetadata}
           </span>
         )}
-        <span className={`text-sm font-medium mt-1 tracking-wide opacity-90 ${mobileEditorial ? 'hidden md:block' : ''}`}>
+        <span className={`night-card-price text-sm font-medium mt-1 tracking-wide opacity-90 ${mobileEditorial ? 'hidden md:block' : ''}`}>
           {priceLabel}
         </span>
       </div>

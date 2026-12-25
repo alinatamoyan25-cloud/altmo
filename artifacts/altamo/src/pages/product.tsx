@@ -104,7 +104,7 @@ function ProductView({ params }: { params: { id: string } }) {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12 lg:gap-24">
           {/* Image Gallery */}
           <div className="space-y-4">
-            <div className="aspect-[3/4] w-full relative overflow-hidden bg-muted">
+            <div className="night-photo aspect-[3/4] w-full relative overflow-hidden bg-muted">
               {mainImage ? (
                 <img
                   src={product.images[activeImg] ?? mainImage}
@@ -124,7 +124,7 @@ function ProductView({ params }: { params: { id: string } }) {
                   <button
                     key={i}
                     onClick={() => setActiveImg(i)}
-                    className={`product-gallery-thumbnail relative aspect-[4/5] overflow-hidden border-2 transition-colors ${activeImg === i ? 'border-primary' : 'border-transparent'} bg-muted`}
+                    className={`night-photo product-gallery-thumbnail relative aspect-[4/5] overflow-hidden border-2 transition-colors ${activeImg === i ? 'border-primary' : 'border-transparent'} bg-muted`}
                     aria-label={`Фото ${i + 1}`}
                     aria-pressed={activeImg === i}
                     data-active={activeImg === i ? 'true' : 'false'}

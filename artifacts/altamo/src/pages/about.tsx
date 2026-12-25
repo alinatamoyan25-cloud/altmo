@@ -11,7 +11,6 @@ import teacupImg from '@assets/4b981288a3538c2b778516b210d4117c70ff680f_17836797
 import velvetImg from '@assets/bb246febba3eef9cb8964a9d2fc8f6bb110fbd15_1783679793165.webp';
 import vaseImg from '@assets/60474dc4c92fe280abcfb7069a03e2c2fbf109fa_1783679793165.webp';
 import logoBlack from '@assets/logo_black_nobg_1783694481163.webp';
-import logoWhite from '@assets/logo_white_1783689786646.webp';
 
 // ─── Animation wrappers ──────────────────────────────────────────────────────
 
@@ -366,7 +365,7 @@ export default function About() {
       <section className="py-32 md:py-40 container mx-auto px-6 max-w-3xl text-center">
         <FadeUp>
           <img src={logoBlack} alt="ALTAMO" className="altamo-logo-day h-20 object-contain mx-auto mb-16 opacity-80" />
-          <img src={logoWhite} alt="ALTAMO" className="altamo-logo-night hidden h-20 object-contain mx-auto mb-16 opacity-80" />
+          <img src={`${import.meta.env.BASE_URL}brand/logo-night.webp`} alt="ALTAMO" className="altamo-logo-night hidden h-20 object-contain mx-auto mb-16 opacity-80" />
         </FadeUp>
         <FadeUp delay={0.15}>
           <p className="font-serif text-2xl md:text-3xl text-foreground/80 leading-relaxed mb-6">

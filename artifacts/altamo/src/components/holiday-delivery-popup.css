@@ -144,6 +144,37 @@
   background: rgba(243, 238, 229, 0.08);
 }
 
+html[data-altamo-theme="dark"] .holiday-delivery-dialog {
+  border: 1px solid rgba(221, 213, 200, 0.12);
+  background: #151413;
+  color: #DDD5C8;
+  box-shadow: none;
+}
+
+html[data-altamo-theme="dark"] .holiday-delivery-logo.altamo-logo-night {
+  mix-blend-mode: normal;
+}
+
+html[data-altamo-theme="dark"] .holiday-delivery-close,
+html[data-altamo-theme="dark"] .holiday-delivery-copy {
+  color: #A89F92;
+}
+
+html[data-altamo-theme="dark"] .holiday-delivery-title,
+html[data-altamo-theme="dark"] .holiday-delivery-emphasis,
+html[data-altamo-theme="dark"] .holiday-delivery-link {
+  color: #DDD5C8;
+}
+
+html[data-altamo-theme="dark"] .holiday-delivery-link {
+  border-color: rgba(221, 213, 200, 0.12);
+}
+
+html[data-altamo-theme="dark"] .holiday-delivery-link:hover {
+  border-color: rgba(221, 213, 200, 0.35);
+  background: rgba(221, 213, 200, 0.06);
+}
+
 @keyframes holiday-dialog-in {
   from { opacity: 0; transform: translate(-50%, calc(-50% + 14px)); }
   to { opacity: 1; transform: translate(-50%, -50%); }

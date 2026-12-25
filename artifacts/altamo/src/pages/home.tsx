@@ -584,7 +584,7 @@ export default function Home() {
                   <img
                     src={src}
                     alt={label}
-                    className="max-h-56 object-contain drop-shadow-[0_20px_40px_rgba(200,160,50,0.2)]"
+                    className="night-no-shadow max-h-56 object-contain drop-shadow-[0_20px_40px_rgba(200,160,50,0.2)]"
                   />
                 </motion.div>
                 <span className="text-white/25 text-[9px] uppercase tracking-[0.25em] text-center">

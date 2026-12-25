@@ -108,7 +108,7 @@ for (const [name, instant, expectedTheme] of cases) {
     assert.equal(browser.root.classList.contains("dark"), expectedTheme === "dark");
     assert.equal(
       browser.metaThemeColor.content,
-      expectedTheme === "dark" ? "#121110" : "#F3EEE5",
+      expectedTheme === "dark" ? "#151413" : "#F3EEE5",
     );
     assert.equal(browser.timers.size, 1);
   });
@@ -179,7 +179,7 @@ test("outside the catalog the night theme applies and the day look stays untouch
   const night = createBrowserHarness({ instant: "2026-12-24T14:00:00.000Z", pathname: "/" });
   assert.equal(night.root.dataset.altamoTheme, "dark");
   assert.equal(night.root.classList.contains("dark"), true);
-  assert.equal(night.metaThemeColor.content, "#121110");
+  assert.equal(night.metaThemeColor.content, "#151413");
 
   const day = createBrowserHarness({ instant: "2026-12-24T09:00:00.000Z", pathname: "/cart" });
   assert.equal(day.root.dataset.altamoTheme, undefined);

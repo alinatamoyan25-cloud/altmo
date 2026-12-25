@@ -117,7 +117,8 @@ export function HolidayDeliveryPopup({ delayMs = ENTRY_DELAY }: { delayMs?: numb
         >
           <div className="holiday-delivery-frame">
             <div className="holiday-delivery-topline">
-              <img className="holiday-delivery-logo" src={logoWhite} alt="ALTAMO" />
+              <img className="holiday-delivery-logo altamo-logo-day" src={logoWhite} alt="ALTAMO" />
+              <img className="holiday-delivery-logo altamo-logo-night hidden" src={`${import.meta.env.BASE_URL}brand/logo-night.webp`} alt="ALTAMO" />
             </div>
             <DialogPrimitive.Close
               className="holiday-delivery-close"

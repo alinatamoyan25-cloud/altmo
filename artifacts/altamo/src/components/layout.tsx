@@ -8,6 +8,8 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import logoBlack from '@assets/logo_black_nobg_1783694481163.webp';
 import logoWhite from '@assets/logo_white_1783689786646.webp';
 
+const logoNight = `${import.meta.env.BASE_URL}brand/logo-night.webp`;
+
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const { cart, wishlist } = useShop();
@@ -28,7 +30,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       : 'altamo-header-ink text-[#504532] hover:bg-[#504532]/10';
   return (
     <div className="min-h-screen flex flex-col font-sans text-foreground bg-background selection:bg-primary selection:text-primary-foreground">
-      <header className={`sticky top-0 z-50 w-full transition-colors duration-300 ${isThemedHeader ? 'catalog-theme-header' : ''}`} style={{
+      <header className={`sticky top-0 z-50 w-full transition-colors duration-300 ${isThemedHeader ? 'catalog-theme-header' : 'altamo-home-header'}`} style={{
         background: isHome ? 'rgba(0, 0, 0, 0.30)' : 'var(--catalog-header-background)',
         backdropFilter: 'blur(24px) saturate(160%)',
         WebkitBackdropFilter: 'blur(24px) saturate(160%)',
@@ -89,14 +91,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="absolute left-1/2 -translate-x-1/2 h-full py-3">
             <Link href="/" className="h-full flex items-center">
               {isHome ? (
-                <img
-                  src={logoWhite}
-                  alt="ALTAMO"
-                  fetchPriority="high"
-                  decoding="async"
-                  className="block h-full max-h-16 object-contain"
-                  style={{ mixBlendMode: 'screen' }}
-                />
+                <>
+                  <img
+                    src={logoWhite}
+                    alt="ALTAMO"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="altamo-logo-day block h-full max-h-16 object-contain"
+                    style={{ mixBlendMode: 'screen' }}
+                  />
+                  <img src={logoNight} alt="ALTAMO" decoding="async" className="altamo-logo-night hidden h-full max-h-16 object-contain" />
+                </>
               ) : (
                 <>
                   <img
@@ -107,7 +112,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     className="catalog-theme-logo-light block h-full max-h-16 object-contain"
                   />
                   <img
-                    src={logoWhite}
+                    src={logoNight}
                     alt="ALTAMO"
                     fetchPriority="high"
                     decoding="async"
@@ -152,10 +157,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      <footer className="bg-[#1a1a1a] text-[#F3EEE5] py-20">
+      <footer className="night-footer bg-[#1a1a1a] text-[#F3EEE5] py-20">
         <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8">
           <div className="col-span-1 md:col-span-12 lg:col-span-6 flex flex-col items-start">
-            <img src={logoWhite} alt="ALTAMO" loading="lazy" decoding="async" className="h-24 object-contain mb-8" style={{ mixBlendMode: 'screen' }} />
+            <img src={logoWhite} alt="ALTAMO" loading="lazy" decoding="async" className="altamo-logo-day h-24 object-contain mb-8" style={{ mixBlendMode: 'screen' }} />
+            <img src={logoNight} alt="ALTAMO" loading="lazy" decoding="async" className="altamo-logo-night hidden h-24 object-contain mb-8" />
             <p className="text-[#F3EEE5]/60 max-w-sm leading-relaxed font-light text-sm">
               Коллекция винтажной посуды и декора. Мы находим редкие предметы с историей для вашего дома.
             </p>

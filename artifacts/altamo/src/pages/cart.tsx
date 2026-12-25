@@ -303,7 +303,7 @@ export default function Cart() {
                         <Link href={`/product/${item.product.id}`}>
                           <div className="h-24 flex items-center shrink-0 cursor-pointer">
                             {item.product.images[0] && (
-                              <img src={item.product.images[0]} alt={item.product.name} className="block w-auto h-auto max-w-24 max-h-24" />
+                              <img src={item.product.images[0]} alt={item.product.name} className="night-photo block w-auto h-auto max-w-24 max-h-24" />
                             )}
                           </div>
                         </Link>
@@ -659,7 +659,7 @@ export default function Cart() {
                             <img
                               src={item.product.images[0]}
                               alt={item.product.name}
-                              className="block w-auto h-auto max-w-12 max-h-12"
+                              className="night-photo block w-auto h-auto max-w-12 max-h-12"
                             />
                           )}
                         </div>
