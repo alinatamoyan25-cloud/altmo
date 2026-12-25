@@ -8,6 +8,8 @@ type LegalDocumentPageProps = {
   description: string;
   blocks: LegalBlock[];
   draftNotice?: string;
+  /** Show only for an edition the owner approved on that very date. */
+  revisionDate?: string;
 };
 
 export function LegalDocumentPage({
@@ -15,6 +17,7 @@ export function LegalDocumentPage({
   description,
   blocks,
   draftNotice,
+  revisionDate,
 }: LegalDocumentPageProps) {
   const visibleDraftNotice = import.meta.env.VITE_LEGAL_DOCUMENTS_APPROVED === "true"
     ? undefined
@@ -36,6 +39,9 @@ export function LegalDocumentPage({
         <header className="mb-10 border-b border-border pb-8 md:mb-14 md:pb-10">
           <p className="mb-4 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">ALTAMO · Документы</p>
           <h1 className="font-serif text-4xl leading-tight md:text-5xl">{title}</h1>
+          {revisionDate && (
+            <p className="mt-4 text-xs text-muted-foreground" data-testid="text-legal-revision">Редакция от {revisionDate}</p>
+          )}
         </header>
         {visibleDraftNotice && (
           <aside

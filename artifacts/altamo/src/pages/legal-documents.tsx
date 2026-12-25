@@ -1,3 +1,4 @@
+import { LEGAL_REVISION_LABEL } from "@/data/legal-revision";
 import { LegalDocumentPage } from "@/components/legal-document-page";
 import { publicLegalDocuments } from "@/data/public-legal-documents";
 
@@ -7,6 +8,7 @@ export function PublicOffer() {
       title="Публичная оферта"
       description="Условия дистанционной розничной купли-продажи товаров ALTAMO."
       blocks={publicLegalDocuments.offer}
+      revisionDate={LEGAL_REVISION_LABEL}
       draftNotice="Содержание редакции согласовано. Оферта вступит в силу с даты публикации."
     />
   );
