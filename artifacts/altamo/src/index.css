@@ -410,6 +410,8 @@
 /* ─── NIGHT PALETTE (scheduled night theme only, whole site) ─────────────── */
 
 html.dark[data-altamo-theme="dark"] {
+  --catalog-night-foreground: 37.5 23.53% 80%;
+  --catalog-night-muted-foreground: 33.33 15.43% 65.69%;
   --background: 30 5.88% 6.67%; /* #121110 */
   --foreground: 40 30% 92.16%; /* #F1EDE5 */
   --card-foreground: 40 30% 92.16%;
@@ -439,7 +441,7 @@ html[data-altamo-theme="dark"] .catalog-card-media {
 }
 
 html[data-altamo-theme="dark"] .altamo-header-ink {
-  color: #F1EDE5;
+  color: hsl(var(--catalog-night-foreground));
 }
 
 html[data-altamo-theme="dark"] .altamo-logo-day {
@@ -535,9 +537,54 @@ html[data-altamo-theme="dark"] .catalog-surface {
 }
 
 html[data-altamo-theme="dark"] .catalog-theme-header {
-  --catalog-header-background: #121110;
-  --catalog-header-border: transparent;
-  --catalog-header-shadow: none;
+  --foreground: var(--catalog-night-foreground);
+  --catalog-header-background: rgba(18, 17, 16, 0.72);
+  --catalog-header-border: rgba(216, 207, 192, 0.10);
+  --catalog-header-shadow: 0 4px 24px rgba(0, 0, 0, 0.16);
+  transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease, backdrop-filter 300ms ease;
+}
+
+html[data-altamo-theme="dark"] .product-detail-surface {
+  --foreground: var(--catalog-night-foreground);
+  --muted-foreground: var(--catalog-night-muted-foreground);
+  --primary: var(--catalog-night-foreground);
+  --primary-foreground: 30 5.88% 6.67%;
+  --ring: var(--catalog-night-foreground);
+  color: hsl(var(--foreground));
+}
+
+html[data-altamo-theme="dark"] .night-sheet-close {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: hsl(var(--catalog-night-foreground));
+}
+
+html[data-altamo-theme="dark"] .night-sheet-close svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.35;
+}
+
+html[data-altamo-theme="dark"] .night-sheet-close:focus {
+  outline: none;
+  box-shadow: none !important;
+}
+
+html[data-altamo-theme="dark"] .night-sheet-close:focus-visible {
+  outline: 2px solid rgba(216, 207, 192, 0.82);
+  outline-offset: 3px;
+}
+
+html[data-altamo-theme="dark"] .night-sheet-close:hover {
+  color: #E3DCCE;
 }
 
 html[data-altamo-theme="dark"] .catalog-card-media {
@@ -564,8 +611,8 @@ html[data-altamo-theme="dark"] .product-gallery-thumbnail:focus-visible {
 /* ─── NIGHT CATALOG (catalog pages only) ─────────────────────────────────── */
 
 html[data-altamo-theme="dark"] .catalog-surface {
-  --foreground: 37.5 23.53% 80%; /* #D8CFC0 */
-  --muted-foreground: 33.33 15.43% 65.69%; /* #B5A99A */
+  --foreground: var(--catalog-night-foreground); /* #D8CFC0 */
+  --muted-foreground: var(--catalog-night-muted-foreground); /* #B5A99A */
 }
 
 /* The filter panel keeps its own colours. */

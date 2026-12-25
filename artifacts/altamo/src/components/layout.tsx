@@ -45,7 +45,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="w-[300px] sm:w-[400px] border-r border-border bg-background p-0">
+              <SheetContent
+                side="left"
+                closeButtonAriaLabel="Закрыть меню"
+                closeButtonClassName="night-sheet-close"
+                className="w-[300px] sm:w-[400px] border-r border-border bg-background p-0"
+              >
                 <div className="flex flex-col h-full">
                   <div className="p-4 border-b border-border flex items-center h-24">
                     <span className="font-serif text-2xl font-bold tracking-widest text-primary">ALTAMO</span>

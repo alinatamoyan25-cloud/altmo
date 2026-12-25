@@ -145,7 +145,7 @@ function ProductView({ params }: { params: { id: string } }) {
           </div>
 
           {/* Details */}
-          <div className="flex flex-col pt-4 md:pt-8">
+          <div className="product-detail-surface flex flex-col pt-4 md:pt-8">
             <div className="mb-[21px] md:mb-[25px]">
               {(product.brand || productSeries) && (
                 <span className="mb-[21px] block text-[0.68rem] uppercase tracking-[0.1em] text-muted-foreground md:mb-[25px]">
