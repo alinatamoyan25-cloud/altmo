@@ -10,7 +10,7 @@
   const themeColor = document.querySelector('meta[name="theme-color"]');
   const lightThemeColor = themeColor?.content ?? "#141210";
   const catalogLightThemeColor = "#F3EEE5";
-  const catalogDarkThemeColor = "#1C1916";
+  const catalogDarkThemeColor = "#121110";
   const previewParameter = "altamoThemePreview";
   const boundarySafetyDelayMs = 40;
 
