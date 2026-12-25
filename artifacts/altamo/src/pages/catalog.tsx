@@ -27,7 +27,6 @@ type SavedCatalogState = {
   search: string;
   isSearchOpen: boolean;
   quickCategoryOverride: 'all' | 'dishes' | 'decor' | 'rarities' | null;
-  sort: string;
   selectedCategories: string[];
   selectedBrands: string[];
   brandSearch: string;
@@ -60,7 +59,6 @@ function loadSavedCatalogState(storageKey: string): Partial<SavedCatalogState> {
         quick === 'all' || quick === 'dishes' || quick === 'decor' || quick === 'rarities'
           ? quick
           : null,
-      sort: typeof parsed.sort === 'string' ? parsed.sort : 'newest',
       selectedCategories: readStringArray(parsed.selectedCategories).filter(slug =>
         catalogCategories.some(category => category.slug === slug),
       ),
@@ -159,7 +157,6 @@ export default function Catalog({ params }: { params?: { category?: string; coll
   const [quickCategoryOverride, setQuickCategoryOverride] = useState<'all' | 'dishes' | 'decor' | 'rarities' | null>(
     () => initialSavedState.quickCategoryOverride ?? null,
   );
-  const [sort, setSort]                           = useState(() => initialSavedState.sort ?? 'newest');
   const [catalogView, setCatalogView]             = useState<CatalogView>(getInitialCatalogView);
   const [selectedCategories, setSelectedCategories] = useState<string[]>(() => initialSavedState.selectedCategories ?? []);
   const [selectedBrands, setSelectedBrands]       = useState<string[]>(() => {
@@ -187,7 +184,6 @@ export default function Catalog({ params }: { params?: { category?: string; coll
         search,
         isSearchOpen,
         quickCategoryOverride,
-        sort,
         selectedCategories,
         selectedBrands,
         brandSearch,
@@ -209,7 +205,6 @@ export default function Catalog({ params }: { params?: { category?: string; coll
     search,
     isSearchOpen,
     quickCategoryOverride,
-    sort,
     selectedCategories,
     selectedBrands,
     brandSearch,
@@ -424,17 +419,11 @@ export default function Catalog({ params }: { params?: { category?: string; coll
       if (maxPrice && p.price !== null && p.price > Number(maxPrice)) return false;
       return true;
     });
-    if (categoryFilter === 'decor' && sort === 'newest') {
+    // The hand-set catalog sequence is the only order; in decor, vases lead it.
+    if (categoryFilter === 'decor') {
       result.sort(
         (a, b) => Number(b.subcategory === 'Вазы') - Number(a.subcategory === 'Вазы'),
       );
-    }
-    if (sort !== 'newest') {
-      result.sort((a, b) => {
-        if (a.price === null) return b.price === null ? 0 : 1;
-        if (b.price === null) return -1;
-        return sort === 'price-asc' ? a.price - b.price : b.price - a.price;
-      });
     }
     return result;
   }, [
@@ -454,7 +443,6 @@ export default function Catalog({ params }: { params?: { category?: string; coll
     selectedCountries,
     minPrice,
     maxPrice,
-    sort,
   ]);
 
   // One heading for every screen size. Choosing several categories reads «Редкости», even within one group.
@@ -523,18 +511,6 @@ export default function Catalog({ params }: { params?: { category?: string; coll
         />
       </button>
     </div>
-  );
-
-  const renderSortSelect = (className: string) => (
-    <select
-      value={sort}
-      onChange={event => setSort(event.target.value)}
-      className={className}
-    >
-      <option value="newest">Новые поступления</option>
-      <option value="price-asc">Сначала дешевле</option>
-      <option value="price-desc">Сначала дороже</option>
-    </select>
   );
 
   const renderFilterControls = (idPrefix: string) => (
@@ -855,10 +831,6 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                   </SheetContent>
                 </Sheet>
 
-                <div className="flex min-w-0 flex-1 justify-center">
-                  {renderSortSelect('h-10 w-auto min-w-0 max-w-full border-0 bg-transparent px-1 text-center text-[10px] uppercase tracking-[0.08em] text-foreground/75 focus:outline-none focus:ring-0')}
-                </div>
-
                 <button
                   type="button"
                   aria-label={isSearchOpen ? 'Закрыть поиск' : 'Открыть поиск'}
@@ -867,7 +839,7 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                     if (isSearchOpen) setSearch('');
                     setIsSearchOpen(open => !open);
                   }}
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center text-foreground/65 transition-colors hover:text-foreground/80"
+                  className="ml-auto inline-flex h-10 w-10 shrink-0 items-center justify-center text-foreground/65 transition-colors hover:text-foreground/80"
                 >
                   {isSearchOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
                 </button>
@@ -961,9 +933,8 @@ export default function Catalog({ params }: { params?: { category?: string; coll
                 placeholder="Поиск…"
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                className="hidden md:block rounded-xl border-border bg-transparent w-full sm:w-64 h-10"
+                className="hidden md:block md:ml-auto rounded-xl border-border bg-transparent w-full sm:w-64 h-10"
               />
-              {renderSortSelect('h-10 px-4 py-2 border border-border bg-transparent rounded-xl text-sm focus:outline-none focus:ring-1 focus:ring-primary uppercase tracking-widest text-xs min-w-[200px]')}
             </div>
           </div>
 
