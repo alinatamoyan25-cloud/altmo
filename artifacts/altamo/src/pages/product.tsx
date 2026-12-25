@@ -314,8 +314,8 @@ function ProductView({ params }: { params: { id: string } }) {
                       <p className="mb-2 font-medium text-foreground">Сроки</p>
                       <ul className="list-disc space-y-1 pl-5">
                         <li>До 15:00 — в день заказа.</li>
-                        <li>После 15:00 — на следующий день либо в тот же день по согласованию.</li>
-                        <li>Срочная и вечерняя доставка — по согласованию.</li>
+                        <li>После 15:00 — на следующий день.</li>
+                        <li>Срочная и вечерняя доставка — по согласованию. Стоимость и сроки определяются индивидуально.</li>
                       </ul>
                     </div>
                     <DeliveryExceptionsNotice className="text-xs italic leading-relaxed text-muted-foreground" />
