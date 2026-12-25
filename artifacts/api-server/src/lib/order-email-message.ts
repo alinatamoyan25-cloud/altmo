@@ -74,3 +74,20 @@ export function buildOrderEmail(job: OrderEmailJob, mailbox: string, logoDirecto
     ],
   };
 }
+
+/** Tells the owner that a paid order arrived. No customer data: contacts stay in the order list. */
+export function buildOwnerOrderNotice(job: OrderEmailJob, mailbox: string) {
+  const orderNumber = job.orderId.slice(0, 8).toUpperCase();
+  return {
+    from: `ALTAMO <${mailbox}>`,
+    to: mailbox,
+    messageId: `<owner-${job.id}@altamo.store>`,
+    subject: `Новый оплаченный заказ № ${orderNumber}`,
+    text: [
+      `Оплачен заказ № ${orderNumber} на ${job.totalAmountRub} ₽.`,
+      job.items.map((item) => `${CATALOG_PRODUCT_NAMES[item.productId] ?? item.productId} × ${item.quantity}`).join("\n"),
+      job.deliveryMethod === "pickup" ? "Получение: самовывоз." : "Получение: курьер в пределах МКАД.",
+      "Контакты и адрес: https://altamo.store/owner/inventory",
+    ].join("\n\n"),
+  };
+}

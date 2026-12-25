@@ -10,8 +10,9 @@ import {
   orderEmailNotifications,
 } from "@workspace/db";
 import { logger } from "./logger";
-import { buildOrderEmail, type OrderEmailJob } from "./order-email-message";
+import { buildOrderEmail, buildOwnerOrderNotice, type OrderEmailJob } from "./order-email-message";
 import {
+  errorCode,
   orderEmailsEnabled,
   orderEmailsSince,
   processOrderEmailQueue,
@@ -99,7 +100,15 @@ export function startOrderEmailWorker(intervalMs = 60_000) {
       await processOrderEmailQueue({
         store,
         verify: () => transport.verify(),
-        send: (job) => transport.sendMail(buildOrderEmail(job, config.user, logoDirectory)),
+        send: async (job) => {
+          if (job.notificationType === "paid_confirmation") {
+            // First, and never blocking the buyer's letter.
+            await transport.sendMail(buildOwnerOrderNotice(job, config.user)).catch((error: unknown) => {
+              logger.error({ notificationId: job.id, code: errorCode(error) }, "Owner order notice was not sent");
+            });
+          }
+          await transport.sendMail(buildOrderEmail(job, config.user, logoDirectory));
+        },
         log: logger,
       });
     } catch (error) {

@@ -22,3 +22,15 @@ test("builds the approved letter with a stable message id and escaped data", () 
 test("refuses a paid letter whose lines no longer match the paid sum", () => {
   assert.throws(() => buildOrderEmail({ ...job, itemsSubtotalRub: price + 1 }, "info@altamo.store", "/logos"), /PRICE_CHANGED/);
 });
+
+test("the owner notice names the order without customer data", async () => {
+  const { buildOwnerOrderNotice } = await import("../src/lib/order-email-message.ts");
+  const notice = buildOwnerOrderNotice({
+    id: "n1", orderId: "abcdef12-0000-4000-8000-000000000000", deliveryMethod: "pickup", totalAmountRub: 4800,
+    email: "buyer@example.test", fullName: "Synthetic Buyer", items: [{ productId: "76", quantity: 1 }],
+  }, "info@altamo.store");
+  assert.equal(notice.to, "info@altamo.store");
+  assert.match(notice.subject, /ABCDEF12/);
+  assert.match(notice.text, /Молочник/);
+  assert.doesNotMatch(JSON.stringify(notice), /buyer@|Synthetic/);
+});

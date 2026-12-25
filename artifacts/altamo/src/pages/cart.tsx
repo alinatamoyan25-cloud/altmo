@@ -117,7 +117,7 @@ export default function Cart() {
     // The form stays mounted until the data is read below.
     const form = e.currentTarget;
     try {
-      if (!await revalidateCart()) {
+      if (!idempotencyKey.current && !await revalidateCart()) {
         setStep('cart');
         return;
       }
