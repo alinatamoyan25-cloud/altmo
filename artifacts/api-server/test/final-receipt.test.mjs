@@ -8,6 +8,7 @@ import {
   processFinalReceipt,
   recoverFinalReceipt,
   StatusFailure,
+  STATUS_CONTENT_TYPE,
 } from "../src/lib/final-receipt.ts";
 
 const line = (name, quantity, sum, payment_object = "commodity") =>
@@ -197,4 +198,8 @@ test("a failed status query yields a safe code, never provider text, and sends n
     assert.deepEqual(await recoverFinalReceipt(deps, "p", "check"), { ok: false, reason: "STATUS_UNAVAILABLE", detail });
     assert.deepEqual([state.row.status, state.sent.length], ["submitted", 0]);
   }
+});
+
+test("status query uses the content type of the official Robokassa SDKs", () => {
+  assert.equal(STATUS_CONTENT_TYPE, "application/json; charset=utf-8");
 });

@@ -143,6 +143,9 @@ export function buildClosingReceipt(input: {
   };
 }
 
+/** Content type the official Robokassa SDKs send with Receipt/Status. */
+export const STATUS_CONTENT_TYPE = "application/json; charset=utf-8";
+
 export type ProviderReply = { ok: boolean; body: unknown; status?: number };
 
 /** Why a status query failed, as a fixed code: never provider text, secrets or personal data. */

@@ -18,6 +18,7 @@ import {
   type FinalReceiptRow,
   type FinalReceiptSnapshot,
   type FinalReceiptStore,
+  STATUS_CONTENT_TYPE,
   StatusFailure,
 } from "./final-receipt";
 import { logger } from "./logger";
@@ -197,10 +198,10 @@ export function closingReceiptEnabled() {
   return process.env.ROBOKASSA_SECOND_RECEIPT_ENABLED === "true";
 }
 
-async function post(url: string, body: string) {
+async function post(url: string, body: string, contentType = "text/plain; charset=utf-8") {
   const response = await fetch(url, {
     method: "POST",
-    headers: { "Content-Type": "text/plain; charset=utf-8" },
+    headers: { "Content-Type": contentType },
     body,
     signal: AbortSignal.timeout(20_000),
   });
@@ -262,7 +263,7 @@ export const finalReceiptGateway: FinalReceiptGateway = {
     }
     if (typeof body !== "string" || !body) throw new StatusFailure("SIGNER_BAD_REPLY");
     try {
-      return await post("https://ws.roboxchange.com/RoboFiscal/Receipt/Status", body);
+      return await post("https://ws.roboxchange.com/RoboFiscal/Receipt/Status", body, STATUS_CONTENT_TYPE);
     } catch (error) {
       const name = (error as { name?: unknown } | null)?.name;
       throw new StatusFailure(name === "TimeoutError" || name === "AbortError" ? "NETWORK_TIMEOUT" : "NETWORK_ERROR");
