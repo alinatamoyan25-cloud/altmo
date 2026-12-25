@@ -628,15 +628,10 @@ html[data-altamo-theme="dark"] .catalog-surface .catalog-desktop-sidebar {
 /* Card captions: muted and slightly translucent like the day theme; name and price stay bright. */
 html[data-altamo-theme="dark"] .night-card-caption .night-card-meta {
   color: #A89F92;
-  opacity: 0.85;
 }
 
 html[data-altamo-theme="dark"] .night-card-caption :is(h3, .night-card-price) {
   color: #DDD5C8;
-}
-
-html[data-altamo-theme="dark"] .night-card-caption .night-card-price {
-  opacity: 1;
 }
 
 /* Minimal 5px corners on photographs. */
