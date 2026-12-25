@@ -9,6 +9,7 @@ import {
   orderEmailNotifications,
   orderCustomerDetails,
   orderPhotoRequests,
+  orderContactPreferences,
   productBundleComponents,
   productBundleLimits,
   productInventory,
@@ -31,6 +32,8 @@ import { finalReceiptsByOrder, recordHandover, runFinalReceiptQueue } from "../l
 import { quoteCatalogOrder, type CheckoutDeliveryMethod } from "../lib/order-quote";
 import { parsePhotoContact, type PhotoContact } from "../lib/photo-contact";
 import { ensureOrderPhotoRequestSchema, photoRequestsByOrder } from "../lib/order-photo-requests";
+import { contactPreferencesByOrder, ensureOrderContactSchema } from "../lib/order-contact-preferences";
+import { parseContactPreference, type ContactPreference } from "../lib/contact-preference";
 
 const router: IRouter = Router();
 const ownerCookieName = "altamo_owner_session";
@@ -438,6 +441,9 @@ router.get("/inventory/owner/orders", requireOwner, async (_req, res, next) => {
     const photoRequests = piiCollectionEnabled()
       ? await photoRequestsByOrder(orderIds)
       : new Map();
+    const contactPreferences = piiCollectionEnabled()
+      ? await contactPreferencesByOrder(orderIds)
+      : new Map();
     res.set("Cache-Control", "no-store").json({
       orders: orders.map((order) => ({
         id: order.id,
@@ -452,6 +458,7 @@ router.get("/inventory/owner/orders", requireOwner, async (_req, res, next) => {
         items: items.filter((item) => item.orderId === order.id),
         customerDetails: customerDetails.find((details) => details.orderId === order.id) ?? null,
         photoRequest: photoRequests.get(order.id) ?? null,
+        contactPreference: contactPreferences.get(order.id) ?? null,
         finalReceipt: finalReceipts.get(order.id) ?? null,
       })),
     });
@@ -654,6 +661,8 @@ router.post("/inventory/checkout", async (req, res, next) => {
     offerAccepted,
     offerVersion,
     photoContact,
+    contactMethod,
+    messenger,
   } = req.body ?? {};
   const isProduction = process.env.NODE_ENV === "production";
   if (!orderProcessingEnabled()) {
@@ -699,6 +708,10 @@ router.post("/inventory/checkout", async (req, res, next) => {
         offerVersion: string;
       }
     | undefined;
+  // A storefront page opened before the contact choice existed sends neither
+  // field and still requires a phone, so it can finish its order.
+  const isLegacyContact = contactMethod === undefined && messenger === undefined;
+  let contactPreference: ContactPreference | null = null;
   if (isProduction) {
     const activePrivacyVersion = process.env.ALTAMO_PRIVACY_POLICY_VERSION?.trim();
     const activeOfferVersion = process.env.ALTAMO_OFFER_VERSION?.trim();
@@ -710,8 +723,7 @@ router.post("/inventory/checkout", async (req, res, next) => {
       typeof fullName !== "string"
       || !fullName.trim()
       || fullName.trim().length > 120
-      || typeof phone !== "string"
-      || !/^[+0-9() -]{6,32}$/.test(phone.trim())
+      || (isLegacyContact && (typeof phone !== "string" || !/^[+0-9() -]{6,32}$/.test(phone.trim())))
       || typeof email !== "string"
       || email.trim().length > 254
       || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
@@ -727,6 +739,13 @@ router.post("/inventory/checkout", async (req, res, next) => {
       return;
     }
     const method = deliveryMethod as CheckoutDeliveryMethod;
+    if (!isLegacyContact) {
+      contactPreference = parseContactPreference({ contactMethod, messenger, phone, deliveryMethod: method });
+      if (!contactPreference) {
+        res.status(400).json({ error: "Выберите способ связи и проверьте телефон и мессенджер." });
+        return;
+      }
+    }
     let quote: ReturnType<typeof quoteCatalogOrder>;
     try {
       quote = quoteCatalogOrder(items as Array<{ productId: string; quantity: number }>, method);
@@ -763,7 +782,7 @@ router.post("/inventory/checkout", async (req, res, next) => {
     }
     productionOrderDetails = {
       fullName: fullName.trim(),
-      phone: phone.trim(),
+      phone: contactPreference ? contactPreference.phone : (phone as string).trim(),
       email: email.trim().toLowerCase(),
       deliveryMethod: method,
       deliveryCity: city,
@@ -780,7 +799,16 @@ router.post("/inventory/checkout", async (req, res, next) => {
   // A storefront page opened before this field existed sends none.
   let photoRequest: PhotoContact | null = null;
   if (productionOrderDetails && includeAdditionalPhotos) {
-    photoRequest = parsePhotoContact(photoContact);
+    // Photos go to the chosen channel; only an old page sends its own contact.
+    photoRequest = parsePhotoContact(contactPreference
+      ? {
+        contactMethod: contactPreference.contactMethod,
+        contactValue: contactPreference.contactMethod === "phone"
+          ? contactPreference.phone
+          : productionOrderDetails.email,
+        messenger: contactPreference.messenger,
+      }
+      : photoContact);
     if (!photoRequest) {
       res.status(400).json({ error: "Проверьте, как прислать дополнительные фотографии." });
       return;
@@ -805,6 +833,7 @@ router.post("/inventory/checkout", async (req, res, next) => {
 
   try {
     if (photoRequest) await ensureOrderPhotoRequestSchema();
+    if (contactPreference) await ensureOrderContactSchema();
     const orderId = await db.transaction(async (tx) => {
       await tx.execute(sql`SELECT pg_advisory_xact_lock(74192063)`);
       const [existingOrder] = await tx
@@ -844,6 +873,20 @@ router.post("/inventory/checkout", async (req, res, next) => {
             || existingDetails.totalAmountRub !== productionOrderDetails.totalAmountRub
             || existingDetails.consentPolicyVersion !== productionOrderDetails.consentPolicyVersion
             || existingDetails.offerVersion !== productionOrderDetails.offerVersion
+          ) {
+            throw new Error("IDEMPOTENCY_KEY_REUSED");
+          }
+        }
+        if (contactPreference) {
+          const [existingPreference] = await tx
+            .select()
+            .from(orderContactPreferences)
+            .where(eq(orderContactPreferences.orderId, existingOrder.id))
+            .limit(1);
+          if (
+            !existingPreference
+            || existingPreference.contactMethod !== contactPreference.contactMethod
+            || existingPreference.messenger !== contactPreference.messenger
           ) {
             throw new Error("IDEMPOTENCY_KEY_REUSED");
           }
@@ -931,6 +974,13 @@ router.post("/inventory/checkout", async (req, res, next) => {
           consentPolicyVersion: productionOrderDetails.consentPolicyVersion,
           offerAcceptedAt: acceptedAt,
           offerVersion: productionOrderDetails.offerVersion,
+        });
+      }
+      if (contactPreference) {
+        await tx.insert(orderContactPreferences).values({
+          orderId: order.id,
+          contactMethod: contactPreference.contactMethod,
+          messenger: contactPreference.messenger,
         });
       }
       if (photoRequest) {

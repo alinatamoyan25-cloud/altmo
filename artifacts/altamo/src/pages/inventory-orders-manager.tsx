@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CONTACT_MESSENGERS, CONTACT_METHODS } from "@/lib/contact-preference";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   getGetOwnerOrdersQueryKey,
@@ -96,7 +97,15 @@ type OrderCustomer = {
   paymentStatus: string;
 };
 
-const deliveryLabels: Record<string, string> = { mkad: "Курьер по Москве", pickup: "Самовывоз" };
+type OrderContactPreference = { contactMethod: string; messenger: string | null };
+
+const contactLabel = (preference: OrderContactPreference) => {
+  const method = CONTACT_METHODS.find(([id]) => id === preference.contactMethod)?.[1] ?? preference.contactMethod;
+  const messenger = CONTACT_MESSENGERS.find(([id]) => id === preference.messenger)?.[1];
+  return messenger ? `${method} · ${messenger}` : method;
+};
+
+const deliveryLabels: Record<string, string> = { mkad: "Курьер по Москве", pickup: "Самовывоз", outside_mkad: "Доставка за МКАД", russia_cdek: "СДЭК" };
 const paymentLabels: Record<string, string> = {
   succeeded: "Оплачен",
   pending: "Не оплачен",
@@ -311,7 +320,16 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
                   return customer ? (
                     <div data-testid={`text-order-customer-${order.id}`} className="mt-4 space-y-1 border-t border-border pt-3 text-sm">
                       <p className="font-medium">{paymentLabels[customer.paymentStatus] ?? customer.paymentStatus} · {customer.totalAmountRub.toLocaleString("ru-RU")} ₽</p>
-                      <p>{customer.fullName} · <a className="underline" href={`tel:${customer.phone}`}>{customer.phone}</a> · <a className="underline" href={`mailto:${customer.email}`}>{customer.email}</a></p>
+                      <p>{customer.fullName} · {customer.phone && <><a className="underline" href={`tel:${customer.phone}`}>{customer.phone}</a> · </>}<a className="underline" href={`mailto:${customer.email}`}>{customer.email}</a></p>
+                      {(() => {
+                        const preference = (order as OwnerOrder & { contactPreference?: OrderContactPreference | null }).contactPreference;
+                        return preference ? (
+                          <p data-testid={`text-order-contact-preference-${order.id}`}>
+                            Способ связи: {contactLabel(preference)}
+                            {preference.contactMethod === "email" && customer.phone && " · телефон указан для службы доставки"}
+                          </p>
+                        ) : null;
+                      })()}
                       <p className="text-muted-foreground">
                         {deliveryLabels[customer.deliveryMethod] ?? customer.deliveryMethod}: {customer.deliveryCity}, {customer.deliveryAddress}
                       </p>

@@ -56,6 +56,16 @@ export const orderPhotoRequests = pgTable("order_photo_requests", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/** The buyer's preferred channel; the number itself is in order_customer_details. */
+export const orderContactPreferences = pgTable("order_contact_preferences", {
+  orderId: uuid("order_id")
+    .primaryKey()
+    .references(() => inventoryOrders.id, { onDelete: "cascade" }),
+  contactMethod: text("contact_method").notNull(),
+  messenger: text("messenger"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 /**
  * Customer requests for additional product photos.
  * Populated ONLY on the Russian production server when ENABLE_PII_COLLECTION=true.

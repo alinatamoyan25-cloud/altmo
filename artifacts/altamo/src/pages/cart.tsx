@@ -21,8 +21,8 @@ const ALLOWED_ROBOKASSA_ACTIONS = new Set([
   "https://auth.robokassa.ru/Merchant/Index.aspx",
   "https://auth.robokassa.ru/Merchant/Payment/DirectPayment",
 ]);
-import { CheckoutPhotoContact, type CheckoutPhotoContactValue } from '@/components/checkout-photo-contact';
-import { photoContactErrors, type PhotoContactErrors } from '@/lib/photo-contact';
+import { contactErrors, needsPhone, type ContactErrors } from '@/lib/contact-preference';
+import { CheckoutContactPreference, type ContactChoice } from '@/components/checkout-contact-preference';
 
 function submitRobokassaForm(value: unknown) {
   if (
@@ -64,9 +64,8 @@ export default function Cart() {
   const [submitting, setSubmitting] = useState(false);
   const [orderId, setOrderId] = useState('');
   const [additionalPhotosRequested, setAdditionalPhotosRequested] = useState(false);
-  const [orderContact, setOrderContact] = useState({ phone: '', email: '' });
-  const [photoContact, setPhotoContact] = useState<CheckoutPhotoContactValue>({ message: '' });
-  const [photoErrors, setPhotoErrors] = useState<PhotoContactErrors>({});
+  const [contactChoice, setContactChoice] = useState<ContactChoice>({ phone: '' });
+  const [contactFieldErrors, setContactFieldErrors] = useState<ContactErrors>({});
   const [offerAccepted, setOfferAccepted] = useState(false);
   const [privacyConsent, setPrivacyConsent] = useState(false);
   const [deliveryWithinMkadConfirmed, setDeliveryWithinMkadConfirmed] = useState(false);
@@ -103,21 +102,6 @@ export default function Cart() {
   const isRobokassaTestUi = !isRealCheckoutEnabled && import.meta.env.DEV && import.meta.env.VITE_ROBOKASSA_TEST_UI === 'true';
   const isTestReservationMode = !isRealCheckoutEnabled && import.meta.env.DEV && !isRobokassaTestUi;
 
-  const photoContactValue = photoContact.contactMethod
-    ? photoContact[photoContact.contactMethod] ?? orderContact[photoContact.contactMethod]
-    : '';
-  const photoContactPayload = {
-    contactMethod: photoContact.contactMethod,
-    contactValue: photoContactValue,
-    messenger: photoContact.messenger,
-    message: photoContact.message,
-  };
-  const resetPhotoRequest = (requested: boolean) => {
-    setAdditionalPhotosRequested(requested);
-    setPhotoContact({ message: '' });
-    setPhotoErrors({});
-  };
-
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(price);
   };
@@ -132,12 +116,12 @@ export default function Cart() {
       setCheckoutError('Сначала согласуйте стоимость и срок доставки.');
       return;
     }
-    if (isRealCheckoutEnabled && additionalPhotosRequested) {
-      const errors = photoContactErrors(photoContactPayload);
-      setPhotoErrors(errors);
+    if (isRealCheckoutEnabled) {
+      const errors = contactErrors({ ...contactChoice, deliveryMethod });
+      setContactFieldErrors(errors);
       if (Object.keys(errors).length > 0) {
-        setCheckoutError('Заполните, как прислать дополнительные фотографии.');
-        document.getElementById('additional-photos-requested')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        setCheckoutError('Укажите, как с Вами связаться.');
+        document.getElementById('contact-preference')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
         return;
       }
     }
@@ -185,11 +169,12 @@ export default function Cart() {
           idempotencyKey: idempotencyKey.current,
           additionalPhotosRequested,
           ...(isRealCheckoutEnabled ? {
-            ...(additionalPhotosRequested ? { photoContact: photoContactPayload } : {}),
+            contactMethod: contactChoice.contactMethod,
+            ...(contactChoice.contactMethod === 'phone' ? { messenger: contactChoice.messenger } : {}),
+            ...(needsPhone(contactChoice.contactMethod, deliveryMethod) ? { phone: contactChoice.phone.trim() } : {}),
             deliveryMethod,
             fullName: `${field('firstName')} ${field('lastName')}`.trim(),
             email: field('email'),
-            phone: field('phone'),
             deliveryCity: field('city'),
             deliveryAddress: field('address'),
             deliveryWithinMkadConfirmed,
@@ -224,7 +209,7 @@ export default function Cart() {
       }
       setOrderId(typeof result.orderId === 'string' ? result.orderId : '');
       clearCart();
-      resetPhotoRequest(false);
+      setAdditionalPhotosRequested(false);
       await refreshInventory();
       setStep('success');
     } catch (error) {
@@ -369,11 +354,7 @@ export default function Cart() {
                         </div>
                         <div className="space-y-2">
                           <Label htmlFor="email" className="text-xs uppercase tracking-widest text-muted-foreground">Email *</Label>
-                          <Input id="email" name="email" type="email" autoComplete="email" required onChange={event => setOrderContact(current => ({ ...current, email: event.target.value }))} className="rounded-none h-12 bg-transparent border-border" />
-                        </div>
-                        <div className="space-y-2">
-                          <Label htmlFor="phone" className="text-xs uppercase tracking-widest text-muted-foreground">Телефон *</Label>
-                          <Input id="phone" name="phone" type="tel" autoComplete="tel" required onChange={event => setOrderContact(current => ({ ...current, phone: event.target.value }))} className="rounded-none h-12 bg-transparent border-border" />
+                          <Input id="email" name="email" type="email" autoComplete="email" required className="rounded-none h-12 bg-transparent border-border" />
                         </div>
                       </div>
                     </div>
@@ -436,7 +417,7 @@ export default function Cart() {
                         <span>
                           <span className="block font-medium">Самовывоз — бесплатно</span>
                           <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
-                            По предварительному звонку. Москва, Садовническая ул., д. 57, стр. 1. Только выдача оплаченных заказов, шоурум не предусмотрен.
+                            По предварительной договорённости. Москва, Садовническая ул., д. 57, стр. 1. Только выдача оплаченных заказов, шоурум не предусмотрен.
                           </span>
                         </span>
                       </label>
@@ -513,6 +494,15 @@ export default function Cart() {
                       </p>
                     ) : null}
                   </div>
+
+                  {isRealCheckoutEnabled && (
+                    <CheckoutContactPreference
+                      value={contactChoice}
+                      deliveryMethod={deliveryMethod}
+                      errors={contactFieldErrors}
+                      onChange={next => { setContactChoice(next); setContactFieldErrors({}); }}
+                    />
+                  )}
 
                   <div className="space-y-6">
                     <h3 className="font-serif text-2xl border-b border-border pb-4">Способ оплаты</h3>
@@ -644,10 +634,7 @@ export default function Cart() {
             </div>
 
             <div className="lg:col-span-4">
-              <div className={`bg-secondary/50 border border-border p-8 ${
-                // The expanded fields make the summary taller than the screen: let it scroll.
-                step === 'checkout' && additionalPhotosRequested ? '' : 'sticky top-32'
-              }`}>
+              <div className="bg-secondary/50 border border-border p-8 sticky top-32">
                 <h3 className="font-serif text-2xl mb-6">Ваш заказ</h3>
                 
                 {step === 'checkout' && (
@@ -707,7 +694,7 @@ export default function Cart() {
                     <Checkbox
                       id="additional-photos-requested"
                       checked={additionalPhotosRequested}
-                      onCheckedChange={(checked) => resetPhotoRequest(checked === true)}
+                      onCheckedChange={(checked) => setAdditionalPhotosRequested(checked === true)}
                       data-testid="checkbox-additional-photos-request"
                       className="mt-0.5"
                     />
@@ -720,14 +707,6 @@ export default function Cart() {
                       </span>
                     </span>
                   </label>
-                  {isRealCheckoutEnabled && additionalPhotosRequested && (
-                    <CheckoutPhotoContact
-                      value={photoContact}
-                      contactValue={photoContactValue}
-                      errors={photoErrors}
-                      onChange={next => { setPhotoContact(next); setPhotoErrors({}); }}
-                    />
-                  )}
                   </div>
                 )}
 

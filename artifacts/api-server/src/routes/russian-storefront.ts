@@ -17,6 +17,7 @@ import {
   expandOrderNeeds,
 } from "../lib/stock";
 import { piiCollectionEnabled } from "../lib/processing-gates";
+import { ensureOrderContactSchema } from "../lib/order-contact-preferences";
 import { resolveRobokassaHashAlgorithm, robokassaFiscalSettingsFromEnv } from "../lib/robokassa";
 import { orderEmailsEnabled, smtpConfigFromEnv } from "../lib/order-mailer";
 import { getRobokassaSignerHealth, robokassaSignerSocketPath } from "../lib/robokassa-signer-client";
@@ -58,7 +59,10 @@ router.get("/storefront/readiness", async (_req, res) => {
     ? Boolean(signerHealth?.ok && signerHealth.liveConfigured)
     : process.env.NODE_ENV !== "production"
       && Boolean(process.env.ROBOKASSA_PASSWORD_1 && process.env.ROBOKASSA_PASSWORD_2);
+  // Checkout needs this table; a false value after a release means roll back.
+  const contactSchemaReady = await ensureOrderContactSchema().then(() => true, () => false);
   res.set("Cache-Control", "no-store").json({
+    contactSchemaReady,
     // Git commit of the running build, embedded by build.mjs.
     buildCommit: process.env.ALTAMO_BUILD_COMMIT || null,
     piiCollectionEnabled: piiCollectionEnabled(),
