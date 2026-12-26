@@ -37,15 +37,20 @@ export function ProductCard({
   const suppressImageClick = React.useRef(false);
   const preloadRef = React.useRef<HTMLDivElement>(null);
   const isNearCatalogViewport = useInView(preloadRef, { once: true, margin: '1500px 0px' });
-  const catalogImageSizes = featured
-    ? '(max-width: 1280px) 95vw, 1200px'
-    : '(max-width: 1023px) 50vw, 25vw';
+  const catalogImageSizes = curatorGallery
+    ? '(max-width: 639px) 144px, (max-width: 1023px) 175px, 200px'
+    : featured
+      ? '(max-width: 1280px) 95vw, 1200px'
+      : '(max-width: 1023px) 50vw, 25vw';
   const isWishlisted = wishlist.includes(product.id);
   const isSoldOut = soldOutIds.includes(product.id);
   const primaryMeasurement = getPrimaryProductMeasurement(product);
   const series = getProductSeries(product);
   const cardName = getProductDisplayName(product);
   const [loadedImageIndexes, setLoadedImageIndexes] = React.useState(() => new Set([0]));
+  const [originalFallbackImageIndexes, setOriginalFallbackImageIndexes] = React.useState(
+    () => new Set<number>(),
+  );
   const formatCuratorBrand = (brand: string) => brand;
   const cardMetadataParts = product.brand
     ? [product.brand, series]
@@ -153,6 +158,8 @@ export function ProductCard({
                 {(() => {
                   const sources = mobileCatalog ? getCatalogImageSources(image) : { src: image };
                   const shouldLoad = loadedImageIndexes.has(index);
+                  const useOriginalFallback = originalFallbackImageIndexes.has(index);
+                  const hasOptimizedSource = sources.src !== image || Boolean(sources.srcSet);
                   const isPrimaryCover = index === 0;
                   const isHighPriority = isPrimaryCover && imagePriority === 'high';
                   const isEager = isPrimaryCover && (
@@ -162,8 +169,8 @@ export function ProductCard({
                   );
                   return (
                     <img
-                      src={shouldLoad ? sources.src : undefined}
-                      srcSet={shouldLoad ? sources.srcSet : undefined}
+                      src={shouldLoad ? (useOriginalFallback ? image : sources.src) : undefined}
+                      srcSet={shouldLoad && !useOriginalFallback ? sources.srcSet : undefined}
                       sizes={mobileCatalog ? catalogImageSizes : undefined}
                       alt=""
                       draggable={false}
@@ -171,6 +178,12 @@ export function ProductCard({
                       fetchPriority={isHighPriority ? 'high' : undefined}
                       decoding="async"
                       className={`absolute inset-0 h-full w-full ${curatorGallery ? 'object-cover' : 'object-contain'}`}
+                      onError={() => {
+                        if (!hasOptimizedSource || useOriginalFallback) return;
+                        setOriginalFallbackImageIndexes(current => (
+                          current.has(index) ? current : new Set([...current, index])
+                        ));
+                      }}
                     />
                   );
                 })()}

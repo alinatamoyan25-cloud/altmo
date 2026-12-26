@@ -43,6 +43,22 @@
   mix-blend-mode: screen;
 }
 
+.holiday-delivery-logo.altamo-logo-day {
+  display: block;
+}
+
+.holiday-delivery-logo.altamo-logo-night {
+  display: none;
+}
+
+html[data-altamo-theme="dark"] .holiday-delivery-logo.altamo-logo-day {
+  display: none;
+}
+
+html[data-altamo-theme="dark"] .holiday-delivery-logo.altamo-logo-night {
+  display: block;
+}
+
 .holiday-delivery-close {
   position: absolute;
   z-index: 2;

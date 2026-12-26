@@ -25,7 +25,14 @@ export default function HomeCuratorGallery() {
           viewport={{ once: true, margin: '-60px 0px' }}
           transition={{ duration: 0.8, delay: Math.min(i, 5) * 0.08, ease: [0.25, 0.1, 0.25, 1] }}
         >
-          <ProductCard product={product} inHorizontalScroller mobileEditorial curatorGallery />
+          <ProductCard
+            product={product}
+            inHorizontalScroller
+            mobileCatalog
+            mobileEditorial
+            curatorGallery
+            imagePriority={i < 2 ? 'eager' : 'auto'}
+          />
         </motion.div>
       ))}
     </div>
