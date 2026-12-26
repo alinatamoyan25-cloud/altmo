@@ -712,7 +712,8 @@ html[data-altamo-theme="dark"] .product-detail-surface :is(.night-buy, .night-wi
 html[data-altamo-theme="dark"] .product-detail-surface .night-buy {
   background: #918679;
   border-color: #918679;
-  color: #211D19;
+  color: #211B16;
+  font-weight: 500;
 }
 
 @media (hover: hover) {
