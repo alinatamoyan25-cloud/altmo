@@ -710,22 +710,22 @@ html[data-altamo-theme="dark"] .product-detail-surface :is(.night-buy, .night-wi
 
 /* Primary purchase button, night theme only: muted gray-beige. */
 html[data-altamo-theme="dark"] .product-detail-surface .night-buy {
-  background: #918679;
-  border-color: #918679;
+  background: #A5A29D;
+  border-color: #A5A29D;
   color: #211B16;
   font-weight: 500;
 }
 
 @media (hover: hover) {
   html[data-altamo-theme="dark"] .product-detail-surface .night-buy:hover {
-    background: #9A9086;
-    border-color: #9A9086;
+    background: #ADAAA5;
+    border-color: #ADAAA5;
   }
 }
 
 html[data-altamo-theme="dark"] .product-detail-surface .night-buy:active {
-  background: #8F857B;
-  border-color: #8F857B;
+  background: #999691;
+  border-color: #999691;
 }
 
 /* No pronounced shadows (focus rings are separate and stay). */
