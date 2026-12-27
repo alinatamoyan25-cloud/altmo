@@ -3,7 +3,6 @@ import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import { Layout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
-import { ArrowRight } from 'lucide-react';
 
 const HomeCuratorGallery = lazy(() => import('@/components/home-curator-gallery'));
 
@@ -253,15 +252,15 @@ export default function Home() {
           >
             <Link
               href="/catalog"
-              className="group relative inline-flex h-[38px] min-h-[38px] items-center justify-center rounded-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring before:absolute before:inset-x-0 before:-inset-y-[3px] before:content-['']"
+              className="rarities-cta group relative inline-flex min-h-[44px] flex-col items-center justify-center px-3 focus-visible:outline-none"
             >
-              <span className="night-rarities-button relative z-10 inline-flex h-[30px] items-center justify-center gap-2 rounded-none bg-[#F3ECE0] px-[14px] text-xs tracking-[0.15em] text-[#504532] shadow-none transition-colors group-hover:bg-[#E9E0D2] group-active:bg-[#E9E0D2]">
+              <span className="rarities-cta-label relative z-10 font-serif text-lg font-light italic leading-none">
                 <span>К редкостям</span>
-                <ArrowRight className="night-rarities-arrow-day h-4 w-4" strokeWidth={1.2} aria-hidden="true" />
-                <svg className="night-rarities-arrow hidden h-2 w-9" viewBox="0 0 36 8" fill="none" stroke="currentColor" strokeWidth="0.8" aria-hidden="true">
-                  <path d="M0 4h35M31 1l4 3-4 3" />
-                </svg>
               </span>
+              <svg className="rarities-cta-underline" viewBox="0 0 120 9" preserveAspectRatio="none" aria-hidden="true">
+                <path className="rarities-cta-underline-track" d="M2 6 C27 2 69 9 118 3" pathLength="100" />
+                <path className="rarities-cta-underline-glint" d="M2 6 C27 2 69 9 118 3" pathLength="100" />
+              </svg>
             </Link>
           </motion.div>
         </motion.div>

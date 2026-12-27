@@ -458,27 +458,106 @@ html[data-altamo-theme="dark"] .altamo-logo-night {
   display: block;
 }
 
-html[data-altamo-theme="dark"] .night-rarities-button {
-  background: rgba(21, 20, 19, 0.68);
-  border: 1px solid transparent; /* keeps the button's size */
-  color: #DDD5C8;
-  gap: 0.75rem;
-  word-spacing: 0.3em;
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+.rarities-cta {
+  color: #F3ECE0;
+  transition: color 160ms ease;
 }
 
-html[data-altamo-theme="dark"] .group:hover .night-rarities-button,
-html[data-altamo-theme="dark"] .group:active .night-rarities-button {
-  background: rgba(21, 20, 19, 0.82);
+.rarities-cta:hover,
+.rarities-cta:focus-visible {
+  color: #FFF9EF;
 }
 
-html[data-altamo-theme="dark"] .night-rarities-arrow-day {
-  display: none;
+.rarities-cta:active {
+  color: #E5DCCF;
 }
 
-html[data-altamo-theme="dark"] .night-rarities-arrow {
+.rarities-cta:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.rarities-cta-underline {
   display: block;
+  width: calc(100% - 4px);
+  height: 8px;
+  margin-top: 2px;
+  overflow: visible;
+}
+
+.rarities-cta-underline-track,
+.rarities-cta-underline-glint {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.rarities-cta-underline-track {
+  stroke: currentColor;
+  stroke-opacity: 0.82;
+  stroke-width: 1;
+  transition: stroke-opacity 160ms ease, stroke-width 160ms ease;
+}
+
+.rarities-cta-underline-glint {
+  stroke: #DCC49B;
+  stroke-width: 1.5;
+  stroke-dasharray: 12 88;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  animation: rarities-cta-glint 6s linear infinite;
+}
+
+.rarities-cta:hover .rarities-cta-underline-track,
+.rarities-cta:focus-visible .rarities-cta-underline-track,
+.rarities-cta:active .rarities-cta-underline-track {
+  stroke-opacity: 1;
+  stroke-width: 1.35;
+}
+
+html[data-altamo-theme="dark"] .rarities-cta {
+  color: #E5DCCF;
+}
+
+html[data-altamo-theme="dark"] .rarities-cta:hover,
+html[data-altamo-theme="dark"] .rarities-cta:focus-visible {
+  color: #FFF8EA;
+}
+
+@keyframes rarities-cta-glint {
+  0%,
+  74%,
+  100% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+
+  77% {
+    opacity: 0.45;
+  }
+
+  89% {
+    stroke-dashoffset: 0;
+    opacity: 0.9;
+  }
+
+  93% {
+    stroke-dashoffset: -12;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rarities-cta,
+  .rarities-cta-underline-track {
+    transition: none;
+  }
+
+  .rarities-cta-underline-glint {
+    animation: none;
+    opacity: 0;
+  }
 }
 
 html[data-altamo-theme="dark"] .night-primary {
@@ -683,11 +762,11 @@ html[data-altamo-theme="dark"] :is(.night-primary, button.bg-primary, a.bg-prima
 /* Product page purchase row, night theme only. */
 html[data-altamo-theme="dark"] .product-detail-surface :is(.night-buy, .night-wish) {
   height: 2.875rem;
-  background: #2A2826;
-  border: 1px solid rgba(221, 213, 200, 0.08);
+  background: #38342F;
+  border: 1px solid #655D52;
   border-radius: 4px;
-  color: #DDD5C8;
-  transition: background-color 180ms ease;
+  color: #E5DCCF;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 html[data-altamo-theme="dark"] .product-detail-surface .night-buy {
@@ -700,32 +779,29 @@ html[data-altamo-theme="dark"] .product-detail-surface .night-wish {
 
 @media (hover: hover) {
   html[data-altamo-theme="dark"] .product-detail-surface :is(.night-buy, .night-wish):hover {
-    background: #34312E;
+    background: #403B35;
+    border-color: #746B60;
+    color: #E5DCCF;
   }
 }
 
 html[data-altamo-theme="dark"] .product-detail-surface :is(.night-buy, .night-wish):active {
-  background: #3B3835;
+  background: #454039;
+  border-color: #83796D;
+  color: #E5DCCF;
 }
 
-/* Primary purchase button, night theme only: muted gray-beige. */
-html[data-altamo-theme="dark"] .product-detail-surface .night-buy {
-  background: #A5A29D;
-  border-color: #A5A29D;
-  color: #211B16;
-  font-weight: 500;
+html[data-altamo-theme="dark"] .product-detail-surface :is(.night-buy, .night-wish):focus-visible {
+  outline: 2px solid #E5DCCF;
+  outline-offset: 2px;
 }
 
-@media (hover: hover) {
-  html[data-altamo-theme="dark"] .product-detail-surface .night-buy:hover {
-    background: #ADAAA5;
-    border-color: #ADAAA5;
-  }
+html[data-altamo-theme="dark"] .product-detail-surface .night-wish .wishlist-heart-icon > svg {
+  color: #E5DCCF;
 }
 
-html[data-altamo-theme="dark"] .product-detail-surface .night-buy:active {
-  background: #999691;
-  border-color: #999691;
+html[data-altamo-theme="dark"] .product-detail-surface .night-wish[aria-pressed="true"] .wishlist-heart-icon > svg:not(.wishlist-heart-outline) {
+  fill: #E5DCCF;
 }
 
 /* No pronounced shadows (focus rings are separate and stay). */
