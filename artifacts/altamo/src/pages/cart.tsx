@@ -13,6 +13,11 @@ import { apiCredentials, apiUrl } from '@/lib/api-url';
 import { rememberPendingOrder } from '@/lib/pending-order';
 import { calculateDeliveryCost, type DeliveryMethod } from '@/lib/delivery-cost';
 import { DeliveryExceptionsNotice } from '@/components/delivery-exceptions-notice';
+import {
+  CheckoutChoiceIndicator,
+  checkoutChoiceCardClass,
+  checkoutChoiceLabelFocusClass,
+} from '@/components/checkout-choice-indicator';
 
 type RobokassaForm = { action: string; method: "POST"; fields: Record<string, string> };
 type PaymentMethod = "card" | "sbp";
@@ -444,13 +449,9 @@ export default function Cart() {
                                 aria-pressed={selected}
                                 data-testid={`delivery-method-${option.id}`}
                                 onClick={() => setDeliveryMethod(current => current === option.id ? null : option.id)}
-                                className={`flex min-h-16 w-full items-start gap-3 border p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                                  selected ? 'border-foreground bg-muted/40' : 'border-border hover:bg-muted/50'
-                                }`}
+                                className={`flex min-h-16 w-full items-start gap-3 border p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${checkoutChoiceCardClass(selected)}`}
                               >
-                                <span aria-hidden="true" className="mt-0.5 w-5 shrink-0 text-center">
-                                  {selected ? '✓' : '○'}
-                                </span>
+                                <CheckoutChoiceIndicator selected={selected} />
                                 <span>
                                   <span className="block font-medium">{option.title}</span>
                                   <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{option.description}</span>
@@ -459,16 +460,6 @@ export default function Cart() {
                             );
                           })}
                       </div>
-                      {deliveryMethod && (
-                        <button
-                          type="button"
-                          onClick={() => setDeliveryMethod(null)}
-                          className="min-h-11 px-1 text-sm underline underline-offset-4 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                          data-testid="button-clear-delivery-method"
-                        >
-                          Снять выбор
-                        </button>
-                      )}
                     </fieldset>
 
                     {deliveryMethod && showCheckoutContactPreference && (
@@ -480,42 +471,44 @@ export default function Cart() {
                       />
                     )}
 
-                    {deliveryMethod && isSeparateDelivery && (
-                      <p className="border-l border-border pl-4 text-sm leading-relaxed text-muted-foreground" data-testid="text-separate-delivery-payment">
-                        Мы свяжемся с вами для уточнения стоимости доставки. Доставка оплачивается отдельно.
-                      </p>
-                    )}
-
                     {deliveryMethod && deliveryMethod !== 'pickup' && (
-                      <div className="space-y-6">
-                        <div className="space-y-2">
-                          <Label htmlFor="city" className="text-xs uppercase tracking-widest text-muted-foreground">Город *</Label>
-                          <Input
-                            id="city"
-                            name="city"
-                            autoComplete="address-level2"
-                            required={isRealCheckoutEnabled}
-                            value={deliveryAddressFields.city}
-                            onChange={event => setDeliveryAddressFields(fields => ({ ...fields, city: event.target.value }))}
-                            className="rounded-none h-12 bg-transparent border-border"
-                          />
+                      <section className="space-y-6" data-testid="section-delivery-address">
+                        <h3 className="font-serif text-2xl border-b border-border pb-4">Адрес доставки</h3>
+                        {isSeparateDelivery && (
+                          <p className="border-l border-border pl-4 text-sm leading-relaxed text-muted-foreground" data-testid="text-separate-delivery-payment">
+                            Мы свяжемся с вами для уточнения стоимости доставки. Доставка оплачивается отдельно.
+                          </p>
+                        )}
+                        <div className="space-y-6">
+                          <div className="space-y-2">
+                            <Label htmlFor="city" className="text-xs uppercase tracking-widest text-muted-foreground">Город *</Label>
+                            <Input
+                              id="city"
+                              name="city"
+                              autoComplete="address-level2"
+                              required={isRealCheckoutEnabled}
+                              value={deliveryAddressFields.city}
+                              onChange={event => setDeliveryAddressFields(fields => ({ ...fields, city: event.target.value }))}
+                              className="rounded-none h-12 bg-transparent border-border"
+                            />
+                          </div>
+                          <div className="space-y-2">
+                            <Label htmlFor="address" className="text-xs uppercase tracking-widest text-muted-foreground">
+                              {deliveryMethod === 'russia_cdek' ? 'Адрес или предпочтительный пункт выдачи СДЭК *' : 'Улица, дом, квартира *'}
+                            </Label>
+                            <Input
+                              id="address"
+                              name="address"
+                              autoComplete="street-address"
+                              required={isRealCheckoutEnabled}
+                              value={deliveryAddressFields.address}
+                              onChange={event => setDeliveryAddressFields(fields => ({ ...fields, address: event.target.value }))}
+                              className="rounded-none h-12 bg-transparent border-border"
+                            />
+                          </div>
+                          {deliveryMethod === 'mkad' && <DeliveryExceptionsNotice className="text-xs italic leading-relaxed text-muted-foreground" />}
                         </div>
-                        <div className="space-y-2">
-                          <Label htmlFor="address" className="text-xs uppercase tracking-widest text-muted-foreground">
-                            {deliveryMethod === 'russia_cdek' ? 'Адрес или предпочтительный пункт выдачи СДЭК *' : 'Улица, дом, квартира *'}
-                          </Label>
-                          <Input
-                            id="address"
-                            name="address"
-                            autoComplete="street-address"
-                            required={isRealCheckoutEnabled}
-                            value={deliveryAddressFields.address}
-                            onChange={event => setDeliveryAddressFields(fields => ({ ...fields, address: event.target.value }))}
-                            className="rounded-none h-12 bg-transparent border-border"
-                          />
-                        </div>
-                        {deliveryMethod === 'mkad' && <DeliveryExceptionsNotice className="text-xs italic leading-relaxed text-muted-foreground" />}
-                      </div>
+                      </section>
                     )}
                   </div>
 
@@ -525,11 +518,7 @@ export default function Cart() {
                       <legend className="sr-only">Выберите способ оплаты</legend>
                       <label
                         data-testid="label-payment-card"
-                        className={`flex cursor-pointer items-start gap-3.5 border p-5 night-option transition-colors bg-white ${
-                          paymentMethod === 'card'
-                            ? 'night-option-selected border-black bg-neutral-50/60'
-                            : 'border-border hover:border-foreground/50'
-                        }`}
+                        className={`flex cursor-pointer items-start gap-3 border p-5 transition-colors ${checkoutChoiceCardClass(paymentMethod === 'card')} ${checkoutChoiceLabelFocusClass}`}
                       >
                         <input
                           type="radio"
@@ -540,20 +529,13 @@ export default function Cart() {
                           data-testid="radio-payment-card"
                           className="sr-only"
                         />
-                        <span
-                          aria-hidden="true"
-                          className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
-                            paymentMethod === 'card' ? 'border-black' : 'border-neutral-400'
-                          }`}
-                        >
-                          {paymentMethod === 'card' && <span className="h-2 w-2 rounded-full bg-black" />}
-                        </span>
+                        <CheckoutChoiceIndicator selected={paymentMethod === 'card'} />
                         <span className="flex-1 min-w-0">
-                          <span className="flex items-center gap-2 font-medium text-sm text-black">
-                            <CreditCard className="h-4 w-4 stroke-[1.5] shrink-0 text-black" />
+                          <span className="flex items-center gap-2 font-medium text-sm text-foreground">
+                            <CreditCard className="h-4 w-4 stroke-[1.5] shrink-0 text-foreground" />
                             <span>Банковская карта</span>
                           </span>
-                          <span className="mt-1.5 block text-xs leading-relaxed text-neutral-600">
+                          <span className="mt-1.5 block text-xs leading-relaxed text-muted-foreground">
                             Мир, Visa, Mastercard · прямой переход к вводу данных карты
                           </span>
                         </span>
@@ -561,11 +543,7 @@ export default function Cart() {
 
                       <label
                         data-testid="label-payment-sbp"
-                        className={`flex cursor-pointer items-start gap-3.5 border p-5 night-option transition-colors bg-white ${
-                          paymentMethod === 'sbp'
-                            ? 'night-option-selected border-black bg-neutral-50/60'
-                            : 'border-border hover:border-foreground/50'
-                        }`}
+                        className={`flex cursor-pointer items-start gap-3 border p-5 transition-colors ${checkoutChoiceCardClass(paymentMethod === 'sbp')} ${checkoutChoiceLabelFocusClass}`}
                       >
                         <input
                           type="radio"
@@ -576,20 +554,13 @@ export default function Cart() {
                           data-testid="radio-payment-sbp"
                           className="sr-only"
                         />
-                        <span
-                          aria-hidden="true"
-                          className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
-                            paymentMethod === 'sbp' ? 'border-black' : 'border-neutral-400'
-                          }`}
-                        >
-                          {paymentMethod === 'sbp' && <span className="h-2 w-2 rounded-full bg-black" />}
-                        </span>
+                        <CheckoutChoiceIndicator selected={paymentMethod === 'sbp'} />
                         <span className="flex-1 min-w-0">
-                          <span className="flex items-center gap-2 font-medium text-sm text-black">
-                            <QrCode className="h-4 w-4 stroke-[1.5] shrink-0 text-black" />
+                          <span className="flex items-center gap-2 font-medium text-sm text-foreground">
+                            <QrCode className="h-4 w-4 stroke-[1.5] shrink-0 text-foreground" />
                             <span>СБП</span>
                           </span>
-                          <span className="mt-1.5 block text-xs leading-relaxed text-neutral-600">
+                          <span className="mt-1.5 block text-xs leading-relaxed text-muted-foreground">
                             Система быстрых платежей · QR-код или приложение банка
                           </span>
                         </span>

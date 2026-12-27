@@ -1,6 +1,11 @@
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { CONTACT_MESSENGERS, CONTACT_METHODS, needsPhone, type ContactErrors } from '@/lib/contact-preference';
+import {
+  CheckoutChoiceIndicator,
+  checkoutChoiceCardClass,
+  checkoutChoiceLabelFocusClass,
+} from '@/components/checkout-choice-indicator';
 
 export type ContactChoice = { contactMethod?: 'phone' | 'email'; messenger?: string; phone: string };
 
@@ -14,7 +19,7 @@ type Props = {
 const FieldError = ({ text }: { text?: string }) =>
   text ? <p role="alert" className="text-sm text-destructive">{text}</p> : null;
 
-const optionClass = 'flex cursor-pointer items-start gap-3 border border-border p-4 hover:bg-muted/50';
+const optionClass = 'flex cursor-pointer items-start gap-3 border p-4 transition-colors';
 
 export function CheckoutContactPreference({ value, deliveryMethod, errors, onChange }: Props) {
   const method = value.contactMethod;
@@ -23,7 +28,10 @@ export function CheckoutContactPreference({ value, deliveryMethod, errors, onCha
       <h3 id="contact-preference-title" className="font-serif text-2xl border-b border-border pb-4">Где вам удобнее общаться?</h3>
       <fieldset className="space-y-3" aria-labelledby="contact-preference-title">
         {CONTACT_METHODS.map(([id, label]) => (
-          <label key={id} className={optionClass}>
+          <label
+            key={id}
+            className={`${optionClass} ${checkoutChoiceCardClass(method === id)} ${checkoutChoiceLabelFocusClass}`}
+          >
             <input
               type="radio"
               name="contactMethod"
@@ -32,8 +40,9 @@ export function CheckoutContactPreference({ value, deliveryMethod, errors, onCha
               checked={method === id}
               onChange={() => onChange({ ...value, contactMethod: id })}
               data-testid={`radio-contact-${id}`}
-              className="mt-1 accent-primary"
+              className="sr-only"
             />
+            <CheckoutChoiceIndicator selected={method === id} />
             <span className="block font-medium">{label}</span>
           </label>
         ))}
@@ -65,7 +74,10 @@ export function CheckoutContactPreference({ value, deliveryMethod, errors, onCha
           <legend className="text-xs uppercase tracking-widest text-muted-foreground">Мессенджер *</legend>
           <div className="flex flex-wrap gap-x-6 gap-y-3 pt-3">
             {CONTACT_MESSENGERS.map(([id, label]) => (
-              <label key={id} className="inline-flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+              <label
+                key={id}
+                className={`inline-flex min-h-11 cursor-pointer items-center gap-3 border px-3 py-2 text-sm transition-colors ${checkoutChoiceCardClass(value.messenger === id)} ${checkoutChoiceLabelFocusClass}`}
+              >
                 <input
                   type="radio"
                   name="messenger"
@@ -74,8 +86,9 @@ export function CheckoutContactPreference({ value, deliveryMethod, errors, onCha
                   checked={value.messenger === id}
                   onChange={() => onChange({ ...value, messenger: id })}
                   data-testid={`radio-contact-messenger-${id}`}
-                  className="accent-primary"
+                  className="sr-only"
                 />
+                <CheckoutChoiceIndicator selected={value.messenger === id} />
                 {label}
               </label>
             ))}
