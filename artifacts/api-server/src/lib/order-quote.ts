@@ -2,6 +2,11 @@ import { CATALOG_PRODUCT_NAMES, CATALOG_UNIT_PRICES_RUB } from "./catalog-prices
 
 export type CheckoutDeliveryMethod = "mkad" | "pickup" | "outside_mkad" | "russia_cdek";
 export type CheckoutItemInput = { productId: string; quantity: number };
+export type CheckoutDeliveryTerms = {
+  deliveryCostStatus: "agreed" | "not_agreed";
+  deliveryPaymentStatus: "included_in_order_total" | "not_required" | "unpaid_separately";
+  deliveryCostRub: number | null;
+};
 
 export function calculateServerDeliveryCost(
   itemsSubtotalRub: number,
@@ -10,6 +15,21 @@ export function calculateServerDeliveryCost(
   if (method === "pickup") return 0;
   if (method === "mkad") return itemsSubtotalRub >= 8_000 ? 0 : 490;
   return null;
+}
+
+export function checkoutDeliveryTerms(deliveryCostRub: number | null): CheckoutDeliveryTerms {
+  if (deliveryCostRub === null) {
+    return {
+      deliveryCostStatus: "not_agreed",
+      deliveryPaymentStatus: "unpaid_separately",
+      deliveryCostRub: null,
+    };
+  }
+  return {
+    deliveryCostStatus: "agreed",
+    deliveryPaymentStatus: deliveryCostRub === 0 ? "not_required" : "included_in_order_total",
+    deliveryCostRub,
+  };
 }
 
 export function quoteCatalogOrder(
@@ -52,8 +72,7 @@ export function quoteCatalogOrder(
     throw new Error("ORDER_AMOUNT_OUT_OF_RANGE");
   }
   const deliveryCostRub = calculateServerDeliveryCost(itemsSubtotalRub, deliveryMethod);
-  if (deliveryCostRub === null) throw new Error("DELIVERY_QUOTE_REQUIRED");
-  const totalAmountRub = itemsSubtotalRub + deliveryCostRub;
+  const totalAmountRub = itemsSubtotalRub + (deliveryCostRub ?? 0);
   if (!Number.isSafeInteger(totalAmountRub)) throw new Error("ORDER_AMOUNT_OUT_OF_RANGE");
 
   return { lines, itemsSubtotalRub, deliveryCostRub, totalAmountRub };

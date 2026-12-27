@@ -7,6 +7,7 @@ import {
   inventoryOrders,
   orderEmailNotifications,
   orderCustomerDetails,
+  orderDeliveryTerms,
   robokassaFinalReceipts,
   robokassaPayments,
   robokassaRefunds,
@@ -15,6 +16,8 @@ import { CATALOG_PRODUCT_NAMES, CATALOG_UNIT_PRICES_RUB } from "../lib/catalog-p
 import { isNewSuccessfulPayment } from "../lib/order-workflow";
 import { orderProcessingEnabled, piiCollectionEnabled } from "../lib/processing-gates";
 import { quoteCatalogOrder, type CheckoutDeliveryMethod } from "../lib/order-quote";
+import { productReceiptItems } from "../lib/order-receipt-items";
+import { ensureOrderDeliveryTermsSchema } from "../lib/order-delivery-terms";
 import { logger } from "../lib/logger";
 import {
   buildRobokassaReceipt,
@@ -291,35 +294,6 @@ function requestIdempotencyKey(req: Request) {
   return typeof value === "string" && idempotencyPattern.test(value) ? value : null;
 }
 
-function productReceiptItems(
-  items: Array<{ productId: string; quantity: number }>,
-  deliveryCostRub = 0,
-  tax = "",
-): RobokassaReceiptItem[] {
-  const receiptItems: RobokassaReceiptItem[] = items.map((item) => {
-    const unitPrice = CATALOG_UNIT_PRICES_RUB[item.productId];
-    const name = CATALOG_PRODUCT_NAMES[item.productId];
-    if (!unitPrice || !name) throw new Error(`Catalog price or name is missing for ${item.productId}.`);
-    return {
-      name,
-      quantity: item.quantity,
-      sumRub: unitPrice * item.quantity,
-      paymentObject: "commodity",
-      tax,
-    };
-  });
-  if (deliveryCostRub > 0) {
-    receiptItems.push({
-      name: "Доставка",
-      quantity: 1,
-      sumRub: deliveryCostRub,
-      paymentObject: "service",
-      tax,
-    });
-  }
-  return receiptItems;
-}
-
 function amountFromReceiptItems(items: RobokassaReceiptItem[]) {
   return items.reduce((total, item) => total + item.sumRub, 0);
 }
@@ -411,6 +385,7 @@ async function reconcilePaymentFromProvider(paymentId: string, stateCode: number
 }
 
 async function loadOrderPaymentData(orderId: string) {
+  await ensureOrderDeliveryTermsSchema();
   const [order] = await db.select().from(inventoryOrders).where(eq(inventoryOrders.id, orderId)).limit(1);
   if (!order) throw new Error("ORDER_NOT_FOUND");
   if (order.status !== "reserved") throw new Error("ORDER_NOT_PAYABLE");
@@ -421,6 +396,9 @@ async function loadOrderPaymentData(orderId: string) {
     .where(eq(orderCustomerDetails.orderId, orderId))
     .limit(1);
   if (!details) throw new Error("ORDER_DETAILS_NOT_FOUND");
+  const [deliveryTerms] = await db.select().from(orderDeliveryTerms)
+    .where(eq(orderDeliveryTerms.orderId, orderId))
+    .limit(1);
 
   const items = await db
     .select()
@@ -428,9 +406,33 @@ async function loadOrderPaymentData(orderId: string) {
     .where(eq(inventoryOrderItems.orderId, orderId));
   if (items.length === 0) throw new Error("ORDER_ITEMS_NOT_FOUND");
 
+  const separatelyPaidDelivery = deliveryTerms?.deliveryCostStatus === "not_agreed"
+    && deliveryTerms.deliveryPaymentStatus === "unpaid_separately"
+    && deliveryTerms.deliveryCostRub === null
+    && (details.deliveryMethod === "outside_mkad" || details.deliveryMethod === "russia_cdek")
+    && details.deliveryCostRub === 0
+    && details.totalAmountRub === details.itemsSubtotalRub;
+  if (
+    deliveryTerms?.deliveryCostStatus === "not_agreed"
+    && !separatelyPaidDelivery
+  ) {
+    throw new Error("ORDER_PRICE_MISMATCH");
+  }
+  if (
+    deliveryTerms?.deliveryCostStatus === "agreed"
+    && (
+      deliveryTerms.deliveryCostRub !== details.deliveryCostRub
+      || deliveryTerms.deliveryPaymentStatus !== (
+        details.deliveryCostRub === 0 ? "not_required" : "included_in_order_total"
+      )
+    )
+  ) {
+    throw new Error("ORDER_PRICE_MISMATCH");
+  }
+  const receiptDeliveryCost = separatelyPaidDelivery ? 0 : details.deliveryCostRub;
   const receiptItems = productReceiptItems(
     items.map((item) => ({ productId: item.productId, quantity: item.quantity })),
-    details.deliveryCostRub,
+    receiptDeliveryCost,
     process.env.ROBOKASSA_RECEIPT_TAX ?? "",
   );
   const calculatedItemsSubtotalRub = receiptItems
@@ -439,11 +441,11 @@ async function loadOrderPaymentData(orderId: string) {
   if (
     calculatedItemsSubtotalRub !== details.itemsSubtotalRub
     || amountFromReceiptItems(receiptItems) !== details.totalAmountRub
-    || details.totalAmountRub !== details.itemsSubtotalRub + details.deliveryCostRub
+    || details.totalAmountRub !== details.itemsSubtotalRub + receiptDeliveryCost
   ) {
     throw new Error("ORDER_PRICE_MISMATCH");
   }
-  return { order, details, items, receiptItems };
+  return { order, details, items, receiptItems, deliveryTerms: deliveryTerms ?? null };
 }
 
 function statusCodeForPaymentError(message: string) {
@@ -493,7 +495,7 @@ router.post("/storefront/payments/robokassa/test", async (req, res, next) => {
     );
     const receiptItems = productReceiptItems(
       items as Array<{ productId: string; quantity: number }>,
-      quote.deliveryCostRub,
+      quote.deliveryCostRub ?? 0,
       settings.tax,
     );
     const amountRub = quote.totalAmountRub;
@@ -527,10 +529,6 @@ router.post("/storefront/payments/robokassa/test", async (req, res, next) => {
     if (paymentSetupError(error, res)) return;
     if (error instanceof Error && error.message.startsWith("Catalog price or name")) {
       res.status(400).json({ error: "В тестовом заказе есть товар без утверждённой цены." });
-      return;
-    }
-    if (error instanceof Error && error.message === "DELIVERY_QUOTE_REQUIRED") {
-      res.status(409).json({ error: "Для этого способа доставки сначала согласуйте стоимость и срок." });
       return;
     }
     if (error instanceof Error && error.message.startsWith("INVALID_ORDER_ITEMS")) {

@@ -18,8 +18,13 @@ export type OrderEmailJob = {
   orderId: string;
   email: string;
   fullName: string;
+  phone?: string;
   deliveryMethod: string;
   deliveryCostRub: number;
+  deliveryCostStatus?: string | null;
+  deliveryPaymentStatus?: string | null;
+  contactMethod?: string | null;
+  messenger?: string | null;
   itemsSubtotalRub: number;
   totalAmountRub: number;
   trackingNumber: string | null;
@@ -42,6 +47,22 @@ const KINDS: Record<string, OrderEmailKind> = {
 
 // Widths of email-assets/text at the desktop size (scripts/generate-email-assets.mjs).
 const TEXT_IMAGE_WIDTHS: Record<string, number> = { "heading-paid": 308, "heading-pickup": 245, "heading-shipped": 324, "slogan": 148 };
+
+function preferredContactLabel(job: OrderEmailJob): string | undefined {
+  if (job.contactMethod === "email") return "По электронной почте";
+  if (job.contactMethod !== "phone") return undefined;
+  const messenger = job.messenger === "telegram" ? "Telegram" : job.messenger === "max" ? "MAX" : "";
+  return ["По номеру телефона", messenger, job.phone?.trim()].filter(Boolean).join(" · ");
+}
+
+function deliveryLabel(method: string): string {
+  switch (method) {
+    case "pickup": return PICKUP_METHOD;
+    case "outside_mkad": return "Доставка за МКАД";
+    case "russia_cdek": return "Доставка по России · СДЭК";
+    default: return "Курьер по Москве в пределах МКАД";
+  }
+}
 
 export function buildOrderEmail(job: OrderEmailJob, mailbox: string, assetDirectory: string) {
   const kind = KINDS[job.notificationType];
@@ -80,14 +101,18 @@ export function buildOrderEmail(job: OrderEmailJob, mailbox: string, assetDirect
     throw new Error("ORDER_EMAIL_PRICE_CHANGED");
   }
   const orderNumber = job.orderId.slice(0, 8).toUpperCase();
-  const fulfilmentMethod = job.deliveryMethod === "pickup" ? PICKUP_METHOD : "Доставка в пределах МКАД";
+  const fulfilmentMethod = deliveryLabel(job.deliveryMethod);
+  const deliveryNotAgreed = job.deliveryCostStatus === "not_agreed"
+    && job.deliveryPaymentStatus === "unpaid_separately";
+  const contactPreference = preferredContactLabel(job);
   const html = renderOrderEmailHtml(kind, {
     orderNumber,
     customerName: job.fullName,
     fulfilmentMethod,
     totalPaid: job.totalAmountRub,
-    deliveryCost: job.deliveryCostRub,
-    deliveryPayment: "with_order",
+    deliveryCost: deliveryNotAgreed ? null : job.deliveryCostRub,
+    deliveryPayment: deliveryNotAgreed ? "separately" : "with_order",
+    contactPreference,
     trackingNumber: job.trackingNumber ?? undefined,
     lines,
   }, displayLogo, {
@@ -118,6 +143,8 @@ export function buildOrderEmail(job: OrderEmailJob, mailbox: string, assetDirect
       template.heading,
       orderEmailIntro(kind, fulfilmentMethod),
       ...lines.map((line) => `${line.name} × ${line.quantity}`),
+      contactPreference ? `Удобный способ связи: ${contactPreference}` : "",
+      deliveryNotAgreed ? "Стоимость доставки не согласована и оплачивается отдельно; она не включена в оплату товаров." : "",
       kind === "paid" ? `Итого оплачено: ${job.totalAmountRub} ₽` : "",
       kind === "shipped" && job.trackingNumber ? `Номер отправления СДЭК: ${job.trackingNumber}` : "",
     ].filter(Boolean).join("\n\n"),
@@ -145,6 +172,10 @@ function photoWish(job: OrderEmailJob): string[] {
  */
 export function buildOwnerOrderNotice(job: OrderEmailJob, mailbox: string) {
   const orderNumber = job.orderId.slice(0, 8).toUpperCase();
+  const fulfilmentMethod = deliveryLabel(job.deliveryMethod);
+  const contactPreference = preferredContactLabel(job);
+  const deliveryNotAgreed = job.deliveryCostStatus === "not_agreed"
+    && job.deliveryPaymentStatus === "unpaid_separately";
   return {
     from: `ALTAMO <${mailbox}>`,
     to: mailbox,
@@ -153,7 +184,9 @@ export function buildOwnerOrderNotice(job: OrderEmailJob, mailbox: string) {
     text: [
       `Оплачен заказ № ${orderNumber} на ${job.totalAmountRub} ₽.`,
       job.items.map((item) => `${CATALOG_PRODUCT_NAMES[item.productId] ?? item.productId} × ${item.quantity}`).join("\n"),
-      job.deliveryMethod === "pickup" ? "Получение: самовывоз." : "Получение: курьер в пределах МКАД.",
+      `Получение: ${fulfilmentMethod}.`,
+      contactPreference ? `Удобный способ связи: ${contactPreference}.` : "",
+      deliveryNotAgreed ? "Стоимость доставки не согласована; оплачивается отдельно и пока не оплачена." : "",
       ...photoWish(job),
       "Контакты и адрес: https://altamo.store/owner/inventory",
     ].join("\n\n"),

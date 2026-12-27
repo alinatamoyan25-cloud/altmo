@@ -4,17 +4,18 @@ import { parseContactPreference as parse } from "../src/lib/contact-preference.t
 
 const phone = "+7 900 000-00-00";
 
-test("email needs no phone for pickup or courier, and stores none", () => {
-  for (const deliveryMethod of ["pickup", "mkad", "outside_mkad"]) {
+test("email uses the required order email and needs no repeat phone for any delivery", () => {
+  for (const deliveryMethod of ["pickup", "mkad", "outside_mkad", "russia_cdek"]) {
     assert.deepEqual(parse({ contactMethod: "email", phone, deliveryMethod }), {
       contactMethod: "email", messenger: null, phone: "",
     });
   }
 });
 
-test("СДЭК with email needs the carrier phone", () => {
-  assert.equal(parse({ contactMethod: "email", deliveryMethod: "russia_cdek" }), null);
-  assert.equal(parse({ contactMethod: "email", phone, deliveryMethod: "russia_cdek" }).phone, phone);
+test("email contact for СДЭК does not require a duplicate phone field", () => {
+  assert.deepEqual(parse({ contactMethod: "email", deliveryMethod: "russia_cdek" }), {
+    contactMethod: "email", messenger: null, phone: "",
+  });
 });
 
 test("phone needs a valid number and Telegram or MAX", () => {

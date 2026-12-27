@@ -66,6 +66,34 @@ export const orderContactPreferences = pgTable("order_contact_preferences", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/** Shipping settlement is separate from the product-payment total. */
+export const orderDeliveryTerms = pgTable(
+  "order_delivery_terms",
+  {
+    orderId: uuid("order_id")
+      .primaryKey()
+      .references(() => inventoryOrders.id, { onDelete: "cascade" }),
+    deliveryCostStatus: text("delivery_cost_status").notNull(),
+    deliveryPaymentStatus: text("delivery_payment_status").notNull(),
+    deliveryCostRub: integer("delivery_cost_rub"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    check(
+      "order_delivery_terms_cost_status_valid",
+      sql`${table.deliveryCostStatus} IN ('agreed', 'not_agreed')`,
+    ),
+    check(
+      "order_delivery_terms_payment_status_valid",
+      sql`${table.deliveryPaymentStatus} IN ('included_in_order_total', 'not_required', 'unpaid_separately')`,
+    ),
+    check(
+      "order_delivery_terms_payment_matches_cost",
+      sql`(${table.deliveryCostStatus} = 'not_agreed' AND ${table.deliveryPaymentStatus} = 'unpaid_separately' AND ${table.deliveryCostRub} IS NULL) OR (${table.deliveryCostStatus} = 'agreed' AND ${table.deliveryCostRub} IS NOT NULL AND ${table.deliveryCostRub} >= 0 AND ((${table.deliveryCostRub} = 0 AND ${table.deliveryPaymentStatus} = 'not_required') OR (${table.deliveryCostRub} > 0 AND ${table.deliveryPaymentStatus} = 'included_in_order_total')))`,
+    ),
+  ],
+);
+
 /**
  * Customer requests for additional product photos.
  * Populated ONLY on the Russian production server when ENABLE_PII_COLLECTION=true.

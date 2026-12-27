@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { quoteCatalogOrder } from "../src/lib/order-quote.ts";
+import { checkoutDeliveryTerms, quoteCatalogOrder } from "../src/lib/order-quote.ts";
 
 test("server order quote applies the confirmed Moscow courier threshold and pickup tariff", () => {
   const smallCourierOrder = quoteCatalogOrder([{ productId: "10", quantity: 1 }], "mkad");
@@ -18,11 +18,34 @@ test("server order quote applies the confirmed Moscow courier threshold and pick
   assert.equal(pickupOrder.totalAmountRub, 5500);
 });
 
-test("server order quote refuses unpriced delivery, duplicates, unknown articles, and overflow", () => {
-  assert.throws(
-    () => quoteCatalogOrder([{ productId: "10", quantity: 1 }], "russia_cdek"),
-    /DELIVERY_QUOTE_REQUIRED/,
-  );
+test("separately agreed shipping quotes the goods only for both individual delivery methods", () => {
+  for (const method of ["outside_mkad", "russia_cdek"]) {
+    const quote = quoteCatalogOrder([{ productId: "10", quantity: 1 }], method);
+    assert.equal(quote.itemsSubtotalRub, 5500);
+    assert.equal(quote.deliveryCostRub, null);
+    assert.equal(quote.totalAmountRub, quote.itemsSubtotalRub);
+    assert.deepEqual(checkoutDeliveryTerms(quote.deliveryCostRub), {
+      deliveryCostStatus: "not_agreed",
+      deliveryPaymentStatus: "unpaid_separately",
+      deliveryCostRub: null,
+    });
+  }
+});
+
+test("known delivery charges stay in the order total and free options stay explicitly free", () => {
+  assert.deepEqual(checkoutDeliveryTerms(490), {
+    deliveryCostStatus: "agreed",
+    deliveryPaymentStatus: "included_in_order_total",
+    deliveryCostRub: 490,
+  });
+  assert.deepEqual(checkoutDeliveryTerms(0), {
+    deliveryCostStatus: "agreed",
+    deliveryPaymentStatus: "not_required",
+    deliveryCostRub: 0,
+  });
+});
+
+test("server order quote refuses duplicates, unknown articles, and overflow", () => {
   assert.throws(
     () => quoteCatalogOrder([{ productId: "10", quantity: 1 }, { productId: "10", quantity: 1 }], "pickup"),
     /DUPLICATE_ORDER_ITEMS/,

@@ -98,6 +98,11 @@ type OrderCustomer = {
 };
 
 type OrderContactPreference = { contactMethod: string; messenger: string | null };
+type OrderDeliveryTerms = {
+  deliveryCostStatus: string;
+  deliveryPaymentStatus: string;
+  deliveryCostRub: number | null;
+};
 
 const contactLabel = (preference: OrderContactPreference) => {
   const method = CONTACT_METHODS.find(([id]) => id === preference.contactMethod)?.[1] ?? preference.contactMethod;
@@ -326,13 +331,21 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
                         return preference ? (
                           <p data-testid={`text-order-contact-preference-${order.id}`}>
                             Способ связи: {contactLabel(preference)}
-                            {preference.contactMethod === "email" && customer.phone && " · телефон указан для службы доставки"}
                           </p>
                         ) : null;
                       })()}
                       <p className="text-muted-foreground">
                         {deliveryLabels[customer.deliveryMethod] ?? customer.deliveryMethod}: {customer.deliveryCity}, {customer.deliveryAddress}
                       </p>
+                      {(() => {
+                        const terms = (order as OwnerOrder & { deliveryTerms?: OrderDeliveryTerms | null }).deliveryTerms;
+                        return terms?.deliveryCostStatus === "not_agreed"
+                          && terms.deliveryPaymentStatus === "unpaid_separately" ? (
+                            <p data-testid={`text-order-delivery-terms-${order.id}`} className="text-muted-foreground">
+                              Стоимость доставки не согласована · оплачивается отдельно · не оплачена
+                            </p>
+                          ) : null;
+                      })()}
                     </div>
                   ) : null;
                 })()}

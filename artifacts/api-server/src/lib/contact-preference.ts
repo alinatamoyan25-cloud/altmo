@@ -13,9 +13,9 @@ export type ContactPreference = {
 
 export type ContactErrors = Partial<Record<"contactMethod" | "phone" | "messenger", string>>;
 
-/** СДЭК needs a number for the parcel even when the buyer prefers email. */
+/** Phone is required only when the buyer chooses phone contact. */
 export function needsPhone(contactMethod: unknown, deliveryMethod: unknown): boolean {
-  return contactMethod === "phone" || (contactMethod === "email" && deliveryMethod === "russia_cdek");
+  return contactMethod === "phone";
 }
 
 export function isValidPhone(value: unknown): value is string {

@@ -10,6 +10,7 @@ import {
   orderCustomerDetails,
   orderPhotoRequests,
   orderContactPreferences,
+  orderDeliveryTerms,
   productBundleComponents,
   productBundleLimits,
   productInventory,
@@ -29,11 +30,12 @@ import {
 } from "../lib/order-workflow";
 import { orderProcessingEnabled, piiCollectionEnabled } from "../lib/processing-gates";
 import { finalReceiptsByOrder, recordHandover, runFinalReceiptQueue } from "../lib/final-receipt-server";
-import { quoteCatalogOrder, type CheckoutDeliveryMethod } from "../lib/order-quote";
+import { checkoutDeliveryTerms, quoteCatalogOrder, type CheckoutDeliveryMethod } from "../lib/order-quote";
 import { parsePhotoContact, type PhotoContact } from "../lib/photo-contact";
 import { ensureOrderPhotoRequestSchema, photoRequestsByOrder } from "../lib/order-photo-requests";
 import { contactPreferencesByOrder, ensureOrderContactSchema } from "../lib/order-contact-preferences";
 import { parseContactPreference, type ContactPreference } from "../lib/contact-preference";
+import { deliveryTermsByOrder, ensureOrderDeliveryTermsSchema } from "../lib/order-delivery-terms";
 
 const router: IRouter = Router();
 const ownerCookieName = "altamo_owner_session";
@@ -444,6 +446,9 @@ router.get("/inventory/owner/orders", requireOwner, async (_req, res, next) => {
     const contactPreferences = piiCollectionEnabled()
       ? await contactPreferencesByOrder(orderIds)
       : new Map();
+    const deliveryTerms = piiCollectionEnabled()
+      ? await deliveryTermsByOrder(orderIds)
+      : new Map();
     res.set("Cache-Control", "no-store").json({
       orders: orders.map((order) => ({
         id: order.id,
@@ -459,6 +464,7 @@ router.get("/inventory/owner/orders", requireOwner, async (_req, res, next) => {
         customerDetails: customerDetails.find((details) => details.orderId === order.id) ?? null,
         photoRequest: photoRequests.get(order.id) ?? null,
         contactPreference: contactPreferences.get(order.id) ?? null,
+        deliveryTerms: deliveryTerms.get(order.id) ?? null,
         finalReceipt: finalReceipts.get(order.id) ?? null,
       })),
     });
@@ -651,11 +657,12 @@ router.post("/inventory/checkout", async (req, res, next) => {
     additionalPhotosRequested,
     deliveryMethod,
     fullName,
+    firstName,
+    lastName,
     phone,
     email,
     deliveryCity,
     deliveryAddress,
-    deliveryWithinMkadConfirmed,
     consent,
     consentPolicyVersion,
     offerAccepted,
@@ -665,6 +672,9 @@ router.post("/inventory/checkout", async (req, res, next) => {
     messenger,
   } = req.body ?? {};
   const isProduction = process.env.NODE_ENV === "production";
+  // A page already open before the contact selector was released may still
+  // complete with its original phone field. New checkouts use the named fields.
+  const isLegacyContact = contactMethod === undefined && messenger === undefined;
   if (!orderProcessingEnabled()) {
     res.status(503).json({ error: "Оформление заказов отключено до отдельного запуска российской инфраструктуры." });
     return;
@@ -696,6 +706,7 @@ router.post("/inventory/checkout", async (req, res, next) => {
   let productionOrderDetails:
     | {
         fullName: string;
+        deliveryTerms: ReturnType<typeof checkoutDeliveryTerms>;
         phone: string;
         email: string;
         deliveryMethod: CheckoutDeliveryMethod;
@@ -708,9 +719,6 @@ router.post("/inventory/checkout", async (req, res, next) => {
         offerVersion: string;
       }
     | undefined;
-  // A storefront page opened before the contact choice existed sends neither
-  // field and still requires a phone, so it can finish its order.
-  const isLegacyContact = contactMethod === undefined && messenger === undefined;
   let contactPreference: ContactPreference | null = null;
   if (isProduction) {
     const activePrivacyVersion = process.env.ALTAMO_PRIVACY_POLICY_VERSION?.trim();
@@ -723,6 +731,8 @@ router.post("/inventory/checkout", async (req, res, next) => {
       typeof fullName !== "string"
       || !fullName.trim()
       || fullName.trim().length > 120
+      || (!isLegacyContact && (typeof firstName !== "string" || !firstName.trim() || firstName.trim().length > 60))
+      || (!isLegacyContact && (typeof lastName !== "string" || !lastName.trim() || lastName.trim().length > 60))
       || (isLegacyContact && (typeof phone !== "string" || !/^[+0-9() -]{6,32}$/.test(phone.trim())))
       || typeof email !== "string"
       || email.trim().length > 254
@@ -750,10 +760,6 @@ router.post("/inventory/checkout", async (req, res, next) => {
     try {
       quote = quoteCatalogOrder(items as Array<{ productId: string; quantity: number }>, method);
     } catch (error) {
-      if (error instanceof Error && error.message === "DELIVERY_QUOTE_REQUIRED") {
-        res.status(409).json({ error: "Для выбранной доставки сначала согласуйте стоимость и срок." });
-        return;
-      }
       if (error instanceof Error && error.message === "UNKNOWN_ORDER_PRODUCT") {
         res.status(400).json({ error: "В заказе есть товар без утверждённой цены." });
         return;
@@ -766,18 +772,28 @@ router.post("/inventory/checkout", async (req, res, next) => {
       && (
         typeof deliveryCity !== "string"
         || deliveryCity.trim().toLocaleLowerCase("ru-RU") !== "москва"
-        || deliveryWithinMkadConfirmed !== true
       )
     ) {
-      res.status(400).json({ error: "Подтвердите, что адрес доставки находится в пределах МКАД." });
+      res.status(400).json({ error: "Укажите город Москва для курьерской доставки по МКАД." });
+      return;
+    }
+    if (
+      method !== "pickup"
+      && (
+        typeof deliveryCity !== "string"
+        || !deliveryCity.trim()
+        || deliveryCity.trim().length > 120
+      )
+    ) {
+      res.status(400).json({ error: "Укажите город доставки." });
       return;
     }
     const city = method === "pickup" ? "Москва" : (deliveryCity as string).trim();
     const address = method === "pickup"
       ? "Самовывоз: Москва, Садовническая улица, д. 57, стр. 1"
-      : (deliveryAddress as string | undefined)?.trim() ?? "";
+      : typeof deliveryAddress === "string" ? deliveryAddress.trim() : "";
     if (method !== "pickup" && (!address || address.length > 500)) {
-      res.status(400).json({ error: "Укажите адрес для курьерской доставки." });
+      res.status(400).json({ error: "Укажите адрес или пункт выдачи для доставки." });
       return;
     }
     productionOrderDetails = {
@@ -787,7 +803,8 @@ router.post("/inventory/checkout", async (req, res, next) => {
       deliveryMethod: method,
       deliveryCity: city,
       deliveryAddress: address,
-      deliveryCostRub: quote.deliveryCostRub,
+      deliveryCostRub: quote.deliveryCostRub ?? 0,
+      deliveryTerms: checkoutDeliveryTerms(quote.deliveryCostRub),
       itemsSubtotalRub: quote.itemsSubtotalRub,
       totalAmountRub: quote.totalAmountRub,
       consentPolicyVersion: activePrivacyVersion,
@@ -834,6 +851,7 @@ router.post("/inventory/checkout", async (req, res, next) => {
   try {
     if (photoRequest) await ensureOrderPhotoRequestSchema();
     if (contactPreference) await ensureOrderContactSchema();
+    if (productionOrderDetails) await ensureOrderDeliveryTermsSchema();
     const orderId = await db.transaction(async (tx) => {
       await tx.execute(sql`SELECT pg_advisory_xact_lock(74192063)`);
       const [existingOrder] = await tx
@@ -887,6 +905,21 @@ router.post("/inventory/checkout", async (req, res, next) => {
             !existingPreference
             || existingPreference.contactMethod !== contactPreference.contactMethod
             || existingPreference.messenger !== contactPreference.messenger
+          ) {
+            throw new Error("IDEMPOTENCY_KEY_REUSED");
+          }
+        }
+        if (productionOrderDetails) {
+          const [existingTerms] = await tx
+            .select()
+            .from(orderDeliveryTerms)
+            .where(eq(orderDeliveryTerms.orderId, existingOrder.id))
+            .limit(1);
+          if (
+            !existingTerms
+            || existingTerms.deliveryCostStatus !== productionOrderDetails.deliveryTerms.deliveryCostStatus
+            || existingTerms.deliveryPaymentStatus !== productionOrderDetails.deliveryTerms.deliveryPaymentStatus
+            || existingTerms.deliveryCostRub !== productionOrderDetails.deliveryTerms.deliveryCostRub
           ) {
             throw new Error("IDEMPOTENCY_KEY_REUSED");
           }
@@ -981,6 +1014,12 @@ router.post("/inventory/checkout", async (req, res, next) => {
           orderId: order.id,
           contactMethod: contactPreference.contactMethod,
           messenger: contactPreference.messenger,
+        });
+      }
+      if (productionOrderDetails) {
+        await tx.insert(orderDeliveryTerms).values({
+          orderId: order.id,
+          ...productionOrderDetails.deliveryTerms,
         });
       }
       if (photoRequest) {

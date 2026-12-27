@@ -23,6 +23,7 @@ export type OrderEmailPreviewData = {
   deliveryCost: number | null;
   /** Set explicitly from the order; an unknown cost never implies separate payment. */
   deliveryPayment?: "with_order" | "separately";
+  contactPreference?: string;
   trackingNumber?: string;
   lines: OrderEmailLine[];
 };
@@ -257,6 +258,7 @@ export function renderOrderEmailHtml(
   const orderNumber = escapeEmailText(data.orderNumber);
   const customerName = escapeEmailText(data.customerName);
   const fulfilment = escapeEmailText(data.fulfilmentMethod);
+  const contactPreference = data.contactPreference ? escapeEmailText(data.contactPreference) : "";
   const logo = safeImageUrl(logoUrl);
   const darkLogo = safeImageUrl(options.darkLogoUrl ?? "");
   const logoImageStyle = "display:block;width:128px;height:auto;max-height:58px;object-fit:contain;border:0;";
@@ -271,7 +273,7 @@ export function renderOrderEmailHtml(
       : `<div class="email-ink" style="color:${palette.ink};font-family:Georgia,serif;font-size:24px;letter-spacing:5px;">ALTAMO</div>`;
   const itemsSubtotal = data.lines.reduce((sum, line) => sum + line.unitPrice * Math.max(0, Math.floor(line.quantity)), 0);
   const deliveryLabel = data.deliveryPayment === "separately"
-    ? "Оплачивается отдельно"
+    ? "Не согласована — оплачивается отдельно"
     : data.deliveryCost == null
     ? "—"
     : data.deliveryCost === 0 ? "Бесплатно" : money(data.deliveryCost);
@@ -282,6 +284,7 @@ export function renderOrderEmailHtml(
     : "";
   const paidDetails = kind === "paid"
     ? `<tr><td style="padding:0 0 18px;"><div class="email-secondary email-divider" style="padding:12px 0;border-bottom:1px solid ${palette.divider};color:${palette.secondary};font-family:${BODY_FONT};font-size:14px;line-height:1.6;">Способ получения: <strong class="email-ink" style="color:${palette.ink};font-family:${HEADING_FONT};font-size:16px;font-weight:500;">${fulfilment}</strong></div></td></tr>
+        ${contactPreference ? `<tr><td style="padding:0 0 14px;"><div class="email-copy" style="color:${palette.copy};font-family:${BODY_FONT};font-size:14px;line-height:1.5;">Удобный способ связи: <strong class="email-ink" style="color:${palette.ink};font-weight:500;">${contactPreference}</strong></div></td></tr>` : ""}
        <tr><td style="padding:0 0 14px;"><table class="email-copy" role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" ${bgcolor(palette.shellBackground)} style="color:${palette.copy};font-family:${BODY_FONT};font-size:15px;line-height:1.5;">
          <tr><td style="padding:0 8px 9px 0;">Стоимость товаров</td><td align="right" style="padding-bottom:9px;white-space:nowrap;">${money(itemsSubtotal)}</td></tr>
          <tr><td style="padding:0 8px 16px 0;">Доставка</td><td align="right" style="padding-bottom:16px;">${deliveryLabel}</td></tr>

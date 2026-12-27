@@ -116,6 +116,40 @@ test("pickup letters never promise a shipment", () => {
   assert.throws(() => buildOrderEmail({ ...job, deliveryMethod: "moscow_mkad", notificationType: "pickup_ready" }, "info@altamo.store", assets), /MISMATCH/);
 });
 
+test("separate delivery is shown as unagreed and unpaid without changing the goods total", () => {
+  const separate = buildOrderEmail({
+    ...job,
+    deliveryMethod: "russia_cdek",
+    deliveryCostStatus: "not_agreed",
+    deliveryPaymentStatus: "unpaid_separately",
+    contactMethod: "email",
+    messenger: null,
+    totalAmountRub: price,
+    deliveryCostRub: 0,
+  }, "info@altamo.store", assets);
+  assert.match(separate.html, /Доставка по России · СДЭК/);
+  assert.match(separate.html, /Не согласована — оплачивается отдельно/);
+  assert.match(separate.html, /Удобный способ связи: <strong[^>]*>По электронной почте/);
+  assert.match(separate.text, /Стоимость доставки не согласована и оплачивается отдельно/);
+  assert.match(separate.text, new RegExp(`Итого оплачено: ${price} ₽`));
+});
+
+test("owner paid-order email names the contact channel and keeps separate shipping unpaid", async () => {
+  const { buildOwnerOrderNotice } = await import("../src/lib/order-email-message.ts");
+  const notice = buildOwnerOrderNotice({
+    ...job,
+    deliveryMethod: "outside_mkad",
+    phone: "+7 900 000-00-00",
+    contactMethod: "phone",
+    messenger: "telegram",
+    deliveryCostStatus: "not_agreed",
+    deliveryPaymentStatus: "unpaid_separately",
+  }, "info@altamo.store");
+  assert.match(notice.text, /Получение: Доставка за МКАД/);
+  assert.match(notice.text, /Удобный способ связи: По номеру телефона · Telegram · \+7 900 000-00-00/);
+  assert.match(notice.text, /Стоимость доставки не согласована; оплачивается отдельно и пока не оплачена/);
+});
+
 test("checkout photo contacts are validated and reach only the owner", async () => {
   const { buildOwnerOrderNotice } = await import("../src/lib/order-email-message.ts");
   const { parsePhotoContact } = await import("../src/lib/photo-contact.ts");

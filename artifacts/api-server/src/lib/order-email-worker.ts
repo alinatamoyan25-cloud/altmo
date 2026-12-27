@@ -7,6 +7,8 @@ import {
   inventoryOrderItems,
   inventoryOrders,
   orderCustomerDetails,
+  orderContactPreferences,
+  orderDeliveryTerms,
   orderEmailNotifications,
 } from "@workspace/db";
 import { logger } from "./logger";
@@ -21,9 +23,12 @@ import {
   type NotificationStore,
 } from "./order-mailer";
 import { photoRequestsByOrder } from "./order-photo-requests";
+import { ensureOrderContactSchema } from "./order-contact-preferences";
+import { ensureOrderDeliveryTermsSchema } from "./order-delivery-terms";
 
 const store: NotificationStore<OrderEmailJob> = {
   async listReady() {
+    await Promise.all([ensureOrderContactSchema(), ensureOrderDeliveryTermsSchema()]);
     const rows = await db
       .select({
         id: orderEmailNotifications.id,
@@ -33,8 +38,13 @@ const store: NotificationStore<OrderEmailJob> = {
         paymentSucceededAt: orderEmailNotifications.createdAt,
         email: orderCustomerDetails.email,
         fullName: orderCustomerDetails.fullName,
+        phone: orderCustomerDetails.phone,
         deliveryMethod: orderCustomerDetails.deliveryMethod,
         deliveryCostRub: orderCustomerDetails.deliveryCostRub,
+        deliveryCostStatus: orderDeliveryTerms.deliveryCostStatus,
+        deliveryPaymentStatus: orderDeliveryTerms.deliveryPaymentStatus,
+        contactMethod: orderContactPreferences.contactMethod,
+        messenger: orderContactPreferences.messenger,
         itemsSubtotalRub: orderCustomerDetails.itemsSubtotalRub,
         totalAmountRub: orderCustomerDetails.totalAmountRub,
         trackingNumber: inventoryOrders.trackingNumber,
@@ -43,6 +53,8 @@ const store: NotificationStore<OrderEmailJob> = {
       .from(orderEmailNotifications)
       .innerJoin(inventoryOrders, eq(inventoryOrders.id, orderEmailNotifications.orderId))
       .innerJoin(orderCustomerDetails, eq(orderCustomerDetails.orderId, orderEmailNotifications.orderId))
+      .leftJoin(orderDeliveryTerms, eq(orderDeliveryTerms.orderId, orderEmailNotifications.orderId))
+      .leftJoin(orderContactPreferences, eq(orderContactPreferences.orderId, orderEmailNotifications.orderId))
       .where(and(
         eq(orderEmailNotifications.status, "prepared"),
         // Older rows are never sent: enabling letters must not release a backlog.

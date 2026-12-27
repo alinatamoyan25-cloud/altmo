@@ -9,6 +9,7 @@ test("Moscow delivery is free at exactly 8,000 rubles", () => {
 });
 
 test("pickup is free and individually priced delivery remains unknown", () => {
+  assert.equal(calculateDeliveryCost(100, null), null);
   assert.equal(calculateDeliveryCost(100, "pickup"), 0);
   assert.equal(calculateDeliveryCost(100_000, "outside_mkad"), null);
   assert.equal(calculateDeliveryCost(100_000, "russia_cdek"), null);

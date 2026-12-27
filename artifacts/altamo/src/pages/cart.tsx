@@ -24,6 +24,39 @@ const ALLOWED_ROBOKASSA_ACTIONS = new Set([
 import { contactErrors, needsPhone, type ContactErrors } from '@/lib/contact-preference';
 import { CheckoutContactPreference, type ContactChoice } from '@/components/checkout-contact-preference';
 
+const DELIVERY_OPTIONS: { id: DeliveryMethod; title: string; description: string }[] = [
+  {
+    id: 'mkad',
+    title: 'Курьер по Москве в пределах МКАД',
+    description: 'От 8 000 ₽ за товары — бесплатно; менее 8 000 ₽ — 490 ₽.',
+  },
+  {
+    id: 'pickup',
+    title: 'Самовывоз — бесплатно',
+    description: 'По предварительной договорённости. Москва, Садовническая ул., д. 57, стр. 1. Только выдача оплаченных заказов, шоурум не предусмотрен.',
+  },
+  {
+    id: 'outside_mkad',
+    title: 'Доставка за МКАД',
+    description: 'Стоимость доставки согласуем отдельно после оплаты товаров.',
+  },
+  {
+    id: 'russia_cdek',
+    title: 'Доставка по России · СДЭК',
+    description: 'Стоимость доставки согласуем отдельно после оплаты товаров.',
+  },
+];
+
+function readSavedDeliveryMethod(): DeliveryMethod | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const saved = window.localStorage.getItem('altamo-checkout-delivery-method');
+    return DELIVERY_OPTIONS.some(option => option.id === saved) ? saved as DeliveryMethod : null;
+  } catch {
+    return null;
+  }
+}
+
 function submitRobokassaForm(value: unknown) {
   if (
     !value
@@ -68,8 +101,8 @@ export default function Cart() {
   const [contactFieldErrors, setContactFieldErrors] = useState<ContactErrors>({});
   const [offerAccepted, setOfferAccepted] = useState(false);
   const [privacyConsent, setPrivacyConsent] = useState(false);
-  const [deliveryWithinMkadConfirmed, setDeliveryWithinMkadConfirmed] = useState(false);
-  const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>('mkad');
+  const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod | null>(readSavedDeliveryMethod);
+  const [deliveryAddressFields, setDeliveryAddressFields] = useState({ city: 'Москва', address: '' });
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('card');
   const idempotencyKey = useRef<string | null>(null);
 
@@ -90,7 +123,8 @@ export default function Cart() {
   const hasUnavailableItems = cartItems.some(item => !quantityIsAllowed(item.id) || soldOutIds.includes(item.id));
   const subtotal = cartItems.reduce((acc, item) => acc + (item.product.price ?? 0) * item.quantity, 0);
   const delivery = calculateDeliveryCost(subtotal, deliveryMethod);
-  const total = delivery === null ? null : subtotal + delivery;
+  const isSeparateDelivery = deliveryMethod === 'outside_mkad' || deliveryMethod === 'russia_cdek';
+  const total = deliveryMethod === null ? null : delivery === null ? subtotal : subtotal + delivery;
   const privacyPolicyVersion = import.meta.env.VITE_PRIVACY_POLICY_VERSION ?? '';
   const offerVersion = import.meta.env.VITE_OFFER_VERSION ?? '';
   const isRealCheckoutEnabled = import.meta.env.PROD
@@ -99,8 +133,18 @@ export default function Cart() {
     && import.meta.env.VITE_RUSSIAN_API_READY === 'true'
     && Boolean(privacyPolicyVersion)
     && Boolean(offerVersion);
+  const showCheckoutContactPreference = isRealCheckoutEnabled || isDevCheckoutPreview;
   const isRobokassaTestUi = !isRealCheckoutEnabled && import.meta.env.DEV && import.meta.env.VITE_ROBOKASSA_TEST_UI === 'true';
   const isTestReservationMode = !isRealCheckoutEnabled && import.meta.env.DEV && !isRobokassaTestUi;
+
+  useEffect(() => {
+    try {
+      if (deliveryMethod) window.localStorage.setItem('altamo-checkout-delivery-method', deliveryMethod);
+      else window.localStorage.removeItem('altamo-checkout-delivery-method');
+    } catch {
+      // The checkout still works when browser storage is unavailable.
+    }
+  }, [deliveryMethod]);
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(price);
@@ -112,8 +156,8 @@ export default function Cart() {
       setCheckoutError('Оформление временно недоступно: онлайн-оплата ещё не подключена.');
       return;
     }
-    if (delivery === null) {
-      setCheckoutError('Сначала согласуйте стоимость и срок доставки.');
+    if (!deliveryMethod) {
+      setCheckoutError('Сначала выберите способ получения заказа.');
       return;
     }
     if (isRealCheckoutEnabled) {
@@ -174,10 +218,11 @@ export default function Cart() {
             ...(needsPhone(contactChoice.contactMethod, deliveryMethod) ? { phone: contactChoice.phone.trim() } : {}),
             deliveryMethod,
             fullName: `${field('firstName')} ${field('lastName')}`.trim(),
+            firstName: field('firstName'),
+            lastName: field('lastName'),
             email: field('email'),
             deliveryCity: field('city'),
             deliveryAddress: field('address'),
-            deliveryWithinMkadConfirmed,
             consent: privacyConsent,
             consentPolicyVersion: privacyPolicyVersion,
             offerAccepted,
@@ -387,122 +432,92 @@ export default function Cart() {
                     <h3 className="font-serif text-2xl border-b border-border pb-4">Способ получения</h3>
                     <fieldset className="space-y-3" data-testid="fieldset-delivery-method">
                       <legend className="sr-only">Выберите способ получения заказа</legend>
-                      <label className="flex cursor-pointer items-start gap-3 border border-border p-4 hover:bg-muted/50">
-                        <input
-                          type="radio"
-                          name="deliveryMethod"
-                          value="mkad"
-                          checked={deliveryMethod === 'mkad'}
-                          onChange={() => setDeliveryMethod('mkad')}
-                          data-testid="radio-delivery-mkad"
-                          className="mt-1 accent-primary"
-                        />
-                        <span>
-                          <span className="block font-medium">Курьер по Москве в пределах МКАД</span>
-                          <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
-                            От 8 000 ₽ за товары — бесплатно; менее 8 000 ₽ — 490 ₽.
-                          </span>
-                        </span>
-                      </label>
-                      <label className="flex cursor-pointer items-start gap-3 border border-border p-4 hover:bg-muted/50">
-                        <input
-                          type="radio"
-                          name="deliveryMethod"
-                          value="pickup"
-                          checked={deliveryMethod === 'pickup'}
-                          onChange={() => setDeliveryMethod('pickup')}
-                          data-testid="radio-delivery-pickup"
-                          className="mt-1 accent-primary"
-                        />
-                        <span>
-                          <span className="block font-medium">Самовывоз — бесплатно</span>
-                          <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
-                            По предварительной договорённости. Москва, Садовническая ул., д. 57, стр. 1. Только выдача оплаченных заказов, шоурум не предусмотрен.
-                          </span>
-                        </span>
-                      </label>
-                      <label className="flex cursor-pointer items-start gap-3 border border-border p-4 hover:bg-muted/50">
-                        <input
-                          type="radio"
-                          name="deliveryMethod"
-                          value="outside_mkad"
-                          checked={deliveryMethod === 'outside_mkad'}
-                          onChange={() => setDeliveryMethod('outside_mkad')}
-                          data-testid="radio-delivery-outside-mkad"
-                          className="mt-1 accent-primary"
-                        />
-                        <span>
-                          <span className="block font-medium">Доставка за МКАД</span>
-                          <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
-                            Стоимость и сроки согласуем индивидуально до оплаты.
-                          </span>
-                        </span>
-                      </label>
-                      <label className="flex cursor-pointer items-start gap-3 border border-border p-4 hover:bg-muted/50">
-                        <input
-                          type="radio"
-                          name="deliveryMethod"
-                          value="russia_cdek"
-                          checked={deliveryMethod === 'russia_cdek'}
-                          onChange={() => setDeliveryMethod('russia_cdek')}
-                          data-testid="radio-delivery-cdek"
-                          className="mt-1 accent-primary"
-                        />
-                        <span>
-                          <span className="block font-medium">Доставка по России · СДЭК</span>
-                          <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
-                            По тарифам СДЭК; стоимость и сроки согласуем до оплаты.
-                          </span>
-                        </span>
-                      </label>
+                      <div className="space-y-3">
+                        {DELIVERY_OPTIONS
+                          .filter(option => deliveryMethod === null || option.id === deliveryMethod)
+                          .map(option => {
+                            const selected = deliveryMethod === option.id;
+                            return (
+                              <button
+                                key={option.id}
+                                type="button"
+                                aria-pressed={selected}
+                                data-testid={`delivery-method-${option.id}`}
+                                onClick={() => setDeliveryMethod(current => current === option.id ? null : option.id)}
+                                className={`flex min-h-16 w-full items-start gap-3 border p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                                  selected ? 'border-foreground bg-muted/40' : 'border-border hover:bg-muted/50'
+                                }`}
+                              >
+                                <span aria-hidden="true" className="mt-0.5 w-5 shrink-0 text-center">
+                                  {selected ? '✓' : '○'}
+                                </span>
+                                <span>
+                                  <span className="block font-medium">{option.title}</span>
+                                  <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{option.description}</span>
+                                </span>
+                              </button>
+                            );
+                          })}
+                      </div>
+                      {deliveryMethod && (
+                        <button
+                          type="button"
+                          onClick={() => setDeliveryMethod(null)}
+                          className="min-h-11 px-1 text-sm underline underline-offset-4 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                          data-testid="button-clear-delivery-method"
+                        >
+                          Снять выбор
+                        </button>
+                      )}
                     </fieldset>
 
-                    {deliveryMethod === 'mkad' && (
+                    {deliveryMethod && showCheckoutContactPreference && (
+                      <CheckoutContactPreference
+                        value={contactChoice}
+                        deliveryMethod={deliveryMethod}
+                        errors={contactFieldErrors}
+                        onChange={next => { setContactChoice(next); setContactFieldErrors({}); }}
+                      />
+                    )}
+
+                    {deliveryMethod && isSeparateDelivery && (
+                      <p className="border-l border-border pl-4 text-sm leading-relaxed text-muted-foreground" data-testid="text-separate-delivery-payment">
+                        Мы свяжемся с вами для уточнения стоимости доставки. Доставка оплачивается отдельно.
+                      </p>
+                    )}
+
+                    {deliveryMethod && deliveryMethod !== 'pickup' && (
                       <div className="space-y-6">
                         <div className="space-y-2">
                           <Label htmlFor="city" className="text-xs uppercase tracking-widest text-muted-foreground">Город *</Label>
-                          <Input id="city" name="city" required={isRealCheckoutEnabled} defaultValue="Москва" className="rounded-none h-12 bg-transparent border-border" />
+                          <Input
+                            id="city"
+                            name="city"
+                            autoComplete="address-level2"
+                            required={isRealCheckoutEnabled}
+                            value={deliveryAddressFields.city}
+                            onChange={event => setDeliveryAddressFields(fields => ({ ...fields, city: event.target.value }))}
+                            className="rounded-none h-12 bg-transparent border-border"
+                          />
                         </div>
                         <div className="space-y-2">
-                          <Label htmlFor="address" className="text-xs uppercase tracking-widest text-muted-foreground">Улица, дом, квартира *</Label>
-                          <Input id="address" name="address" autoComplete="street-address" required={isRealCheckoutEnabled} className="rounded-none h-12 bg-transparent border-border" />
+                          <Label htmlFor="address" className="text-xs uppercase tracking-widest text-muted-foreground">
+                            {deliveryMethod === 'russia_cdek' ? 'Адрес или предпочтительный пункт выдачи СДЭК *' : 'Улица, дом, квартира *'}
+                          </Label>
+                          <Input
+                            id="address"
+                            name="address"
+                            autoComplete="street-address"
+                            required={isRealCheckoutEnabled}
+                            value={deliveryAddressFields.address}
+                            onChange={event => setDeliveryAddressFields(fields => ({ ...fields, address: event.target.value }))}
+                            className="rounded-none h-12 bg-transparent border-border"
+                          />
                         </div>
-                        {!isRealCheckoutEnabled && (
-                          <div className="space-y-2">
-                            <Label htmlFor="comment" className="text-xs uppercase tracking-widest text-muted-foreground">Комментарий курьеру</Label>
-                            <Input id="comment" className="rounded-none h-12 bg-transparent border-border" />
-                          </div>
-                        )}
-                        <DeliveryExceptionsNotice className="text-xs italic leading-relaxed text-muted-foreground" />
-                        {isRealCheckoutEnabled && (
-                          <label className="flex items-start gap-3 text-xs leading-relaxed text-muted-foreground">
-                            <Checkbox
-                              checked={deliveryWithinMkadConfirmed}
-                              onCheckedChange={(checked) => setDeliveryWithinMkadConfirmed(checked === true)}
-                              className="mt-0.5"
-                            />
-                            <span>Подтверждаю, что адрес находится в пределах МКАД.</span>
-                          </label>
-                        )}
+                        {deliveryMethod === 'mkad' && <DeliveryExceptionsNotice className="text-xs italic leading-relaxed text-muted-foreground" />}
                       </div>
                     )}
-
-                    {deliveryMethod === 'outside_mkad' || deliveryMethod === 'russia_cdek' ? (
-                      <p className="border-l border-border pl-4 text-sm leading-relaxed text-muted-foreground">
-                        Сумма доставки пока не рассчитана, поэтому оформить и оплатить этот способ онлайн нельзя. Согласуйте стоимость и срок до оплаты через{" "}
-                        <Link href="/contacts" className="underline underline-offset-2 hover:text-foreground">контакты ALTAMO</Link>.
-                      </p>
-                    ) : null}
                   </div>
-
-                  {isRealCheckoutEnabled && (
-                    <CheckoutContactPreference
-                      value={contactChoice}
-                      deliveryMethod={deliveryMethod}
-                      errors={contactFieldErrors}
-                      onChange={next => { setContactChoice(next); setContactFieldErrors({}); }}
-                    />
-                  )}
 
                   <div className="space-y-6">
                     <h3 className="font-serif text-2xl border-b border-border pb-4">Способ оплаты</h3>
@@ -581,7 +596,9 @@ export default function Cart() {
                       </label>
                     </fieldset>
                     <p className="text-xs leading-relaxed text-muted-foreground">
-                      100% предоплата онлайн. Оплата курьеру и при самовывозе не предусмотрена.
+                      {isSeparateDelivery
+                        ? 'Сейчас оплачивается только стоимость товаров. Доставка оплачивается отдельно после согласования.'
+                        : '100% предоплата онлайн. Оплата курьеру и при самовывозе не предусмотрена.'}
                     </p>
                     {isRobokassaTestUi && (
                       <p className="border border-[#a58a57]/40 bg-[#a58a57]/10 p-4 text-xs leading-relaxed text-foreground">
@@ -671,8 +688,12 @@ export default function Cart() {
                       {deliveryMethod === 'pickup' ? 'Самовывоз' : 'Доставка'}
                     </span>
                     <span className="text-right">
-                      {delivery === null
-                        ? 'Стоимость согласуется до оплаты'
+                      {deliveryMethod === null
+                        ? 'Выберите способ получения'
+                        : isSeparateDelivery
+                          ? 'Рассчитывается отдельно'
+                        : delivery === null
+                          ? '—'
                         : delivery === 0
                           ? 'Бесплатно'
                           : formatPrice(delivery)}
@@ -680,7 +701,7 @@ export default function Cart() {
                   </div>
                   <div className="border-t border-border pt-4 mt-4 flex justify-between font-serif text-2xl text-foreground">
                     <span>К оплате</span>
-                    <span>{total === null ? 'После расчёта' : formatPrice(total)}</span>
+                    <span>{total === null ? '—' : formatPrice(total)}</span>
                   </div>
                 </div>
 
@@ -726,22 +747,21 @@ export default function Cart() {
                     disabled={
                       submitting
                       || hasUnavailableItems
-                      || delivery === null
+                      || deliveryMethod === null
                       || (!isTestReservationMode && !isRobokassaTestUi && !isRealCheckoutEnabled)
                       || (isRealCheckoutEnabled && (
                         !offerAccepted
                         || !privacyConsent
                         || !privacyPolicyVersion
                         || !offerVersion
-                        || (deliveryMethod === 'mkad' && !deliveryWithinMkadConfirmed)
                       ))
                     }
                     className="night-primary w-full bg-black text-white hover:bg-black/90 rounded-none h-14 uppercase tracking-widest text-xs"
                   >
                     {submitting
                       ? (isRobokassaTestUi ? 'Готовим тестовую оплату…' : 'Проверяем наличие…')
-                      : delivery === null
-                        ? 'Сначала согласуйте доставку'
+                      : deliveryMethod === null
+                        ? 'Выберите способ получения'
                         : isRobokassaTestUi
                           ? (paymentMethod === 'sbp' ? 'Тестовая оплата · СБП' : 'Тестовая оплата · Карта')
                           : isRealCheckoutEnabled
