@@ -62,6 +62,10 @@ function readSavedDeliveryMethod(): DeliveryMethod | null {
   }
 }
 
+function scrollViewportToTopInstantly() {
+  window.scrollTo({ left: 0, top: 0, behavior: 'instant' as ScrollBehavior });
+}
+
 function submitRobokassaForm(value: unknown) {
   if (
     !value
@@ -706,7 +710,11 @@ export default function Cart() {
                   <Button 
                     className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-none h-14 uppercase tracking-widest text-xs group"
                     disabled={hasUnpricedItems || hasUnavailableItems}
-                    onClick={() => void revalidateCart().then(ok => { if (ok) setStep('checkout'); })}
+                    onClick={() => void revalidateCart().then(ok => {
+                      if (!ok) return;
+                      scrollViewportToTopInstantly();
+                      setStep('checkout');
+                    })}
                   >
                     Оформить заказ
                     <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
