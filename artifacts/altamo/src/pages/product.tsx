@@ -186,7 +186,8 @@ function ProductView({ params }: { params: { id: string } }) {
             <div className="mb-8 md:mb-12">
               <div className="flex gap-4">
                 <Button 
-                  className="night-buy flex-1 bg-primary text-primary-foreground hover:bg-primary/90 rounded-none uppercase tracking-widest text-xs h-12"
+                  variant="outline"
+                  className="night-buy flex-1 rounded-none uppercase tracking-widest text-xs h-12"
                   disabled={product.price === null || isSoldOut || isAtLimit(product.id)}
                   onClick={() => addToCart(product.id)}
                 >
