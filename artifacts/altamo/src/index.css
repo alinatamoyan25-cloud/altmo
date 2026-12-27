@@ -459,22 +459,11 @@ html[data-altamo-theme="dark"] .altamo-logo-night {
 }
 
 .rarities-cta {
-  color: #FFF8ED;
-  transition: color 160ms ease, transform 160ms ease;
-}
-
-.rarities-cta:hover,
-.rarities-cta:focus-visible {
-  color: #FFFCF5;
-}
-
-.rarities-cta:active {
-  color: #F3E5CE;
-  transform: translateY(1px) scale(0.99);
+  color: #E0D6C7;
 }
 
 .rarities-cta:focus-visible {
-  outline: 2px solid #FFF8ED;
+  outline: 2px solid #E0D6C7;
   outline-offset: 4px;
   border-radius: 2px;
 }
@@ -482,25 +471,11 @@ html[data-altamo-theme="dark"] .altamo-logo-night {
 .rarities-cta-copy {
   display: inline-flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
 }
 
 .rarities-cta-label {
   color: inherit;
-  -webkit-text-stroke: 0.3px rgba(20, 16, 12, 0.82);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.88), 0 2px 10px rgba(0, 0, 0, 0.6);
-}
-
-.rarities-cta-chevron {
-  flex: none;
-  color: inherit;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.78));
-  transition: transform 160ms ease;
-}
-
-.rarities-cta:hover .rarities-cta-chevron,
-.rarities-cta:focus-visible .rarities-cta-chevron {
-  transform: translateX(2px);
 }
 
 .rarities-cta-underline {
@@ -530,7 +505,7 @@ html[data-altamo-theme="dark"] .altamo-logo-night {
 
 .rarities-cta-underline-glint {
   stroke: #E8D5B1;
-  stroke-width: 1.3;
+  stroke-width: 1.1;
   stroke-dasharray: 10 90;
   stroke-dashoffset: 100;
   opacity: 0;
@@ -542,15 +517,6 @@ html[data-altamo-theme="dark"] .altamo-logo-night {
 .rarities-cta:active .rarities-cta-underline-track {
   stroke-opacity: 1;
   stroke-width: 1.35;
-}
-
-html[data-altamo-theme="dark"] .rarities-cta {
-  color: #FFF8ED;
-}
-
-html[data-altamo-theme="dark"] .rarities-cta:hover,
-html[data-altamo-theme="dark"] .rarities-cta:focus-visible {
-  color: #FFFCF5;
 }
 
 @keyframes rarities-cta-draw {
@@ -568,12 +534,12 @@ html[data-altamo-theme="dark"] .rarities-cta:focus-visible {
   }
 
   88% {
-    opacity: 0.25;
+    opacity: 0.12;
   }
 
   94% {
     stroke-dashoffset: 0;
-    opacity: 0.65;
+    opacity: 0.36;
   }
 
   97% {
@@ -584,7 +550,6 @@ html[data-altamo-theme="dark"] .rarities-cta:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .rarities-cta,
-  .rarities-cta-chevron,
   .rarities-cta-underline-track {
     transition: none;
   }
@@ -802,13 +767,13 @@ html[data-altamo-theme="dark"] :is(.night-primary, button.bg-primary, a.bg-prima
 /* Matching satin-champagne controls for the product purchase row in both themes. */
 .product-detail-surface :is(.night-buy, .night-wish) {
   height: 2.875rem;
-  background-color: #A99D8B;
-  background-image: linear-gradient(108deg, #938677 0%, #B9AD99 50%, #938677 100%);
+  background-color: #6B6256;
+  background-image: linear-gradient(108deg, #6B6256 0%, #6E6458 50%, #6B6256 100%);
   background-size: 220% 100%;
   animation: product-satin-sheen 16s ease-in-out infinite alternate;
-  border: 1px solid #C1B5A1;
+  border: 1px solid #8B806F;
   border-radius: 4px;
-  color: #211D18;
+  color: #F3EBDF;
   transition: filter 160ms ease, outline-color 160ms ease;
 }
 
@@ -841,11 +806,11 @@ html[data-altamo-theme="dark"] :is(.night-primary, button.bg-primary, a.bg-prima
 }
 
 .product-detail-surface .night-wish .wishlist-heart-icon > svg {
-  color: #211D18;
+  color: #F3EBDF;
 }
 
 .product-detail-surface .night-wish[aria-pressed="true"] .wishlist-heart-icon > svg:not(.wishlist-heart-outline) {
-  fill: #211D18;
+  fill: #F3EBDF;
 }
 
 html[data-altamo-theme="dark"] .product-detail-surface :is(.night-buy, .night-wish):focus-visible {

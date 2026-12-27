@@ -1,6 +1,5 @@
 import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
-import { ChevronRight } from 'lucide-react';
 import { Layout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { Link } from 'wouter';
@@ -254,7 +253,7 @@ export default function Home() {
             <Link
               href="/catalog"
               data-testid="link-home-rarities"
-              className="rarities-cta group relative inline-flex min-h-12 items-center justify-center gap-1.5 px-3"
+              className="rarities-cta group relative inline-flex min-h-12 flex-col items-center justify-center px-3"
             >
               <span className="rarities-cta-copy">
                 <span className="rarities-cta-label font-serif text-[1.35rem] font-light italic leading-none">
@@ -265,7 +264,6 @@ export default function Home() {
                   <path className="rarities-cta-underline-glint" d="M2 6 C27 2 69 9 118 3" pathLength="100" />
                 </svg>
               </span>
-              <ChevronRight className="rarities-cta-chevron" size={15} strokeWidth={1.7} aria-hidden="true" />
             </Link>
           </motion.div>
         </motion.div>
