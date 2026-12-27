@@ -22,6 +22,13 @@ import { useGetProductFilterColors } from '@workspace/api-client-react';
 
 type CatalogView = 'large' | 'compact';
 const catalogViewStorageKey = 'altamo-catalog-view-preference';
+const legacyCatalogCategoryRedirects: Record<string, string> = {
+  bowls: `/catalog/${encodeURIComponent('Посуда')}`,
+  'чаши': `/catalog/${encodeURIComponent('Посуда')}`,
+  bathroom: '/catalog/decor',
+  'для ванной': '/catalog/decor',
+  'предметы для ванной': '/catalog/decor',
+};
 
 type SavedCatalogState = {
   search: string;
@@ -135,6 +142,12 @@ export default function Catalog({ params }: { params?: { category?: string; coll
   );
   const [, setLocation]                            = useLocation();
   const categoryFilter                            = params?.category ? decodeURIComponent(params.category) : null;
+  useEffect(() => {
+    const redirect = categoryFilter
+      ? legacyCatalogCategoryRedirects[categoryFilter.toLocaleLowerCase('ru-RU')]
+      : undefined;
+    if (redirect) setLocation(redirect, { replace: true });
+  }, [categoryFilter, setLocation]);
   const routeCollection                           = useMemo(
     () => params?.collection ? findCollectionBySlug(params.collection, catalogProducts.map(getProductSeries)) : undefined,
     [params?.collection],

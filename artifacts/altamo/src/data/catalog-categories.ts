@@ -16,7 +16,6 @@ export const catalogCategories: CatalogCategory[] = [
   { slug: 'plates', label: 'Тарелки', subcategories: ['Тарелки'] },
   { slug: 'dishes', label: 'Блюда', subcategories: ['Блюда'] },
   { slug: 'salad-bowls', label: 'Салатники', subcategories: ['Салатники'] },
-  { slug: 'bowls', label: 'Чаши', subcategories: ['Чаши'] },
   { slug: 'soup-tureens', label: 'Супницы', subcategories: ['Супницы'] },
   { slug: 'sauceboats', label: 'Соусники', subcategories: ['Соусники'] },
   { slug: 'salt-cellars', label: 'Солонки', subcategories: ['Солонки'] },
@@ -34,7 +33,6 @@ export const catalogCategories: CatalogCategory[] = [
   { slug: 'candlesticks', label: 'Подсвечники', subcategories: ['Подсвечники'] },
   { slug: 'vases', label: 'Вазы', subcategories: ['Вазы'] },
   { slug: 'decor', label: 'Декор', subcategories: ['Декор'], productCategories: ['Декор'] },
-  { slug: 'bathroom', label: 'Для ванной', subcategories: ['Предметы для ванной'] },
 ];
 
 export function matchesCatalogCategory(product: Product, category: CatalogCategory) {
