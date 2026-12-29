@@ -51,7 +51,7 @@ import {
   signerVerifyResult,
   signerVerifyReturn,
 } from "../lib/robokassa-signer-client";
-import { recoverFinalReceipt } from "../lib/final-receipt";
+import { recoverFinalReceipt, type StatusReply } from "../lib/final-receipt";
 import {
   enqueueFinalReceipt,
   ensureFinalReceiptSchema,
@@ -1430,6 +1430,7 @@ router.post("/storefront/owner/payments/robokassa/:orderId/final-receipt", requi
       .limit(1))[0];
     let row = await current();
     let failure: string | null = null;
+    let statusCheck: StatusReply | undefined;
     if (action === "create") {
       const [order] = await db.select().from(inventoryOrders).where(eq(inventoryOrders.id, orderId)).limit(1);
       if (req.body?.confirmed !== true || !order || order.orderStatus !== "received") {
@@ -1447,12 +1448,14 @@ router.post("/storefront/owner/payments/robokassa/:orderId/final-receipt", requi
         return;
       }
       const result = await recoverFinalReceipt(finalReceiptDeps, row.paymentId, action, req.body?.confirmed === true);
+      statusCheck = result.statusCheck;
       if (!result.ok) failure = result.detail ? `${result.reason}: ${result.detail}` : result.reason;
     }
     row = await current();
     res.status(failure ? 409 : 200).set("Cache-Control", "no-store").json({
       error: failure ? `Действие с чеком не выполнено (${failure}).` : undefined,
       finalReceipt: row ? finalReceiptView(row) : null,
+      statusCheck,
     });
   } catch (error) {
     next(error);

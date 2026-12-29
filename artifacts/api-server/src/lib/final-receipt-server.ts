@@ -254,10 +254,13 @@ export const finalReceiptGateway: FinalReceiptGateway = {
   },
   signAttach: (payload) => signerSignClosingReceipt(signerSocket(), payload),
   sendAttach: (body) => post("https://ws.roboxchange.com/RoboFiscal/Receipt/Attach", body),
-  async status(receiptId) {
+  async status(invoiceId) {
     let body: string;
     try {
-      body = await signerSignReceiptStatus(signerSocket(), { merchantId: merchantLogin(), id: receiptId });
+      body = await signerSignReceiptStatus(signerSocket(), {
+        merchantId: merchantLogin(),
+        id: String(invoiceId),
+      });
     } catch (error) {
       throw new StatusFailure(signerFailureCode(error));
     }

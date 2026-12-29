@@ -36,6 +36,7 @@ function harness({ snapshot = paid(), row = {}, ...gateway } = {}) {
     row: { paymentId: "p", orderId: "o", receiptId: "921", status: "queued", reasonCode: null, attempts: 0, checks: 0, updatedAt: new Date(0), ...row },
     sent: [],
     statusCalls: 0,
+    statusInvoiceIds: [],
   };
   const store = {
     get: async () => ({ ...state.row }),
@@ -59,7 +60,11 @@ function harness({ snapshot = paid(), row = {}, ...gateway } = {}) {
       operationState: async () => 100,
       signAttach: async (payload) => JSON.stringify(payload),
       sendAttach: async (body) => { state.sent.push(JSON.parse(body)); return { ok: true, body: { ResultCode: "0" } }; },
-      status: async () => { state.statusCalls += 1; return { ok: true, body: { Code: "0", Statuses: [] } }; },
+      status: async (invoiceId) => {
+        state.statusCalls += 1;
+        state.statusInvoiceIds.push(invoiceId);
+        return { ok: true, body: { Code: "0", Statuses: [] } };
+      },
       ...gateway,
     },
     now: () => new Date(10_000_000),
@@ -137,6 +142,7 @@ test("a lost answer is reconciled by status and never resent automatically", asy
   for (let i = 0; i < 5; i += 1) await processFinalReceipt(deps, "p");
   assert.equal(sends, 1);
   assert.equal(state.statusCalls, 5);
+  assert.deepEqual(state.statusInvoiceIds, [920, 920, 920, 920, 920]);
   assert.equal(state.row.status, "unknown");
 
   deps.gateway.status = async () => ({ ok: true, body: { Code: "0", Statuses: [{ Code: "Done", FnNumber: "1", FiscalDocumentNumber: "2", FiscalDocumentAttribute: "3", FiscalDate: "d" }] } });
@@ -144,6 +150,63 @@ test("a lost answer is reconciled by status and never resent automatically", asy
   assert.equal(sends, 1);
   assert.equal(state.row.status, "registered");
   assert.equal(state.row.fiscalDocumentNumber, "2");
+});
+
+test("status checks use the original InvId and never Attach an already accepted receipt", async () => {
+  const { state, deps } = harness({
+    row: { status: "submitted" },
+    status: async (invoiceId) => {
+      state.statusCalls += 1;
+      state.statusInvoiceIds.push(invoiceId);
+      return { ok: true, body: { Code: "0", Statuses: [{ Code: "Done" }, { Code: "Wait" }] } };
+    },
+  });
+
+  const before = { ...state.row };
+  assert.deepEqual(await recoverFinalReceipt(deps, "p", "check"), {
+    ok: true,
+    statusCheck: { kind: "pending" },
+  });
+  assert.deepEqual(state.statusInvoiceIds, [920]);
+  assert.equal(state.row.receiptId, "921");
+  assert.deepEqual(state.row, before);
+  assert.equal(state.sent.length, 0);
+
+  // A check on a not-yet-submitted state cannot trigger Attach or change it.
+  const queued = harness({ row: { status: "queued" } });
+  const queuedBefore = { ...queued.state.row };
+  assert.deepEqual(await recoverFinalReceipt(queued.deps, "p", "check"), {
+    ok: false,
+    reason: "NOT_SUBMITTED",
+  });
+  assert.equal(queued.state.statusCalls, 0);
+  assert.deepEqual(queued.state.row, queuedBefore);
+  assert.equal(queued.state.sent.length, 0);
+});
+
+test("Code 1000 is unavailable status, not fiscalization failure, and manual check is read-only", async () => {
+  const { state, deps } = harness({
+    row: { status: "submitted" },
+    status: async (invoiceId) => {
+      state.statusInvoiceIds.push(invoiceId);
+      return { ok: true, body: { Code: "1000", Description: "redacted", Statuses: null } };
+    },
+  });
+  const before = { ...state.row };
+
+  assert.deepEqual(await recoverFinalReceipt(deps, "p", "check"), {
+    ok: false,
+    reason: "STATUS_UNAVAILABLE",
+    detail: "ROBOKASSA_1000",
+    statusCheck: { kind: "error", detail: "ROBOKASSA_1000" },
+  });
+  assert.deepEqual(state.statusInvoiceIds, [920]);
+  assert.deepEqual(state.row, before);
+  assert.equal(state.sent.length, 0);
+  assert.equal(parseStatusReply({
+    ok: true,
+    body: { Code: "1000", Description: "redacted", Statuses: null },
+  }).kind, "error");
 });
 
 test("an interrupted send becomes unknown, not queued", async () => {
@@ -178,9 +241,37 @@ test("provider replies are classified conservatively", () => {
   const status = (body, ok = true) => parseStatusReply({ ok, body }).kind;
   assert.equal(status({ Code: "0", Statuses: [{ Code: "Wait" }] }), "pending");
   assert.equal(status({ Code: "0", Statuses: [{ Code: "Fail" }] }), "failed");
+  assert.equal(status({ Code: "0", Statuses: [{ Code: "Done" }, { Code: "Wait" }] }), "pending");
+  assert.equal(status({ Code: "0", Statuses: [{ Code: "Done" }, { Code: "Fail" }] }), "failed");
   assert.equal(status({ Code: "0", Statuses: [] }), "empty");
   assert.equal(status({ Code: "1001", Statuses: null }), "error");
   assert.equal(status({}, false), "error");
+});
+
+test("only the final Statuses entry can confirm the closing receipt", () => {
+  const parsed = parseStatusReply({
+    ok: true,
+    body: {
+      Code: "0",
+      Statuses: [
+        { Code: "Done", FnNumber: "first-fn", FiscalDocumentNumber: "first-fd" },
+        { Code: "Done", FnNumber: "second-fn", FiscalDocumentNumber: "second-fd" },
+      ],
+    },
+  });
+  assert.deepEqual(parsed, {
+    kind: "registered",
+    requisites: {
+      fnNumber: "second-fn",
+      fiscalDocumentNumber: "second-fd",
+      fiscalDocumentAttribute: null,
+      fiscalDate: null,
+    },
+  });
+  assert.deepEqual(parseStatusReply({
+    ok: true,
+    body: { Code: "0", Statuses: [{ Code: "Done" }, { Code: "unrecognized" }] },
+  }), { kind: "error", detail: "FORMAT_UNKNOWN_STATUS" });
 });
 
 test("a failed status query yields a safe code, never provider text, and sends nothing", async () => {
@@ -195,7 +286,12 @@ test("a failed status query yields a safe code, never provider text, and sends n
   ];
   for (const [status, detail] of cases) {
     const { state, deps } = harness({ row: { status: "submitted" }, status });
-    assert.deepEqual(await recoverFinalReceipt(deps, "p", "check"), { ok: false, reason: "STATUS_UNAVAILABLE", detail });
+    assert.deepEqual(await recoverFinalReceipt(deps, "p", "check"), {
+      ok: false,
+      reason: "STATUS_UNAVAILABLE",
+      detail,
+      statusCheck: { kind: "error", detail },
+    });
     assert.deepEqual([state.row.status, state.sent.length], ["submitted", 0]);
   }
 });

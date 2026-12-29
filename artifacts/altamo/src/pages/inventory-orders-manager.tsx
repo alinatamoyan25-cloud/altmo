@@ -40,6 +40,10 @@ type RobokassaOwnerResult = {
   paymentStatus?: string;
   providerStatus?: string;
   error?: string;
+  statusCheck?: {
+    kind: "registered" | "pending" | "failed" | "empty" | "error";
+    detail?: string;
+  };
 };
 
 type FinalReceipt = {
@@ -248,7 +252,23 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
       );
       const result = await response.json().catch(() => ({})) as RobokassaOwnerResult;
       if (!response.ok) throw new Error(result.error ?? "Не удалось выполнить действие с чеком.");
-      setReceiptResults((current) => ({ ...current, [order.id]: "" }));
+      if (action === "check") {
+        const check = result.statusCheck;
+        const message = !check
+          ? "Сохранённый статус не изменён; ответ Robokassa не получен."
+          : check.kind === "registered"
+            ? "Robokassa: итоговый чек зарегистрирован. Сохранённый статус не изменён."
+            : check.kind === "pending"
+              ? "Robokassa: итоговый чек ожидает регистрации."
+              : check.kind === "failed"
+                ? "Robokassa: итоговый чек не зарегистрирован."
+                : check.kind === "empty"
+                  ? "Robokassa пока не вернула статус итогового чека."
+                  : `Статус Robokassa недоступен (${check.detail ?? "неизвестная ошибка"}).`;
+        setReceiptResults((current) => ({ ...current, [order.id]: message }));
+      } else {
+        setReceiptResults((current) => ({ ...current, [order.id]: "" }));
+      }
     } catch (error) {
       setReceiptResults((current) => ({
         ...current,
@@ -409,7 +429,7 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
                             Сформировать итоговый чек
                           </Button>
                         )}
-                        {receipt && receipt.status !== "registered" && (
+                        {receipt && ["submitted", "unknown", "failed"].includes(receipt.status) && (
                           <Button type="button" variant="outline" disabled={busy} className="h-9 rounded-none text-xs"
                             onClick={() => void finalReceiptAction(order, "check")}>
                             Проверить чек

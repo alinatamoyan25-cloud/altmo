@@ -179,23 +179,25 @@ export function parseStatusReply(reply: ProviderReply): StatusReply {
   if (requestCode !== "0") return error(/^\d{1,5}$/.test(requestCode) ? `ROBOKASSA_${requestCode}` : "FORMAT_NO_CODE");
   const statuses = Array.isArray(body.Statuses) ? body.Statuses as Array<Record<string, unknown>> : [];
   if (statuses.length === 0) return { kind: "empty" };
-  const codes = statuses.map((status) => String(status?.Code).toLowerCase());
-  const done = codes.findIndex((code) => code === "done" || code === "2");
-  if (done >= 0) {
+  const finalStatus = statuses.at(-1);
+  if (!finalStatus || typeof finalStatus !== "object" || Array.isArray(finalStatus)) {
+    return error("FORMAT_UNKNOWN_STATUS");
+  }
+  const code = String(finalStatus.Code).toLowerCase();
+  if (code === "done" || code === "2") {
     const text = (value: unknown) => typeof value === "string" && value.length <= 64 ? value : null;
-    const status = statuses[done];
     return {
       kind: "registered",
       requisites: {
-        fnNumber: text(status.FnNumber),
-        fiscalDocumentNumber: text(status.FiscalDocumentNumber),
-        fiscalDocumentAttribute: text(status.FiscalDocumentAttribute),
-        fiscalDate: text(status.FiscalDate),
+        fnNumber: text(finalStatus.FnNumber),
+        fiscalDocumentNumber: text(finalStatus.FiscalDocumentNumber),
+        fiscalDocumentAttribute: text(finalStatus.FiscalDocumentAttribute),
+        fiscalDate: text(finalStatus.FiscalDate),
       },
     };
   }
-  if (codes.some((code) => ["wait", "1", "none", "0"].includes(code))) return { kind: "pending" };
-  if (codes.some((code) => ["fail", "3", "notprovided", "4"].includes(code))) return { kind: "failed" };
+  if (["wait", "1", "none", "0"].includes(code)) return { kind: "pending" };
+  if (["fail", "3", "notprovided", "4"].includes(code)) return { kind: "failed" };
   return error("FORMAT_UNKNOWN_STATUS");
 }
 
@@ -223,7 +225,8 @@ export interface FinalReceiptGateway {
   /** Signs only; nothing is sent to the provider. */
   signAttach(payload: ReturnType<typeof buildClosingReceipt>): Promise<string>;
   sendAttach(body: string): Promise<ProviderReply>;
-  status(receiptId: string): Promise<ProviderReply>;
+  /** Receipt/Status is keyed by the original payment InvId, not the closing receipt ID. */
+  status(invoiceId: number): Promise<ProviderReply>;
 }
 
 export type FinalReceiptDeps = {
@@ -289,9 +292,11 @@ async function submit(deps: FinalReceiptDeps, row: FinalReceiptRow) {
   return store.transition(row.paymentId, "sending", next[outcome]);
 }
 
-async function readStatus(deps: FinalReceiptDeps, receiptId: string): Promise<StatusReply> {
+async function readStatus(deps: FinalReceiptDeps, row: FinalReceiptRow): Promise<StatusReply> {
   try {
-    return parseStatusReply(await deps.gateway.status(receiptId));
+    const snapshot = await deps.store.snapshot(row.paymentId);
+    if (!snapshot) return { kind: "error", detail: "PAYMENT_NOT_FOUND" };
+    return parseStatusReply(await deps.gateway.status(snapshot.invoiceId));
   } catch (error) {
     return { kind: "error", detail: error instanceof StatusFailure ? error.detail : "INTERNAL_ERROR" };
   }
@@ -339,11 +344,13 @@ export async function processFinalReceipt(deps: FinalReceiptDeps, paymentId: str
     }
   } else if (row.status === "submitted" || row.status === "unknown") {
     if (await deps.gateway.notReady()) return;
-    await reconcile(deps, row, await readStatus(deps, row.receiptId));
+    await reconcile(deps, row, await readStatus(deps, row));
   }
 }
 
-export type ManualResult = { ok: true } | { ok: false; reason: string; detail?: string };
+export type ManualResult =
+  | { ok: true; statusCheck?: StatusReply }
+  | { ok: false; reason: string; detail?: string; statusCheck?: StatusReply };
 
 /** Owner-initiated check or retry. A retry always asks Robokassa for the status first. */
 export async function recoverFinalReceipt(
@@ -354,6 +361,20 @@ export async function recoverFinalReceipt(
 ): Promise<ManualResult> {
   const row = await deps.store.get(paymentId);
   if (!row) return { ok: false, reason: "NOT_FOUND" };
+  if (action === "check") {
+    if (row.status === "registered") {
+      return { ok: false, reason: "ALREADY_REGISTERED" };
+    }
+    if (row.status === "queued" || row.status === "sending" || row.status === "blocked") {
+      return { ok: false, reason: "NOT_SUBMITTED" };
+    }
+    const notReady = await deps.gateway.notReady();
+    if (notReady) return { ok: false, reason: notReady };
+    const reply = await readStatus(deps, row);
+    return reply.kind === "error"
+      ? { ok: false, reason: "STATUS_UNAVAILABLE", detail: reply.detail, statusCheck: reply }
+      : { ok: true, statusCheck: reply };
+  }
   const requeue = async (from: FinalReceiptStatus) => {
     const moved = await deps.store.transition(paymentId, from, {
       status: "queued", reasonCode: null, checks: 0, nextAttemptAt: (deps.now ?? (() => new Date()))(),
@@ -381,7 +402,7 @@ export async function recoverFinalReceipt(
   if (notReady) return { ok: false, reason: notReady };
   if (action === "retry" && row.status !== "submitted") {
     if (!confirmedAbsent) return { ok: false, reason: "CONFIRMATION_REQUIRED" };
-    const reply = await readStatus(deps, row.receiptId);
+    const reply = await readStatus(deps, row);
     if (reply.kind === "error") return { ok: false, reason: "STATUS_UNAVAILABLE", detail: reply.detail };
     if (reply.kind === "registered" || reply.kind === "pending") {
       await reconcile(deps, row, reply);
@@ -390,7 +411,7 @@ export async function recoverFinalReceipt(
     }
     return { ok: true };
   }
-  const reply = await readStatus(deps, row.receiptId);
+  const reply = await readStatus(deps, row);
   await reconcile(deps, row, reply);
   return reply.kind === "error"
     ? { ok: false, reason: "STATUS_UNAVAILABLE", detail: reply.detail }
