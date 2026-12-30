@@ -311,7 +311,7 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
   }
 
   return (
-    <section className="space-y-5">
+    <section className="min-w-0 space-y-5">
       <p className="max-w-3xl text-sm leading-6 text-muted-foreground">
         Меняйте статус заказа вручную. При отмене зарезервированные товары возвращаются в остатки,
         а для полученного заказа резерв фиксируется как списанный. {emailState}
@@ -320,7 +320,7 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
       {orders.length === 0 ? (
         <p className="border-y border-border py-8 text-sm text-muted-foreground">Заказов пока нет.</p>
       ) : (
-        <div className="divide-y divide-border border-y border-border">
+        <div className="grid min-w-0 gap-y-6">
           {orders.map((order) => {
             const draft = draftFor(order);
             const isSaving = updateOrder.isPending && updateOrder.variables?.orderId === order.id;
@@ -328,25 +328,29 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
               || draft.trackingNumber !== (order.trackingNumber ?? "");
 
             return (
-              <article key={order.id} data-testid={`card-inventory-order-${order.id}`} className="py-5">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <p className="font-medium">Заказ {order.id.slice(0, 8).toUpperCase()}</p>
-                    <p className="mt-1 text-xs text-muted-foreground">
+              <article
+                key={order.id}
+                data-testid={`card-inventory-order-${order.id}`}
+                className="min-w-0 border border-card-border bg-card p-4 sm:p-5"
+              >
+                <div className="flex min-w-0 flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="min-w-0">
+                    <p className="break-words text-base font-medium">Заказ {order.id.slice(0, 8).toUpperCase()}</p>
+                    <p className="mt-1 text-xs leading-5 text-muted-foreground">
                       {new Date(order.createdAt).toLocaleString("ru-RU")}
                     </p>
                   </div>
                   <span
                     data-testid={`status-inventory-order-${order.id}`}
-                    className="border border-border px-2 py-1 text-xs uppercase tracking-widest text-muted-foreground"
+                    className="max-w-full self-start whitespace-normal break-words border border-border px-2.5 py-1.5 text-xs leading-4 uppercase tracking-widest text-muted-foreground"
                   >
                     {statusOptions.find((item) => item.value === order.orderStatus)?.label}
                   </span>
                 </div>
 
-                <ul className="mt-4 space-y-1 text-sm">
+                <ul className="mt-4 min-w-0 space-y-1 text-sm">
                   {order.items.map((item) => (
-                    <li key={item.productId} data-testid={`text-inventory-order-item-${order.id}-${item.productId}`}>
+                    <li key={item.productId} data-testid={`text-inventory-order-item-${order.id}-${item.productId}`} className="break-words">
                       {productLabel(item.productId)} — {item.quantity} шт.
                     </li>
                   ))}
@@ -355,9 +359,9 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
                 {(() => {
                   const customer = (order as OwnerOrder & { customerDetails?: OrderCustomer | null }).customerDetails;
                   return customer ? (
-                    <div data-testid={`text-order-customer-${order.id}`} className="mt-4 space-y-1 border-t border-border pt-3 text-sm">
+                    <div data-testid={`text-order-customer-${order.id}`} className="mt-4 min-w-0 space-y-1 break-words border-t border-border pt-3 text-sm">
                       <p className="font-medium">{paymentLabels[customer.paymentStatus] ?? customer.paymentStatus} · {customer.totalAmountRub.toLocaleString("ru-RU")} ₽</p>
-                      <p>{customer.fullName} · {customer.phone && <><a className="underline" href={`tel:${customer.phone}`}>{customer.phone}</a> · </>}<a className="underline" href={`mailto:${customer.email}`}>{customer.email}</a></p>
+                      <p className="break-words">{customer.fullName} · {customer.phone && <><a className="break-all underline" href={`tel:${customer.phone}`}>{customer.phone}</a> · </>}<a className="break-all underline" href={`mailto:${customer.email}`}>{customer.email}</a></p>
                       {(() => {
                         const preference = (order as OwnerOrder & { contactPreference?: OrderContactPreference | null }).contactPreference;
                         return preference ? (
@@ -366,7 +370,7 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
                           </p>
                         ) : null;
                       })()}
-                      <p className="text-muted-foreground">
+                      <p className="break-words text-muted-foreground">
                         {deliveryLabels[customer.deliveryMethod] ?? customer.deliveryMethod}: {customer.deliveryCity}, {customer.deliveryAddress}
                       </p>
                       {(() => {
