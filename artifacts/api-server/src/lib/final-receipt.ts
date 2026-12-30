@@ -213,8 +213,13 @@ export interface FinalReceiptStore {
   snapshot(paymentId: string): Promise<FinalReceiptSnapshot | null>;
   /** Atomically re-checks the order and moves queued -> sending. */
   claim(paymentId: string): Promise<boolean>;
-  /** Compare-and-set; records an audit event when status or reason changes. */
-  transition(paymentId: string, from: FinalReceiptStatus, patch: FinalReceiptPatch): Promise<boolean>;
+  /** Compare-and-set by state and check counter; records an audit event on state/reason changes. */
+  transition(
+    paymentId: string,
+    from: FinalReceiptStatus,
+    patch: FinalReceiptPatch,
+    expectedChecks: number,
+  ): Promise<boolean>;
 }
 
 export interface FinalReceiptGateway {
@@ -250,9 +255,14 @@ async function submit(deps: FinalReceiptDeps, row: FinalReceiptRow) {
     reasonCode,
     checks: row.checks + 1,
     nextAttemptAt: later(deps, row.checks),
-  });
+  }, row.checks);
   const block = (reasonCode: string) =>
-    store.transition(row.paymentId, "queued", { status: "blocked", reasonCode, nextAttemptAt: null });
+    store.transition(
+      row.paymentId,
+      "queued",
+      { status: "blocked", reasonCode, nextAttemptAt: null },
+      row.checks,
+    );
 
   const reason = await gateway.notReady();
   if (reason) return wait(reason);
@@ -289,7 +299,7 @@ async function submit(deps: FinalReceiptDeps, row: FinalReceiptRow) {
     rejected: { status: "failed", reasonCode: "PROVIDER_REJECTED", nextAttemptAt: null },
     unknown: { status: "unknown", reasonCode: "OUTCOME_UNKNOWN", checks: 0, nextAttemptAt: later(deps, 1) },
   };
-  return store.transition(row.paymentId, "sending", next[outcome]);
+  return store.transition(row.paymentId, "sending", next[outcome], row.checks);
 }
 
 async function readStatus(deps: FinalReceiptDeps, row: FinalReceiptRow): Promise<StatusReply> {
@@ -304,14 +314,28 @@ async function readStatus(deps: FinalReceiptDeps, row: FinalReceiptRow): Promise
 
 /** Status query only: never sends a receipt. */
 async function reconcile(deps: FinalReceiptDeps, row: FinalReceiptRow, reply: StatusReply) {
-  const move = (patch: FinalReceiptPatch) => deps.store.transition(row.paymentId, row.status, patch);
+  const move = (patch: FinalReceiptPatch) =>
+    deps.store.transition(row.paymentId, row.status, patch, row.checks);
   if (reply.kind === "registered") {
-    return move({ status: "registered", reasonCode: null, nextAttemptAt: null, ...reply.requisites });
+    return move({
+      status: "registered",
+      reasonCode: null,
+      checks: row.checks + 1,
+      nextAttemptAt: null,
+      ...reply.requisites,
+    });
   }
-  if (reply.kind === "failed") return move({ status: "failed", reasonCode: "PROVIDER_FAILED", nextAttemptAt: null });
+  if (reply.kind === "failed") {
+    return move({
+      status: "failed",
+      reasonCode: "PROVIDER_FAILED",
+      checks: row.checks + 1,
+      nextAttemptAt: null,
+    });
+  }
   const checks = row.checks + 1;
   const exhausted = checks >= MAX_AUTOMATIC_CHECKS;
-  const nextAttemptAt = row.status === "failed" || exhausted ? null : later(deps, checks);
+  const nextAttemptAt = exhausted ? null : later(deps, checks);
   if (reply.kind === "pending") {
     return move({
       status: "submitted",
@@ -328,6 +352,27 @@ async function reconcile(deps: FinalReceiptDeps, row: FinalReceiptRow, reply: St
   });
 }
 
+const statusChecksInFlight = new Map<string, Promise<{ reply: StatusReply; saved: boolean }>>();
+
+async function checkAndReconcile(deps: FinalReceiptDeps, row: FinalReceiptRow) {
+  const existing = statusChecksInFlight.get(row.paymentId);
+  if (existing) return existing;
+
+  const check = (async () => {
+    const reply = await readStatus(deps, row);
+    const saved = await reconcile(deps, row, reply);
+    return { reply, saved };
+  })();
+  statusChecksInFlight.set(row.paymentId, check);
+  try {
+    return await check;
+  } finally {
+    if (statusChecksInFlight.get(row.paymentId) === check) {
+      statusChecksInFlight.delete(row.paymentId);
+    }
+  }
+}
+
 /** One automatic step for one receipt. */
 export async function processFinalReceipt(deps: FinalReceiptDeps, paymentId: string) {
   const row = await deps.store.get(paymentId);
@@ -340,16 +385,16 @@ export async function processFinalReceipt(deps: FinalReceiptDeps, paymentId: str
     if (age > STALE_SENDING_MS) {
       await deps.store.transition(paymentId, "sending", {
         status: "unknown", reasonCode: "OUTCOME_UNKNOWN", checks: 0, nextAttemptAt: later(deps, 0),
-      });
+      }, row.checks);
     }
-  } else if (row.status === "submitted" || row.status === "unknown") {
+  } else if (row.status === "submitted" || row.status === "unknown" || row.status === "failed") {
     if (await deps.gateway.notReady()) return;
-    await reconcile(deps, row, await readStatus(deps, row));
+    await checkAndReconcile(deps, row);
   }
 }
 
 export type ManualResult =
-  | { ok: true; statusCheck?: StatusReply }
+  | { ok: true; statusCheck?: StatusReply; statusSaved?: boolean }
   | { ok: false; reason: string; detail?: string; statusCheck?: StatusReply };
 
 /** Owner-initiated check or retry. A retry always asks Robokassa for the status first. */
@@ -370,15 +415,13 @@ export async function recoverFinalReceipt(
     }
     const notReady = await deps.gateway.notReady();
     if (notReady) return { ok: false, reason: notReady };
-    const reply = await readStatus(deps, row);
-    return reply.kind === "error"
-      ? { ok: false, reason: "STATUS_UNAVAILABLE", detail: reply.detail, statusCheck: reply }
-      : { ok: true, statusCheck: reply };
+    const result = await checkAndReconcile(deps, row);
+    return { ok: true, statusCheck: result.reply, statusSaved: result.saved };
   }
   const requeue = async (from: FinalReceiptStatus) => {
     const moved = await deps.store.transition(paymentId, from, {
       status: "queued", reasonCode: null, checks: 0, nextAttemptAt: (deps.now ?? (() => new Date()))(),
-    });
+    }, row.checks);
     if (moved) await processFinalReceipt(deps, paymentId);
   };
 

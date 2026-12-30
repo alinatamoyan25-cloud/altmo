@@ -1431,6 +1431,7 @@ router.post("/storefront/owner/payments/robokassa/:orderId/final-receipt", requi
     let row = await current();
     let failure: string | null = null;
     let statusCheck: StatusReply | undefined;
+    let statusSaved: boolean | undefined;
     if (action === "create") {
       const [order] = await db.select().from(inventoryOrders).where(eq(inventoryOrders.id, orderId)).limit(1);
       if (req.body?.confirmed !== true || !order || order.orderStatus !== "received") {
@@ -1449,6 +1450,7 @@ router.post("/storefront/owner/payments/robokassa/:orderId/final-receipt", requi
       }
       const result = await recoverFinalReceipt(finalReceiptDeps, row.paymentId, action, req.body?.confirmed === true);
       statusCheck = result.statusCheck;
+      statusSaved = result.ok ? result.statusSaved : undefined;
       if (!result.ok) failure = result.detail ? `${result.reason}: ${result.detail}` : result.reason;
     }
     row = await current();
@@ -1456,6 +1458,7 @@ router.post("/storefront/owner/payments/robokassa/:orderId/final-receipt", requi
       error: failure ? `Действие с чеком не выполнено (${failure}).` : undefined,
       finalReceipt: row ? finalReceiptView(row) : null,
       statusCheck,
+      statusSaved,
     });
   } catch (error) {
     next(error);

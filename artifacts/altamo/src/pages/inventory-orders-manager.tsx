@@ -40,6 +40,8 @@ type RobokassaOwnerResult = {
   paymentStatus?: string;
   providerStatus?: string;
   error?: string;
+  statusSaved?: boolean;
+  finalReceipt?: FinalReceipt | null;
   statusCheck?: {
     kind: "registered" | "pending" | "failed" | "empty" | "error";
     detail?: string;
@@ -254,18 +256,28 @@ export function InventoryOrdersManager({ products, onInventoryChanged }: Props) 
       if (!response.ok) throw new Error(result.error ?? "Не удалось выполнить действие с чеком.");
       if (action === "check") {
         const check = result.statusCheck;
+        const saved = result.statusSaved === true;
         const message = !check
-          ? "Сохранённый статус не изменён; ответ Robokassa не получен."
+          ? "Ответ Robokassa не получен; сохранённый статус не понижен."
           : check.kind === "registered"
-            ? "Robokassa: итоговый чек зарегистрирован. Сохранённый статус не изменён."
+            ? saved
+              ? "Robokassa подтвердила регистрацию; статус и реквизиты сохранены."
+              : result.finalReceipt?.status === "registered"
+                ? "Чек уже отмечен зарегистрированным; сохранённое подтверждение сохранено."
+                : "Получено подтверждение Robokassa, но запись изменилась параллельно; карточка обновляется."
             : check.kind === "pending"
-              ? "Robokassa: итоговый чек ожидает регистрации."
+              ? saved
+                ? "Robokassa сообщает, что чек ожидает регистрации; карточка обновлена."
+                : "Запись изменилась параллельно; карточка обновляется."
               : check.kind === "failed"
-                ? "Robokassa: итоговый чек не зарегистрирован."
+                ? saved
+                  ? "Robokassa подтвердила ошибку регистрации; карточка обновлена."
+                  : "Запись изменилась параллельно; карточка обновляется."
                 : check.kind === "empty"
-                  ? "Robokassa пока не вернула статус итогового чека."
-                  : `Статус Robokassa недоступен (${check.detail ?? "неизвестная ошибка"}).`;
+                  ? "Robokassa не вернула статус; чек не отмечен зарегистрированным."
+                  : `Статус Robokassa недоступен (${check.detail ?? "неизвестная ошибка"}); сохранённый статус не понижен.`;
         setReceiptResults((current) => ({ ...current, [order.id]: message }));
+        void queryClient.invalidateQueries({ queryKey: getGetOwnerOrdersQueryKey() });
       } else {
         setReceiptResults((current) => ({ ...current, [order.id]: "" }));
       }

@@ -179,12 +179,16 @@ export const finalReceiptStore: FinalReceiptStore = {
     await audit(tx, row, "sending", null);
     return true;
   }),
-  transition: (paymentId, from, patch) => db.transaction(async (tx) => {
+  transition: (paymentId, from, patch, expectedChecks) => db.transaction(async (tx) => {
     const before = await readRow(tx, paymentId);
     if (!before) return false;
     const updated = await tx.update(robokassaFinalReceipts)
       .set({ ...patch, updatedAt: new Date() })
-      .where(and(eq(robokassaFinalReceipts.paymentId, paymentId), eq(robokassaFinalReceipts.status, from)))
+      .where(and(
+        eq(robokassaFinalReceipts.paymentId, paymentId),
+        eq(robokassaFinalReceipts.status, from),
+        eq(robokassaFinalReceipts.checks, expectedChecks),
+      ))
       .returning({ paymentId: robokassaFinalReceipts.paymentId });
     if (updated.length !== 1) return false;
     if (before.status !== patch.status || before.reasonCode !== patch.reasonCode) {
@@ -314,7 +318,7 @@ export async function runFinalReceiptQueue(): Promise<void> {
       .from(robokassaFinalReceipts)
       .where(or(
         and(
-          inArray(robokassaFinalReceipts.status, ["queued", "submitted", "unknown"]),
+          inArray(robokassaFinalReceipts.status, ["queued", "submitted", "unknown", "failed"]),
           lte(robokassaFinalReceipts.nextAttemptAt, now),
         ),
         and(
@@ -339,11 +343,17 @@ export async function runFinalReceiptQueue(): Promise<void> {
 
 export function startFinalReceiptWorker(intervalMs = 60_000) {
   if (!piiCollectionEnabled()) return;
-  // After a restart (for example a signer update) re-check waiting receipts at once.
+  // After a restart, resume queued work and reconcile sent/failed receipts using Status only.
   void ensureFinalReceiptSchema()
-    .then(() => db.update(robokassaFinalReceipts)
-      .set({ nextAttemptAt: new Date(), checks: 0 })
-      .where(eq(robokassaFinalReceipts.status, "queued")))
+    .then(async () => {
+      const now = new Date();
+      await db.update(robokassaFinalReceipts)
+        .set({ nextAttemptAt: now, checks: 0 })
+        .where(eq(robokassaFinalReceipts.status, "queued"));
+      await db.update(robokassaFinalReceipts)
+        .set({ nextAttemptAt: now })
+        .where(inArray(robokassaFinalReceipts.status, ["submitted", "unknown", "failed"]));
+    })
     .then(() => runFinalReceiptQueue())
     .catch(() => logger.error("Closing receipt queue could not start"));
   setInterval(() => void runFinalReceiptQueue(), intervalMs).unref();
