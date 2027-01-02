@@ -41,7 +41,7 @@ export const GetOwnerOrdersResponse = zod.object({
  * @summary Update an order status and tracking number
  */
 export const UpdateOwnerOrderParams = zod.object({
-  "orderId": zod.coerce.string().uuid()
+  "orderId": zod.string().uuid()
 })
 
 export const updateOwnerOrderBodyTrackingNumberMax = 80;
@@ -106,7 +106,7 @@ export const upsertOwnerProductFilterColorsPathProductIdMax = 80;
 
 
 export const UpsertOwnerProductFilterColorsParams = zod.object({
-  "productId": zod.coerce.string().min(1).max(upsertOwnerProductFilterColorsPathProductIdMax)
+  "productId": zod.string().min(1).max(upsertOwnerProductFilterColorsPathProductIdMax)
 })
 
 export const upsertOwnerProductFilterColorsBodyColorsMax = 16;
@@ -134,7 +134,7 @@ export const resetOwnerProductFilterColorsPathProductIdMax = 80;
 
 
 export const ResetOwnerProductFilterColorsParams = zod.object({
-  "productId": zod.coerce.string().min(1).max(resetOwnerProductFilterColorsPathProductIdMax)
+  "productId": zod.string().min(1).max(resetOwnerProductFilterColorsPathProductIdMax)
 })
 
 export const ResetOwnerProductFilterColorsResponse = zod.object({
@@ -150,7 +150,7 @@ export const upsertOwnerProductCopyPathProductIdMax = 80;
 
 
 export const UpsertOwnerProductCopyParams = zod.object({
-  "productId": zod.coerce.string().min(1).max(upsertOwnerProductCopyPathProductIdMax)
+  "productId": zod.string().min(1).max(upsertOwnerProductCopyPathProductIdMax)
 })
 
 export const upsertOwnerProductCopyBodyShortDescriptionMax = 20000;

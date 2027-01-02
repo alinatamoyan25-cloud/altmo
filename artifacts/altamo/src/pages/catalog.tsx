@@ -752,18 +752,18 @@ export default function Catalog({ params }: { params?: { category?: string; coll
       <div
         className="catalog-surface flex-1 bg-background"
       >
-        <div className={`container mx-auto px-4 ${catalogTitle ? 'py-5 md:py-12' : 'pt-2 pb-5 md:pt-6 md:pb-12'}`}>
+        <div className={`container mx-auto px-4 ${catalogTitle ? 'pt-3 pb-4 md:py-12' : 'pt-2 pb-5 md:pt-6 md:pb-12'}`}>
           {!catalogTitle && <h1 className="sr-only">Каталог</h1>}
 
           {/* Header. Without a title the desktop controls share the line of the «Фильтры» heading. */}
           <div className={`catalog-page-header grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 md:flex md:items-end md:gap-6 ${
             catalogTitle
-              ? 'mb-[18px] md:justify-between md:mb-12 md:pb-6 md:border-b md:border-border'
+              ? 'mb-3 md:justify-between md:mb-12 md:pb-6 md:border-b md:border-border'
               : 'mb-[18px] md:justify-end md:mb-6 lg:relative lg:z-10 lg:mb-0 lg:h-10 lg:pointer-events-none'
           }`}>
             {catalogTitle && (
-              <div className="col-span-2 row-start-1 min-w-0 md:col-span-1">
-                <h1 className="min-w-0 font-serif text-[clamp(1.75rem,9vw,2.25rem)] md:text-5xl">
+              <div className="col-span-2 row-start-1 min-w-0 [container-type:inline-size] md:col-span-1">
+                <h1 className="min-w-0 whitespace-nowrap font-serif text-[clamp(12px,5cqi,18px)] leading-none md:text-[clamp(18px,2.25vw,36px)]">
                   {catalogTitle}
                 </h1>
               </div>

@@ -289,7 +289,7 @@ export default function Home() {
         {[0, 1].map((i) => (
           <div key={i} className="animate-marquee inline-block" aria-hidden={i > 0}>
             {[
-              'Антикварный фарфор',
+              'Наследие эпох',
               '✦',
               'Винтажный хрусталь',
               '✦',
